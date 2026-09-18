@@ -266,12 +266,6 @@ class DeletionGraphTest {
         Unit
     }
 
-    private suspend fun ageConversation(id: Long) {
-        val dao = holder.db().conversationDao()
-        val row = dao.get(id)!!
-        dao.update(row.copy(createdAtEpochMs = System.currentTimeMillis() - 8L * RetentionService.DAY_MS))
-    }
-
     @Test
     fun emptyConversationSweepKeepsAnUnexpiredAmbiguousRepeat() = runBlocking {
         ready()
