@@ -18,6 +18,7 @@ import dev.quietinbox.platform.storage.repo.JournalCursor
 import dev.quietinbox.platform.storage.repo.LossClaim
 import dev.quietinbox.platform.storage.db.LOSS_UNSETTLED
 import dev.quietinbox.platform.storage.db.LOSS_SETTLED
+import dev.quietinbox.platform.storage.db.EventJournalEntity
 import dev.quietinbox.platform.storage.db.LOSS_DEFERRED_SETTLED
 import dev.quietinbox.platform.storage.db.LOSS_DEFERRED
 import dev.quietinbox.platform.storage.repo.JournalRetry
@@ -25,6 +26,9 @@ import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.string.shouldContain
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -34,6 +38,23 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
+import dev.quietinbox.platform.capture.CaptureCoordinator
+import dev.quietinbox.platform.capture.ListenerAccess
+import dev.quietinbox.platform.storage.repo.PendingJournalBatch
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.coroutineScope
+import dev.quietinbox.platform.storage.db.VaultMaintenance
+import dev.quietinbox.platform.storage.retention.MediaDirectory
+import dev.quietinbox.platform.storage.settings.SettingsRepository
+import dev.quietinbox.platform.storage.repo.SourceRepository
+import dev.quietinbox.platform.storage.repo.VaultRepository
+import dev.quietinbox.platform.crypto.BlobCipher
+import dev.quietinbox.platform.media.MediaCopier
+import dev.quietinbox.platform.media.MediaStreams
 
 /**
  * A loss the event arrived with is committed with the event or not at all (round 33 cluster a).
@@ -89,10 +110,67 @@ class JournalLossTransactionTest {
     private fun snapshotAt(eventId: String, observedAt: Long, packageName: String = pkg) =
         Fixtures.snapshot(Fixtures.base(title = "t", text = "b"), packageName = packageName, eventId = eventId, observedAt = observedAt)
 
+    private fun messagingSnapshot(eventId: String) =
+        Fixtures.snapshot(
+            shape = Fixtures.messaging(conversationTitle = "Friends") {
+                message("Alice", "Hello from $eventId")
+            },
+            packageName = pkg,
+            eventId = eventId,
+        )
+
+    private fun createCoordinator(customIngest: IngestRepository = ingest): CaptureCoordinator {
+        val mediaDir = MediaDirectory(context)
+        val sources = SourceRepository(holder, mediaDir)
+        val settings = SettingsRepository(context)
+        val maintenance = VaultMaintenance()
+        val vault = VaultRepository(holder, keys, mediaDir, settings, maintenance)
+        val mediaCopier = MediaCopier(
+            streams = MediaStreams(context),
+            holder = holder,
+            cipher = BlobCipher(keys),
+            dir = mediaDir,
+            settings = settings,
+            maintenance = maintenance,
+        )
+        val listenerAccess = ListenerAccess(context)
+        return CaptureCoordinator(
+            context = context,
+            ingest = customIngest,
+            sources = sources,
+            health = health,
+            settings = settings,
+            vault = vault,
+            mediaCopier = mediaCopier,
+            listenerAccess = listenerAccess,
+            maintenance = maintenance,
+        )
+    }
+
+    private suspend fun journalEntity(eventId: String): EventJournalEntity =
+        holder.db().openHelper.writableDatabase.query(
+            "SELECT eventId, generation, receivedAtEpochMs, expiresAtEpochMs, state, attempts, failureCode, payload, packageName, lossRecorded FROM event_journal WHERE eventId = ?",
+            arrayOf<Any>(eventId),
+        ).use { cursor ->
+            if (!cursor.moveToFirst()) error("No journal row for $eventId")
+            EventJournalEntity(
+                eventId = cursor.getString(0),
+                generation = cursor.getString(1),
+                receivedAtEpochMs = cursor.getLong(2),
+                expiresAtEpochMs = cursor.getLong(3),
+                state = cursor.getString(4),
+                attempts = cursor.getInt(5),
+                failureCode = if (cursor.isNull(6)) null else cursor.getString(6),
+                payload = cursor.getString(7),
+                packageName = if (cursor.isNull(8)) null else cursor.getString(8),
+                lossRecorded = cursor.getInt(9),
+            )
+        }
+
     private suspend fun messageCount(): Int =
         holder.db().openHelper.writableDatabase.query("SELECT COUNT(*) FROM message").use { it.moveToFirst(); it.getInt(0) }
 
-    private suspend fun allGaps() = holder.db().healthDao().observeGaps(100).first()
+    private suspend fun allGaps(limit: Int = 1000) = holder.db().healthDao().observeGaps(limit).first()
 
     private suspend fun recordLoss() {
         health.recordGap(1_000, 2_000, GapReason.MESSAGES_DROPPED, GapPrecision.BOUNDED, 2_000, pkg)
@@ -847,6 +925,721 @@ class JournalLossTransactionTest {
 
         failCommit("evt-gone") shouldBe JournalRetry.NOT_PENDING
         allGaps().isEmpty() shouldBe true
+        Unit
+    }
+
+    // ---- Issue #33: atomic terminal gap on DECODE and PARSE failure ----
+
+    @Test
+    fun unreadablePayloadFailsTerminalWithBoundedPayloadUnreadableGap() = runBlocking {
+        ready()
+        // Insert a row directly into event_journal with malformed JSON payload
+        holder.db().journalDao().insert(
+            EventJournalEntity(
+                eventId = "evt-bad-json",
+                generation = "gen",
+                receivedAtEpochMs = 5_000L,
+                expiresAtEpochMs = 65_000L,
+                state = "PENDING",
+                attempts = 0,
+                failureCode = null,
+                payload = "{ malformed json",
+                packageName = pkg,
+                lossRecorded = LOSS_UNSETTLED,
+            ),
+        )
+
+        // pendingJournal attempts to decode, catches error, and calls markJournalTerminal
+        val pending = ingest.pendingJournal()
+        pending.none { it.second.eventId == "evt-bad-json" } shouldBe true
+
+        ingest.isJournalPending("evt-bad-json") shouldBe false
+        val row = holder.db().journalDao().state("evt-bad-json")
+        row shouldBe "FAILED"
+        holder.db().journalDao().payload("evt-bad-json") shouldBe ""
+
+        val record = allGaps().single { it.reason == GapReason.PAYLOAD_UNREADABLE.name }
+        record.precision shouldBe GapPrecision.BOUNDED.name
+        record.startEpochMs shouldBe 5_000L
+        record.endEpochMs shouldBe 5_000L
+        record.packageName shouldBe pkg
+        Unit
+    }
+
+    @Test
+    fun parseFailureFailsTerminalWithBoundedParseFailedGap() = runBlocking {
+        ready()
+        ingest.journal(snapshot("evt-parse-fail"), "gen", 60_000) shouldBe true
+
+        val retry = ingest.markJournalTerminal("evt-parse-fail", "PARSE_IllegalArgumentException") {
+            health.recordGap(1_000, 2_000, GapReason.PARSE_FAILED, GapPrecision.BOUNDED, 2_000, pkg)
+        }
+        retry shouldBe JournalRetry.FAILED_RECORDED
+
+        ingest.isJournalPending("evt-parse-fail") shouldBe false
+        holder.db().journalDao().state("evt-parse-fail") shouldBe "FAILED"
+        holder.db().journalDao().payload("evt-parse-fail") shouldBe ""
+
+        val record = allGaps().single { it.reason == GapReason.PARSE_FAILED.name }
+        record.precision shouldBe GapPrecision.BOUNDED.name
+        record.packageName shouldBe pkg
+
+        // Terminal row is not pending: subsequent call returns NOT_PENDING
+        val second = ingest.markJournalTerminal("evt-parse-fail", "PARSE_Other") {
+            error("should not be called")
+        }
+        second shouldBe JournalRetry.NOT_PENDING
+        Unit
+    }
+
+    @Test
+    fun terminalFailureRollsBackOnGapFailureAndParksTheRow() = runBlocking {
+        ready()
+        ingest.journal(snapshot("evt-terminal-park"), "gen", 60_000) shouldBe true
+
+        val retry = ingest.markJournalTerminal("evt-terminal-park", "PARSE_Crash") {
+            error("gap write fails")
+        }
+        retry shouldBe JournalRetry.FAILED_DEFERRED
+
+        // Row is still pending, payload intact, but lossRecorded is now LOSS_DEFERRED
+        ingest.isJournalPending("evt-terminal-park") shouldBe true
+        holder.db().journalDao().state("evt-terminal-park") shouldBe "PENDING"
+        holder.db().journalDao().payload("evt-terminal-park") shouldNotBe ""
+        lossState("evt-terminal-park") shouldBe LOSS_DEFERRED
+
+        // Candidate query filters it out
+        ingest.isReplayCandidate("evt-terminal-park") shouldBe false
+        pendingIds() shouldBe emptyList()
+        Unit
+    }
+
+    @Test
+    fun concurrentPolicyDiscardDoesNotGetOverwrittenByTerminalFailure() = runBlocking {
+        ready()
+        ingest.journal(snapshot("evt-policy-discard"), "gen", 60_000) shouldBe true
+
+        // 1. Raw page is read while row is PENDING
+        val preRead = holder.db().journalDao().pending(200)
+        preRead.map { it.eventId } shouldBe listOf("evt-policy-discard")
+
+        // 2. User disables source: row becomes DISCARDED with SOURCE_DISABLED
+        holder.db().journalDao().discardPending(pkg) shouldBe 1
+        holder.db().journalDao().state("evt-policy-discard") shouldBe "DISCARDED"
+
+        // 3. Stale terminal call attempts to file FAILED with gap
+        var gapRecorded = false
+        val retry = ingest.markJournalTerminal("evt-policy-discard", "DECODE") {
+            gapRecorded = true
+            health.recordGap(1_000, 2_000, GapReason.PAYLOAD_UNREADABLE, GapPrecision.BOUNDED, 2_000, pkg)
+        }
+
+        // Must NOT overwrite DISCARDED state or failureCode, and must NOT record a gap
+        retry shouldBe JournalRetry.NOT_PENDING
+        gapRecorded shouldBe false
+        holder.db().journalDao().state("evt-policy-discard") shouldBe "DISCARDED"
+        holder.db().journalDao().payload("evt-policy-discard") shouldBe ""
+        val (fc, st) = holder.db().openHelper.writableDatabase.query("SELECT failureCode, state FROM event_journal WHERE eventId = 'evt-policy-discard'").use {
+            it.moveToFirst()
+            Pair(it.getString(0), it.getString(1))
+        }
+        st shouldBe "DISCARDED"
+        fc shouldBe "SOURCE_DISABLED"
+        allGaps().none { it.reason == GapReason.PAYLOAD_UNREADABLE.name } shouldBe true
+        Unit
+    }
+
+    @Test
+    fun repeatedOrConcurrentTerminalCallDoesNotDuplicateGaps() = runBlocking {
+        ready()
+        ingest.journal(snapshot("evt-no-dup"), "gen", 60_000) shouldBe true
+
+        var gapWrites = 0
+        val first = ingest.markJournalTerminal("evt-no-dup", "PARSE_Bad") {
+            gapWrites++
+            health.recordGap(1_000, 2_000, GapReason.PARSE_FAILED, GapPrecision.BOUNDED, 2_000, pkg)
+        }
+        first shouldBe JournalRetry.FAILED_RECORDED
+        gapWrites shouldBe 1
+
+        val second = ingest.markJournalTerminal("evt-no-dup", "PARSE_Bad") {
+            gapWrites++
+            health.recordGap(1_000, 2_000, GapReason.PARSE_FAILED, GapPrecision.BOUNDED, 2_000, pkg)
+        }
+        second shouldBe JournalRetry.NOT_PENDING
+        gapWrites shouldBe 1
+        allGaps().count { it.reason == GapReason.PARSE_FAILED.name } shouldBe 1
+        Unit
+    }
+
+    @Test
+    fun concurrentCoroutinesCallingTerminalDoNotDuplicateGapsOrDeadlock() = runBlocking {
+        ready()
+        ingest.journal(snapshot("evt-concurrent-term"), "gen", 60_000) shouldBe true
+
+        val ready1 = CompletableDeferred<Unit>()
+        val ready2 = CompletableDeferred<Unit>()
+        val startGate = CompletableDeferred<Unit>()
+        val gapWrites = AtomicInteger(0)
+
+        withTimeout(10_000) {
+            coroutineScope {
+                val d1 = async(Dispatchers.IO) {
+                    ready1.complete(Unit)
+                    startGate.await()
+                    ingest.markJournalTerminal("evt-concurrent-term", "PARSE_Crash") {
+                        gapWrites.incrementAndGet()
+                        health.recordGap(1_000, 2_000, GapReason.PARSE_FAILED, GapPrecision.BOUNDED, 2_000, pkg)
+                    }
+                }
+                val d2 = async(Dispatchers.IO) {
+                    ready2.complete(Unit)
+                    startGate.await()
+                    ingest.markJournalTerminal("evt-concurrent-term", "PARSE_Crash") {
+                        gapWrites.incrementAndGet()
+                        health.recordGap(1_000, 2_000, GapReason.PARSE_FAILED, GapPrecision.BOUNDED, 2_000, pkg)
+                    }
+                }
+
+                try {
+                    ready1.await()
+                    ready2.await()
+                    startGate.complete(Unit)
+                    val r1 = d1.await()
+                    val r2 = d2.await()
+
+                    val results = setOf(r1, r2)
+                    results shouldBe setOf(JournalRetry.FAILED_RECORDED, JournalRetry.NOT_PENDING)
+                    gapWrites.get() shouldBe 1
+                    allGaps().count { it.reason == GapReason.PARSE_FAILED.name } shouldBe 1
+                } finally {
+                    if (!startGate.isCompleted) {
+                        startGate.cancel()
+                    }
+                    d1.cancel()
+                    d2.cancel()
+                }
+            }
+        }
+        Unit
+    }
+
+    @Test
+    fun missingReadySignalTimesOutAndCleansUpWorkersPromptly() = runBlocking {
+        ready()
+        val ready1 = CompletableDeferred<Unit>()
+        val startGate = CompletableDeferred<Unit>()
+        val workerRan = AtomicBoolean(false)
+
+        val failed = try {
+            withTimeout(1_000) {
+                coroutineScope {
+                    val d1 = async(Dispatchers.IO) {
+                        // intentionally does NOT complete ready1!
+                        startGate.await()
+                        workerRan.set(true)
+                    }
+                    try {
+                        ready1.await()
+                        startGate.complete(Unit)
+                        d1.await()
+                    } finally {
+                        if (!startGate.isCompleted) startGate.cancel()
+                        d1.cancel()
+                    }
+                }
+            }
+            false
+        } catch (e: TimeoutCancellationException) {
+            true
+        }
+
+        failed shouldBe true
+        workerRan.get() shouldBe false
+        Unit
+    }
+
+    @Test
+    fun triggerFailureDuringTerminalUpdateRollsBackBothGapAndJournalRow() = runBlocking {
+        ready()
+        val originalSnapshot = snapshot("evt-trigger-fail")
+        ingest.journal(originalSnapshot, "gen", 60_000) shouldBe true
+        val originalEntity = journalEntity("evt-trigger-fail")
+
+        val db = holder.db().openHelper.writableDatabase
+        db.execSQL("CREATE TRIGGER fail_journal_update BEFORE UPDATE ON event_journal BEGIN SELECT RAISE(ABORT, 'forced trigger failure'); END;")
+        try {
+            val retry = ingest.markJournalTerminal("evt-trigger-fail", "DECODE") {
+                health.recordGap(1_000, 2_000, GapReason.PAYLOAD_UNREADABLE, GapPrecision.BOUNDED, 2_000, pkg)
+            }
+            retry shouldBe JournalRetry.RETRYABLE
+
+            // Both gap and journal row must be rolled back
+            allGaps().none { it.reason == GapReason.PAYLOAD_UNREADABLE.name } shouldBe true
+            val postEntity = journalEntity("evt-trigger-fail")
+            postEntity.state shouldBe "PENDING"
+            postEntity.attempts shouldBe originalEntity.attempts
+            postEntity.payload shouldBe originalEntity.payload
+            postEntity.failureCode shouldBe originalEntity.failureCode
+            lossState("evt-trigger-fail") shouldBe LOSS_UNSETTLED
+        } finally {
+            db.execSQL("DROP TRIGGER IF EXISTS fail_journal_update")
+        }
+        Unit
+    }
+
+    @Test
+    fun lossBitsDeferAndResumePreservesSettledState() = runBlocking {
+        ready()
+        // Case A: unsettled (bit 0) row -> defer (+2) -> 2 -> resume (-2) -> 0
+        ingest.journal(snapshot("evt-loss-bit-0"), "gen", 60_000) shouldBe true
+        lossState("evt-loss-bit-0") shouldBe LOSS_UNSETTLED
+
+        val retry0 = ingest.markJournalTerminal("evt-loss-bit-0", "PARSE_FAIL") { error("gap fail") }
+        retry0 shouldBe JournalRetry.FAILED_DEFERRED
+        lossState("evt-loss-bit-0") shouldBe LOSS_DEFERRED
+        ingest.isReplayCandidate("evt-loss-bit-0") shouldBe false
+
+        ingest.resumeDeferredSettlements() shouldBe 1
+        lossState("evt-loss-bit-0") shouldBe LOSS_UNSETTLED
+        ingest.isReplayCandidate("evt-loss-bit-0") shouldBe true
+
+        // Case B: settled (bit 1) row -> defer (+2) -> 3 -> resume (-2) -> 1
+        ingest.journal(snapshot("evt-loss-bit-1"), "gen", 60_000) shouldBe true
+        ingest.claimEventLoss("evt-loss-bit-1") { recordLoss() } shouldBe LossClaim.RECORDED
+        lossState("evt-loss-bit-1") shouldBe LOSS_SETTLED
+
+        // Terminal attempt with failing gap write on already-settled row defers it to 3
+        val retry1 = ingest.markJournalTerminal("evt-loss-bit-1", "COMMIT_FAIL") { error("gap fail") }
+        retry1 shouldBe JournalRetry.FAILED_DEFERRED
+        lossState("evt-loss-bit-1") shouldBe LOSS_DEFERRED_SETTLED
+        ingest.isReplayCandidate("evt-loss-bit-1") shouldBe false
+
+        ingest.resumeDeferredSettlements() shouldBe 1
+        lossState("evt-loss-bit-1") shouldBe LOSS_SETTLED
+        ingest.isReplayCandidate("evt-loss-bit-1") shouldBe true
+        Unit
+    }
+
+    @Test
+    fun deferLossPreservesSourceIsolation() = runBlocking {
+        ready()
+        val pkgOther = "dev.quietinbox.other"
+        ingest.journal(snapshot("evt-source-a"), "gen", 60_000) shouldBe true
+        ingest.journal(snapshotAt("evt-source-b", 1_000L, pkgOther), "gen", 60_000) shouldBe true
+
+        // Row A fails with failing gap write and gets parked
+        val retryA = ingest.markJournalTerminal("evt-source-a", "PARSE_Crash") {
+            error("gap write failure")
+        }
+        retryA shouldBe JournalRetry.FAILED_DEFERRED
+        lossState("evt-source-a") shouldBe LOSS_DEFERRED
+        ingest.isReplayCandidate("evt-source-a") shouldBe false
+
+        // Row B must remain untouched and still be a replay candidate
+        lossState("evt-source-b") shouldBe LOSS_UNSETTLED
+        ingest.isReplayCandidate("evt-source-b") shouldBe true
+        pendingIds() shouldBe listOf("evt-source-b")
+        Unit
+    }
+
+    @Test
+    fun twoHundredDeferredBadRowsDoNotStarveReplayOfTailRows() = runBlocking {
+        ready()
+        // Insert 200 bad rows
+        for (i in 1..200) {
+            val id = "evt-bad-$i"
+            holder.db().journalDao().insert(
+                EventJournalEntity(
+                    eventId = id,
+                    generation = "gen",
+                    receivedAtEpochMs = 1_000L + i,
+                    expiresAtEpochMs = 60_000L + i,
+                    state = "PENDING",
+                    attempts = 0,
+                    failureCode = null,
+                    payload = "{ bad json",
+                    packageName = pkg,
+                    lossRecorded = LOSS_UNSETTLED,
+                ),
+            )
+        }
+        // Insert the 201st row with valid payload
+        val goodSnapshot = snapshot("evt-good-201")
+        ingest.journal(goodSnapshot, "gen", 60_000) shouldBe true
+
+        // Replay drain loop: continues through rawAdvanced pages without manual two-step calls
+        val recovered = mutableListOf<String>()
+        var rounds = 0
+        var progressed = true
+        while (progressed && rounds++ < 10) {
+            val batch = ingest.pendingJournal(limit = 200)
+            if (batch.isEof) break
+            for ((_, snap) in batch.snapshots) {
+                recovered += snap.eventId
+                holder.db().journalDao().setState(snap.eventId, "COMMITTED", null)
+            }
+            progressed = if (batch.snapshots.isEmpty()) batch.rawAdvanced else true
+        }
+
+        recovered shouldBe listOf("evt-good-201")
+        Unit
+    }
+
+    @Test
+    fun cancellationDuringTerminalTransitionRollsBackAndKeepsPendingNotDeferred() = runBlocking {
+        ready()
+        val originalSnapshot = snapshot("evt-cancel-term")
+        ingest.journal(originalSnapshot, "gen", 60_000) shouldBe true
+        val originalEntity = journalEntity("evt-cancel-term")
+
+        var exceptionThrown = false
+        try {
+            ingest.markJournalTerminal("evt-cancel-term", "PARSE_FAIL") {
+                health.recordGap(1_000, 2_000, GapReason.PARSE_FAILED, GapPrecision.BOUNDED, 2_000, pkg)
+                throw CancellationException("simulated coroutine cancellation")
+            }
+        } catch (e: CancellationException) {
+            exceptionThrown = true
+        }
+
+        exceptionThrown shouldBe true
+        // Transaction must be completely rolled back
+        allGaps().none { it.reason == GapReason.PARSE_FAILED.name } shouldBe true
+        val postEntity = journalEntity("evt-cancel-term")
+        postEntity.state shouldBe "PENDING"
+        postEntity.attempts shouldBe originalEntity.attempts
+        postEntity.payload shouldBe originalEntity.payload
+        postEntity.failureCode shouldBe originalEntity.failureCode
+        lossState("evt-cancel-term") shouldBe LOSS_UNSETTLED
+        // Must NOT be parked or deferred
+        ingest.isReplayCandidate("evt-cancel-term") shouldBe true
+        Unit
+    }
+
+    @Test
+    fun oneHundredNinetyNineBadRowsPlusNormalTailRowCommitsTailRowInOneBatch() = runBlocking {
+        ready()
+        for (i in 1..199) {
+            val id = "evt-bad-199-$i"
+            holder.db().journalDao().insert(
+                EventJournalEntity(
+                    eventId = id,
+                    generation = "gen",
+                    receivedAtEpochMs = 1_000L + i,
+                    expiresAtEpochMs = 60_000L + i,
+                    state = "PENDING",
+                    attempts = 0,
+                    failureCode = null,
+                    payload = "{ bad json",
+                    packageName = pkg,
+                    lossRecorded = LOSS_UNSETTLED,
+                ),
+            )
+        }
+        val goodSnapshot = snapshot("evt-good-200")
+        ingest.journal(goodSnapshot, "gen", 60_000) shouldBe true
+
+        val batch = ingest.pendingJournal(limit = 200)
+        // 199 bad rows were terminalized, and the single good row was returned in the batch snapshots
+        batch.snapshots.map { it.second.eventId } shouldBe listOf("evt-good-200")
+        batch.rawCount shouldBe 200
+        batch.rawAdvanced shouldBe true
+        Unit
+    }
+
+    @Test
+    fun badRowsWithFailingGapAndSuccessfulDeferralAdvancesToTailRow() = runBlocking {
+        ready()
+        // Install trigger that fails gap insertion only
+        val db = holder.db().openHelper.writableDatabase
+        db.execSQL("CREATE TRIGGER fail_gap_insert BEFORE INSERT ON gap_interval BEGIN SELECT RAISE(ABORT, 'forced gap failure'); END;")
+        try {
+            // Insert 200 bad rows
+            for (i in 1..200) {
+                val id = "evt-defer-bad-$i"
+                holder.db().journalDao().insert(
+                    EventJournalEntity(
+                        eventId = id,
+                        generation = "gen",
+                        receivedAtEpochMs = 1_000L + i,
+                        expiresAtEpochMs = 60_000L + i,
+                        state = "PENDING",
+                        attempts = 0,
+                        failureCode = null,
+                        payload = "{ bad json",
+                        packageName = pkg,
+                        lossRecorded = LOSS_UNSETTLED,
+                    ),
+                )
+            }
+            val goodSnapshot = snapshot("evt-good-defer-201")
+            ingest.journal(goodSnapshot, "gen", 60_000) shouldBe true
+
+            // In first page read: 200 bad rows fail gap write and are deferred, returning 0 snapshots but rawAdvanced = true
+            val firstBatch = ingest.pendingJournal(limit = 200)
+            firstBatch.snapshots.isEmpty() shouldBe true
+            firstBatch.rawAdvanced shouldBe true
+            firstBatch.deferredCount shouldBe 200
+
+            // In second page read: the 200 deferred rows are out of the candidate set, so tail row is read!
+            val secondBatch = ingest.pendingJournal(limit = 200)
+            secondBatch.snapshots.map { it.second.eventId } shouldBe listOf("evt-good-defer-201")
+        } finally {
+            db.execSQL("DROP TRIGGER IF EXISTS fail_gap_insert")
+        }
+        Unit
+    }
+
+    @Test
+    fun badRowsWithFailingDeferralPreservesPayloadAndAttemptsWithBoundedExit() = runBlocking {
+        ready()
+        val db = holder.db().openHelper.writableDatabase
+        db.execSQL("CREATE TRIGGER fail_gap_insert BEFORE INSERT ON gap_interval BEGIN SELECT RAISE(ABORT, 'forced gap failure'); END;")
+        db.execSQL("CREATE TRIGGER fail_journal_update BEFORE UPDATE ON event_journal BEGIN SELECT RAISE(ABORT, 'forced update failure'); END;")
+        try {
+            holder.db().journalDao().insert(
+                EventJournalEntity(
+                    eventId = "evt-bad-nodefer",
+                    generation = "gen",
+                    receivedAtEpochMs = 1_000L,
+                    expiresAtEpochMs = 60_000L,
+                    state = "PENDING",
+                    attempts = 0,
+                    failureCode = null,
+                    payload = "{ bad json preserved",
+                    packageName = pkg,
+                    lossRecorded = LOSS_UNSETTLED,
+                ),
+            )
+
+            val batch = ingest.pendingJournal(limit = 200)
+            batch.snapshots.isEmpty() shouldBe true
+            batch.rawAdvanced shouldBe false
+            batch.deferredCount shouldBe 0
+
+            // Row preserved intact
+            val entity = journalEntity("evt-bad-nodefer")
+            entity.state shouldBe "PENDING"
+            entity.attempts shouldBe 0
+            entity.payload shouldBe "{ bad json preserved"
+            entity.failureCode shouldBe null
+            lossState("evt-bad-nodefer") shouldBe LOSS_UNSETTLED
+        } finally {
+            db.execSQL("DROP TRIGGER IF EXISTS fail_gap_insert")
+            db.execSQL("DROP TRIGGER IF EXISTS fail_journal_update")
+        }
+        Unit
+    }
+
+    // ---- Real CaptureCoordinator + Real IngestRepository / Room cross-layer verification (S3) ----
+
+    @Test
+    fun realCoordinatorAndRoomReplay200And400BadRowsWithSuccessfulGapsCommitsTailRow() = runBlocking {
+        ready()
+        val sources = SourceRepository(holder, MediaDirectory(context))
+        sources.enable(pkg, "Chat", "standard", 1_000L)
+        val coordinator = createCoordinator()
+
+        // 1. First scenario: 200 bad rows + 201st valid messaging row
+        for (i in 1..200) {
+            holder.db().journalDao().insert(
+                EventJournalEntity(
+                    eventId = "evt-bad-$i",
+                    generation = "gen",
+                    receivedAtEpochMs = 1_000L + i,
+                    expiresAtEpochMs = 60_000L + i,
+                    state = "PENDING",
+                    attempts = 0,
+                    failureCode = null,
+                    payload = "{ bad json $i",
+                    packageName = pkg,
+                    lossRecorded = LOSS_UNSETTLED,
+                ),
+            )
+        }
+        val goodSnapshot201 = messagingSnapshot("evt-good-201")
+        ingest.journal(goodSnapshot201, "gen", 60_000) shouldBe true
+
+        // Call production replayPass directly on CaptureCoordinator — NO custom drain loop or fake setState!
+        val ran1 = coordinator.replayPassForTesting()
+        ran1 shouldBe true
+
+        // Tail row 201 was truly parsed and committed by CaptureCoordinator into Room!
+        holder.db().journalDao().state("evt-good-201") shouldBe "COMMITTED"
+        messageCount() shouldBe 1
+
+        // All 200 bad rows were marked FAILED and PAYLOAD_UNREADABLE gaps recorded in Room DB
+        holder.db().journalDao().state("evt-bad-1") shouldBe "FAILED"
+        holder.db().journalDao().state("evt-bad-200") shouldBe "FAILED"
+        allGaps().count { it.reason == GapReason.PAYLOAD_UNREADABLE.name } shouldBe 200
+
+        // 2. Second scenario: 400 additional bad rows + 401st valid messaging row
+        for (i in 201..600) {
+            holder.db().journalDao().insert(
+                EventJournalEntity(
+                    eventId = "evt-bad400-$i",
+                    generation = "gen",
+                    receivedAtEpochMs = 10_000L + i,
+                    expiresAtEpochMs = 60_000L + i,
+                    state = "PENDING",
+                    attempts = 0,
+                    failureCode = null,
+                    payload = "{ bad json 400 $i",
+                    packageName = pkg,
+                    lossRecorded = LOSS_UNSETTLED,
+                ),
+            )
+        }
+        val goodSnapshot401 = messagingSnapshot("evt-good-401")
+        ingest.journal(goodSnapshot401, "gen", 60_000) shouldBe true
+
+        val ran2 = coordinator.replayPassForTesting()
+        ran2 shouldBe true
+
+        holder.db().journalDao().state("evt-good-401") shouldBe "COMMITTED"
+        messageCount() shouldBe 2
+        holder.db().journalDao().state("evt-bad400-201") shouldBe "FAILED"
+        holder.db().journalDao().state("evt-bad400-600") shouldBe "FAILED"
+        allGaps().count { it.reason == GapReason.PAYLOAD_UNREADABLE.name } shouldBe 600
+        Unit
+    }
+
+    @Test
+    fun realCoordinatorAndRoomReplay200And400BadRowsWithFailingGapAndSuccessfulDeferralCommitsTailRow() = runBlocking {
+        ready()
+        val sources = SourceRepository(holder, MediaDirectory(context))
+        sources.enable(pkg, "Chat", "standard", 1_000L)
+        val coordinator = createCoordinator()
+
+        val db = holder.db().openHelper.writableDatabase
+        db.execSQL("CREATE TRIGGER fail_gap_insert BEFORE INSERT ON gap_interval BEGIN SELECT RAISE(ABORT, 'forced gap failure'); END;")
+        try {
+            // 200 bad rows where decode fails; gap fails so rows are deferred (+2 -> LOSS_DEFERRED)
+            for (i in 1..200) {
+                holder.db().journalDao().insert(
+                    EventJournalEntity(
+                        eventId = "evt-defer-bad-$i",
+                        generation = "gen",
+                        receivedAtEpochMs = 1_000L + i,
+                        expiresAtEpochMs = 60_000L + i,
+                        state = "PENDING",
+                        attempts = 0,
+                        failureCode = null,
+                        payload = "{ bad json defer $i",
+                        packageName = pkg,
+                        lossRecorded = LOSS_UNSETTLED,
+                    ),
+                )
+            }
+            val goodSnapshot201 = messagingSnapshot("evt-good-defer-201")
+            ingest.journal(goodSnapshot201, "gen", 60_000) shouldBe true
+
+            // Coordinator replayPass advances through the deferred bad rows and commits the tail row
+            val ran1 = coordinator.replayPassForTesting()
+            ran1 shouldBe true
+
+            holder.db().journalDao().state("evt-good-defer-201") shouldBe "COMMITTED"
+            messageCount() shouldBe 1
+
+            // Bad rows were deferred (not committed, lossState == LOSS_DEFERRED)
+            lossState("evt-defer-bad-1") shouldBe LOSS_DEFERRED
+            lossState("evt-defer-bad-200") shouldBe LOSS_DEFERRED
+
+            // 400 additional bad rows
+            for (i in 201..600) {
+                holder.db().journalDao().insert(
+                    EventJournalEntity(
+                        eventId = "evt-defer400-bad-$i",
+                        generation = "gen",
+                        receivedAtEpochMs = 10_000L + i,
+                        expiresAtEpochMs = 60_000L + i,
+                        state = "PENDING",
+                        attempts = 0,
+                        failureCode = null,
+                        payload = "{ bad json defer 400 $i",
+                        packageName = pkg,
+                        lossRecorded = LOSS_UNSETTLED,
+                    ),
+                )
+            }
+            val goodSnapshot401 = messagingSnapshot("evt-good-defer-401")
+            ingest.journal(goodSnapshot401, "gen", 60_000) shouldBe true
+
+            val ran2 = coordinator.replayPassForTesting()
+            ran2 shouldBe true
+
+            holder.db().journalDao().state("evt-good-defer-401") shouldBe "COMMITTED"
+            messageCount() shouldBe 2
+            lossState("evt-defer400-bad-201") shouldBe LOSS_DEFERRED
+            lossState("evt-defer400-bad-600") shouldBe LOSS_DEFERRED
+        } finally {
+            db.execSQL("DROP TRIGGER IF EXISTS fail_gap_insert")
+        }
+        Unit
+    }
+
+    @Test
+    fun realCoordinatorAndRoomReplayFailingDeferralExitsBoundedAndPreservesPayloadAndAttempts() = runBlocking {
+        ready()
+        val sources = SourceRepository(holder, MediaDirectory(context))
+        sources.enable(pkg, "Chat", "standard", 1_000L)
+
+        val pageCallCount = AtomicInteger(0)
+        val countingIngest = object : IngestRepository(holder) {
+            override suspend fun pendingJournal(
+                limit: Int,
+                excludingPackages: Collection<String>,
+            ): PendingJournalBatch {
+                pageCallCount.incrementAndGet()
+                return super.pendingJournal(limit, excludingPackages)
+            }
+        }
+        val coordinator = createCoordinator(countingIngest)
+
+        val db = holder.db().openHelper.writableDatabase
+        db.execSQL("CREATE TRIGGER fail_gap_insert BEFORE INSERT ON gap_interval BEGIN SELECT RAISE(ABORT, 'forced gap failure'); END;")
+        db.execSQL("CREATE TRIGGER fail_journal_update BEFORE UPDATE ON event_journal BEGIN SELECT RAISE(ABORT, 'forced update failure'); END;")
+        try {
+            holder.db().journalDao().insert(
+                EventJournalEntity(
+                    eventId = "evt-bad-nodefer-coord",
+                    generation = "gen",
+                    receivedAtEpochMs = 1_000L,
+                    expiresAtEpochMs = 60_000L,
+                    state = "PENDING",
+                    attempts = 0,
+                    failureCode = null,
+                    payload = "{ bad json preserved intact",
+                    packageName = pkg,
+                    lossRecorded = LOSS_UNSETTLED,
+                ),
+            )
+
+            // Reset call counter after initial coordinator setup, exactly as required by reviewer
+            pageCallCount.set(0)
+
+            // Must exit cleanly within bounded time (5s) without infinite loop or hanging
+            withTimeout(5_000) {
+                val ran = coordinator.replayPassForTesting()
+                ran shouldBe true
+            }
+
+            // Exactly 1 page call / query upper bound: failed raw batch deferral must stop immediately
+            pageCallCount.get() shouldBe 1
+
+            // Exactly original payload, attempts, and state preserved intact
+            val entity = journalEntity("evt-bad-nodefer-coord")
+            entity.state shouldBe "PENDING"
+            entity.payload shouldBe "{ bad json preserved intact"
+            entity.attempts shouldBe 0
+            entity.failureCode shouldBe null
+            lossState("evt-bad-nodefer-coord") shouldBe LOSS_UNSETTLED
+            messageCount() shouldBe 0
+        } finally {
+            db.execSQL("DROP TRIGGER IF EXISTS fail_gap_insert")
+            db.execSQL("DROP TRIGGER IF EXISTS fail_journal_update")
+        }
         Unit
     }
 }
