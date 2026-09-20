@@ -1,0 +1,24 @@
+# Minimal Grok-box on-demand gate for aa22396584/quietinbox.
+# Lightweight only: string-catalogue parity (no Gradle/Android SDK on this host path).
+stages: [gate]
+
+default:
+  interruptible: true
+
+.gate-common:
+  stage: gate
+  timeout: 10m
+  tags: [grok-box, ondemand, quietinbox]
+  image: python:3.12-slim
+  script:
+    - python3 tools/check-strings.py
+
+full-gate:
+  extends: .gate-common
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+full-gate-mr:
+  extends: .gate-common
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_PROJECT_ID == "86385773" && $CI_MERGE_REQUEST_SOURCE_PROJECT_ID == $CI_PROJECT_ID'
