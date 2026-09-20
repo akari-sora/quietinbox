@@ -6,8 +6,8 @@
 
 安全問題請**不要**開公開 issue。請透過下列其中一種方式私下回報：
 
-- GitHub 私人漏洞回報（此 repository 已啟用）：
-  <https://github.com/ImL1s/quietinbox/security/advisories/new>
+- GitLab 機密 issue（送出前勾選 **Confidential**）：
+  <https://gitlab.com/aa22396584/quietinbox/-/issues/new>
 - Email：<aa22396584@gmail.com>，主旨前綴 `[quietinbox security]`。
 
 你會在 7 天內收到確認回覆。請附上重現步驟與 QuietInbox commit。

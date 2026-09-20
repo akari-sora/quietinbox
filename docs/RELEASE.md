@@ -11,6 +11,8 @@ QuietInbox ships the **same binary** in two places (see ADR-0006):
 
 The two installs cannot update over each other because Play re-signs the store copy; users pick one.
 
+Development home is GitLab (`origin` = `https://gitlab.com/aa22396584/quietinbox.git`). The free APK is still published to GitHub Releases (ADR-0006). After tagging, push the tag to both `origin` and `github` so `.github/workflows/release.yml` can run. GitLab CI on `main` currently gates string-catalogue parity only; the Android JVM / assemble / instrumented matrix still runs on GitHub Actions.
+
 ## One-time setup (done for this repository)
 
 - Upload keystore generated outside the repo (`~/.android/keystores/quietinbox-upload.jks`, RSA-4096,
