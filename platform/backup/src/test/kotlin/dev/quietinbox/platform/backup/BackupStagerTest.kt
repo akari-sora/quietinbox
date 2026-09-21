@@ -84,7 +84,7 @@ class BackupStagerTest : FunSpec({
         staged.end.actual shouldBe minimalCounts
     }
 
-    test("carriage returns in the stream are ignored") {
+    test("CRLF record separators are accepted") {
         val staged = BackupStager(json).stage(minimalStream().joinToString("\r\n", postfix = "\r\n").reader().buffered())
         staged.messages.map { it.id } shouldBe listOf(1L, 2L)
     }
@@ -189,12 +189,12 @@ class BackupStagerTest : FunSpec({
     }
 
     test("media bytes do not count towards the staged text limit") {
-        // A media line far longer than the text budget must still stage: only non-media records
-        // are held against MAX_STAGED_TEXT_CHARS.
+        // Exclude only the encoded payload; media metadata and the envelope share the text budget.
         val manifestLine = encode(manifest(Counts(media = 1)))
         val endLine = encode(BackupRecord.End(Counts(media = 1)))
-        val mediaLine = encode(media(1L, ByteArray(512) { it.toByte() }))
-        val textBudget = manifestLine.length + endLine.length.toLong()
+        val mediaRecord = media(1L, ByteArray(512) { it.toByte() })
+        val mediaLine = encode(mediaRecord)
+        val textBudget = manifestLine.length + endLine.length.toLong() + mediaLine.length - mediaRecord.dataBase64.length
         check(mediaLine.length > textBudget) { "the media line must be the thing that would blow the budget" }
         val staged = BackupStager(json, maxStagedTextChars = textBudget).stage(
             reader(manifestLine, mediaLine, endLine),
@@ -229,7 +229,7 @@ class BackupStagerTest : FunSpec({
 
     test("a stream that stops before the end record is truncated") {
         val e = shouldThrow<StagingException> {
-            BackupStager(json).stage(reader(encode(manifest(minimalCounts)), encode(source())))
+            BackupStager(json).stage(reader(encode(manifest(Counts())), encode(source())))
         }
         e.reason shouldBe BackupResult.Reason.TRUNCATED
         e.message shouldBe "no end record"
