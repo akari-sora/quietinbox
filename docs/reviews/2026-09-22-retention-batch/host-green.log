@@ -1,0 +1,18 @@
+source_sha256=525d1f0e9a09e0dc558c60a7c465cba63804e4e566340462f52e008feff5b6a0
+source_git_blob=94e96bad6207f1d1f14ee0ed5e3caff73f161b63
+PASS	empty batch exits and reports zero
+PASS	expired batch selection is inside transaction
+PASS	expired body and associated files removed after commit
+PASS	live null expiry and exact cutoff are retained
+PASS	retime committed before transaction preserves row and media
+PASS	copy made indefinite before transaction is retained
+PASS	a preceding deletion is not counted a second time
+PASS	select failure preserves complete batch
+PASS	media failure preserves complete batch
+PASS	delete failure preserves complete batch
+PASS	projection failure preserves complete batch
+PASS	cancel:projection failure preserves complete batch
+PASS	1001 expired rows drain bounded 500-row batches
+PASS	repeat sweep does not count already removed rows
+PASS	maintenance refusal reads no expired rows
+RESULT total=15 failed=0
