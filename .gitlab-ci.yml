@@ -1,24 +1,160 @@
-# Minimal Grok-box on-demand gate for aa22396584/quietinbox.
-# Lightweight only: string-catalogue parity (no Gradle/Android SDK on this host path).
-stages: [gate]
+stages:
+  - host-gate
+  - test
+  - assemble
+  - instrumented
 
 default:
   interruptible: true
 
-.gate-common:
-  stage: gate
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+  ANDROID_HOME: "/opt/android-sdk"
+  ANDROID_SDK_ROOT: "/opt/android-sdk"
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dorg.gradle.console=plain"
+
+.gradle_cache_template: &gradle_cache
+  key:
+    files:
+      - gradle/wrapper/gradle-wrapper.properties
+      - gradle/libs.versions.toml
+  paths:
+    - .gradle/wrapper/
+    - .gradle/caches/
+  policy: pull-push
+
+# 0. 主機端 Python 合約與字串門禁（保留 main grok-box 標籤相容性）
+.host_gate_common: &host_gate_common
+  stage: host-gate
   timeout: 10m
-  tags: [grok-box, ondemand, quietinbox]
   image: python:3.12-slim
   script:
     - python3 tools/check-strings.py
+    - python3 -m unittest discover -s tools/tests -p 'test_*.py' -v
 
-full-gate:
-  extends: .gate-common
+host-gate:
+  <<: *host_gate_common
+  tags:
+    - grok-box
+    - ondemand
+    - quietinbox
   rules:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-
-full-gate-mr:
-  extends: .gate-common
-  rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_PROJECT_ID == "86385773" && $CI_MERGE_REQUEST_SOURCE_PROJECT_ID == $CI_PROJECT_ID'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+
+# 1. JVM 單元測試 (core, parsers, platform, feature, app)
+jvm-tests:
+  stage: test
+  image: mobiledevops/android-sdk-image:34-jdk17
+  cache:
+    <<: *gradle_cache
+  script:
+    - ./gradlew $GRADLE_OPTS test
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - "**/build/test-results/**/*.xml"
+    paths:
+      - "**/build/reports/tests/**"
+    expire_in: 7 days
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+
+# 2. 組裝與離線無網路權限門禁
+assemble:
+  stage: assemble
+  image: mobiledevops/android-sdk-image:34-jdk17
+  needs: ["jvm-tests"]
+  cache:
+    <<: *gradle_cache
+    policy: pull
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends python3
+  script:
+    - python3 tools/check-strings.py
+    - ./gradlew $GRADLE_OPTS :app:assembleDebug :app:assembleRelease :app:lintDebug
+    - tools/check-permissions.sh app/build/outputs/apk/release/app-release-unsigned.apk
+  artifacts:
+    paths:
+      - app/build/outputs/apk/**/*.apk
+    expire_in: 14 days
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+
+# 3. 儀器測試 (API 29 & API 35) — 嚴格依賴具備 KVM 的專用 Runner，fail-closed
+.instrumented_base: &instrumented_base
+  stage: instrumented
+  needs: ["jvm-tests", "assemble"]
+  tags:
+    - kvm
+  allow_failure: false
+  cache:
+    <<: *gradle_cache
+    policy: pull
+  before_script:
+    - |
+      if [ ! -e /dev/kvm ]; then
+        echo "ERROR: /dev/kvm 不存在。儀器測試需要具備 KVM 硬體加速的專用 Runner，嚴格 fail-closed 不跳過。" >&2
+        exit 1
+      fi
+    - |
+      echo "檢查並啟動 API ${EMULATOR_API} 模擬器..."
+      AVD_NAME="ci_test_avd_${EMULATOR_API}"
+      echo "no" | avdmanager create avd -n "${AVD_NAME}" -k "system-images;android-${EMULATOR_API};google_apis;x86_64" --force || true
+      $ANDROID_HOME/emulator/emulator -avd "${AVD_NAME}" -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect &
+      EMU_PID=$!
+      echo "等待模擬器啟動並完成 boot..."
+      adb wait-for-device
+      BOOT_COMPLETED=""
+      for i in $(seq 1 60); do
+        BOOT_COMPLETED=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+        if [ "$BOOT_COMPLETED" = "1" ]; then
+          break
+        fi
+        sleep 2
+      done
+      if [ "$BOOT_COMPLETED" != "1" ]; then
+        echo "ERROR: 模擬器無法在時限內完成開機" >&2
+        kill -9 $EMU_PID 2>/dev/null || true
+        exit 1
+      fi
+      ACTUAL_API=$(adb shell getprop ro.build.version.sdk | tr -d '\r')
+      echo "模擬器已連線，實際 ro.build.version.sdk: ${ACTUAL_API} (預期: ${EMULATOR_API})"
+      if [ "$ACTUAL_API" != "$EMULATOR_API" ]; then
+        echo "ERROR: 模擬器 API 版本不匹配！預期 ${EMULATOR_API}，實際取得 ${ACTUAL_API}" >&2
+        adb emu kill || kill -9 $EMU_PID 2>/dev/null || true
+        exit 1
+      fi
+  script:
+    - ./gradlew $GRADLE_OPTS :platform:storage:connectedDebugAndroidTest :platform:crypto:connectedDebugAndroidTest :platform:backup:connectedDebugAndroidTest :platform:media:connectedDebugAndroidTest :feature:conversation:connectedDebugAndroidTest :feature:health:connectedDebugAndroidTest :feature:onboarding:connectedDebugAndroidTest
+    - tools/check-instrumented.sh platform/storage platform/crypto platform/backup platform/media feature/conversation feature/health feature/onboarding
+  after_script:
+    - adb emu kill || true
+  artifacts:
+    when: always
+    reports:
+      junit:
+        - "**/build/outputs/androidTest-results/connected/**/TEST-*.xml"
+    paths:
+      - "**/build/reports/androidTests/**"
+    expire_in: 7 days
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+
+instrumented-api29:
+  <<: *instrumented_base
+  variables:
+    EMULATOR_API: "29"
+
+instrumented-api35:
+  <<: *instrumented_base
+  variables:
+    EMULATOR_API: "35"
