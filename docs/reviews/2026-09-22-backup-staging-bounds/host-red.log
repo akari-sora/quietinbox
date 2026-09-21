@@ -1,0 +1,37 @@
+source_sha256=9ee8257d0c9e5c9e59ed06c4d0d6e97b3efbcea1b6406958aa0f601979c4f26f
+source_git_blob=fa51d99cc877e30143f68e43281e317ceac523ac
+PASS	valid LF stream stages source unchanged
+PASS	CRLF separators preserve all records
+PASS	mixed LF and CRLF separators preserve records
+PASS	valid final end without trailing newline
+PASS	LF accepts exact character bound
+PASS	CRLF accepts exact character bound
+PASS	line limit rejects before unbounded reads
+PASS	non-media exact aggregate text bound
+PASS	non-media one above aggregate text bound
+PASS	base64 payload excluded but metadata counted at exact bound
+FAIL	one metadata character beyond text budget is rejected	IllegalStateException: expected rejection TOO_LARGE but stage returned successfully
+FAIL	empty base64 cannot exempt large media metadata	IllegalStateException: expected rejection TOO_LARGE but stage returned successfully
+FAIL	several small media metadata records share one budget	IllegalStateException: expected rejection TOO_LARGE but stage returned successfully
+PASS	empty media payload accepts exact metadata budget
+PASS	media byte bound still rejects oversized payload
+PASS	media byte bound accepts equality
+FAIL	raw CR embedded in a record is rejected not removed	IllegalStateException: expected rejection BAD_HEADER but stage returned successfully
+FAIL	bare CR separator is rejected not concatenated	IllegalArgumentException: unregistered synthetic record; host decoder double
+FAIL	standalone CR after end is not silently accepted as EOF	IllegalStateException: expected rejection BAD_HEADER but stage returned successfully
+FAIL	CR-only input is rejected within two reads	ReadBudgetExceeded: host read watchdog fired
+PASS	reader IOException propagates with same identity
+PASS	empty input remains truncated
+PASS	missing end remains truncated
+PASS	record after end remains rejected
+PASS	record count limit remains enforced
+PASS	first record must still be manifest
+PASS	duplicate manifest remains rejected
+PASS	unknown format rejected
+PASS	older schema still accepted
+PASS	end counts still checked
+PASS	manifest counts still checked
+RESULT total=31 failed=7
+Exception in thread "main" java.lang.IllegalStateException: 7/31 host staging contracts failed
+	at dev.quietinbox.platform.backup.ProbeKt.main(Probe.kt:130)
+	at dev.quietinbox.platform.backup.ProbeKt.main(Probe.kt)
