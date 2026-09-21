@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.core.reconcile.ReconcilerResyncTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:18.185Z" hostname="MacBook-Pro-5.local" time="0.003">
+  <properties/>
+  <testcase name="active-notification resync of the same post after a reconnect is a repost, not ambiguous" classname="dev.quietinbox.core.reconcile.ReconcilerResyncTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

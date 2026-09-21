@@ -1,0 +1,622 @@
+Calculating task graph as no cached configuration is available for tasks: test
+Directory '/Users/iml1s/.jenv/versions/system' (environment variable 'JAVA_HOME') used for java installations does not exist
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+> Task :parsers:apps:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:model:processResources NO-SOURCE
+> Task :core:reconcile:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:parser:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:identity:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :core:analytics:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:designsystem:preBuild UP-TO-DATE
+> Task :feature:conversation:preBuild UP-TO-DATE
+> Task :feature:analytics:preBuild UP-TO-DATE
+> Task :core:designsystem:preDebugBuild UP-TO-DATE
+> Task :feature:health:preBuild UP-TO-DATE
+> Task :feature:inbox:preBuild UP-TO-DATE
+> Task :feature:health:preDebugBuild UP-TO-DATE
+> Task :feature:inbox:preDebugBuild UP-TO-DATE
+> Task :feature:analytics:preDebugBuild UP-TO-DATE
+> Task :feature:onboarding:preBuild UP-TO-DATE
+> Task :core:model:compileKotlin UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :core:model:compileJava NO-SOURCE
+> Task :feature:conversation:preDebugBuild UP-TO-DATE
+> Task :core:model:classes UP-TO-DATE
+> Task :feature:search:preBuild UP-TO-DATE
+> Task :feature:onboarding:preDebugBuild UP-TO-DATE
+> Task :feature:search:preDebugBuild UP-TO-DATE
+> Task :feature:settings:preBuild UP-TO-DATE
+> Task :feature:settings:preDebugBuild UP-TO-DATE
+> Task :core:model:jar UP-TO-DATE
+> Task :core:parser:processResources NO-SOURCE
+> Task :core:identity:processResources NO-SOURCE
+> Task :parsers:apps:processResources NO-SOURCE
+> Task :core:analytics:processResources NO-SOURCE
+> Task :core:reconcile:processResources NO-SOURCE
+> Task :platform:backup:preBuild UP-TO-DATE
+> Task :platform:backup:preDebugBuild UP-TO-DATE
+> Task :platform:capture:preBuild UP-TO-DATE
+> Task :platform:capture:preDebugBuild UP-TO-DATE
+> Task :platform:crypto:preBuild UP-TO-DATE
+> Task :platform:crypto:preDebugBuild UP-TO-DATE
+> Task :feature:health:processDebugNavigationResources FROM-CACHE
+> Task :feature:analytics:processDebugNavigationResources FROM-CACHE
+> Task :feature:conversation:processDebugNavigationResources FROM-CACHE
+> Task :platform:media:preBuild UP-TO-DATE
+> Task :platform:storage:preBuild UP-TO-DATE
+> Task :platform:media:preDebugBuild UP-TO-DATE
+> Task :feature:onboarding:processDebugNavigationResources FROM-CACHE
+> Task :feature:search:processDebugNavigationResources FROM-CACHE
+> Task :platform:storage:preDebugBuild UP-TO-DATE
+> Task :feature:inbox:processDebugNavigationResources FROM-CACHE
+> Task :feature:settings:processDebugNavigationResources FROM-CACHE
+> Task :app:generateDebugBuildConfig FROM-CACHE
+> Task :app:generateDebugResources FROM-CACHE
+> Task :platform:storage:processDebugNavigationResources FROM-CACHE
+> Task :platform:backup:processDebugNavigationResources FROM-CACHE
+> Task :platform:crypto:processDebugNavigationResources FROM-CACHE
+> Task :feature:analytics:generateDebugResources FROM-CACHE
+> Task :platform:media:processDebugNavigationResources FROM-CACHE
+> Task :platform:storage:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:designsystem:javaPreCompileDebug FROM-CACHE
+> Task :platform:media:generateDebugResources FROM-CACHE
+> Task :platform:capture:generateDebugResources FROM-CACHE
+> Task :platform:capture:processDebugNavigationResources FROM-CACHE
+> Task :platform:crypto:generateDebugResources FROM-CACHE
+> Task :platform:crypto:javaPreCompileDebug FROM-CACHE
+> Task :app:packageDebugResources FROM-CACHE
+> Task :feature:analytics:javaPreCompileDebug FROM-CACHE
+> Task :platform:media:javaPreCompileDebug FROM-CACHE
+> Task :platform:capture:javaPreCompileDebug FROM-CACHE
+> Task :core:designsystem:generateDebugResources
+> Task :core:designsystem:processDebugNavigationResources
+> Task :platform:storage:generateDebugResources FROM-CACHE
+> Task :platform:storage:javaPreCompileDebug FROM-CACHE
+> Task :platform:storage:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :feature:conversation:generateDebugResources FROM-CACHE
+> Task :feature:conversation:javaPreCompileDebug FROM-CACHE
+> Task :feature:health:generateDebugResources FROM-CACHE
+> Task :feature:health:javaPreCompileDebug FROM-CACHE
+> Task :feature:inbox:javaPreCompileDebug FROM-CACHE
+> Task :feature:inbox:generateDebugResources FROM-CACHE
+> Task :platform:crypto:packageDebugResources FROM-CACHE
+> Task :feature:onboarding:generateDebugResources FROM-CACHE
+> Task :platform:capture:packageDebugResources FROM-CACHE
+> Task :feature:analytics:packageDebugResources FROM-CACHE
+> Task :platform:media:packageDebugResources FROM-CACHE
+> Task :feature:onboarding:javaPreCompileDebug FROM-CACHE
+> Task :feature:search:javaPreCompileDebug FROM-CACHE
+> Task :feature:search:generateDebugResources FROM-CACHE
+> Task :feature:settings:generateDebugResources FROM-CACHE
+> Task :feature:conversation:packageDebugResources FROM-CACHE
+> Task :feature:health:packageDebugResources FROM-CACHE
+> Task :feature:onboarding:packageDebugResources FROM-CACHE
+> Task :feature:search:packageDebugResources FROM-CACHE
+> Task :feature:settings:packageDebugResources FROM-CACHE
+> Task :platform:storage:packageDebugResources FROM-CACHE
+> Task :feature:inbox:packageDebugResources FROM-CACHE
+> Task :core:designsystem:packageDebugResources
+> Task :app:processDebugNavigationResources FROM-CACHE
+> Task :core:reconcile:compileKotlin
+> Task :core:reconcile:compileJava NO-SOURCE
+> Task :core:reconcile:classes UP-TO-DATE
+> Task :core:reconcile:jar
+> Task :platform:backup:generateDebugResources FROM-CACHE
+> Task :platform:backup:packageDebugResources FROM-CACHE
+> Task :core:parser:compileKotlin
+> Task :core:parser:compileJava NO-SOURCE
+> Task :core:parser:classes UP-TO-DATE
+> Task :core:parser:jar
+> Task :platform:capture:parseDebugLocalResources FROM-CACHE
+> Task :feature:inbox:parseDebugLocalResources FROM-CACHE
+> Task :platform:capture:generateDebugRFile FROM-CACHE
+> Task :feature:analytics:parseDebugLocalResources FROM-CACHE
+> Task :feature:inbox:generateDebugRFile FROM-CACHE
+> Task :feature:analytics:generateDebugRFile FROM-CACHE
+> Task :platform:backup:javaPreCompileDebug FROM-CACHE
+> Task :feature:settings:javaPreCompileDebug FROM-CACHE
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :feature:analytics:writeDebugAarMetadata
+> Task :feature:conversation:writeDebugAarMetadata
+> Task :feature:search:parseDebugLocalResources FROM-CACHE
+> Task :core:designsystem:writeDebugAarMetadata
+> Task :feature:search:generateDebugRFile FROM-CACHE
+> Task :feature:onboarding:writeDebugAarMetadata
+> Task :feature:health:writeDebugAarMetadata
+> Task :feature:inbox:writeDebugAarMetadata
+> Task :feature:settings:writeDebugAarMetadata
+> Task :feature:search:writeDebugAarMetadata
+> Task :platform:crypto:writeDebugAarMetadata
+> Task :platform:media:writeDebugAarMetadata
+> Task :platform:capture:writeDebugAarMetadata
+> Task :platform:storage:writeDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:compileDebugNavigationResources FROM-CACHE
+> Task :platform:backup:writeDebugAarMetadata
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :core:designsystem:extractDeepLinksDebug FROM-CACHE
+> Task :core:designsystem:processDebugManifest FROM-CACHE
+> Task :feature:analytics:extractDeepLinksDebug FROM-CACHE
+> Task :feature:conversation:parseDebugLocalResources FROM-CACHE
+> Task :core:identity:compileKotlin
+> Task :feature:analytics:processDebugManifest FROM-CACHE
+> Task :feature:conversation:extractDeepLinksDebug FROM-CACHE
+> Task :feature:conversation:generateDebugRFile FROM-CACHE
+> Task :feature:health:extractDeepLinksDebug FROM-CACHE
+> Task :platform:crypto:parseDebugLocalResources FROM-CACHE
+> Task :feature:health:parseDebugLocalResources FROM-CACHE
+> Task :core:identity:compileJava NO-SOURCE
+> Task :core:identity:classes UP-TO-DATE
+> Task :platform:crypto:generateDebugRFile FROM-CACHE
+> Task :feature:health:generateDebugRFile FROM-CACHE
+> Task :feature:conversation:processDebugManifest FROM-CACHE
+> Task :feature:inbox:processDebugManifest FROM-CACHE
+> Task :core:identity:jar
+> Task :feature:inbox:extractDeepLinksDebug FROM-CACHE
+> Task :feature:onboarding:extractDeepLinksDebug FROM-CACHE
+> Task :feature:search:extractDeepLinksDebug FROM-CACHE
+> Task :feature:onboarding:processDebugManifest FROM-CACHE
+> Task :feature:search:processDebugManifest FROM-CACHE
+> Task :feature:settings:extractDeepLinksDebug FROM-CACHE
+> Task :platform:backup:extractDeepLinksDebug FROM-CACHE
+> Task :platform:storage:parseDebugLocalResources FROM-CACHE
+> Task :feature:settings:parseDebugLocalResources FROM-CACHE
+> Task :app:checkDebugAarMetadata
+> Task :feature:onboarding:parseDebugLocalResources FROM-CACHE
+> Task :core:designsystem:parseDebugLocalResources
+> Task :platform:capture:extractDeepLinksDebug FROM-CACHE
+> Task :feature:health:processDebugManifest FROM-CACHE
+> Task :feature:settings:processDebugManifest FROM-CACHE
+> Task :platform:crypto:extractDeepLinksDebug FROM-CACHE
+> Task :platform:backup:processDebugManifest FROM-CACHE
+> Task :feature:onboarding:generateDebugRFile FROM-CACHE
+> Task :platform:media:extractDeepLinksDebug FROM-CACHE
+> Task :platform:storage:extractDeepLinksDebug FROM-CACHE
+> Task :core:designsystem:mapDebugSourceSetPaths
+> Task :platform:storage:generateDebugRFile FROM-CACHE
+> Task :feature:settings:generateDebugRFile FROM-CACHE
+> Task :platform:crypto:processDebugManifest FROM-CACHE
+> Task :feature:analytics:mapDebugSourceSetPaths
+> Task :platform:media:processDebugManifest FROM-CACHE
+> Task :platform:media:parseDebugLocalResources FROM-CACHE
+> Task :feature:conversation:mapDebugSourceSetPaths
+> Task :feature:health:mapDebugSourceSetPaths
+> Task :feature:inbox:mapDebugSourceSetPaths
+> Task :platform:storage:processDebugManifest FROM-CACHE
+> Task :feature:analytics:compileDebugLibraryResources FROM-CACHE
+> Task :feature:health:compileDebugLibraryResources FROM-CACHE
+> Task :feature:conversation:compileDebugLibraryResources FROM-CACHE
+> Task :platform:capture:processDebugManifest FROM-CACHE
+> Task :feature:search:mapDebugSourceSetPaths
+> Task :feature:settings:mapDebugSourceSetPaths
+> Task :platform:backup:mapDebugSourceSetPaths
+> Task :platform:media:generateDebugRFile FROM-CACHE
+> Task :feature:onboarding:mapDebugSourceSetPaths
+> Task :core:designsystem:generateDebugRFile
+> Task :core:analytics:compileKotlin
+> Task :core:analytics:compileJava NO-SOURCE
+> Task :core:analytics:classes UP-TO-DATE
+> Task :feature:inbox:compileDebugLibraryResources FROM-CACHE
+> Task :platform:backup:compileDebugLibraryResources FROM-CACHE
+> Task :feature:onboarding:compileDebugLibraryResources FROM-CACHE
+> Task :platform:crypto:mapDebugSourceSetPaths
+> Task :platform:media:mapDebugSourceSetPaths
+> Task :platform:crypto:compileDebugLibraryResources FROM-CACHE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:search:compileDebugLibraryResources FROM-CACHE
+> Task :feature:settings:compileDebugLibraryResources FROM-CACHE
+> Task :platform:storage:mapDebugSourceSetPaths
+> Task :platform:capture:mapDebugSourceSetPaths
+> Task :platform:media:compileDebugLibraryResources FROM-CACHE
+> Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :core:designsystem:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:testing:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:analytics:jar
+> Task :core:analytics:processTestResources NO-SOURCE
+> Task :platform:capture:compileDebugLibraryResources FROM-CACHE
+> Task :core:testing:processResources NO-SOURCE
+> Task :platform:storage:compileDebugLibraryResources FROM-CACHE
+> Task :core:identity:processTestResources NO-SOURCE
+> Task :core:model:processTestResources NO-SOURCE
+> Task :core:model:compileTestKotlin UP-TO-DATE
+> Task :core:model:compileTestJava NO-SOURCE
+> Task :core:model:testClasses UP-TO-DATE
+> Task :platform:storage:generateDebugUnitTestStubRFile FROM-CACHE
+> Task :app:parseDebugLocalResources FROM-CACHE
+> Task :core:model:test UP-TO-DATE
+> Task :feature:analytics:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:parser:processTestResources NO-SOURCE
+> Task :core:reconcile:processTestResources NO-SOURCE
+> Task :core:testing:processTestResources NO-SOURCE
+> Task :feature:conversation:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:health:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:designsystem:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :feature:analytics:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :feature:conversation:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :feature:inbox:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:health:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :feature:onboarding:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:inbox:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :feature:onboarding:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :feature:search:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:generateDebugRFile FROM-CACHE
+> Task :feature:search:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :feature:settings:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:settings:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :parsers:apps:processTestResources NO-SOURCE
+> Task :platform:backup:preDebugUnitTestBuild UP-TO-DATE
+> Task :platform:backup:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :app:processDebugMainManifest FROM-CACHE
+> Task :feature:onboarding:generateDebugUnitTestStubRFile
+> Task :platform:capture:preDebugUnitTestBuild UP-TO-DATE
+> Task :platform:capture:generateDebugUnitTestStubRFile FROM-CACHE
+> Task :core:designsystem:generateDebugUnitTestStubRFile
+> Task :platform:crypto:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:health:generateDebugUnitTestStubRFile
+> Task :platform:media:preDebugUnitTestBuild UP-TO-DATE
+> Task :platform:media:generateDebugUnitTestStubRFile FROM-CACHE
+> Task :feature:inbox:generateDebugUnitTestStubRFile
+> Task :platform:capture:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :feature:search:generateDebugUnitTestStubRFile
+> Task :feature:analytics:generateDebugUnitTestStubRFile
+> Task :app:processDebugManifest FROM-CACHE
+> Task :feature:conversation:generateDebugUnitTestStubRFile
+> Task :platform:crypto:generateDebugUnitTestStubRFile FROM-CACHE
+> Task :platform:backup:parseDebugLocalResources FROM-CACHE
+> Task :platform:crypto:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :platform:media:javaPreCompileDebugUnitTest FROM-CACHE
+> Task :app:processDebugManifestForPackage FROM-CACHE
+> Task :core:designsystem:compileDebugLibraryResources
+> Task :platform:backup:generateDebugRFile FROM-CACHE
+> Task :platform:backup:generateDebugUnitTestStubRFile FROM-CACHE
+> Task :feature:settings:generateDebugUnitTestStubRFile
+> Task :core:testing:compileKotlin
+> Task :core:testing:compileJava NO-SOURCE
+> Task :core:testing:classes UP-TO-DATE
+> Task :core:testing:jar
+> Task :core:testing:compileTestKotlin NO-SOURCE
+> Task :core:testing:compileTestJava NO-SOURCE
+> Task :core:testing:testClasses UP-TO-DATE
+> Task :core:testing:test NO-SOURCE
+> Task :parsers:apps:compileKotlin
+> Task :parsers:apps:compileJava NO-SOURCE
+> Task :parsers:apps:classes UP-TO-DATE
+> Task :parsers:apps:jar
+> Task :core:identity:compileTestKotlin
+> Task :core:identity:compileTestJava NO-SOURCE
+> Task :core:identity:testClasses UP-TO-DATE
+> Task :app:mergeDebugResources
+> Task :core:parser:compileTestKotlin
+> Task :core:parser:compileTestJava NO-SOURCE
+> Task :core:parser:testClasses UP-TO-DATE
+> Task :app:processDebugResources
+> Task :core:analytics:compileTestKotlin
+> Task :core:analytics:compileTestJava NO-SOURCE
+> Task :core:analytics:testClasses UP-TO-DATE
+> Task :core:reconcile:compileTestKotlin
+> Task :core:reconcile:compileTestJava NO-SOURCE
+> Task :core:reconcile:testClasses UP-TO-DATE
+> Task :core:identity:test
+> Task :parsers:apps:compileTestKotlin
+> Task :parsers:apps:compileTestJava NO-SOURCE
+> Task :parsers:apps:testClasses UP-TO-DATE
+> Task :core:parser:test
+
+> Task :core:designsystem:compileDebugKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/core/designsystem/src/main/kotlin/dev/quietinbox/core/designsystem/components/Labels.kt:38:111 'val Icons.Outlined.HelpOutline: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.HelpOutline.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/core/designsystem/src/main/kotlin/dev/quietinbox/core/designsystem/components/Labels.kt:39:109 'val Icons.Outlined.HelpOutline: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.HelpOutline.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/core/designsystem/src/main/kotlin/dev/quietinbox/core/designsystem/components/Labels.kt:48:108 'val Icons.Outlined.HelpOutline: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.HelpOutline.
+
+> Task :core:analytics:test
+> Task :core:designsystem:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:designsystem:processDebugJavaRes
+> Task :parsers:apps:test
+> Task :core:designsystem:bundleLibRuntimeToJarDebug
+> Task :core:designsystem:bundleLibCompileToJarDebug
+> Task :core:designsystem:compileDebugUnitTestKotlin
+> Task :core:designsystem:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :core:designsystem:processDebugUnitTestJavaRes
+> Task :core:reconcile:test
+> Task :platform:crypto:kspDebugKotlin
+> Task :core:designsystem:testDebugUnitTest
+> Task :core:designsystem:test
+> Task :platform:crypto:compileDebugKotlin
+> Task :platform:crypto:processDebugJavaRes
+> Task :platform:crypto:compileDebugJavaWithJavac
+> Task :platform:crypto:transformDebugClassesWithAsm
+> Task :platform:crypto:bundleLibRuntimeToJarDebug
+> Task :platform:crypto:bundleLibCompileToJarDebug
+> Task :platform:crypto:kspDebugUnitTestKotlin
+> Task :platform:crypto:compileDebugUnitTestKotlin
+> Task :platform:crypto:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :platform:crypto:hiltCollectClassesDebugUnitTest
+> Task :platform:crypto:processDebugUnitTestJavaRes
+> Task :platform:crypto:hiltAggregateDepsDebugUnitTest FROM-CACHE
+> Task :platform:crypto:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :platform:crypto:transformDebugUnitTestClassesWithAsm
+> Task :platform:crypto:testDebugUnitTest
+> Task :platform:crypto:test
+> Task :platform:storage:kspDebugKotlin
+
+> Task :platform:storage:compileDebugKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt:555:29 'when' is exhaustive so 'else' is redundant here.
+
+> Task :platform:storage:processDebugJavaRes
+> Task :platform:storage:compileDebugJavaWithJavac
+> Task :platform:storage:transformDebugClassesWithAsm
+> Task :platform:storage:bundleLibRuntimeToJarDebug
+> Task :platform:storage:bundleLibCompileToJarDebug
+> Task :platform:storage:kspDebugUnitTestKotlin
+> Task :platform:backup:kspDebugKotlin
+> Task :platform:media:kspDebugKotlin
+> Task :platform:storage:compileDebugUnitTestKotlin
+> Task :platform:storage:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :platform:storage:hiltCollectClassesDebugUnitTest
+> Task :platform:storage:copyRoomSchemas NO-SOURCE
+> Task :platform:storage:processDebugUnitTestJavaRes
+> Task :platform:storage:hiltAggregateDepsDebugUnitTest FROM-CACHE
+> Task :platform:storage:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :platform:media:compileDebugKotlin
+> Task :platform:storage:transformDebugUnitTestClassesWithAsm
+> Task :platform:media:processDebugJavaRes
+> Task :platform:media:compileDebugJavaWithJavac
+> Task :platform:media:transformDebugClassesWithAsm
+> Task :platform:media:bundleLibCompileToJarDebug
+> Task :platform:media:bundleLibRuntimeToJarDebug
+> Task :platform:media:kspDebugUnitTestKotlin
+> Task :platform:media:compileDebugUnitTestKotlin
+> Task :platform:media:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :platform:media:hiltCollectClassesDebugUnitTest
+> Task :platform:media:processDebugUnitTestJavaRes
+> Task :platform:media:hiltAggregateDepsDebugUnitTest FROM-CACHE
+> Task :platform:media:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :platform:media:transformDebugUnitTestClassesWithAsm
+> Task :platform:backup:compileDebugKotlin
+> Task :platform:backup:processDebugJavaRes
+> Task :platform:backup:compileDebugJavaWithJavac
+> Task :platform:backup:transformDebugClassesWithAsm
+> Task :platform:backup:bundleLibCompileToJarDebug
+> Task :platform:backup:bundleLibRuntimeToJarDebug
+> Task :platform:backup:kspDebugUnitTestKotlin
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :platform:capture:kspDebugKotlin
+> Task :platform:backup:compileDebugUnitTestKotlin
+> Task :platform:backup:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :platform:backup:hiltCollectClassesDebugUnitTest
+> Task :platform:backup:processDebugUnitTestJavaRes
+> Task :platform:backup:hiltAggregateDepsDebugUnitTest FROM-CACHE
+> Task :platform:backup:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :platform:backup:transformDebugUnitTestClassesWithAsm
+> Task :platform:media:testDebugUnitTest
+> Task :platform:media:test
+> Task :platform:storage:testDebugUnitTest
+> Task :platform:storage:test
+
+> Task :platform:capture:compileDebugKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/SnapshotFactory.kt:97:34 'fun <T : Parcelable!> getParcelable(p0: String?): T?' is deprecated. Deprecated in Java.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/SnapshotFactory.kt:124:60 'static field EXTRA_LARGE_ICON: String' is deprecated. Deprecated in Java.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/SnapshotFactory.kt:124:102 'fun <T : Parcelable!> getParcelable(p0: String?): T?' is deprecated. Deprecated in Java.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/SnapshotFactory.kt:124:152 'static field EXTRA_LARGE_ICON: String' is deprecated. Deprecated in Java.
+
+> Task :platform:capture:processDebugJavaRes
+> Task :platform:backup:testDebugUnitTest
+> Task :platform:backup:test
+> Task :platform:capture:compileDebugJavaWithJavac
+> Task :platform:capture:transformDebugClassesWithAsm
+> Task :platform:capture:bundleLibRuntimeToJarDebug
+> Task :platform:capture:bundleLibCompileToJarDebug
+> Task :platform:capture:kspDebugUnitTestKotlin
+> Task :feature:analytics:kspDebugKotlin
+> Task :feature:conversation:kspDebugKotlin
+> Task :feature:inbox:kspDebugKotlin
+> Task :feature:onboarding:kspDebugKotlin
+> Task :feature:search:kspDebugKotlin
+> Task :feature:health:kspDebugKotlin
+> Task :feature:settings:kspDebugKotlin
+
+> Task :feature:onboarding:compileDebugKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/onboarding/src/main/kotlin/dev/quietinbox/feature/onboarding/OnboardingScreen.kt:186:26 'val Icons.Outlined.Label: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Label.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/onboarding/src/main/kotlin/dev/quietinbox/feature/onboarding/OnboardingScreen.kt:197:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/onboarding/src/main/kotlin/dev/quietinbox/feature/onboarding/OnboardingScreen.kt:269:79 'val Icons.Outlined.Label: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Label.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/onboarding/src/main/kotlin/dev/quietinbox/feature/onboarding/OnboardingScreen.kt:271:80 'val Icons.Outlined.Label: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Label.
+
+> Task :feature:onboarding:processDebugJavaRes
+
+> Task :feature:search:compileDebugKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchScreen.kt:204:5 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+
+> Task :feature:search:processDebugJavaRes
+
+> Task :feature:inbox:compileDebugKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxScreen.kt:194:61 'val Icons.Outlined.Send: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Send.
+
+> Task :feature:onboarding:compileDebugJavaWithJavac
+
+> Task :platform:capture:compileDebugUnitTestKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt:228:17 Expression is unused.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt:235:17 Expression is unused.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt:241:17 Expression is unused.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt:246:17 Expression is unused.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt:261:17 Expression is unused.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt:512:17 Expression is unused.
+
+> Task :feature:inbox:processDebugJavaRes
+> Task :feature:onboarding:transformDebugClassesWithAsm
+> Task :feature:onboarding:bundleLibRuntimeToJarDebug
+> Task :feature:onboarding:bundleLibCompileToJarDebug
+
+> Task :feature:health:compileDebugKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthScreen.kt:227:45 'val Icons.Outlined.Send: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Send.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthScreen.kt:275:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthScreen.kt:304:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthScreen.kt:406:5 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthScreen.kt:462:21 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+
+> Task :feature:conversation:compileDebugKotlin
+> Task :feature:analytics:compileDebugKotlin
+> Task :feature:conversation:processDebugJavaRes
+> Task :feature:analytics:processDebugJavaRes
+> Task :feature:onboarding:kspDebugUnitTestKotlin
+
+> Task :feature:settings:compileDebugKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:200:21 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:222:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:256:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:271:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:287:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:298:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:304:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:310:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:323:21 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:330:21 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:414:5 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+
+> Task :feature:analytics:compileDebugJavaWithJavac
+> Task :feature:inbox:compileDebugJavaWithJavac
+> Task :feature:conversation:compileDebugJavaWithJavac
+> Task :feature:settings:processDebugJavaRes
+> Task :feature:search:compileDebugJavaWithJavac
+> Task :feature:health:processDebugJavaRes
+> Task :feature:analytics:transformDebugClassesWithAsm
+> Task :feature:analytics:bundleLibRuntimeToJarDebug
+> Task :feature:analytics:bundleLibCompileToJarDebug
+> Task :feature:search:transformDebugClassesWithAsm
+> Task :feature:inbox:transformDebugClassesWithAsm
+> Task :feature:conversation:transformDebugClassesWithAsm
+> Task :feature:analytics:kspDebugUnitTestKotlin
+> Task :feature:inbox:bundleLibCompileToJarDebug
+> Task :feature:search:bundleLibCompileToJarDebug
+> Task :feature:search:bundleLibRuntimeToJarDebug
+> Task :feature:inbox:bundleLibRuntimeToJarDebug
+> Task :feature:conversation:bundleLibCompileToJarDebug
+> Task :feature:conversation:bundleLibRuntimeToJarDebug
+> Task :feature:inbox:kspDebugUnitTestKotlin NO-SOURCE
+> Task :feature:inbox:compileDebugUnitTestKotlin NO-SOURCE
+> Task :feature:inbox:processDebugUnitTestJavaRes NO-SOURCE
+> Task :feature:inbox:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :feature:inbox:hiltCollectClassesDebugUnitTest
+> Task :feature:search:kspDebugUnitTestKotlin
+> Task :feature:conversation:kspDebugUnitTestKotlin
+> Task :platform:capture:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :platform:capture:hiltCollectClassesDebugUnitTest
+> Task :platform:capture:processDebugUnitTestJavaRes
+> Task :feature:settings:compileDebugJavaWithJavac
+> Task :feature:inbox:hiltAggregateDepsDebugUnitTest FROM-CACHE
+> Task :feature:inbox:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :platform:capture:hiltAggregateDepsDebugUnitTest FROM-CACHE
+> Task :platform:capture:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :feature:inbox:transformDebugUnitTestClassesWithAsm
+> Task :feature:inbox:testDebugUnitTest NO-SOURCE
+> Task :feature:inbox:test UP-TO-DATE
+> Task :feature:health:compileDebugJavaWithJavac
+> Task :feature:settings:transformDebugClassesWithAsm
+> Task :feature:settings:bundleLibRuntimeToJarDebug
+> Task :feature:settings:bundleLibCompileToJarDebug
+> Task :feature:settings:kspDebugUnitTestKotlin NO-SOURCE
+> Task :feature:settings:compileDebugUnitTestKotlin NO-SOURCE
+> Task :feature:settings:processDebugUnitTestJavaRes NO-SOURCE
+> Task :feature:settings:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :feature:settings:hiltCollectClassesDebugUnitTest
+> Task :feature:settings:hiltAggregateDepsDebugUnitTest FROM-CACHE
+> Task :feature:settings:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :feature:settings:transformDebugUnitTestClassesWithAsm
+> Task :feature:settings:testDebugUnitTest NO-SOURCE
+> Task :feature:settings:test UP-TO-DATE
+> Task :feature:health:transformDebugClassesWithAsm
+> Task :feature:health:bundleLibRuntimeToJarDebug
+> Task :feature:health:bundleLibCompileToJarDebug
+> Task :feature:health:kspDebugUnitTestKotlin
+> Task :feature:onboarding:compileDebugUnitTestKotlin
+> Task :feature:onboarding:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :feature:onboarding:hiltCollectClassesDebugUnitTest
+> Task :feature:onboarding:processDebugUnitTestJavaRes
+> Task :feature:onboarding:hiltAggregateDepsDebugUnitTest FROM-CACHE
+> Task :feature:onboarding:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :feature:onboarding:transformDebugUnitTestClassesWithAsm
+> Task :feature:conversation:compileDebugUnitTestKotlin
+> Task :feature:conversation:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :feature:conversation:hiltCollectClassesDebugUnitTest
+> Task :feature:conversation:processDebugUnitTestJavaRes
+> Task :feature:conversation:hiltAggregateDepsDebugUnitTest FROM-CACHE
+> Task :feature:conversation:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :feature:conversation:transformDebugUnitTestClassesWithAsm
+> Task :platform:capture:transformDebugUnitTestClassesWithAsm
+> Task :feature:analytics:compileDebugUnitTestKotlin
+> Task :feature:analytics:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :feature:analytics:hiltCollectClassesDebugUnitTest
+> Task :feature:analytics:hiltAggregateDepsDebugUnitTest FROM-CACHE
+> Task :feature:analytics:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :feature:analytics:processDebugUnitTestJavaRes
+> Task :feature:analytics:transformDebugUnitTestClassesWithAsm
+> Task :feature:health:compileDebugUnitTestKotlin
+> Task :feature:health:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :feature:health:hiltCollectClassesDebugUnitTest
+> Task :feature:health:processDebugUnitTestJavaRes
+> Task :feature:health:hiltAggregateDepsDebugUnitTest FROM-CACHE
+> Task :feature:health:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :feature:health:transformDebugUnitTestClassesWithAsm
+> Task :feature:search:compileDebugUnitTestKotlin
+> Task :feature:search:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :feature:search:hiltCollectClassesDebugUnitTest
+> Task :feature:search:hiltAggregateDepsDebugUnitTest FROM-CACHE
+> Task :feature:search:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :feature:search:processDebugUnitTestJavaRes
+> Task :feature:search:transformDebugUnitTestClassesWithAsm
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :app:kspDebugKotlin
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+> Task :feature:health:testDebugUnitTest
+> Task :feature:health:test
+> Task :feature:onboarding:testDebugUnitTest
+> Task :feature:onboarding:test
+> Task :feature:conversation:testDebugUnitTest
+> Task :feature:conversation:test
+> Task :app:compileDebugKotlin
+> Task :app:processDebugJavaRes
+> Task :feature:analytics:testDebugUnitTest
+> Task :feature:analytics:test
+> Task :app:compileDebugJavaWithJavac
+> Task :app:hiltCollectClassesDebug
+> Task :app:hiltAggregateDepsDebug FROM-CACHE
+> Task :app:hiltJavaCompileDebug
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:transformDebugClassesWithAsm
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:hiltCollectClassesDebugUnitTest
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:hiltAggregateDepsDebugUnitTest FROM-CACHE
+> Task :app:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :app:transformDebugUnitTestClassesWithAsm
+> Task :app:testDebugUnitTest
+> Task :app:test
+> Task :feature:search:testDebugUnitTest
+> Task :feature:search:test
+> Task :platform:capture:testDebugUnitTest
+> Task :platform:capture:test
+
+[Incubating] Problems report is available at: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 14s
+392 actionable tasks: 223 executed, 156 from cache, 13 up-to-date
+Configuration cache entry stored.

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.core.analytics.ActivityAnalyticsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:17.089Z" hostname="MacBook-Pro-5.local" time="0.409">
+  <properties/>
+  <testcase name="ambiguous observations are reported but excluded from counts" classname="dev.quietinbox.core.analytics.ActivityAnalyticsTest" time="0.048"/>
+  <testcase name="hourly buckets honour the requested time zone" classname="dev.quietinbox.core.analytics.ActivityAnalyticsTest" time="0.0"/>
+  <testcase name="emoji clusters are counted including ZWJ sequences and skin tones" classname="dev.quietinbox.core.analytics.ActivityAnalyticsTest" time="0.129"/>
+  <testcase name="top conversations carry share of the counted sample" classname="dev.quietinbox.core.analytics.ActivityAnalyticsTest" time="0.001"/>
+  <testcase name="the median interval is taken within conversations, never across them" classname="dev.quietinbox.core.analytics.ActivityAnalyticsTest" time="0.001"/>
+  <testcase name="same-named senders in different apps or chats are ranked separately" classname="dev.quietinbox.core.analytics.ActivityAnalyticsTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.platform.backup.BackupStagerTest" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:37.695Z" hostname="MacBook-Pro-5.local" time="0.206">
+  <properties/>
+  <testcase name="a valid minimal stream stages every record" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.056"/>
+  <testcase name="carriage returns in the stream are ignored" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.005"/>
+  <testcase name="the media count in the manifest is advisory, unlike every other count" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.003"/>
+  <testcase name="a stream that does not start with the manifest is rejected" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.012"/>
+  <testcase name="a second manifest is rejected" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.003"/>
+  <testcase name="an unknown container format version is rejected" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.004"/>
+  <testcase name="a schema newer than this build is rejected, an older one is not" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.002"/>
+  <testcase name="a record after the end record is rejected" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.001"/>
+  <testcase name="more records than the limit is rejected" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.001"/>
+  <testcase name="a line longer than the limit is rejected while it is still being read" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.001"/>
+  <testcase name="more staged text than the limit is rejected" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.001"/>
+  <testcase name="media bytes do not count towards the staged text limit" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.002"/>
+  <testcase name="more staged media bytes than the limit is rejected" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.001"/>
+  <testcase name="a stream with no manifest at all is truncated" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.001"/>
+  <testcase name="a blank line is a serialisation failure, not an early end of stream" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.002"/>
+  <testcase name="a stream that stops before the end record is truncated" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.001"/>
+  <testcase name="end counts that disagree with what was read are rejected" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.002"/>
+  <testcase name="manifest counts that disagree with the end record are rejected" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.001"/>
+  <testcase name="an unknown record type is a serialisation failure, not a staging one" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.001"/>
+  <testcase name="a truncated record line is a serialisation failure" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.002"/>
+  <testcase name="the production defaults are the BackupLimits constants" classname="dev.quietinbox.platform.backup.BackupStagerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

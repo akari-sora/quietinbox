@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.parsers.apps.TelegramParserTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:17.652Z" hostname="MacBook-Pro-5.local" time="0.012">
+  <properties/>
+  <testcase name="MessagingStyle is the normal path and preserves order and timestamps" classname="dev.quietinbox.parsers.apps.TelegramParserTest" time="0.001"/>
+  <testcase name="several chats collapsed into one notification become a summary" classname="dev.quietinbox.parsers.apps.TelegramParserTest" time="0.001"/>
+  <testcase name="sending progress yields zero messages" classname="dev.quietinbox.parsers.apps.TelegramParserTest" time="0.001"/>
+  <testcase name="upload progress yields zero messages" classname="dev.quietinbox.parsers.apps.TelegramParserTest" time="0.0"/>
+  <testcase name="Telegram specific hidden preview wording is flagged" classname="dev.quietinbox.parsers.apps.TelegramParserTest" time="0.001"/>
+  <testcase name="an ongoing notification that carries real messages keeps them and is only flagged" classname="dev.quietinbox.parsers.apps.TelegramParserTest" time="0.001"/>
+  <testcase name="an unmodelled template falls back to the standard behaviour with a warning" classname="dev.quietinbox.parsers.apps.TelegramParserTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

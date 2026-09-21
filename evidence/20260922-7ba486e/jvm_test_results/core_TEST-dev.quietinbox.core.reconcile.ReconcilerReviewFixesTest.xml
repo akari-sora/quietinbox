@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.core.reconcile.ReconcilerReviewFixesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:18.189Z" hostname="MacBook-Pro-5.local" time="0.006">
+  <properties/>
+  <testcase name="stale replay [A] after [A,B,C] keeps the checkpoint window so [B,C,D] still aligns" classname="dev.quietinbox.core.reconcile.ReconcilerReviewFixesTest" time="0.001"/>
+  <testcase name="id items inside the window do not shift positional alignment of id-less items" classname="dev.quietinbox.core.reconcile.ReconcilerReviewFixesTest" time="0.0"/>
+  <testcase name="new window items carry their decision index for id mapping" classname="dev.quietinbox.core.reconcile.ReconcilerReviewFixesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.platform.backup.HkdfTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:37.904Z" hostname="MacBook-Pro-5.local" time="0.038">
+  <properties/>
+  <testcase name="RFC 5869 test case 1" classname="dev.quietinbox.platform.backup.HkdfTest" time="0.029"/>
+  <testcase name="RFC 5869 test case 3 with empty salt and info" classname="dev.quietinbox.platform.backup.HkdfTest" time="0.002"/>
+  <testcase name="header round trip" classname="dev.quietinbox.platform.backup.HkdfTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

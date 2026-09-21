@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.core.designsystem.components.TimeFormatTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:18.805Z" hostname="MacBook-Pro-5.local" time="0.067">
+  <properties/>
+  <testcase name="timesFollowTheGivenLocaleNotTheProcessDefault" classname="dev.quietinbox.core.designsystem.components.TimeFormatTest" time="0.062"/>
+  <testcase name="japaneseAndKoreanDatesCarryNoEnglishMonth" classname="dev.quietinbox.core.designsystem.components.TimeFormatTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

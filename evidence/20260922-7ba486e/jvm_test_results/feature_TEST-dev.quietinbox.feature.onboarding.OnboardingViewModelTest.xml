@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.feature.onboarding.OnboardingViewModelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:46.750Z" hostname="MacBook-Pro-5.local" time="3.614">
+  <properties/>
+  <testcase name="a vault that already holds messages does not make the test pass" classname="dev.quietinbox.feature.onboarding.OnboardingViewModelTest" time="3.248"/>
+  <testcase name="one of three captured is not a success" classname="dev.quietinbox.feature.onboarding.OnboardingViewModelTest" time="0.023"/>
+  <testcase name="three of three is a success and is never called a failure" classname="dev.quietinbox.feature.onboarding.OnboardingViewModelTest" time="0.015"/>
+  <testcase name="a capture that never arrives is reported as a failure instead of spinning for ever" classname="dev.quietinbox.feature.onboarding.OnboardingViewModelTest" time="0.042"/>
+  <testcase name="a copy that arrives late is a success, not a timed-out failure" classname="dev.quietinbox.feature.onboarding.OnboardingViewModelTest" time="0.081"/>
+  <testcase name="a retry cancels the earlier wait, so the first timer does not fail the second send" classname="dev.quietinbox.feature.onboarding.OnboardingViewModelTest" time="0.048"/>
+  <testcase name="choices expose verification tier as SYNTHETIC_ONLY for known adapters, never REAL_DEVICE_PASSED" classname="dev.quietinbox.feature.onboarding.OnboardingViewModelTest" time="0.048"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

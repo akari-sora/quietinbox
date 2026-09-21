@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.core.analytics.InsightsTest" tests="28" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:17.501Z" hostname="MacBook-Pro-5.local" time="0.118">
+  <properties/>
+  <testcase name="last7Days covers today and the six previous local days" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.01"/>
+  <testcase name="thisMonth starts at the first of the month and ends after today" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.003"/>
+  <testcase name="lastMonth is the whole previous calendar month" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.001"/>
+  <testcase name="last3Months is a rolling three calendar months ending today" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.001"/>
+  <testcase name="all spans from the earliest observation, and is a single day when the vault is empty" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.004"/>
+  <testcase name="all clamps an impossible earliest timestamp to the maximum span" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.004"/>
+  <testcase name="custom accepts a reversed range and is half-open on the end" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.001"/>
+  <testcase name="heatmap is empty for no messages and Monday-first for one" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.001"/>
+  <testcase name="heatmap puts Sunday 23:59 and Monday 00:00 in different rows" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.001"/>
+  <testcase name="heatmap follows the requested zone" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.001"/>
+  <testcase name="heatmap excludes ambiguous repeats" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.001"/>
+  <testcase name="rankings split weekdays from weekend days and carry each board's share" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.01"/>
+  <testcase name="rankings of nothing are three empty boards" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.005"/>
+  <testcase name="time bands cover every hour and wrap midnight" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.002"/>
+  <testcase name="bestTime reports a dominant band per conversation and a five-slot distribution" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.004"/>
+  <testcase name="a tie in bestTime resolves to the earlier band" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.0"/>
+  <testcase name="bestTime of nothing still lists all five bands at zero" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.0"/>
+  <testcase name="chattiness divides observed messages by active days" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.01"/>
+  <testcase name="chattiness of a single message is one message on one active day" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.001"/>
+  <testcase name="quietRate counts the period's silent days and the longest silent streak" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.002"/>
+  <testcase name="quietRate ignores messages outside the period and reports nothing without data" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.002"/>
+  <testcase name="CJK catchphrases come from character bigrams and trigrams" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.007"/>
+  <testcase name="an n-gram made only of stop characters is dropped" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.001"/>
+  <testcase name="Latin catchphrases are lower-cased words and word bigrams without stop words" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.001"/>
+  <testcase name="URLs, digits and punctuation never become phrases" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.001"/>
+  <testcase name="a phrase seen once is not a catchphrase, and own messages are never scanned" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.001"/>
+  <testcase name="catchphrases are grouped per sender" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.001"/>
+  <testcase name="emojiRanking re-ranks an arbitrary slice" classname="dev.quietinbox.core.analytics.InsightsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

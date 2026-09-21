@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.core.identity.IdentityResolverTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:15.633Z" hostname="MacBook-Pro-5.local" time="0.272">
+  <properties/>
+  <testcase name="verified chat id wins and is scoped" classname="dev.quietinbox.core.identity.IdentityResolverTest" time="0.043"/>
+  <testcase name="shortcut id is inferred, not verified" classname="dev.quietinbox.core.identity.IdentityResolverTest" time="0.001"/>
+  <testcase name="same display name in different tagged streams stays separate" classname="dev.quietinbox.core.identity.IdentityResolverTest" time="0.016"/>
+  <testcase name="title only falls back to UNRESOLVED" classname="dev.quietinbox.core.identity.IdentityResolverTest" time="0.001"/>
+  <testcase name="different profiles never share identity" classname="dev.quietinbox.core.identity.IdentityResolverTest" time="0.104"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

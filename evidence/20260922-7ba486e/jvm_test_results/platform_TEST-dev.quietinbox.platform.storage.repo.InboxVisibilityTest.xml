@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.platform.storage.repo.InboxVisibilityTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:35.293Z" hostname="MacBook-Pro-5.local" time="2.089">
+  <properties/>
+  <testcase name="idle clock samples do not rebind the inbox query" classname="dev.quietinbox.platform.storage.repo.InboxVisibilityTest" time="1.957"/>
+  <testcase name="clock jumps collapse past expiries and backward corrections reopen visibility" classname="dev.quietinbox.platform.storage.repo.InboxVisibilityTest" time="0.033"/>
+  <testcase name="a newly inserted earlier expiry reschedules without waiting for the old boundary" classname="dev.quietinbox.platform.storage.repo.InboxVisibilityTest" time="0.029"/>
+  <testcase name="explicit ticks reset scheduling and a returning collector samples fresh time" classname="dev.quietinbox.platform.storage.repo.InboxVisibilityTest" time="0.056"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

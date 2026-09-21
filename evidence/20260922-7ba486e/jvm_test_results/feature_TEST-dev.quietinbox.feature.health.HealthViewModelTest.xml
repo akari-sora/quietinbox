@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.feature.health.HealthViewModelTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:47.156Z" hostname="MacBook-Pro-5.local" time="2.841">
+  <properties/>
+  <testcase name="a settlement rollback is surfaced, named after the app, and classified as a settlement" classname="dev.quietinbox.feature.health.HealthViewModelTest" time="2.295"/>
+  <testcase name="a refused remove that rolled back with a settlement is classified the same way" classname="dev.quietinbox.feature.health.HealthViewModelTest" time="0.057"/>
+  <testcase name="a refused pause is a rollback, not a settlement" classname="dev.quietinbox.feature.health.HealthViewModelTest" time="0.063"/>
+  <testcase name="a change that committed and could not be read back is not a rollback" classname="dev.quietinbox.feature.health.HealthViewModelTest" time="0.076"/>
+  <testcase name="a locked vault is the lock case, not a rollback" classname="dev.quietinbox.feature.health.HealthViewModelTest" time="0.031"/>
+  <testcase name="an unclassified throw does not become a rollback" classname="dev.quietinbox.feature.health.HealthViewModelTest" time="0.029"/>
+  <testcase name="a change that went through surfaces nothing, and a dismissed failure stays dismissed" classname="dev.quietinbox.feature.health.HealthViewModelTest" time="0.087"/>
+  <testcase name="a cancellation is not reported as a refused change" classname="dev.quietinbox.feature.health.HealthViewModelTest" time="0.039"/>
+  <testcase name="SourceConfiguration defaults verification tier based on packageName and adapter presence" classname="dev.quietinbox.feature.health.HealthViewModelTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

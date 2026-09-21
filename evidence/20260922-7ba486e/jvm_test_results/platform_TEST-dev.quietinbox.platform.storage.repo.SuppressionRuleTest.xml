@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.platform.storage.repo.SuppressionRuleTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:37.384Z" hostname="MacBook-Pro-5.local" time="0.029">
+  <properties/>
+  <testcase name="a matching proven id suppresses regardless of post time" classname="dev.quietinbox.platform.storage.repo.SuppressionRuleTest" time="0.001"/>
+  <testcase name="two different ids fall back to post time: a replay of the same post is still suppressed, a later post is not" classname="dev.quietinbox.platform.storage.repo.SuppressionRuleTest" time="0.001"/>
+  <testcase name="without ids, a replay of the same or an older post is suppressed and a later post is not" classname="dev.quietinbox.platform.storage.repo.SuppressionRuleTest" time="0.005"/>
+  <testcase name="without a post time on either side the token applies (conservative), also when the ids differ" classname="dev.quietinbox.platform.storage.repo.SuppressionRuleTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

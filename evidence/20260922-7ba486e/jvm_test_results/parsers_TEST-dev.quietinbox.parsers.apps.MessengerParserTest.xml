@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.parsers.apps.MessengerParserTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:17.636Z" hostname="MacBook-Pro-5.local" time="0.015">
+  <properties/>
+  <testcase name="MessagingStyle keeps message order and senders" classname="dev.quietinbox.parsers.apps.MessengerParserTest" time="0.001"/>
+  <testcase name="attachment wording becomes a media candidate that records the bitmap only" classname="dev.quietinbox.parsers.apps.MessengerParserTest" time="0.001"/>
+  <testcase name="Chinese attachment wording without a bitmap is media with no reference" classname="dev.quietinbox.parsers.apps.MessengerParserTest" time="0.0"/>
+  <testcase name="an existing media reference is never overwritten" classname="dev.quietinbox.parsers.apps.MessengerParserTest" time="0.0"/>
+  <testcase name="a named sent you a message body is treated as a hidden preview" classname="dev.quietinbox.parsers.apps.MessengerParserTest" time="0.0"/>
+  <testcase name="a call notification yields zero messages" classname="dev.quietinbox.parsers.apps.MessengerParserTest" time="0.0"/>
+  <testcase name="a bare summary line becomes a summary observation" classname="dev.quietinbox.parsers.apps.MessengerParserTest" time="0.0"/>
+  <testcase name="an unmodelled template falls back to the standard behaviour with a warning" classname="dev.quietinbox.parsers.apps.MessengerParserTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

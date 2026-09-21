@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.feature.search.SearchViewModelTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:47.795Z" hostname="MacBook-Pro-5.local" time="8.398">
+  <properties/>
+  <testcase name="a locked vault is reported as locked and the query is not run" classname="dev.quietinbox.feature.search.SearchViewModelTest" time="2.015"/>
+  <testcase name="a query typed while the vault opens runs once it is ready, and again after a retry unlocks it" classname="dev.quietinbox.feature.search.SearchViewModelTest" time="0.622"/>
+  <testcase name="a full page keeps its cursor, so the header can never call it a total" classname="dev.quietinbox.feature.search.SearchViewModelTest" time="0.292"/>
+  <testcase name="a page that verifies nothing keeps its cursor, because the index is not finished" classname="dev.quietinbox.feature.search.SearchViewModelTest" time="0.367"/>
+  <testcase name="a stale page is discarded when the query has moved on" classname="dev.quietinbox.feature.search.SearchViewModelTest" time="0.893"/>
+  <testcase name="a new query never sends the previous search's cursor (mixed-cursor table)" classname="dev.quietinbox.feature.search.SearchViewModelTest" time="0.709"/>
+  <testcase name="an obsolete load-more must not unlock a newer in-flight page (stale-unlock table)" classname="dev.quietinbox.feature.search.SearchViewModelTest" time="0.721"/>
+  <testcase name="A then B then A applies only the later A's pages" classname="dev.quietinbox.feature.search.SearchViewModelTest" time="0.545"/>
+  <testcase name="a source toggle during debounce invalidates the cursor and does not mix filters" classname="dev.quietinbox.feature.search.SearchViewModelTest" time="0.642"/>
+  <testcase name="first-page and load-more completing out of order keep one session's prefix" classname="dev.quietinbox.feature.search.SearchViewModelTest" time="0.559"/>
+  <testcase name="a repository throw is a failed search, not an empty success, and the same query can be retried" classname="dev.quietinbox.feature.search.SearchViewModelTest" time="0.268"/>
+  <testcase name="a load-more throw keeps already-shown hits and the cursor" classname="dev.quietinbox.feature.search.SearchViewModelTest" time="0.268"/>
+  <testcase name="CancellationException is not turned into an empty success" classname="dev.quietinbox.feature.search.SearchViewModelTest" time="0.409"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

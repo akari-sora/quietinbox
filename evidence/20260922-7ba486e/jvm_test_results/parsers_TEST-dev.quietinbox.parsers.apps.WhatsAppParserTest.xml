@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.parsers.apps.WhatsAppParserTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:17.665Z" hostname="MacBook-Pro-5.local" time="0.017">
+  <properties/>
+  <testcase name="MessagingStyle keeps message order and never claims a source message id" classname="dev.quietinbox.parsers.apps.WhatsAppParserTest" time="0.001"/>
+  <testcase name="checking for new messages is a status notice, not a hidden preview" classname="dev.quietinbox.parsers.apps.WhatsAppParserTest" time="0.001"/>
+  <testcase name="backup progress yields zero messages" classname="dev.quietinbox.parsers.apps.WhatsAppParserTest" time="0.0"/>
+  <testcase name="a collapsed multi chat summary is reported with both counts" classname="dev.quietinbox.parsers.apps.WhatsAppParserTest" time="0.0"/>
+  <testcase name="a multi line group body is split into one candidate per line" classname="dev.quietinbox.parsers.apps.WhatsAppParserTest" time="0.002"/>
+  <testcase name="a multi line body from a single sender is left intact" classname="dev.quietinbox.parsers.apps.WhatsAppParserTest" time="0.001"/>
+  <testcase name="WhatsApp specific hidden preview wording is flagged" classname="dev.quietinbox.parsers.apps.WhatsAppParserTest" time="0.001"/>
+  <testcase name="an unmodelled template falls back to the standard behaviour with a warning" classname="dev.quietinbox.parsers.apps.WhatsAppParserTest" time="0.0"/>
+  <testcase name="a cut that landed on a line separator leaves the last surviving row complete" classname="dev.quietinbox.parsers.apps.WhatsAppParserTest" time="0.0"/>
+  <testcase name="a cut that landed inside the last row still marks it" classname="dev.quietinbox.parsers.apps.WhatsAppParserTest" time="0.0"/>
+  <testcase name="a group body that was not cut loses no row" classname="dev.quietinbox.parsers.apps.WhatsAppParserTest" time="0.0"/>
+  <testcase name="a body the adapter does not split never claims a lost row, cut or not" classname="dev.quietinbox.parsers.apps.WhatsAppParserTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
