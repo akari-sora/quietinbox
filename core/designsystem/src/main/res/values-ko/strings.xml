@@ -341,7 +341,7 @@
     <string name="about_limitations_body">• 소스 앱이 시스템에 알림으로 게시한 내용만 관측할 수 있습니다. 화면에 열려 있는 채팅은 알림을 전혀 게시하지 않을 수 있으며, 놓친 개수를 정확히 알 방법은 없습니다.\n• 미리보기가 제한된 알림은 자리표시자로 기록됩니다.\n• 안정적인 ID가 없는 동명의 연락처는 병합하지 않고 따로 유지합니다.\n• ID와 타임스탬프가 없는 동일한 단일 메시지는 중복 가능성으로 표시합니다.\n• LINE, WhatsApp, Telegram, Instagram, Messenger 어댑터는 합성 픽스처로만 테스트되었습니다.</string>
     <string name="about_licenses">오픈소스 라이선스</string>
     <string name="about_licenses_body">QuietInbox는 GPL-3.0-or-later로 배포됩니다. 서드파티 구성요소: AndroidX(Apache-2.0), Kotlin(Apache-2.0), Dagger/Hilt(Apache-2.0), SQLCipher for Android(BSD), Tink(Apache-2.0), kotlinx 라이브러리(Apache-2.0).</string>
-    <string name="about_source">소스 코드 및 문제 신고: github.com/ImL1s/quietinbox</string>
+    <string name="about_source">소스 코드 및 문제 신고: gitlab.com/aa22396584/quietinbox</string>
 
     <!-- Developer (debug builds only) -->
     <string name="section_developer">개발자</string>

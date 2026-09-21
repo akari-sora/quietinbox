@@ -22,6 +22,6 @@ QuietInbox は Android 標準の「通知へのアクセス」（Notification Li
 • LINE、WhatsApp、Telegram、Instagram、Messenger のアプリ別の処理は合成した通知でのみテストしており、実際のアプリに対する検証はまだです。
 
 オープンソース
-QuietInbox は GPL-3.0-or-later ライセンスの自由ソフトウェアです。ソースコードと無料ビルドは GitHub（github.com/ImL1s/quietinbox）にあります。Google Play で購入すると自動更新と開発への支援になります。機能は同一です。
+QuietInbox は GPL-3.0-or-later ライセンスの自由ソフトウェアです。ソースは GitLab（gitlab.com/aa22396584/quietinbox）、無料ビルドは GitHub Releases（github.com/aa22396584/quietinbox）にあります。Google Play で購入すると自動更新と開発への支援になります。機能は同一です。
 
 通知へのアクセスは、あなた自身のローカルコピーを作るためだけに使われます。QuietInbox は他のアプリのストレージからメッセージを読むことはなく、データをどこかへ送る手段も持ちません。

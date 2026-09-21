@@ -11,6 +11,8 @@
 
 Play 會重新簽章商店版本，所以兩種安裝無法互相更新；使用者擇一即可。
 
+開發主倉是 GitLab（`origin` = `https://gitlab.com/aa22396584/quietinbox.git`）。免費 APK 仍發布到 GitHub Releases（ADR-0006）。打 tag 之後要同時推到 `origin` 與 `github`，`.github/workflows/release.yml` 才會跑。GitLab CI 目前只閘門字串目錄對齊；Android JVM／assemble／instrumented 矩陣仍在 GitHub Actions。
+
 ## 一次性設定（本 repo 已完成）
 
 - Upload keystore 產生在 repo 之外（`~/.android/keystores/quietinbox-upload.jks`，RSA-4096，alias `quietinbox-upload`，

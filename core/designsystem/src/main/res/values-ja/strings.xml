@@ -341,7 +341,7 @@
     <string name="about_limitations_body">• 送信元がシステムに通知として投稿した内容だけを観測できます。画面に開かれているチャットは通知をまったく出さないことがあり、見逃した件数を確実に知る方法はありません。\n• プレビューが制限された通知はプレースホルダーとして記録されます。\n• 安定した ID のない同名の連絡先は統合せず、別々に保持します。\n• ID もタイムスタンプもない同一の単独メッセージには「重複の可能性」の印を付けます。\n• LINE、WhatsApp、Telegram、Instagram、Messenger のアダプターは合成フィクスチャでのみテストしています。</string>
     <string name="about_licenses">オープンソースライセンス</string>
     <string name="about_licenses_body">QuietInbox は GPL-3.0-or-later で提供されています。サードパーティ コンポーネント: AndroidX（Apache-2.0）、Kotlin（Apache-2.0）、Dagger/Hilt（Apache-2.0）、SQLCipher for Android（BSD）、Tink（Apache-2.0）、kotlinx ライブラリ（Apache-2.0）。</string>
-    <string name="about_source">ソースコードと問題報告: github.com/ImL1s/quietinbox</string>
+    <string name="about_source">ソースコードと問題報告: gitlab.com/aa22396584/quietinbox</string>
 
     <!-- Developer (debug builds only) -->
     <string name="section_developer">開発者</string>

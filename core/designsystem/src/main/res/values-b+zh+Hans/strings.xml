@@ -341,7 +341,7 @@
     <string name="about_limitations_body">• 只能观测来源应用实际发到系统的通知；正打开在屏幕上的聊天可能完全不发通知，也没有可靠的方法得知漏掉了多少。\n• 预览受限的通知会以占位文字记录。\n• 没有稳定 ID 的同名联系人会分开保留，不会合并。\n• 没有 ID 与时间戳的相同单条消息会标为“可能重复”。\n• LINE、WhatsApp、Telegram、Instagram、Messenger 的适配器目前只用合成测试数据测试过。</string>
     <string name="about_licenses">开源许可</string>
     <string name="about_licenses_body">QuietInbox 以 GPL-3.0-or-later 许可发布。第三方组件：AndroidX（Apache-2.0）、Kotlin（Apache-2.0）、Dagger/Hilt（Apache-2.0）、SQLCipher for Android（BSD）、Tink（Apache-2.0）、kotlinx 库（Apache-2.0）。</string>
-    <string name="about_source">源代码与问题反馈：github.com/ImL1s/quietinbox</string>
+    <string name="about_source">源代码与问题反馈：gitlab.com/aa22396584/quietinbox</string>
 
     <!-- Developer (debug builds only) -->
     <string name="section_developer">开发者</string>
