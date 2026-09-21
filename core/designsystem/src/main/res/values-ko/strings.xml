@@ -220,6 +220,8 @@
     <string name="gap_reason_messages_dropped">알림에 다 읽을 수 없는 수의 메시지가 있었습니다</string>
     <string name="gap_reason_unknown">알 수 없음</string>
     <string name="gap_reason_commit_failed">여러 번 시도했지만 저장하지 못했습니다</string>
+    <string name="gap_reason_parse_failed">알림 내용을 파싱할 수 없음</string>
+    <string name="gap_reason_payload_unreadable">읽을 수 없는 알림 페이로드</string>
     <string name="health_diagnostics_title">로컬 진단(최근 7일)</string>
     <string name="health_diagnostics_empty">진단 이벤트가 없습니다. 어떤 것도 업로드되지 않습니다.</string>
     <string name="diag_parse_warnings">파싱 중 내용이 잘렸습니다</string>
@@ -243,6 +245,12 @@
     <string name="health_add_by_package">정확한 패키지 이름으로 추가(범용 파서)</string>
     <string name="health_add_source_empty">일치하는 앱이 없습니다.</string>
     <string name="health_known_source">버전 관리되는 어댑터 있음</string>
+    <string name="source_tier_verified">실기기 검증됨</string>
+    <string name="source_tier_synthetic_only">합성 테스트 전용</string>
+    <string name="source_tier_untested">미테스트 파서</string>
+    <string name="source_tier_partial">일부 검증됨</string>
+    <string name="source_tier_regressed">검증 퇴행됨</string>
+    <string name="source_tier_blocked">캡처 차단됨</string>
     <string name="health_last_event">마지막으로 받아들인 이벤트 %1$s</string>
     <string name="health_last_event_never">아직 받아들인 이벤트가 없습니다</string>
     <string name="health_last_saved">마지막으로 저장한 사본 %1$s</string>
@@ -295,6 +303,9 @@
     <string name="backup_export_desc">암호화된 파일을 선택한 위치로 스트리밍합니다. 클라우드 폴더를 선택하면 암호문이 이 기기를 떠납니다.</string>
     <string name="backup_import">백업에서 복원</string>
     <string name="backup_import_desc">모든 블록을 검증한 뒤 백업을 이 보관소에 병합합니다. 이전에 삭제한 내용이 되돌아올 수 있습니다. 복원된 소스는 사용 안 함 상태로 돌아오므로 ‘캡처’에서 다시 사용 설정하세요.</string>
+    <string name="backup_abort">중지</string>
+    <string name="backup_stopped">중지했습니다. 보관소는 변경되지 않았습니다.</string>
+    <string name="backup_export_stopped">중지했습니다. 대상 파일이 불완전할 수 있습니다.</string>
     <string name="backup_import_key_prompt">백업을 만든 기기의 복구 키를 입력하세요</string>
     <string name="backup_result_ok">완료: 대화 %1$d개, 메시지 %2$d개, 미디어 %3$d개.</string>
     <string name="backup_result_partial_media">미디어 %1$d개를 읽을 수 없어 이 백업에 포함되지 않았습니다.</string>
