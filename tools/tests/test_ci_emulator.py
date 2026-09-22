@@ -450,16 +450,26 @@ exit 0
             """
 if [ "$1" = "devices" ]; then
     echo "List of devices attached"
-    for p in $(seq 5560 2 5584); do
-        echo "emulator-$p	device"
-    done
+    echo "emulator-5560	device"
+    echo "emulator-5562	device"
+    echo "emulator-5564	device"
+    echo "emulator-5566	device"
+    echo "emulator-5568	device"
+    echo "emulator-5570	device"
+    echo "emulator-5572	device"
+    echo "emulator-5574	device"
+    echo "emulator-5576	device"
+    echo "emulator-5578	device"
+    echo "emulator-5580	device"
+    echo "emulator-5582	device"
+    echo "emulator-5584	device"
     exit 0
 fi
 exit 0
 """,
         )
-        # unsetting EMULATOR_PORT enables auto-selection
-        res = self._run_script(["echo", "should_not_run"], {"EMULATOR_PORT": ""})
+        # unsetting EMULATOR_PORT enables auto-selection; 2.0s gives plenty of margin for adb devices check
+        res = self._run_script(["echo", "should_not_run"], {"EMULATOR_PORT": "", "EMULATOR_WAIT_TIMEOUT": "2.0"})
         self.assertNotEqual(res.returncode, 0)
         self.assertNotIn("should_not_run", res.stdout)
         self.assertIn("所有候選連接埠", res.stderr + res.stdout)
