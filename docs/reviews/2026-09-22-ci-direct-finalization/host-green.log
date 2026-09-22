@@ -1,0 +1,39 @@
+test_01_positive_control (test_ci_emulator.TestCiEmulatorLifecycle.test_01_positive_control) ... ok
+test_02_avdmanager_failure (test_ci_emulator.TestCiEmulatorLifecycle.test_02_avdmanager_failure) ... ok
+test_03_emulator_premature_exit (test_ci_emulator.TestCiEmulatorLifecycle.test_03_emulator_premature_exit) ... ok
+test_04_foreign_device_not_hijacked (test_ci_emulator.TestCiEmulatorLifecycle.test_04_foreign_device_not_hijacked) ... ok
+test_05_two_emulators_isolation (test_ci_emulator.TestCiEmulatorLifecycle.test_05_two_emulators_isolation) ... ok
+test_06_wait_device_timeout (test_ci_emulator.TestCiEmulatorLifecycle.test_06_wait_device_timeout) ... ok
+test_07_boot_completed_timeout (test_ci_emulator.TestCiEmulatorLifecycle.test_07_boot_completed_timeout) ... ok
+test_08_api_mismatch (test_ci_emulator.TestCiEmulatorLifecycle.test_08_api_mismatch) ... ok
+test_09_test_payload_failure_rc_preserved (test_ci_emulator.TestCiEmulatorLifecycle.test_09_test_payload_failure_rc_preserved) ... ok
+test_10_cleanup_preserves_rc_and_removes_avd (test_ci_emulator.TestCiEmulatorLifecycle.test_10_cleanup_preserves_rc_and_removes_avd) ... ok
+test_11_kvm_check_when_required (test_ci_emulator.TestCiEmulatorLifecycle.test_11_kvm_check_when_required) ... ok
+test_12_abi_mismatch_fails_closed (test_ci_emulator.TestCiEmulatorLifecycle.test_12_abi_mismatch_fails_closed) ... ok
+test_13_foreign_avd_failure_no_foreign_cleanup (test_ci_emulator.TestCiEmulatorLifecycle.test_13_foreign_avd_failure_no_foreign_cleanup) ... ok
+test_14_foreign_port_exit_no_foreign_cleanup (test_ci_emulator.TestCiEmulatorLifecycle.test_14_foreign_port_exit_no_foreign_cleanup) ... ok
+test_15_ports_exhausted_fails_before_avdmanager (test_ci_emulator.TestCiEmulatorLifecycle.test_15_ports_exhausted_fails_before_avdmanager) ... ok
+test_16_foreign_identity_avd_name_mismatch_fails (test_ci_emulator.TestCiEmulatorLifecycle.test_16_foreign_identity_avd_name_mismatch_fails) ... ok
+test_17_devices_hang_bounded_timeout (test_ci_emulator.TestCiEmulatorLifecycle.test_17_devices_hang_bounded_timeout) ... ok
+test_18_getprop_hang_bounded_timeout (test_ci_emulator.TestCiEmulatorLifecycle.test_18_getprop_hang_bounded_timeout) ... ok
+test_19_cleanup_hang_bounded_payload_rc_preserved (test_ci_emulator.TestCiEmulatorLifecycle.test_19_cleanup_hang_bounded_payload_rc_preserved) ... ok
+test_20_unknown_avd_identity_never_becomes_owned (test_ci_emulator.TestCiEmulatorLifecycle.test_20_unknown_avd_identity_never_becomes_owned) ... ok
+test_21_explicit_foreign_port_refused_before_creation (test_ci_emulator.TestCiEmulatorLifecycle.test_21_explicit_foreign_port_refused_before_creation) ... ok
+test_22_term_ignoring_avdmanager_is_killed_within_deadline (test_ci_emulator.TestCiEmulatorLifecycle.test_22_term_ignoring_avdmanager_is_killed_within_deadline) ... ok
+test_23_adb_query_error_does_not_mean_ports_are_free (test_ci_emulator.TestCiEmulatorLifecycle.test_23_adb_query_error_does_not_mean_ports_are_free) ... ok
+test_24_property_output_with_nonzero_rc_is_not_identity (test_ci_emulator.TestCiEmulatorLifecycle.test_24_property_output_with_nonzero_rc_is_not_identity) ... ok
+test_25_console_error_can_use_exact_property_identity (test_ci_emulator.TestCiEmulatorLifecycle.test_25_console_error_can_use_exact_property_identity) ... ok
+test_26_invalid_tmpdir_has_no_fallback_to_shared_avd_home (test_ci_emulator.TestCiEmulatorLifecycle.test_26_invalid_tmpdir_has_no_fallback_to_shared_avd_home) ... ok
+test_27_invalid_port_or_timing_rejected_before_tools (test_ci_emulator.TestCiEmulatorLifecycle.test_27_invalid_port_or_timing_rejected_before_tools) ... ok
+test_28_occupied_adjacent_adb_port_is_not_ignored (test_ci_emulator.TestCiEmulatorLifecycle.test_28_occupied_adjacent_adb_port_is_not_ignored) ... ok
+test_29_cancellation_is_nonzero_and_reaps_owned_process (test_ci_emulator.TestCiEmulatorLifecycle.test_29_cancellation_is_nonzero_and_reaps_owned_process) ... ok
+test_30_term_ignoring_emulator_is_still_reaped (test_ci_emulator.TestCiEmulatorLifecycle.test_30_term_ignoring_emulator_is_still_reaped) ... ok
+test_31_port_lease_prevents_a_second_job_using_same_port (test_ci_emulator.TestCiEmulatorLifecycle.test_31_port_lease_prevents_a_second_job_using_same_port) ... ok
+test_32_payload_arguments_are_not_shell_interpolated (test_ci_emulator.TestCiEmulatorLifecycle.test_32_payload_arguments_are_not_shell_interpolated) ... ok
+test_33_quoted_tool_paths_are_passed_as_arguments (test_ci_emulator.TestCiEmulatorLifecycle.test_33_quoted_tool_paths_are_passed_as_arguments) ... ok
+test_34_identity_output_from_failed_command_is_rejected (test_ci_emulator.TestCiEmulatorLifecycle.test_34_identity_output_from_failed_command_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 18.101s
+
+OK
