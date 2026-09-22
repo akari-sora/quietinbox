@@ -47,6 +47,10 @@ host-gate:
 jvm-tests:
   stage: test
   image: mobiledevops/android-sdk-image:34-jdk17
+  tags:
+    - grok-box
+    - ondemand
+    - quietinbox
   cache:
     <<: *gradle_cache
   script:
@@ -69,6 +73,10 @@ assemble:
   stage: assemble
   image: mobiledevops/android-sdk-image:34-jdk17
   needs: ["jvm-tests"]
+  tags:
+    - grok-box
+    - ondemand
+    - quietinbox
   cache:
     <<: *gradle_cache
     policy: pull
