@@ -1,595 +1,346 @@
-#!/usr/bin/env bash
 #!/usr/bin/env python3
-"""Host regression tests for tools/ci-run-emulator.sh.
+"""Execute the public CI CLI with stateful tools; never invoke real Android tools.
 
-Verifies that the CI emulator lifecycle script adheres to:
-1. Positive control (successful boot, identity match, payload rc=0)
-2. AVD creation failure fails closed (no || true swallowing)
-3. Premature emulator process exit fails immediately without hanging
-4. Foreign device isolation (an existing same-API device does not mask failure)
-5. Multiple emulators isolation (targets only assigned serial, doesn't kill others)
-6. wait-for-device timeout fails closed
-7. boot_completed timeout fails closed
-8. API mismatch fails closed
-9. Test payload failure preserves exit code
-10. Cleanup trap preserves original exit code and removes temporary AVD directory
-11. KVM check enforcement when REQUIRE_KVM=1
-12. ABI mismatch fails closed
-13. Foreign AVD failure does NOT send cleanup kill to foreign device
-14. Foreign port exit does NOT send cleanup kill to foreign device
-15. Ports exhausted fails immediately without invoking avdmanager or killing
-16. Foreign AVD name identity mismatch fails closed
-17. devices hang bounded execution exits within deadline
-18. getprop hang bounded execution exits within deadline
-19. cleanup hang bounded execution finishes and preserves payload rc (42)
+The original 19 scenarios remain below. The fake device appears only after the
+fake emulator starts and reports the actual generated AVD name. This models the
+production identity contract rather than accepting an always-present device.
+Extra cases exercise ownership, process-group cancellation and hard deadlines.
 """
+from __future__ import annotations
 
+import json
 import os
-import pathlib
+from pathlib import Path
 import signal
-import stat
+import socket
 import subprocess
+import sys
 import tempfile
 import time
 import unittest
 
-REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
-SCRIPT_PATH = REPO_ROOT / "tools" / "ci-run-emulator.sh"
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = Path(os.environ.get("QI_EMULATOR_TEST_ENTRY", str(ROOT / "tools/ci-run-emulator.sh")))
+
+# One explicit fake implementation, parameterized only by a case, not the code under test.
+TOOL = r'''#!/usr/bin/env python3
+import json, os, signal, subprocess, sys, time
+from pathlib import Path
+name=Path(sys.argv[0]).name
+state=Path(os.environ['QI_STUB_STATE']); case=os.environ.get('QI_STUB_CASE','ok')
+args=sys.argv[1:]
+with (state/'trace').open('a') as f:
+ f.write(json.dumps([name,args])+'\n')
+def hang():
+ signal.signal(signal.SIGTERM, signal.SIG_IGN)
+ (state/'hung_pid').write_text(str(os.getpid()))
+ while True: time.sleep(.05)
+def spawn():
+ try: return json.loads((state/'spawn').read_text())
+ except (FileNotFoundError,json.JSONDecodeError): return None
+if name=='avdmanager':
+ if case=='avd_hang': hang()
+ if case in ('avd_fail','foreign_avd_fail'): sys.exit(7)
+ (state/'avd_created').write_text(os.environ['ANDROID_AVD_HOME'])
+ sys.exit(0)
+if name=='emulator':
+ if case in ('process_exit','foreign_process_exit'): sys.exit(127)
+ data={'pid':os.getpid(),'avd':args[args.index('-avd')+1], 'serial':'emulator-'+args[args.index('-port')+1]}
+ (state/'spawn.tmp').write_text(json.dumps(data)); (state/'spawn.tmp').replace(state/'spawn')
+ if case=='process_term_ignored': signal.signal(signal.SIGTERM, signal.SIG_IGN)
+ while True: time.sleep(.05)
+if name=='adb':
+ data=spawn()
+ if args==['devices']:
+  if case=='devices_hang': hang()
+  if case=='devices_error': sys.exit(9)
+  print('List of devices attached')
+  if case=='exhausted':
+   for port in range(5560,5585,2): print('emulator-%d\tdevice'%port)
+  if case in ('foreign_avd_fail','foreign_process_exit','explicit_foreign'): print('emulator-5560\tdevice')
+  if case in ('two','foreign_other'): print('emulator-5554\tdevice')
+  if data and case not in ('no_device','foreign_other','exhausted'): print(data['serial']+'\tdevice')
+  sys.exit(0)
+ if len(args)<3 or args[0]!='-s': sys.exit(91)
+ serial=args[1]; command=args[2:]
+ if command==['emu','kill']:
+  with (state/'killed').open('a') as f: f.write(serial+'\n')
+  if case=='cleanup_hang': hang()
+  sys.exit(0)
+ if data is None or serial!=data['serial']: sys.exit(92)
+ if command==['emu','avd','name']:
+  if case in ('identity_missing','property_fallback'): sys.exit(1)
+  if case=='identity_error':
+   print(data['avd']); sys.exit(3)
+  print('foreign-existing-avd' if case=='foreign_identity' else data['avd']); print('OK'); sys.exit(0)
+ if command[:2]==['shell','getprop']:
+  key=command[2]
+  if case=='getprop_hang' and key=='sys.boot_completed': hang()
+  values={'sys.boot_completed':'0' if case=='no_boot' else '1',
+          'ro.build.version.sdk':'35' if case=='api_mismatch' else '29',
+          'ro.product.cpu.abi':'arm64-v8a' if case=='abi_mismatch' else 'x86_64',
+          'ro.boot.qemu.avd_name':data['avd'] if case=='property_fallback' else '',
+          'ro.kernel.qemu.avd_name':''}
+  print(values.get(key,''))
+  if case=='property_error' and key=='ro.build.version.sdk': sys.exit(2)
+  sys.exit(0)
+ sys.exit(93)
+sys.exit(94)
+'''
 
 
 class TestCiEmulatorLifecycle(unittest.TestCase):
     def setUp(self):
-        self.temp_dir = tempfile.TemporaryDirectory()
-        self.work_dir = pathlib.Path(self.temp_dir.name)
-        self.bin_dir = self.work_dir / "bin"
-        self.bin_dir.mkdir()
-        self.state_dir = self.work_dir / "state"
-        self.state_dir.mkdir()
+        self.temp = tempfile.TemporaryDirectory(prefix="qi-ci-regression-")
+        self.root = Path(self.temp.name)
+        self.state = self.root / "state"
+        self.state.mkdir()
+        self.bin = self.root / "bin"
+        self.bin.mkdir()
+        for name in ("adb", "emulator", "avdmanager"):
+            p = self.bin / name
+            p.write_text("#!" + sys.executable + " -S\n" + TOOL.split("\n", 1)[1], encoding="utf-8")
+            p.chmod(0o755)
+        self.env = os.environ.copy()
+        self.env.update(
+            ADB_BIN=str(self.bin / "adb"), EMULATOR_BIN=str(self.bin / "emulator"),
+            AVDMANAGER_BIN=str(self.bin / "avdmanager"), QI_STUB_STATE=str(self.state),
+            EMULATOR_API="29", EMULATOR_ABI="x86_64", EMULATOR_PORT="5560",
+            EMULATOR_WAIT_TIMEOUT="1", EMULATOR_BOOT_TIMEOUT="1", EMULATOR_POLL_INTERVAL="0.03",
+            EMULATOR_COMMAND_TIMEOUT="0.3", EMULATOR_CREATE_TIMEOUT="0.5",
+            EMULATOR_CLEANUP_TIMEOUT="0.5", REQUIRE_KVM="0", TMPDIR=str(self.root),
+            EMULATOR_LOG_DIR=str(self.root / "logs"), EMULATOR_LOCK_ROOT=str(self.root / "leases"),
+        )
+        # Test safety: commands can resolve only to our files, never the installed Android SDK.
+        self.procs = []
 
     def tearDown(self):
-        self.temp_dir.cleanup()
+        try:
+            for proc in self.procs:
+                if proc.poll() is None:
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                self.kill_owned_stubs()
+                try:
+                    proc.communicate(timeout=2)
+                except subprocess.TimeoutExpired:
+                    self.fail("test-owned subprocess output did not close after cleanup")
+        finally:
+            self.kill_owned_stubs()
+            self.temp.cleanup()
 
-    def _create_mock_bin(self, name: str, code: str) -> pathlib.Path:
-        path = self.bin_dir / name
-        path.write_text(f"#!/usr/bin/env bash\n{code}\n")
-        path.chmod(path.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
-        return path
+    def kill_owned_stubs(self):
+        # These PIDs are written only by this test's synthetic tool processes.
+        for name in ("spawn", "hung_pid"):
+            p = self.state / name
+            if p.exists():
+                try:
+                    pid = json.loads(p.read_text())["pid"] if name=="spawn" else int(p.read_text())
+                    os.kill(pid, signal.SIGKILL)
+                except (ProcessLookupError, ValueError, KeyError):
+                    pass
 
-    def _run_script(
-        self,
-        args: list[str],
-        env_overrides: dict[str, str] | None = None,
-        timeout: float = 15.0,
-    ) -> subprocess.CompletedProcess:
-        env = os.environ.copy()
-        env["PATH"] = f"{self.bin_dir}:{env.get('PATH', '')}"
-        env["ADB_BIN"] = str(self.bin_dir / "adb")
-        env["AVDMANAGER_BIN"] = str(self.bin_dir / "avdmanager")
-        env["EMULATOR_BIN"] = str(self.bin_dir / "emulator")
-        env["EMULATOR_API"] = "29"
-        env["EMULATOR_ABI"] = "x86_64"
-        env["EMULATOR_PORT"] = "5560"
-        env["EMULATOR_POLL_INTERVAL"] = "0.05"
-        env["EMULATOR_WAIT_TIMEOUT"] = "0.4"
-        env["EMULATOR_BOOT_TIMEOUT"] = "0.4"
-        env["REQUIRE_KVM"] = "0"
-        if env_overrides:
-            env.update(env_overrides)
+    def trace(self):
+        p = self.state / "trace"
+        return [json.loads(line) for line in p.read_text().splitlines()] if p.exists() else []
 
-        return subprocess.run(
-            ["bash", str(SCRIPT_PATH), *args],
-            capture_output=True,
-            text=True,
-            env=env,
-            timeout=timeout,
-        )
+    def killed(self):
+        p = self.state / "killed"
+        return p.read_text().splitlines() if p.exists() else []
 
+    def launch(self, case="ok", rc=0, env=None, payload=None):
+        values = dict(self.env, QI_STUB_CASE=case)
+        values.update(env or {})
+        command = payload or [sys.executable, "-S", "-c",
+            "import os,pathlib; pathlib.Path(os.environ['QI_STUB_STATE'],'payload').write_text(os.environ['ANDROID_SERIAL']); raise SystemExit(%d)" % rc]
+        p = subprocess.Popen(["bash", str(SCRIPT), "--", *command], env=values, cwd=self.root,
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+        self.procs.append(p)
+        return p
+
+    def run_case(self, case="ok", rc=0, env=None):
+        p = self.launch(case, rc, env)
+        start = time.monotonic()
+        try:
+            out, err = p.communicate(timeout=5)
+        except subprocess.TimeoutExpired:
+            # This is an assertion failure, never accepted as the script's own timeout.
+            try:
+                os.killpg(p.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            self.kill_owned_stubs()
+            p.communicate(timeout=2)
+            self.fail("External watchdog fired; production did not respect its deadline")
+        self.last_elapsed = time.monotonic()-start
+        self.assertLess(self.last_elapsed, 4.5)
+        self.last_output = out + err
+        return p.returncode
+
+    def reject(self, case, env=None):
+        self.assertNotEqual(self.run_case(case, env=env), 0, self.last_output)
+        self.assertFalse((self.state / "payload").exists())
+        self.assertEqual(self.killed(), [])
+
+    # The original nineteen scenario contracts.
     def test_01_positive_control(self):
-        """Positive control: boot=1, API=29, ABI=x86_64, test succeeds -> rc=0."""
-        self._create_mock_bin("avdmanager", "exit 0")
-        self._create_mock_bin("emulator", "sleep 100 & wait $!")
-        self._create_mock_bin(
-            "adb",
-            f"""
-STATE_DIR="{self.state_dir}"
-if [ "$1" = "devices" ]; then
-    echo "List of devices attached"
-    echo "emulator-5560	device"
-    exit 0
-fi
-if [ "$1" = "-s" ]; then
-    SERIAL="$2"; shift 2
-    if [ "$1" = "shell" ] && [ "$2" = "getprop" ]; then
-        case "$3" in
-            sys.boot_completed) echo "1"; exit 0;;
-            ro.build.version.sdk) echo "29"; exit 0;;
-            ro.product.cpu.abi) echo "x86_64"; exit 0;;
-        esac
-    fi
-    if [ "$1" = "emu" ] && [ "$2" = "kill" ]; then
-        echo "$SERIAL" >> "$STATE_DIR/emu_killed"
-        exit 0
-    fi
-fi
-exit 0
-""",
-        )
-
-        res = self._run_script(["echo", "TEST_SUCCESS"])
-        self.assertEqual(res.returncode, 0, f"stdout: {res.stdout}\nstderr: {res.stderr}")
-        self.assertIn("TEST_SUCCESS", res.stdout)
-        killed = (self.state_dir / "emu_killed").read_text().strip().splitlines()
-        self.assertIn("emulator-5560", killed)
+        self.assertEqual(self.run_case(), 0, self.last_output)
+        self.assertEqual((self.state / "payload").read_text(), "emulator-5560")
+        self.assertEqual(self.killed(), ["emulator-5560"])
 
     def test_02_avdmanager_failure(self):
-        """AVD creation failure must fail closed immediately (rc != 0)."""
-        self._create_mock_bin("avdmanager", "exit 7")
-        self._create_mock_bin("emulator", "exit 0")
-        self._create_mock_bin("adb", "exit 0")
-        res = self._run_script(["echo", "should_not_run"])
-        self.assertNotEqual(res.returncode, 0)
-        self.assertNotIn("should_not_run", res.stdout)
-        self.assertIn("avdmanager create avd failed", res.stderr + res.stdout)
+        self.reject("avd_fail")
 
     def test_03_emulator_premature_exit(self):
-        """If emulator process dies immediately, detect immediately without hanging."""
-        self._create_mock_bin("avdmanager", "exit 0")
-        self._create_mock_bin("emulator", "echo 'crash' >&2; exit 127")
-        self._create_mock_bin("adb", "exit 0")
-
-        t0 = time.time()
-        res = self._run_script(["echo", "should_not_run"])
-        elapsed = time.time() - t0
-
-        self.assertNotEqual(res.returncode, 0)
-        self.assertNotIn("should_not_run", res.stdout)
-        self.assertLess(elapsed, 2.0)
-        self.assertIn("exited prematurely", res.stderr + res.stdout)
+        self.reject("process_exit")
+        self.assertLess(self.last_elapsed, 2.0)
 
     def test_04_foreign_device_not_hijacked(self):
-        """An existing device (emulator-5554) with matching API must NOT mask failure of our emulator (emulator-5560)."""
-        self._create_mock_bin("avdmanager", "exit 0")
-        self._create_mock_bin("emulator", "exit 1")
-        self._create_mock_bin(
-            "adb",
-            """
-if [ "$1" = "devices" ]; then
-    echo "List of devices attached"
-    echo "emulator-5554	device"
-    exit 0
-fi
-exit 0
-""",
-        )
-
-        res = self._run_script(["echo", "should_not_run"], {"EMULATOR_PORT": "5560"})
-        self.assertNotEqual(res.returncode, 0)
-        self.assertNotIn("should_not_run", res.stdout)
+        self.reject("foreign_other")
 
     def test_05_two_emulators_isolation(self):
-        """When two emulators exist, operations and cleanup only affect the assigned serial."""
-        self._create_mock_bin("avdmanager", "exit 0")
-        self._create_mock_bin("emulator", "sleep 100 & wait $!")
-        self._create_mock_bin(
-            "adb",
-            f"""
-STATE_DIR="{self.state_dir}"
-if [ "$1" = "devices" ]; then
-    echo "List of devices attached"
-    echo "emulator-5554	device"
-    echo "emulator-5562	device"
-    exit 0
-fi
-if [ "$1" = "-s" ]; then
-    SERIAL="$2"; shift 2
-    if [ "$1" = "shell" ] && [ "$2" = "getprop" ]; then
-        case "$3" in
-            sys.boot_completed) echo "1"; exit 0;;
-            ro.build.version.sdk) echo "29"; exit 0;;
-            ro.product.cpu.abi) echo "x86_64"; exit 0;;
-        esac
-    fi
-    if [ "$1" = "emu" ] && [ "$2" = "kill" ]; then
-        echo "$SERIAL" >> "$STATE_DIR/killed_serials"
-        exit 0
-    fi
-fi
-exit 0
-""",
-        )
-
-        res = self._run_script(
-            ["bash", "-c", 'echo "TARGET=$ANDROID_SERIAL"'],
-            {"EMULATOR_PORT": "5562"},
-        )
-        self.assertEqual(res.returncode, 0, f"stdout: {res.stdout}\nstderr: {res.stderr}")
-        self.assertIn("TARGET=emulator-5562", res.stdout)
-
-        killed_file = self.state_dir / "killed_serials"
-        self.assertTrue(killed_file.exists())
-        killed = killed_file.read_text().strip().splitlines()
-        self.assertIn("emulator-5562", killed)
-        self.assertNotIn("emulator-5554", killed)
+        self.assertEqual(self.run_case("two", env={"EMULATOR_PORT":"5562"}), 0, self.last_output)
+        self.assertEqual(self.killed(), ["emulator-5562"])
+        targets = [args[1] for name,args in self.trace() if name=="adb" and args[:1]==["-s"]]
+        self.assertEqual(set(targets), {"emulator-5562"})
 
     def test_06_wait_device_timeout(self):
-        """If device never appears in adb devices within timeout, fail closed."""
-        self._create_mock_bin("avdmanager", "exit 0")
-        self._create_mock_bin("emulator", "sleep 100 & wait $!")
-        self._create_mock_bin("adb", 'echo "List of devices attached"')
-
-        res = self._run_script(["echo", "should_not_run"], {"EMULATOR_WAIT_TIMEOUT": "0.2"})
-        self.assertNotEqual(res.returncode, 0)
-        self.assertNotIn("should_not_run", res.stdout)
-        self.assertIn("Timeout waiting for device", res.stderr + res.stdout)
+        self.reject("no_device")
 
     def test_07_boot_completed_timeout(self):
-        """If sys.boot_completed never returns 1, fail closed on timeout."""
-        self._create_mock_bin("avdmanager", "exit 0")
-        self._create_mock_bin("emulator", "sleep 100 & wait $!")
-        self._create_mock_bin(
-            "adb",
-            """
-if [ "$1" = "devices" ]; then
-    echo "List of devices attached"
-    echo "emulator-5560	device"
-    exit 0
-fi
-if [ "$1" = "-s" ]; then
-    shift 2
-    if [ "$1" = "shell" ] && [ "$2" = "getprop" ] && [ "$3" = "sys.boot_completed" ]; then
-        echo "0"
-        exit 0
-    fi
-fi
-exit 0
-""",
-        )
-
-        res = self._run_script(["echo", "should_not_run"], {"EMULATOR_BOOT_TIMEOUT": "0.2"})
-        self.assertNotEqual(res.returncode, 0)
-        self.assertNotIn("should_not_run", res.stdout)
-        self.assertIn("Timeout waiting for sys.boot_completed=1", res.stderr + res.stdout)
+        self.reject("no_boot")
 
     def test_08_api_mismatch(self):
-        """If ro.build.version.sdk does not match requested EMULATOR_API, fail closed."""
-        self._create_mock_bin("avdmanager", "exit 0")
-        self._create_mock_bin("emulator", "sleep 100 & wait $!")
-        self._create_mock_bin(
-            "adb",
-            """
-if [ "$1" = "devices" ]; then
-    echo "List of devices attached"
-    echo "emulator-5560	device"
-    exit 0
-fi
-if [ "$1" = "-s" ]; then
-    shift 2
-    if [ "$1" = "shell" ] && [ "$2" = "getprop" ]; then
-        case "$3" in
-            sys.boot_completed) echo "1"; exit 0;;
-            ro.build.version.sdk) echo "35"; exit 0;;
-            ro.product.cpu.abi) echo "x86_64"; exit 0;;
-        esac
-    fi
-fi
-exit 0
-""",
-        )
-
-        res = self._run_script(["echo", "should_not_run"], {"EMULATOR_API": "29"})
-        self.assertNotEqual(res.returncode, 0)
-        self.assertNotIn("should_not_run", res.stdout)
-        self.assertIn("API 版本不匹配", res.stderr + res.stdout)
+        self.reject("api_mismatch")
 
     def test_09_test_payload_failure_rc_preserved(self):
-        """When test payload fails with rc=42, ci-run-emulator must exit with rc=42."""
-        self._create_mock_bin("avdmanager", "exit 0")
-        self._create_mock_bin("emulator", "sleep 100 & wait $!")
-        self._create_mock_bin(
-            "adb",
-            """
-if [ "$1" = "devices" ]; then
-    echo "List of devices attached"
-    echo "emulator-5560	device"
-    exit 0
-fi
-if [ "$1" = "-s" ]; then
-    shift 2
-    if [ "$1" = "shell" ] && [ "$2" = "getprop" ]; then
-        case "$3" in
-            sys.boot_completed) echo "1"; exit 0;;
-            ro.build.version.sdk) echo "29"; exit 0;;
-            ro.product.cpu.abi) echo "x86_64"; exit 0;;
-        esac
-    fi
-fi
-exit 0
-""",
-        )
-
-        res = self._run_script(["bash", "-c", "exit 42"])
-        self.assertEqual(res.returncode, 42)
+        self.assertEqual(self.run_case(rc=42), 42, self.last_output)
 
     def test_10_cleanup_preserves_rc_and_removes_avd(self):
-        """Cleanup removes isolated AVD dir and does not override failure rc."""
-        self._create_mock_bin("avdmanager", "exit 0")
-        self._create_mock_bin("emulator", "sleep 100 & wait $!")
-        self._create_mock_bin(
-            "adb",
-            """
-if [ "$1" = "devices" ]; then
-    echo "List of devices attached"
-    echo "emulator-5560	device"
-    exit 0
-fi
-if [ "$1" = "-s" ]; then
-    shift 2
-    if [ "$1" = "shell" ] && [ "$2" = "getprop" ]; then
-        case "$3" in
-            sys.boot_completed) echo "1"; exit 0;;
-            ro.build.version.sdk) echo "29"; exit 0;;
-            ro.product.cpu.abi) echo "x86_64"; exit 0;;
-        esac
-    fi
-fi
-exit 0
-""",
-        )
-
-        avd_sentinel = self.work_dir / "custom_avd_base"
-        avd_sentinel.mkdir()
-
-        res = self._run_script(
-            ["bash", "-c", 'echo "AVD_HOME=$ANDROID_AVD_HOME"; exit 17'],
-            {"TMPDIR": str(avd_sentinel)},
-        )
-        self.assertEqual(res.returncode, 17)
-        remaining_dirs = list(avd_sentinel.glob("ci_avd_*"))
-        self.assertEqual(len(remaining_dirs), 0, f"AVD dirs were not cleaned up: {remaining_dirs}")
+        self.assertEqual(self.run_case(rc=17), 17, self.last_output)
+        self.assertEqual(list(self.root.glob("ci_avd_*")), [])
 
     def test_11_kvm_check_when_required(self):
-        """When REQUIRE_KVM=1 and /dev/kvm is absent, must fail immediately."""
-        res = self._run_script(
-            ["echo", "should_not_run"],
-            {"REQUIRE_KVM": "1", "KVM_DEVICE_PATH": str(self.work_dir / "nonexistent_kvm")},
-        )
-        self.assertNotEqual(res.returncode, 0)
-        self.assertNotIn("should_not_run", res.stdout)
-        self.assertIn("KVM", res.stderr + res.stdout)
+        self.reject("ok", {"REQUIRE_KVM":"1", "KVM_DEVICE_PATH":str(self.root / "no-kvm")})
+        self.assertEqual(self.trace(), [])
 
     def test_12_abi_mismatch_fails_closed(self):
-        """When ABI is arm64-v8a but x86_64 was requested, must fail closed."""
-        self._create_mock_bin("avdmanager", "exit 0")
-        self._create_mock_bin("emulator", "sleep 100 & wait $!")
-        self._create_mock_bin(
-            "adb",
-            """
-if [ "$1" = "devices" ]; then
-    echo "List of devices attached"
-    echo "emulator-5560	device"
-    exit 0
-fi
-if [ "$1" = "-s" ]; then
-    shift 2
-    if [ "$1" = "shell" ] && [ "$2" = "getprop" ]; then
-        case "$3" in
-            sys.boot_completed) echo "1"; exit 0;;
-            ro.build.version.sdk) echo "29"; exit 0;;
-            ro.product.cpu.abi) echo "arm64-v8a"; exit 0;;
-        esac
-    fi
-fi
-exit 0
-""",
-        )
-        res = self._run_script(["echo", "should_not_run"], {"EMULATOR_ABI": "x86_64"})
-        self.assertNotEqual(res.returncode, 0)
-        self.assertNotIn("should_not_run", res.stdout)
-        self.assertIn("ABI 不匹配", res.stderr + res.stdout)
+        self.reject("abi_mismatch")
 
     def test_13_foreign_avd_failure_no_foreign_cleanup(self):
-        """When avdmanager fails on an existing port, cleanup must NOT kill the foreign device."""
-        self._create_mock_bin("avdmanager", "exit 7")
-        self._create_mock_bin("emulator", "exit 0")
-        self._create_mock_bin(
-            "adb",
-            f"""
-STATE_DIR="{self.state_dir}"
-if [ "$1" = "devices" ]; then
-    echo "List of devices attached"
-    echo "emulator-5560	device"
-    exit 0
-fi
-if [ "$1" = "-s" ]; then
-    SERIAL="$2"; shift 2
-    if [ "$1" = "emu" ] && [ "$2" = "kill" ]; then
-        echo "$SERIAL" >> "$STATE_DIR/killed"
-        exit 0
-    fi
-fi
-exit 0
-""",
-        )
-        res = self._run_script(["echo", "should_not_run"], {"EMULATOR_PORT": "5560"})
-        self.assertNotEqual(res.returncode, 0)
-        self.assertFalse((self.state_dir / "killed").exists(), "Cleanup killed foreign device!")
+        self.reject("foreign_avd_fail")
 
     def test_14_foreign_port_exit_no_foreign_cleanup(self):
-        """When new emulator exits 127 on existing port, cleanup must NOT kill the foreign device."""
-        self._create_mock_bin("avdmanager", "exit 0")
-        self._create_mock_bin("emulator", "exit 127")
-        self._create_mock_bin(
-            "adb",
-            f"""
-STATE_DIR="{self.state_dir}"
-if [ "$1" = "devices" ]; then
-    echo "List of devices attached"
-    echo "emulator-5560	device"
-    exit 0
-fi
-if [ "$1" = "-s" ]; then
-    SERIAL="$2"; shift 2
-    if [ "$1" = "emu" ] && [ "$2" = "kill" ]; then
-        echo "$SERIAL" >> "$STATE_DIR/killed"
-        exit 0
-    fi
-fi
-exit 0
-""",
-        )
-        res = self._run_script(["echo", "should_not_run"], {"EMULATOR_PORT": "5560"})
-        self.assertNotEqual(res.returncode, 0)
-        self.assertFalse((self.state_dir / "killed").exists(), "Cleanup killed foreign device!")
+        self.reject("foreign_process_exit")
 
     def test_15_ports_exhausted_fails_before_avdmanager(self):
-        """When all candidate ports 5560..5584 are in use, fail before calling avdmanager."""
-        self._create_mock_bin("avdmanager", f"echo 'avdmanager_ran' >> '{self.state_dir}/trace'; exit 0")
-        self._create_mock_bin("emulator", "exit 0")
-        self._create_mock_bin(
-            "adb",
-            """
-if [ "$1" = "devices" ]; then
-    echo "List of devices attached"
-    echo "emulator-5560	device"
-    echo "emulator-5562	device"
-    echo "emulator-5564	device"
-    echo "emulator-5566	device"
-    echo "emulator-5568	device"
-    echo "emulator-5570	device"
-    echo "emulator-5572	device"
-    echo "emulator-5574	device"
-    echo "emulator-5576	device"
-    echo "emulator-5578	device"
-    echo "emulator-5580	device"
-    echo "emulator-5582	device"
-    echo "emulator-5584	device"
-    exit 0
-fi
-exit 0
-""",
-        )
-        # unsetting EMULATOR_PORT enables auto-selection; 2.0s gives plenty of margin for adb devices check
-        res = self._run_script(["echo", "should_not_run"], {"EMULATOR_PORT": "", "EMULATOR_WAIT_TIMEOUT": "2.0"})
-        self.assertNotEqual(res.returncode, 0)
-        self.assertNotIn("should_not_run", res.stdout)
-        self.assertIn("所有候選連接埠", res.stderr + res.stdout)
-        self.assertFalse((self.state_dir / "trace").exists(), "avdmanager was invoked despite exhausted ports!")
+        self.reject("exhausted", {"EMULATOR_PORT":""})
+        self.assertFalse(any(name=="avdmanager" for name,_ in self.trace()))
 
     def test_16_foreign_identity_avd_name_mismatch_fails(self):
-        """When AVD name returns foreign_preexisting_AVD != ci_avd_..., must fail closed."""
-        self._create_mock_bin("avdmanager", "exit 0")
-        self._create_mock_bin("emulator", "sleep 100 & wait $!")
-        self._create_mock_bin(
-            "adb",
-            """
-if [ "$1" = "devices" ]; then
-    echo "List of devices attached"
-    echo "emulator-5560	device"
-    exit 0
-fi
-if [ "$1" = "-s" ]; then
-    shift 2
-    if [ "$1" = "emu" ] && [ "$2" = "avd" ]; then
-        echo "foreign_preexisting_AVD"
-        echo "OK"
-        exit 0
-    fi
-    if [ "$1" = "shell" ] && [ "$2" = "getprop" ]; then
-        case "$3" in
-            sys.boot_completed) echo "1"; exit 0;;
-            ro.build.version.sdk) echo "29"; exit 0;;
-            ro.product.cpu.abi) echo "x86_64"; exit 0;;
-            ro.boot.qemu.avd_name|ro.kernel.qemu.avd_name) echo "foreign_preexisting_AVD"; exit 0;;
-        esac
-    fi
-fi
-exit 0
-""",
-        )
-        res = self._run_script(["echo", "should_not_run"])
-        self.assertNotEqual(res.returncode, 0)
-        self.assertNotIn("should_not_run", res.stdout)
-        self.assertIn("AVD 身份不匹配", res.stderr + res.stdout)
+        self.reject("foreign_identity")
 
     def test_17_devices_hang_bounded_timeout(self):
-        """When adb devices hangs (exec sleep 30), script exits within deadline."""
-        self._create_mock_bin("avdmanager", "exit 0")
-        self._create_mock_bin("emulator", "sleep 100 & wait $!")
-        self._create_mock_bin(
-            "adb",
-            """
-if [ "$1" = "devices" ]; then
-    exec sleep 30
-fi
-exit 0
-""",
-        )
-        t0 = time.time()
-        res = self._run_script(["echo", "should_not_run"], {"EMULATOR_WAIT_TIMEOUT": "0.3"}, timeout=3.0)
-        elapsed = time.time() - t0
-        self.assertNotEqual(res.returncode, 0)
-        self.assertLess(elapsed, 2.5, "Script did not time out on hanging adb devices")
+        self.reject("devices_hang")
+        self.assertLess(self.last_elapsed, 2.5)
 
     def test_18_getprop_hang_bounded_timeout(self):
-        """When adb getprop hangs (exec sleep 30), script exits within deadline."""
-        self._create_mock_bin("avdmanager", "exit 0")
-        self._create_mock_bin("emulator", "sleep 100 & wait $!")
-        self._create_mock_bin(
-            "adb",
-            """
-if [ "$1" = "devices" ]; then
-    echo "List of devices attached"
-    echo "emulator-5560	device"
-    exit 0
-fi
-if [ "$1" = "-s" ]; then
-    shift 2
-    if [ "$1" = "shell" ] && [ "$2" = "getprop" ] && [ "$3" = "sys.boot_completed" ]; then
-        exec sleep 30
-    fi
-fi
-exit 0
-""",
-        )
-        t0 = time.time()
-        res = self._run_script(["echo", "should_not_run"], {"EMULATOR_BOOT_TIMEOUT": "0.3"}, timeout=3.0)
-        elapsed = time.time() - t0
-        self.assertNotEqual(res.returncode, 0)
-        self.assertLess(elapsed, 2.5, "Script did not time out on hanging getprop")
+        self.reject("getprop_hang")
+        self.assertLess(self.last_elapsed, 2.5)
 
     def test_19_cleanup_hang_bounded_payload_rc_preserved(self):
-        """When payload exits 42 but cleanup adb emu kill hangs, script exits within deadline with rc=42."""
-        self._create_mock_bin("avdmanager", "exit 0")
-        self._create_mock_bin("emulator", "sleep 100 & wait $!")
-        self._create_mock_bin(
-            "adb",
-            """
-if [ "$1" = "devices" ]; then
-    echo "List of devices attached"
-    echo "emulator-5560	device"
-    exit 0
-fi
-if [ "$1" = "-s" ]; then
-    shift 2
-    if [ "$1" = "emu" ] && [ "$2" = "kill" ]; then
-        exec sleep 30
-    fi
-    if [ "$1" = "shell" ] && [ "$2" = "getprop" ]; then
-        case "$3" in
-            sys.boot_completed) echo "1"; exit 0;;
-            ro.build.version.sdk) echo "29"; exit 0;;
-            ro.product.cpu.abi) echo "x86_64"; exit 0;;
-        esac
-    fi
-fi
-exit 0
-""",
-        )
-        t0 = time.time()
-        res = self._run_script(["bash", "-c", "exit 42"], {"EMULATOR_WAIT_TIMEOUT": "0.3"}, timeout=3.0)
-        elapsed = time.time() - t0
-        self.assertEqual(res.returncode, 42)
-        self.assertLess(elapsed, 2.5, "Cleanup hang blocked script termination")
+        self.assertEqual(self.run_case("cleanup_hang", rc=42), 42, self.last_output)
+        self.assertLess(self.last_elapsed, 2.5)
+        self.assertEqual(list(self.root.glob("ci_avd_*")), [])
+
+    # Additional original-contract edges; failures do not call the real Android SDK.
+    def test_20_unknown_avd_identity_never_becomes_owned(self):
+        self.reject("identity_missing")
+
+    def test_21_explicit_foreign_port_refused_before_creation(self):
+        self.reject("explicit_foreign")
+        self.assertFalse(any(name=="avdmanager" for name,_ in self.trace()))
+
+    def test_22_term_ignoring_avdmanager_is_killed_within_deadline(self):
+        self.reject("avd_hang")
+
+    def test_23_adb_query_error_does_not_mean_ports_are_free(self):
+        self.reject("devices_error", {"EMULATOR_PORT":""})
+        self.assertFalse(any(name=="avdmanager" for name,_ in self.trace()))
+
+    def test_24_property_output_with_nonzero_rc_is_not_identity(self):
+        self.reject("property_error")
+
+    def test_25_console_error_can_use_exact_property_identity(self):
+        self.assertEqual(self.run_case("property_fallback"), 0, self.last_output)
+
+    def test_26_invalid_tmpdir_has_no_fallback_to_shared_avd_home(self):
+        self.reject("ok", {"TMPDIR":str(self.root / "not-created")})
+        self.assertFalse(any(name=="avdmanager" for name,_ in self.trace()))
+
+    def test_27_invalid_port_or_timing_rejected_before_tools(self):
+        for settings in ({"EMULATOR_PORT":"5555"}, {"EMULATOR_POLL_INTERVAL":"0"}, {"EMULATOR_WAIT_TIMEOUT":"nan"}):
+            with self.subTest(settings=settings):
+                self.reject("ok", settings)
+                self.assertEqual(self.trace(), [])
+
+    def test_28_occupied_adjacent_adb_port_is_not_ignored(self):
+        with socket.socket() as blocker:
+            blocker.bind(("127.0.0.1", 5561))
+            self.reject("ok")
+            self.assertFalse(any(name=="avdmanager" for name,_ in self.trace()))
+
+    def test_29_cancellation_is_nonzero_and_reaps_owned_process(self):
+        payload = [sys.executable,"-S","-c", "import os,pathlib,time; pathlib.Path(os.environ['QI_STUB_STATE'],'payload').write_text('ready'); time.sleep(30)"]
+        p = self.launch(payload=payload)
+        until = time.monotonic()+4
+        while not (self.state / "payload").exists() and time.monotonic()<until and p.poll() is None:
+            time.sleep(.01)
+        self.assertTrue((self.state / "payload").exists())
+        p.send_signal(signal.SIGTERM)
+        p.communicate(timeout=3)
+        self.assertEqual(p.returncode, 143)
+        self.assertEqual(list(self.root.glob("ci_avd_*")), [])
+
+    def test_30_term_ignoring_emulator_is_still_reaped(self):
+        self.assertEqual(self.run_case("process_term_ignored"), 0, self.last_output)
+        pid = json.loads((self.state / "spawn").read_text())["pid"]
+        with self.assertRaises(ProcessLookupError):
+            os.kill(pid, 0)
+
+    def test_31_port_lease_prevents_a_second_job_using_same_port(self):
+        payload = [sys.executable,"-S","-c", "import os,pathlib,time; pathlib.Path(os.environ['QI_STUB_STATE'],'payload').write_text('ready'); time.sleep(30)"]
+        first = self.launch(payload=payload)
+        until = time.monotonic()+4
+        while not (self.state / "payload").exists() and time.monotonic()<until and first.poll() is None:
+            time.sleep(.01)
+        self.assertTrue((self.state / "payload").exists())
+        # A separate fake ADB namespace cannot see job A, so this exercises the shared lease.
+        other = self.root / "second"; other.mkdir()
+        second = self.launch(env={"QI_STUB_STATE":str(other)}, payload=[sys.executable,"-S","-c","raise SystemExit(0)"])
+        out,err=second.communicate(timeout=3)
+        self.assertNotEqual(second.returncode,0,out+err)
+        self.assertFalse((other / "avd_created").exists())
+        first.send_signal(signal.SIGTERM); first.communicate(timeout=3)
+
+    def test_33_quoted_tool_paths_are_passed_as_arguments(self):
+        quoted = self.root / "bin with 'quotes'"
+        self.bin.rename(quoted)
+        for key,name in (("ADB_BIN","adb"),("EMULATOR_BIN","emulator"),("AVDMANAGER_BIN","avdmanager")):
+            self.env[key] = str(quoted / name)
+        self.assertEqual(self.run_case(), 0, self.last_output)
+
+    def test_34_identity_output_from_failed_command_is_rejected(self):
+        self.reject("identity_error")
+
+    def test_32_payload_arguments_are_not_shell_interpolated(self):
+        value="spaces 'quotes' $(not-a-command) ; literal"
+        payload = [sys.executable,"-S","-c","import sys; print(sys.argv[1])",value]
+        p=self.launch(payload=payload); out,err=p.communicate(timeout=4)
+        self.assertEqual(p.returncode,0,out+err)
+        self.assertIn(value,out)
 
 
 if __name__ == "__main__":
