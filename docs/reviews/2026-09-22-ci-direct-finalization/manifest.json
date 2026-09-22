@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "project": "aa22396584/quietinbox",
+  "source_sha": "1e88e8f8b3019e8162e80b89cd59792d6ea376f1",
+  "baseline_sha": "43b3daa0f3b764ef63ac68d7182d5da621cfc6a1",
+  "platform": {
+    "type": "HOST_COMMAND_STUBS",
+    "os": "Linux",
+    "python": "3.13.5"
+  },
+  "runs": [
+    {
+      "scope": "emulator lifecycle",
+      "command": "python3 -m unittest discover -s tools/tests -p test_ci_emulator.py -v",
+      "exit_code": 0,
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "log": "host-green.log"
+    },
+    {
+      "scope": "fixed-oracle baseline negative control",
+      "command": "QI_EMULATOR_TEST_ENTRY=<baseline-ci-run-emulator.sh> PYTHONPATH=tools/tests python3 -m unittest -v test_ci_emulator.TestCiEmulatorLifecycle.test_01_positive_control test_ci_emulator.TestCiEmulatorLifecycle.test_20_unknown_avd_identity_never_becomes_owned test_ci_emulator.TestCiEmulatorLifecycle.test_21_explicit_foreign_port_refused_before_creation test_ci_emulator.TestCiEmulatorLifecycle.test_24_property_output_with_nonzero_rc_is_not_identity test_ci_emulator.TestCiEmulatorLifecycle.test_34_identity_output_from_failed_command_is_rejected",
+      "exit_code": 1,
+      "tests": 5,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "log": "baseline-red.log"
+    }
+  ],
+  "files": [
+    {
+      "path": "tools/ci-run-emulator.sh",
+      "bytes": 244,
+      "sha256": "4ea693710500a9d0b2d64fd330317614a9fe9f9408f3907c89ab3e15e304592b",
+      "git_blob": "f1bca65da77d077d3b2b81ef482be57bcd1a02f6"
+    },
+    {
+      "path": "tools/ci-run-emulator.py",
+      "bytes": 14708,
+      "sha256": "ef958205a24a842b55109c2aca494dd24fc28dd7ed171f95088cfd259e9ebb2d",
+      "git_blob": "b501ea9c207916e30491b7f09354c399a1b40f37"
+    },
+    {
+      "path": "tools/tests/test_ci_emulator.py",
+      "bytes": 15435,
+      "sha256": "9c6e10bc229306aa7e3b1d5dfdf74a6ccb42f72e1f6f13e1fc4a8b552032d1f0",
+      "git_blob": "9602819a4a137dfb591a0ff643afb734856d111f"
+    },
+    {
+      "path": "host-green.log",
+      "bytes": 4806,
+      "sha256": "dafb38e03fc23e87daa887858f80a0e43417e5254401d2e1c013570aa7408f9e",
+      "git_blob": "3f197592f30ecd6deb86bbd59416748ef0340bb7"
+    },
+    {
+      "path": "baseline-red.log",
+      "bytes": 7423,
+      "sha256": "fd41636d558213ef089d5e99122fd8c9c48a7120bfac69b3e8dcb3378810bcf5",
+      "git_blob": "b18f3417ccddedd7e19039a22042f610b874667d"
+    }
+  ],
+  "limitations": [
+    "Commands are stateful stubs; no real adb, avdmanager or emulator was executed.",
+    "The 34 lifecycle tests were executed, not the complete host suite.",
+    "No Gradle, Room, SQLCipher or Android/API29/35/36 tests were independently rerun in this work.",
+    "The full baseline 34-case experiment was abandoned after legacy blocking behavior; only the completed five-case negative control is reported.",
+    "The evidence commit contains logs/docs only; it does not relabel earlier Android results."
+  ]
+}
