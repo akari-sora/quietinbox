@@ -29,7 +29,7 @@
 | 管道 | 價格 | 說明 |
 | --- | --- | --- |
 | [Google Play](https://play.google.com/store/apps/details?id=dev.quietinbox.app) | 付費（一次性） | 自動更新、支持開發；功能與開源版完全相同。0.1.4 已於 2026-09-08 上傳 production（workflow_dispatch）；0.1.3 於 2026-09-07 上架，172 個國家／地區 |
-| [GitLab Releases](https://gitlab.com/aa22396584/quietinbox/-/releases/permalink/latest) | 免費（GPL-3.0-or-later） | 目前是 [v0.1.4](https://gitlab.com/aa22396584/quietinbox/-/releases/v0.1.4)（2026-09-08）：版本說明與原始碼。GitLab 版本頁尚未附上簽章 APK，請自行從原始碼建置，或改用 Google Play |
+| [GitLab Releases](https://gitlab.com/aa22396584/quietinbox/-/releases/permalink/latest) | 免費（GPL-3.0-or-later） | 目前是 [v0.1.4](https://gitlab.com/aa22396584/quietinbox/-/releases/v0.1.4)（2026-09-08）。簽章 APK：[quietinbox-0.1.4-release.apk](https://gitlab.com/aa22396584/quietinbox/-/releases/v0.1.4/downloads/quietinbox-0.1.4-release.apk)（sha256 `c8185f20d21fb8cd816786b4896f77d008a96fb0d80559c40af3ffd54fb8e503`，QuietInbox Upload）。也可自行建置，或用 Google Play |
 
 兩邊套件名相同但簽章不同（Play 由 Google Play App Signing 重新簽章），因此無法互相覆蓋安裝，請擇一使用。沒有訂閱、沒有內購、沒有廣告、沒有功能鎖，理由見 [ADR-0006](docs/adr/0006-distribution-and-monetisation.md)。
 
@@ -136,7 +136,7 @@ adb shell cmd notification post -S messaging -t "Alice" tag "hello from shell"
 | Channel | Price | Notes |
 | --- | --- | --- |
 | [Google Play](https://play.google.com/store/apps/details?id=dev.quietinbox.app) | paid, one-time | auto-updates and supports development; identical features. 0.1.4 was uploaded to production on 2026-09-08 (workflow_dispatch); 0.1.3 was published on 2026-09-07 in 172 countries |
-| [GitLab Releases](https://gitlab.com/aa22396584/quietinbox/-/releases/permalink/latest) | free (GPL-3.0-or-later) | current is [v0.1.4](https://gitlab.com/aa22396584/quietinbox/-/releases/v0.1.4) (2026-09-08): release notes and source. No signed APK is attached on GitLab yet — build from source, or use Google Play |
+| [GitLab Releases](https://gitlab.com/aa22396584/quietinbox/-/releases/permalink/latest) | free (GPL-3.0-or-later) | current is [v0.1.4](https://gitlab.com/aa22396584/quietinbox/-/releases/v0.1.4) (2026-09-08). Signed APK: [quietinbox-0.1.4-release.apk](https://gitlab.com/aa22396584/quietinbox/-/releases/v0.1.4/downloads/quietinbox-0.1.4-release.apk) (sha256 `c8185f20d21fb8cd816786b4896f77d008a96fb0d80559c40af3ffd54fb8e503`, QuietInbox Upload). Build from source, or use Google Play |
 
 Both use the same package name but different signatures (Play re-signs with Google Play App Signing), so one cannot update over the other: pick one. No subscription, no in-app purchases, no ads, no locked features; the reasoning is in [ADR-0006](docs/adr/0006-distribution-and-monetisation.md).
 
