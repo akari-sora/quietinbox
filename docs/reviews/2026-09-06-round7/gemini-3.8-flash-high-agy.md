@@ -4,7 +4,7 @@
 
 **APPROVE WITH MINOR FIXES**
 
-> **總結**：Commit [`e5ad1a3`](file:///Users/iml1s/Documents/mine/quietinbox) 已確實修復 Round 6 中指認的兩項 Important / Critical 問題（恢復 `.flowOn(Dispatchers.Default)` 避免主線程卡頓、修復背景 Vault 變動引發的全螢幕 Loading 閃爍），並主動解決了多項 Minor 項目（以 `shareIn` 收斂雙重訂閱、`catch` 提供保底資料防卡死、將 `capped` 截斷告示提升至全 Tab 共用、修正 `Daos.kt` KDoc 位置與用詞、補齊版本號與 CHANGELOG）。
+> **總結**：Commit [`e5ad1a3`](file://<repo>) 已確實修復 Round 6 中指認的兩項 Important / Critical 問題（恢復 `.flowOn(Dispatchers.Default)` 避免主線程卡頓、修復背景 Vault 變動引發的全螢幕 Loading 閃爍），並主動解決了多項 Minor 項目（以 `shareIn` 收斂雙重訂閱、`catch` 提供保底資料防卡死、將 `capped` 截斷告示提升至全 Tab 共用、修正 `Daos.kt` KDoc 位置與用詞、補齊版本號與 CHANGELOG）。
 >
 > 經深入追蹤 Flow 鏈路行為，未發現架構性回歸；JVM 測試全數通過（**157 tests, 0 failures, 0 errors**）。剩下的少數事項皆為純代碼潔癖或防禦性優化（如未使用的 import、少數剩餘的 `runCatching`），完全不影響上線安全性與邏輯正確性。
 
@@ -14,13 +14,13 @@
 
 | # | Round-6 發現項目 | 狀態 | 檔案與行號 | 驗證證據與分析 |
 |---|---|---|---|---|
-| 1 | **恢復 `.flowOn(Dispatchers.Default)`**<br>*(避免主線程執行 5 萬筆訊息的 n-gram 與 Emoji 分析)* | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:102`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L102) | `.flowOn(Dispatchers.Default)` 已加回至 `.onEach { last = it }` 與 `.stateIn(...)` 之間。上游的 `combine`、`transformLatest`、`compute(s)`（包括 CJK n-gram 切分與 Emoji 權重排序）已全數回歸 Default 執行緒池執行。 |
-| 2 | **消除背景 Vault 更新的全螢幕 Loading 閃爍**<br>*(避免通知進來時畫面切換轉圈並重設捲動位置)* | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:98`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L98) | 加上保護判斷：`if (s != last.selection \|\| last.report == null) emit(last.copy(loading = true, selection = s))`。當僅有背景資料庫變更（`s == last.selection` 且已有舊報表）時，不發射 `loading = true`，而是在背景默默重算並原地替換內容，不中斷使用者瀏覽。 |
-| 3 | **收斂 `observeCounts()` 雙重訂閱與錯誤防護** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:200-204`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L200-L204) | 加上 `.shareIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), replay = 1)`，使 `take(1)` 與 `drop(1)` 共享單一上游訂閱；同時在前面加上 `.catch { emit(InboxCounts(0, 0, 0, 0)) }`，避免 DB observer 拋錯時導致 Flow 終止而永久停留在 loading。 |
-| 4 | **將 `capped` 截斷告示擴展至所有 Tab** | **VERIFIED (已修復)** | [`AnalyticsScreen.kt:140-148, 642-654`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L140-L148) | 原先僅在 `RangeLine`（OverviewTab）繪製的告示被移至最外層頂部（Period 切換列與子標題正下方），現在五個 Tab（Overview、Rankings、Best Time、Chattiness、Quiet）都能清楚看見 50,000 筆截斷誠實聲明，`RangeLine` 內的重複告示亦已移除。 |
-| 5 | **`compute()` 協程取消異常重新拋出** | **VERIFIED (大幅改善)** | [`AnalyticsViewModel.kt:119, 121, 125`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L119) | 三大 suspend 查詢（`messagesBetween`、`observeGaps`、`summaryCountBetween`）皆補上 `.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }`，確保在切換週期時能及時中止查詢。 |
-| 6 | **`Daos.kt` KDoc 順序與用詞修正** | **VERIFIED (已修復)** | [`Daos.kt:219-223`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/db/Daos.kt#L219-L223) | KDoc 註解已移至 `@Query` 註釋正上方（能被 Dokka/IDE 正確識別為函式文件），內容亦將過時的 "debounces" 修正為 "(the caller samples vault changes at 400 ms)"。 |
-| 7 | **版本號 versionCode 4 與 Changelog 同步** | **VERIFIED (已修復)** | [`app/build.gradle.kts:50`](file:///Users/iml1s/Documents/mine/quietinbox/app/build.gradle.kts#L50)<br>[`fastlane/.../changelogs/4.txt`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/metadata/android/zh-TW/changelogs/4.txt) | `versionCode` 升至 4，`en-US` 與 `zh-TW` 的 fastlane changelog 已更名為 `4.txt`；`.github/workflows/release.yml:98` 同步補上 Google Play 僅在 `workflow_dispatch` 觸發的保護。 |
+| 1 | **恢復 `.flowOn(Dispatchers.Default)`**<br>*(避免主線程執行 5 萬筆訊息的 n-gram 與 Emoji 分析)* | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:102`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L102) | `.flowOn(Dispatchers.Default)` 已加回至 `.onEach { last = it }` 與 `.stateIn(...)` 之間。上游的 `combine`、`transformLatest`、`compute(s)`（包括 CJK n-gram 切分與 Emoji 權重排序）已全數回歸 Default 執行緒池執行。 |
+| 2 | **消除背景 Vault 更新的全螢幕 Loading 閃爍**<br>*(避免通知進來時畫面切換轉圈並重設捲動位置)* | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:98`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L98) | 加上保護判斷：`if (s != last.selection \|\| last.report == null) emit(last.copy(loading = true, selection = s))`。當僅有背景資料庫變更（`s == last.selection` 且已有舊報表）時，不發射 `loading = true`，而是在背景默默重算並原地替換內容，不中斷使用者瀏覽。 |
+| 3 | **收斂 `observeCounts()` 雙重訂閱與錯誤防護** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:200-204`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L200-L204) | 加上 `.shareIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), replay = 1)`，使 `take(1)` 與 `drop(1)` 共享單一上游訂閱；同時在前面加上 `.catch { emit(InboxCounts(0, 0, 0, 0)) }`，避免 DB observer 拋錯時導致 Flow 終止而永久停留在 loading。 |
+| 4 | **將 `capped` 截斷告示擴展至所有 Tab** | **VERIFIED (已修復)** | [`AnalyticsScreen.kt:140-148, 642-654`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L140-L148) | 原先僅在 `RangeLine`（OverviewTab）繪製的告示被移至最外層頂部（Period 切換列與子標題正下方），現在五個 Tab（Overview、Rankings、Best Time、Chattiness、Quiet）都能清楚看見 50,000 筆截斷誠實聲明，`RangeLine` 內的重複告示亦已移除。 |
+| 5 | **`compute()` 協程取消異常重新拋出** | **VERIFIED (大幅改善)** | [`AnalyticsViewModel.kt:119, 121, 125`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L119) | 三大 suspend 查詢（`messagesBetween`、`observeGaps`、`summaryCountBetween`）皆補上 `.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }`，確保在切換週期時能及時中止查詢。 |
+| 6 | **`Daos.kt` KDoc 順序與用詞修正** | **VERIFIED (已修復)** | [`Daos.kt:219-223`](platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/db/Daos.kt#L219-L223) | KDoc 註解已移至 `@Query` 註釋正上方（能被 Dokka/IDE 正確識別為函式文件），內容亦將過時的 "debounces" 修正為 "(the caller samples vault changes at 400 ms)"。 |
+| 7 | **版本號 versionCode 4 與 Changelog 同步** | **VERIFIED (已修復)** | [`app/build.gradle.kts:50`](app/build.gradle.kts#L50)<br>[`fastlane/.../changelogs/4.txt`](fastlane/metadata/android/zh-TW/changelogs/4.txt) | `versionCode` 升至 4，`en-US` 與 `zh-TW` 的 fastlane changelog 已更名為 `4.txt`；`.github/workflows/release.yml:98` 同步補上 Google Play 僅在 `workflow_dispatch` 觸發的保護。 |
 
 ---
 
@@ -31,8 +31,8 @@
 ### Q1: 首筆狀態是否依然立即到達？ (Does the first state still arrive at once?)
 * **結論：是。**
 * **分析**：
-  1. [`selection`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L82) 為 `MutableStateFlow(PeriodSelection())`，訂閱開始時會立即發射初始期間。
-  2. [`vaultChanges(inbox)`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L199-L205) 中，`counts` 被訂閱時 Room DAO 立即發射當前筆數；`counts.take(1)` 在收集當下立即發射該筆計數並完成。
+  1. [`selection`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L82) 為 `MutableStateFlow(PeriodSelection())`，訂閱開始時會立即發射初始期間。
+  2. [`vaultChanges(inbox)`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L199-L205) 中，`counts` 被訂閱時 Room DAO 立即發射當前筆數；`counts.take(1)` 在收集當下立即發射該筆計數並完成。
   3. `combine` 雙方在初始時點皆具備資料，立刻發射第一筆 `s = PeriodSelection()`，進入 `transformLatest`。
   4. 此時 `last.report == null` 為 true，立即發射 `loading = true`，隨後 `compute(s)` 算完後發射正式資料，整個流程沒有任何 400ms 人為延遲。
 
@@ -48,7 +48,7 @@
 * **結論：不會。**
 * **分析**：
   1. 在 `vaultChanges` 中，加入了 `.catch { emit(InboxCounts(0, 0, 0, 0)) }`。若 Room 資料庫查詢在發出第一筆前失敗，該 catch 區塊保證仍會發射預設值，使 `combine` 不會陷入無限等待。
-  2. 在 `compute(s)` 內部，所有的資料庫查詢均由 `runCatching { }.getOrDefault(...)` 保護，在發生非取消例外時會安全降級（如 `emptyList()`、`0`、`emptyMap()`）；純 Kotlin 計算如 [`ActivityAnalytics.compute`](file:///Users/iml1s/Documents/mine/quietinbox/core/analytics/src/main/kotlin/dev/quietinbox/core/analytics/ActivityAnalytics.kt#L52) 在空列表輸入下均能正常回傳空報表物件，絕不拋出非預期例外。
+  2. 在 `compute(s)` 內部，所有的資料庫查詢均由 `runCatching { }.getOrDefault(...)` 保護，在發生非取消例外時會安全降級（如 `emptyList()`、`0`、`emptyMap()`）；純 Kotlin 計算如 [`ActivityAnalytics.compute`](core/analytics/src/main/kotlin/dev/quietinbox/core/analytics/ActivityAnalytics.kt#L52) 在空列表輸入下均能正常回傳空報表物件，絕不拋出非預期例外。
   3. 當 `compute(s)` 執行完成，必定執行 `emit(compute(s))`，其產出的 `AnalyticsUiState` 明確設定 `loading = false`。
   4. 唯二能中斷 `compute(s)` 的只有協程取消（例如使用者切換至另一個期間），而取消後 `transformLatest` 會立即為新期間啟動新的執行區塊，最終區塊必然會完成並發射 `loading = false`。
 
@@ -56,7 +56,7 @@
 * **結論：不會。**
 * **分析**：
   1. 當期間變更時（例如從「過去7天」切換為「本月」），`s != last.selection` 成立，第一步立即執行 `emit(last.copy(loading = true, selection = s))`。
-  2. 在 [`AnalyticsScreen.kt:149-152`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L149-L152) 中：
+  2. 在 [`AnalyticsScreen.kt:149-152`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L149-L152) 中：
      ```kotlin
      if (state.loading || report == null) {
          LoadingScreen()
@@ -105,7 +105,7 @@
 ### Minor Findings (3 項)
 
 #### M-1. `compute()` 中仍有兩處 `runCatching` 未傳播 `CancellationException`
-* **位置**：[`AnalyticsViewModel.kt:155, 181`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L155)
+* **位置**：[`AnalyticsViewModel.kt:155, 181`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L155)
 * **情境**：
   - 第 155 行：`val labels = runCatching { analytics.labels(ids) }.getOrDefault(emptyMap())`
   - 第 181 行：`earliestEpochMs = runCatching { analytics.earliestTimestamp() }.getOrNull()`
@@ -114,12 +114,12 @@
 * **建議**：未來可考慮將這兩處亦加上 `.onFailure { if (it is CancellationException) throw it }`，或封裝統一的協程安全防護 helper。
 
 #### M-2. `AnalyticsViewModel.kt` 中殘留未使用的 `map` 引用
-* **位置**：[`AnalyticsViewModel.kt:41`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L41)
+* **位置**：[`AnalyticsViewModel.kt:41`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L41)
 * **情境**：`import kotlinx.coroutines.flow.map`。該檔案中所有的 `.map` 調用皆為 Kotlin 集合標準庫的 `Iterable.map`，Flow 的 `map` 運算子已不再使用。
 * **影響**：純編譯器警告（Unused import），不影響建置與執行。
 
 #### M-3. `AnalyticsViewModel` 依然缺乏單元測試
-* **位置**：[`feature/analytics/src/test/`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/test/)（目前仍為空目錄）
+* **位置**：[`feature/analytics/src/test/`](feature/analytics/src/test/)（目前仍為空目錄）
 * **情境**：雖然 `core:analytics` 擁有 32 個極為完整的演算法與指標測試，但 `feature:analytics` 模組內尚無 `AnalyticsViewModelTest` 來鎖定 Flow 的狀態切換規則（如：切換期間立即 loading、背景 Vault 更新維持靜默重算）。
 * **建議**：後續迭代可引入 `kotlinx-coroutines-test`，透過測試案例將此 Flow 鏈的時序與 dispatcher 行為固化。
 
@@ -131,12 +131,12 @@
    - 執行命令：`./gradlew test --console=plain`
    - 結果：**BUILD SUCCESSFUL**，全數 24 份測試報表共 **157 tests, 0 failures, 0 errors, 0 skipped**。
 2. **CHANGELOG 一致性**：
-   - [`CHANGELOG.md:23`](file:///Users/iml1s/Documents/mine/quietinbox/CHANGELOG.md#L23) 明確記載：`157 JVM tests (72 in core:* including two 1,000-iteration property tests, 43 adapter tests, 24 backup, 11 capture, 4 reminder, 3 crypto)`，數字加總精準吻合 157。
-   - [`CHANGELOG.md:35`](file:///Users/iml1s/Documents/mine/quietinbox/CHANGELOG.md#L35) 已完整記錄 Round 5 與 Round 6 的修復內容（包括全 Tab 顯示截斷、400ms 採樣背景靜默重算、`flowOn(Dispatchers.Default)`、交易提交後保護等）。
+   - [`CHANGELOG.md:23`](CHANGELOG.md#L23) 明確記載：`157 JVM tests (72 in core:* including two 1,000-iteration property tests, 43 adapter tests, 24 backup, 11 capture, 4 reminder, 3 crypto)`，數字加總精準吻合 157。
+   - [`CHANGELOG.md:35`](CHANGELOG.md#L35) 已完整記錄 Round 5 與 Round 6 的修復內容（包括全 Tab 顯示截斷、400ms 採樣背景靜默重算、`flowOn(Dispatchers.Default)`、交易提交後保護等）。
 3. **SCOPE 一致性**：
-   - [`docs/SCOPE.md:21`](file:///Users/iml1s/Documents/mine/quietinbox/docs/SCOPE.md#L21) 的敘述已更新為 `every tab shows a notice when it capped`，與 [`AnalyticsScreen.kt:140`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L140) 搬移後的共用位置完全吻合。
+   - [`docs/SCOPE.md:21`](docs/SCOPE.md#L21) 的敘述已更新為 `every tab shows a notice when it capped`，與 [`AnalyticsScreen.kt:140`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L140) 搬移後的共用位置完全吻合。
 4. **TEST_MATRIX 一致性**：
-   - [`docs/TEST_MATRIX.md`](file:///Users/iml1s/Documents/mine/quietinbox/docs/TEST_MATRIX.md) 與 [`docs/zh-Hant/TEST_MATRIX.md`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/TEST_MATRIX.md) 記載的測試數量（`core:*` 72、`parsers:apps` 43、`app` 4、`backup` 21、`capture` 11、`crypto` 6）與實際代碼及測試產物完全相符。
+   - [`docs/TEST_MATRIX.md`](docs/TEST_MATRIX.md) 與 [`docs/zh-Hant/TEST_MATRIX.md`](docs/zh-Hant/TEST_MATRIX.md) 記載的測試數量（`core:*` 72、`parsers:apps` 43、`app` 4、`backup` 21、`capture` 11、`crypto` 6）與實際代碼及測試產物完全相符。
 5. **版本與發行設定**：
    - `app/build.gradle.kts` 的 `versionCode` 為 4。
    - `fastlane/metadata/android/{en-US,zh-TW}/changelogs/4.txt` 皆存在且小於 500 字元限制。

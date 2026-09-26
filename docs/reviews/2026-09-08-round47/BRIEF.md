@@ -2,7 +2,7 @@
 
 READ-ONLY on product code. Write only your report file. No git writes, no Play, no orchestration workflow modes.
 
-Repository `/Users/iml1s/Documents/mine/quietinbox`, HEAD `3e8777b`. Review `git diff eff84c0..3e8777b` plus enough of `eff84c0` to see I1/I2 closed.
+Repository `<repo>`, HEAD `3e8777b`. Review `git diff eff84c0..3e8777b` plus enough of `eff84c0` to see I1/I2 closed.
 
 Round 46 combined **REQUEST CHANGES** (Codex and agy both I1 + I2; Claude blocked on Write permissions).
 

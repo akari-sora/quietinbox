@@ -40,16 +40,16 @@ Commit `8954af1` 嚴謹且精準地解決了 Round 20 兩位審查者提出的�
 
 | Round-20 發現項目 | 狀態 | 具體證據與檔案行號 |
 | :--- | :---: | :--- |
-| **I-1 [Important] zh-CN `2_conversation.png` 是載入中畫面**<br>（32 KB 轉圈、未命名對話；缺畫面就緒檢查） | **已修復** | 1. [`tools/demo-screenshots.sh:409-411`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L409-L411)：點擊進入對話後，新增 `wait_text "$DEMO_PINNED_TITLE" 10` 等待釘選對話標題出現，並 `sleep 2` 待滾動穩定後才拍照。<br>2. [`tools/demo-screenshots.sh:40, 310-314`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L40)：設定 `MIN_SHOT_BYTES=80000`，低於 80 KB 直接 `die`。<br>3. 實測圖檔：`docs/` 與 `fastlane/` 下之 `zh-CN/2_conversation.png` 從 32,360 bytes 變為 258,636 bytes；OCR 證實頂欄為「林小美 Mia Lin」、副標「来源: demo.quietinbox.chat」、包含「我把日历更新了…」「晚餐想吃什么…」等完整訊息。 |
-| **Minor 1 TEST_MATRIX 說明句插在半句中間**<br>（英文切斷 installs the ... debug APK；繁中切斷清除 app ... 資料） | **已修復** | [`docs/TEST_MATRIX.md:68-75`](file:///Users/iml1s/Documents/mine/quietinbox/docs/TEST_MATRIX.md#L68-L75) 與 [`docs/zh-Hant/TEST_MATRIX.md:60-70`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/TEST_MATRIX.md#L60-L70)：主句完整保留（「installs the debug APK, wipes app data...」／「會安裝 debug APK、清除 app 資料...」），Android 13+ 輸入法說明完整移至該項目尾端。 |
-| **Minor 2 Python 快取 `.pyc` 提交進 Git** | **已修復** | 1. [`.gitignore:21-24`](file:///Users/iml1s/Documents/mine/quietinbox/.gitignore#L21-L24)：加入 `__pycache__/` 與 `*.py[cod]`。<br>2. `git show --stat 8954af1`：已刪除 `tools/__pycache__/check-strings.cpython-314.pyc`。<br>3. `git ls-files '*.pyc'` 結果為空，repo 內 0 追蹤。 |
-| **Minor 3 搜尋截圖無條件按 BACK 且失敗訊息混淆** | **已修復** | 1. [`tools/demo-screenshots.sh:427-431`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L427-L431)：改送 `KEYCODE_ENTER`（單行搜尋欄之搜尋動作），天然收起輸入法且不觸發 backstack 退頁；若仍顯示輸入法（`ime_shown`）才發出 warn。<br>2. [`tools/demo-screenshots.sh:433-435`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L433-L435)：分流為 `dump_ui || die "uiautomator could not dump the search screen"` 與文字斷言失敗兩條獨立錯誤訊息。 |
-| **Minor 4 CHANGELOG／索引稱「四個語系重拍」，實為五個** | **已修復** | 1. [`CHANGELOG.md:15`](file:///Users/iml1s/Documents/mine/quietinbox/CHANGELOG.md#L15)：Round-19 改為「all five locales are re-shot without a keyboard in frame.」。<br>2. [`docs/reviews/README.md:30`](file:///Users/iml1s/Documents/mine/quietinbox/docs/reviews/README.md#L30) 與繁中版第 19 列改為「all five locales re-shot」／「五個語系全部重拍」。 |
-| **觀察 2 EXIT trap 在 helper 之前註冊之潛在地雷** | **已修復** | [`tools/demo-screenshots.sh:185-194`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L185-L194)：`imes_on()` 函式定義完成後，才註冊 `trap 'imes_on; rm -rf "$WORK_DIR"' EXIT`，避免 `set -e` 下因函式未就緒中斷 cleanup。 |
-| **觀察 3 `default_input_method` 為空時無提示** | **已修復** | [`tools/demo-screenshots.sh:176-179`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L176-L179)：若取值為空或 `null`，明確印出 `warn "no default input method is set..."`。 |
-| **觀察 7 reviews 索引第 19 列佔位字** | **已修復** | [`docs/reviews/README.md:30`](file:///Users/iml1s/Documents/mine/quietinbox/docs/reviews/README.md#L30) 與繁中版：第 19 列正式填入 commit hash `c90e75f`；新增第 20 列記錄。 |
-| **觀察 8 `CLAUDE.md` glob 範圍** | **已修復** | [`CLAUDE.md:129-130`](file:///Users/iml1s/Documents/mine/quietinbox/CLAUDE.md#L129-L130)：更新為 `round{10,…,20}/` 與 `rounds 18–20 reviewed the localisation`。 |
-| **ja changelog 4「アクティビティ分析」殘留** | **已修復** | [`fastlane/metadata/android/ja-JP/changelogs/4.txt:1`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/metadata/android/ja-JP/changelogs/4.txt#L1)：改為「活動分析」。`fastlane/` 內完全清零。 |
+| **I-1 [Important] zh-CN `2_conversation.png` 是載入中畫面**<br>（32 KB 轉圈、未命名對話；缺畫面就緒檢查） | **已修復** | 1. [`tools/demo-screenshots.sh:409-411`](tools/demo-screenshots.sh#L409-L411)：點擊進入對話後，新增 `wait_text "$DEMO_PINNED_TITLE" 10` 等待釘選對話標題出現，並 `sleep 2` 待滾動穩定後才拍照。<br>2. [`tools/demo-screenshots.sh:40, 310-314`](tools/demo-screenshots.sh#L40)：設定 `MIN_SHOT_BYTES=80000`，低於 80 KB 直接 `die`。<br>3. 實測圖檔：`docs/` 與 `fastlane/` 下之 `zh-CN/2_conversation.png` 從 32,360 bytes 變為 258,636 bytes；OCR 證實頂欄為「林小美 Mia Lin」、副標「来源: demo.quietinbox.chat」、包含「我把日历更新了…」「晚餐想吃什么…」等完整訊息。 |
+| **Minor 1 TEST_MATRIX 說明句插在半句中間**<br>（英文切斷 installs the ... debug APK；繁中切斷清除 app ... 資料） | **已修復** | [`docs/TEST_MATRIX.md:68-75`](docs/TEST_MATRIX.md#L68-L75) 與 [`docs/zh-Hant/TEST_MATRIX.md:60-70`](docs/zh-Hant/TEST_MATRIX.md#L60-L70)：主句完整保留（「installs the debug APK, wipes app data...」／「會安裝 debug APK、清除 app 資料...」），Android 13+ 輸入法說明完整移至該項目尾端。 |
+| **Minor 2 Python 快取 `.pyc` 提交進 Git** | **已修復** | 1. [`.gitignore:21-24`](.gitignore#L21-L24)：加入 `__pycache__/` 與 `*.py[cod]`。<br>2. `git show --stat 8954af1`：已刪除 `tools/__pycache__/check-strings.cpython-314.pyc`。<br>3. `git ls-files '*.pyc'` 結果為空，repo 內 0 追蹤。 |
+| **Minor 3 搜尋截圖無條件按 BACK 且失敗訊息混淆** | **已修復** | 1. [`tools/demo-screenshots.sh:427-431`](tools/demo-screenshots.sh#L427-L431)：改送 `KEYCODE_ENTER`（單行搜尋欄之搜尋動作），天然收起輸入法且不觸發 backstack 退頁；若仍顯示輸入法（`ime_shown`）才發出 warn。<br>2. [`tools/demo-screenshots.sh:433-435`](tools/demo-screenshots.sh#L433-L435)：分流為 `dump_ui || die "uiautomator could not dump the search screen"` 與文字斷言失敗兩條獨立錯誤訊息。 |
+| **Minor 4 CHANGELOG／索引稱「四個語系重拍」，實為五個** | **已修復** | 1. [`CHANGELOG.md:15`](CHANGELOG.md#L15)：Round-19 改為「all five locales are re-shot without a keyboard in frame.」。<br>2. [`docs/reviews/README.md:30`](docs/reviews/README.md#L30) 與繁中版第 19 列改為「all five locales re-shot」／「五個語系全部重拍」。 |
+| **觀察 2 EXIT trap 在 helper 之前註冊之潛在地雷** | **已修復** | [`tools/demo-screenshots.sh:185-194`](tools/demo-screenshots.sh#L185-L194)：`imes_on()` 函式定義完成後，才註冊 `trap 'imes_on; rm -rf "$WORK_DIR"' EXIT`，避免 `set -e` 下因函式未就緒中斷 cleanup。 |
+| **觀察 3 `default_input_method` 為空時無提示** | **已修復** | [`tools/demo-screenshots.sh:176-179`](tools/demo-screenshots.sh#L176-L179)：若取值為空或 `null`，明確印出 `warn "no default input method is set..."`。 |
+| **觀察 7 reviews 索引第 19 列佔位字** | **已修復** | [`docs/reviews/README.md:30`](docs/reviews/README.md#L30) 與繁中版：第 19 列正式填入 commit hash `c90e75f`；新增第 20 列記錄。 |
+| **觀察 8 `CLAUDE.md` glob 範圍** | **已修復** | [`CLAUDE.md:129-130`](CLAUDE.md#L129-L130)：更新為 `round{10,…,20}/` 與 `rounds 18–20 reviewed the localisation`。 |
+| **ja changelog 4「アクティビティ分析」殘留** | **已修復** | [`fastlane/metadata/android/ja-JP/changelogs/4.txt:1`](fastlane/metadata/android/ja-JP/changelogs/4.txt#L1)：改為「活動分析」。`fastlane/` 內完全清零。 |
 
 ---
 
@@ -59,7 +59,7 @@ Commit `8954af1` 嚴謹且精準地解決了 Round 20 兩位審查者提出的�
 - **`${SEARCH_QUERY:$i:1}` 在 `set -u` 下的安全性**：
   `SEARCH_QUERY` 在頂部指派為 `"meeting"`（非空），`for ((i = 0; i < ${#SEARCH_QUERY}; i++))` 是典型的 C-style 迴圈，`i` 從 0 開始遞增至長度減 1。實測在 `set -euo pipefail` 環境下，變數皆在作用域內且有值，不會觸發 `unbound variable`，執行完全安全。
 - **搜尋欄輸入 `KEYCODE_ENTER` 的行為影響**：
-  查核 [`SearchScreen.kt:69-86`](file:///Users/iml1s/Documents/mine/quietinbox/feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchScreen.kt#L69-L86)：
+  查核 [`SearchScreen.kt:69-86`](feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchScreen.kt#L69-L86)：
   - 搜尋欄採用 Compose `TextField(value = state.query, onValueChange = viewModel::setQuery, singleLine = true)`。
   - 搜尋為即時流式篩選（reactive live search），每次字元變更即更新查詢；並未宣告自訂的 `KeyboardActions(onSearch = ...)`。
   - 對 `singleLine = true` 的 TextField 發送 `KEYCODE_ENTER` 時，Compose 預設的 IME 行為是收起虛擬鍵盤或消耗該鍵事件，**不會觸發表單提交、不會清除字串、更不會跳轉頁面**。
@@ -77,15 +77,15 @@ Commit `8954af1` 嚴謹且精準地解決了 Round 20 兩位審查者提出的�
 
 ### 2. DemoData 多語系注入與 Release 編譯
 - **介面與實作對齊**：
-  - [`DemoData.kt:13`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/DemoData.kt#L13)：`suspend fun seed(now: Long = System.currentTimeMillis(), locale: java.util.Locale? = null): DemoCounts`。
-  - [`NoDemoData.kt:19`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/DemoData.kt#L19)：`override suspend fun seed(now: Long, locale: java.util.Locale?): DemoCounts = DemoCounts(0, 0)`。
-  - [`DemoDataRepository.kt:63`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/debug/kotlin/dev/quietinbox/platform/storage/repo/DemoDataRepository.kt#L63)：`words = DemoLocalisation.forLocale(locale ?: context.resources.configuration.locales[0])`。
+  - [`DemoData.kt:13`](platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/DemoData.kt#L13)：`suspend fun seed(now: Long = System.currentTimeMillis(), locale: java.util.Locale? = null): DemoCounts`。
+  - [`NoDemoData.kt:19`](platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/DemoData.kt#L19)：`override suspend fun seed(now: Long, locale: java.util.Locale?): DemoCounts = DemoCounts(0, 0)`。
+  - [`DemoDataRepository.kt:63`](platform/storage/src/debug/kotlin/dev/quietinbox/platform/storage/repo/DemoDataRepository.kt#L63)：`words = DemoLocalisation.forLocale(locale ?: context.resources.configuration.locales[0])`。
 - **呼叫端相容性**：
   - `SettingsViewModel.kt:120`：呼叫 `demoData.seed()`，走預設引數（`locale = null`，回退至系統 configuration），完全相容無更動。
   - `DemoReceiver.kt:57`：接收 `--es lang` 參數，解析為 `Locale.forLanguageTag(it)` 後帶入 `repository.seed(locale = locale)`。
   - `DemoDataTest.kt:81`：呼叫 `demo.seed(now)`，走預設引數（`locale = null`），實測編譯通過。
 - **Hilt Release 綁定相容性**：
-  - Release source set 的 [`DemoModule.kt:14-15`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/release/kotlin/dev/quietinbox/platform/storage/di/DemoModule.kt#L14-L15) 提供 `@Provides fun demoData(): DemoData = NoDemoData`。
+  - Release source set 的 [`DemoModule.kt:14-15`](platform/storage/src/release/kotlin/dev/quietinbox/platform/storage/di/DemoModule.kt#L14-L15) 提供 `@Provides fun demoData(): DemoData = NoDemoData`。
   - 因為 `NoDemoData` 完整且正確覆寫了更新後的 `DemoData` 介面，在 Release 編譯期型別完全匹配，沒有缺漏方法或簽章不合。
 
 ### 3. 截圖實物全數核對

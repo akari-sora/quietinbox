@@ -10,7 +10,7 @@
 
 因此本報告分成三段：**(A) 針對 commit `2aa6a62` 的原始發現**（已被工作區修正，保留下來供追溯與 commit message 參考）、**(B) 對現行工作區的重新驗證結果**、**(C) 現行工作區仍然開放或新引入的問題**。
 
-- 審查範圍與誠實聲明：我**沒有**直接閱讀 `/Users/iml1s/Downloads/QuietInbox_開源專案完整計劃.md` 全文，只針對 C1 查證了 §149 的原文；其餘以 brief 列出的九條硬性規則為契約。`StandardParser` / `AppParser` 由 `parsers-apps` 同伴審查，我未涵蓋。各 Compose 畫面只掃讀未逐行追蹤。作者宣稱的 74 個 JVM 測試我只跑了獲准的兩個模組。
+- 審查範圍與誠實聲明：我**沒有**直接閱讀 `~/Downloads/QuietInbox_開源專案完整計劃.md` 全文，只針對 C1 查證了 §149 的原文；其餘以 brief 列出的九條硬性規則為契約。`StandardParser` / `AppParser` 由 `parsers-apps` 同伴審查，我未涵蓋。各 Compose 畫面只掃讀未逐行追蹤。作者宣稱的 74 個 JVM 測試我只跑了獲准的兩個模組。
 - 我執行過的驗證：`:core:reconcile:test :core:parser:test` 在修改前後各跑一次，**兩次都全綠**（修改後：reconcile 11 + 1 property + 3 新增 = 15，parser 10，exit 0）；檢視 `app/build/outputs/mapping/release/configuration.txt`、KSP 產生的 `QuietInboxDatabase_Impl.kt`、`platform/storage/schemas/.../1.json` 與新增的 `2.json`。
 - 未執行：instrumented tests、裝置安裝、任何 git 寫入。除本報告外未修改任何檔案。
 

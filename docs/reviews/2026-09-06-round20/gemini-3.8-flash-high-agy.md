@@ -29,17 +29,17 @@ Commit `c90e75f` 完整且精準地解決了 Round 19 兩位審查者提出的�
 
 | Round-19 發現項目 | 狀態 | 具體證據與檔案行號 |
 | :--- | :---: | :--- |
-| **I-1 [Important] 搜尋截圖無結果與 Gboard 組字吞字**<br>（日韓中搜尋頁因鍵盤版面導致 query 變亂碼、無結果；`tools/demo-screenshots.sh` 缺斷言） | **已修復** | 1. [`tools/demo-screenshots.sh:172-186`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L172-L186)：新增 `imes_off`（App 啟動前停用預設輸入法）與 `imes_on`（EXIT trap 還原）。<br>2. [`tools/demo-screenshots.sh:373-376`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L373-L376)：輸入後送 `KEYCODE_BACK` 收起語音面板，並以 `has_text "$SEARCH_QUERY" \|\| die` 嚴格斷言搜尋框內容。<br>3. 實測 OCR 與 MD5 驗證：五個語系之 `3_search.png` 均正確顯示「meeting」與搜尋結果（en-US、ja-JP、ko-KR、zh-CN、zh-TW 全數為 19 筆結果，無鍵盤遮擋），`docs/` 與 `fastlane/` 兩處 35 張截圖逐一完全一致。 |
-| **Minor 1（agy Nit 1）ko「원본 앱」漏網** | **已修復** | [`core/designsystem/src/main/res/values-ko/strings_analytics.xml:4, 67`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/main/res/values-ko/strings_analytics.xml#L4)：`analytics_quiet_formula` 內文與檔頭註解均由「원본 앱」改為「소스 앱」。全 repo 活躍字串 0 殘留。 |
-| **Minor 2 zh-Hant 三處未同步 zh-Hans** | **已修復** | [`core/designsystem/src/main/res/values-b+zh+Hant/strings.xml`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/main/res/values-b+zh+Hant/strings.xml)：<br>• `:78` `conv_open_source_body`：改為「...可能會在來源 App 中把訊息標為已讀；在這裡看副本則永遠不會。」<br>• `:181` `health_no_gaps`：改為「本次執行期間沒有記錄到中斷。」<br>• `:236` `section_reminders`：改為「QuietInbox 的提醒」。 |
-| **Minor 3 ja 商店與記錄仍寫「アクティビティ」** | **已修復** | 1. [`fastlane/metadata/android/ja-JP/full_description.txt:6`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/metadata/android/ja-JP/full_description.txt#L6)：改為「活動の分析」。<br>2. [`fastlane/metadata/android/ja-JP/changelogs/5.txt`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/metadata/android/ja-JP/changelogs/5.txt)、[`fastlane/whatsnew/whatsnew-ja-JP`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/whatsnew/whatsnew-ja-JP)、[`fastlane/release-notes.json:16`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/release-notes.json#L16)：均改為「活動画面」。<br>3. [`values-ja/strings_analytics.xml:3`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/main/res/values-ja/strings_analytics.xml#L3)：註解改為「活動」画面。 |
-| **Minor 4 ja 商店「サイレントモード」半形空格** | **已修復** | [`fastlane/metadata/android/ja-JP/full_description.txt:19`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/metadata/android/ja-JP/full_description.txt#L19)：改為「サイレント モード」，與系統標準譯法完全一致。 |
-| **Minor 5（agy Nit 2）ko 商店「원본에」** | **已修復** | [`fastlane/metadata/android/ko-KR/full_description.txt:11`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/metadata/android/ko-KR/full_description.txt#L11)：承諾第 2 點改為「사본을 읽어도 소스 앱에 읽음 표시가 되지 않고...」，對齊 App 內部用詞。 |
-| **Minor 6 `LOCALE_DIR` 將 `tv/car` 誤判為語系目錄** | **已修復** | [`tools/check-strings.py:20`](file:///Users/iml1s/Documents/mine/quietinbox/tools/check-strings.py#L20)：正規表達式加入負向先行斷言 `(?!(?:tv\|car\|desk\|watch\|vrheadset\|night\|land\|port)$)`，排除 Android 裝置與顯示模式限定詞。經突變驗證 `values-tv` 確實被完全略過。 |
-| **Minor 7 `PLACEHOLDER` 漏看帶旗標格式（`%.1f`、`%,d`）** | **已修復** | [`tools/check-strings.py:18`](file:///Users/iml1s/Documents/mine/quietinbox/tools/check-strings.py#L18)：改為 `r"%(\d+\$)?[-#+ 0,(]*\d*(\.\d+)?[sdf]\|%%"`。經突變驗證，若預設字串含 `%.1f` 或 `%,d` 而語系目錄遺漏，將正確觸發 parity error。 |
-| **Minor 8 `monogram()` 缺乏單元測試** | **已修復** | 新增 [`core/designsystem/src/test/kotlin/.../MonogramTest.kt`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/test/kotlin/dev/quietinbox/core/designsystem/components/MonogramTest.kt)：4 個測試涵蓋漢字（1 字）、假名與諺文（1 字）、拉丁文字（2 字縮寫）、空白/null（回退 `?`）。 |
-| **Minor 9 reviews 索引第 18 列佔位字** | **已修復** | [`docs/reviews/README.md:29`](file:///Users/iml1s/Documents/mine/quietinbox/docs/reviews/README.md#L29) 與 [`docs/zh-Hant/reviews/README.md:27`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/reviews/README.md#L27)：第 18 列確認填入 commit hash `ee48710`，並補上第 19 列紀錄。 |
-| **Minor 10 示範帳單金額日韓不寫實** | **已修復** | [`platform/storage/.../DemoLocalisation.kt:139, 199`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/debug/kotlin/dev/quietinbox/platform/storage/repo/DemoLocalisation.kt#L139)：日文水電費改為 `12,400 円`，韓文改為 `124,000원`，符合生活常理。 |
+| **I-1 [Important] 搜尋截圖無結果與 Gboard 組字吞字**<br>（日韓中搜尋頁因鍵盤版面導致 query 變亂碼、無結果；`tools/demo-screenshots.sh` 缺斷言） | **已修復** | 1. [`tools/demo-screenshots.sh:172-186`](tools/demo-screenshots.sh#L172-L186)：新增 `imes_off`（App 啟動前停用預設輸入法）與 `imes_on`（EXIT trap 還原）。<br>2. [`tools/demo-screenshots.sh:373-376`](tools/demo-screenshots.sh#L373-L376)：輸入後送 `KEYCODE_BACK` 收起語音面板，並以 `has_text "$SEARCH_QUERY" \|\| die` 嚴格斷言搜尋框內容。<br>3. 實測 OCR 與 MD5 驗證：五個語系之 `3_search.png` 均正確顯示「meeting」與搜尋結果（en-US、ja-JP、ko-KR、zh-CN、zh-TW 全數為 19 筆結果，無鍵盤遮擋），`docs/` 與 `fastlane/` 兩處 35 張截圖逐一完全一致。 |
+| **Minor 1（agy Nit 1）ko「원본 앱」漏網** | **已修復** | [`core/designsystem/src/main/res/values-ko/strings_analytics.xml:4, 67`](core/designsystem/src/main/res/values-ko/strings_analytics.xml#L4)：`analytics_quiet_formula` 內文與檔頭註解均由「원본 앱」改為「소스 앱」。全 repo 活躍字串 0 殘留。 |
+| **Minor 2 zh-Hant 三處未同步 zh-Hans** | **已修復** | [`core/designsystem/src/main/res/values-b+zh+Hant/strings.xml`](core/designsystem/src/main/res/values-b+zh+Hant/strings.xml)：<br>• `:78` `conv_open_source_body`：改為「...可能會在來源 App 中把訊息標為已讀；在這裡看副本則永遠不會。」<br>• `:181` `health_no_gaps`：改為「本次執行期間沒有記錄到中斷。」<br>• `:236` `section_reminders`：改為「QuietInbox 的提醒」。 |
+| **Minor 3 ja 商店與記錄仍寫「アクティビティ」** | **已修復** | 1. [`fastlane/metadata/android/ja-JP/full_description.txt:6`](fastlane/metadata/android/ja-JP/full_description.txt#L6)：改為「活動の分析」。<br>2. [`fastlane/metadata/android/ja-JP/changelogs/5.txt`](fastlane/metadata/android/ja-JP/changelogs/5.txt)、[`fastlane/whatsnew/whatsnew-ja-JP`](fastlane/whatsnew/whatsnew-ja-JP)、[`fastlane/release-notes.json:16`](fastlane/release-notes.json#L16)：均改為「活動画面」。<br>3. [`values-ja/strings_analytics.xml:3`](core/designsystem/src/main/res/values-ja/strings_analytics.xml#L3)：註解改為「活動」画面。 |
+| **Minor 4 ja 商店「サイレントモード」半形空格** | **已修復** | [`fastlane/metadata/android/ja-JP/full_description.txt:19`](fastlane/metadata/android/ja-JP/full_description.txt#L19)：改為「サイレント モード」，與系統標準譯法完全一致。 |
+| **Minor 5（agy Nit 2）ko 商店「원본에」** | **已修復** | [`fastlane/metadata/android/ko-KR/full_description.txt:11`](fastlane/metadata/android/ko-KR/full_description.txt#L11)：承諾第 2 點改為「사본을 읽어도 소스 앱에 읽음 표시가 되지 않고...」，對齊 App 內部用詞。 |
+| **Minor 6 `LOCALE_DIR` 將 `tv/car` 誤判為語系目錄** | **已修復** | [`tools/check-strings.py:20`](tools/check-strings.py#L20)：正規表達式加入負向先行斷言 `(?!(?:tv\|car\|desk\|watch\|vrheadset\|night\|land\|port)$)`，排除 Android 裝置與顯示模式限定詞。經突變驗證 `values-tv` 確實被完全略過。 |
+| **Minor 7 `PLACEHOLDER` 漏看帶旗標格式（`%.1f`、`%,d`）** | **已修復** | [`tools/check-strings.py:18`](tools/check-strings.py#L18)：改為 `r"%(\d+\$)?[-#+ 0,(]*\d*(\.\d+)?[sdf]\|%%"`。經突變驗證，若預設字串含 `%.1f` 或 `%,d` 而語系目錄遺漏，將正確觸發 parity error。 |
+| **Minor 8 `monogram()` 缺乏單元測試** | **已修復** | 新增 [`core/designsystem/src/test/kotlin/.../MonogramTest.kt`](core/designsystem/src/test/kotlin/dev/quietinbox/core/designsystem/components/MonogramTest.kt)：4 個測試涵蓋漢字（1 字）、假名與諺文（1 字）、拉丁文字（2 字縮寫）、空白/null（回退 `?`）。 |
+| **Minor 9 reviews 索引第 18 列佔位字** | **已修復** | [`docs/reviews/README.md:29`](docs/reviews/README.md#L29) 與 [`docs/zh-Hant/reviews/README.md:27`](docs/zh-Hant/reviews/README.md#L27)：第 18 列確認填入 commit hash `ee48710`，並補上第 19 列紀錄。 |
+| **Minor 10 示範帳單金額日韓不寫實** | **已修復** | [`platform/storage/.../DemoLocalisation.kt:139, 199`](platform/storage/src/debug/kotlin/dev/quietinbox/platform/storage/repo/DemoLocalisation.kt#L139)：日文水電費改為 `12,400 円`，韓文改為 `124,000원`，符合生活常理。 |
 
 ---
 
@@ -74,9 +74,9 @@ Commit `c90e75f` 完整且精準地解決了 Round 19 兩位審查者提出的�
 4. 帶位置參數與複合旗標形式（如 `%1$.2f`、`%2$,d`）亦均能完整匹配並檢查。
 
 ### 4. `MonogramTest` 與 Convention Plugin 架構
-- [`core/designsystem/build.gradle.kts`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/build.gradle.kts) 套用了 `alias(libs.plugins.quietinbox.android.library.compose)`。
-- [`quietinbox.android.library.compose.gradle.kts:3`](file:///Users/iml1s/Documents/mine/quietinbox/build-logic/src/main/kotlin/quietinbox.android.library.compose.gradle.kts#L3) 繼承了 `quietinbox.android.library`。
-- [`quietinbox.android.library.gradle.kts:35-36`](file:///Users/iml1s/Documents/mine/quietinbox/build-logic/src/main/kotlin/quietinbox.android.library.gradle.kts#L35-L36) 明確宣告了：
+- [`core/designsystem/build.gradle.kts`](core/designsystem/build.gradle.kts) 套用了 `alias(libs.plugins.quietinbox.android.library.compose)`。
+- [`quietinbox.android.library.compose.gradle.kts:3`](build-logic/src/main/kotlin/quietinbox.android.library.compose.gradle.kts#L3) 繼承了 `quietinbox.android.library`。
+- [`quietinbox.android.library.gradle.kts:35-36`](build-logic/src/main/kotlin/quietinbox.android.library.gradle.kts#L35-L36) 明確宣告了：
   ```kotlin
   "testImplementation"(libs.findLibrary("junit").get())
   "testImplementation"(libs.findLibrary("kotest-assertions-core").get())
@@ -90,7 +90,7 @@ Commit `c90e75f` 完整且精準地解決了 Round 19 兩位審查者提出的�
 本輪**未發現任何 Critical 或 Important 等級缺陷**。共發現 4 項 **Minor** 等級事項：
 
 ### Minor 1: `TEST_MATRIX.md` 英文與繁中版截圖工具說明斷句插字錯誤
-- **位置**：[`docs/TEST_MATRIX.md:70`](file:///Users/iml1s/Documents/mine/quietinbox/docs/TEST_MATRIX.md#L70) 與 [`docs/zh-Hant/TEST_MATRIX.md:63`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/TEST_MATRIX.md#L63)
+- **位置**：[`docs/TEST_MATRIX.md:70`](docs/TEST_MATRIX.md#L70) 與 [`docs/zh-Hant/TEST_MATRIX.md:63`](docs/zh-Hant/TEST_MATRIX.md#L63)
 - **現狀**：
   - **英文版**：
     ```markdown
@@ -107,10 +107,10 @@ Commit `c90e75f` 完整且精準地解決了 Round 19 兩位審查者提出的�
 - **建議**：將新增的輸入法說明移至該項目的末尾獨立成句，恢復原本流暢的句子結構。
 
 ### Minor 2: Python 編譯快取檔案意外提交進 Git
-- **位置**：[`tools/__pycache__/check-strings.cpython-314.pyc`](file:///Users/iml1s/Documents/mine/quietinbox/tools/__pycache__/check-strings.cpython-314.pyc)
-- **現狀**：在 commit `c90e75f` 中，`tools/__pycache__/check-strings.cpython-314.pyc`（7,887 bytes）被加入版本控制。檢查 [`.gitignore`](file:///Users/iml1s/Documents/mine/quietinbox/.gitignore) 發現目前未設定 `__pycache__/` 或 `*.pyc` 忽略規則。
+- **位置**：[`tools/__pycache__/check-strings.cpython-314.pyc`](tools/__pycache__/check-strings.cpython-314.pyc)
+- **現狀**：在 commit `c90e75f` 中，`tools/__pycache__/check-strings.cpython-314.pyc`（7,887 bytes）被加入版本控制。檢查 [`.gitignore`](.gitignore) 發現目前未設定 `__pycache__/` 或 `*.pyc` 忽略規則。
 - **建議**：
-  1. 在 [`.gitignore`](file:///Users/iml1s/Documents/mine/quietinbox/.gitignore) 加入：
+  1. 在 [`.gitignore`](.gitignore) 加入：
      ```gitignore
      # Python
      __pycache__/
@@ -119,12 +119,12 @@ Commit `c90e75f` 完整且精準地解決了 Round 19 兩位審查者提出的�
   2. 執行 `git rm --cached tools/__pycache__/check-strings.cpython-314.pyc` 移除快取檔。
 
 ### Minor 3: `CLAUDE.md` 審查目錄 glob 未更新
-- **位置**：[`CLAUDE.md:129-130`](file:///Users/iml1s/Documents/mine/quietinbox/CLAUDE.md#L129-L130)
+- **位置**：[`CLAUDE.md:129-130`](CLAUDE.md#L129-L130)
 - **現狀**：行 130 已寫入 `rounds 18–19 reviewed the localisation`，但行 129 仍為 `docs/reviews/2026-09-06-round{10,…,18}/`。
 - **建議**：將 `{10,…,18}` 更新為 `{10,…,19}`（或 `{10,…,20}`）。
 
 ### Minor 4: reviews 索引第 19 列修正 commit 仍為佔位字
-- **位置**：[`docs/reviews/README.md:30`](file:///Users/iml1s/Documents/mine/quietinbox/docs/reviews/README.md#L30) 與 [`docs/zh-Hant/reviews/README.md:28`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/reviews/README.md#L28)
+- **位置**：[`docs/reviews/README.md:30`](docs/reviews/README.md#L30) 與 [`docs/zh-Hant/reviews/README.md:28`](docs/zh-Hant/reviews/README.md#L28)
 - **現狀**：第 19 列的對應修正 commit 仍記錄為 `follow-up commit` / `後續 commit`。
 - **建議**：該修正 commit 現已確定為 `c90e75f`，後續可填入正式 commit hash。
 

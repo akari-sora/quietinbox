@@ -3,7 +3,7 @@
 - **審查目標**：針對 Round 47 審查所保留之重要缺陷（I1：`abandonClose(currentImportStream.get())` 缺乏清零去重，重試匯入將無界累積卡死協程）的修復進行獨立、嚴格之代碼審查與驗證。
 - **審查範圍**：`git diff 3e8777b..ad1b48e`（單一 commit `ad1b48e`，基準為 `3e8777b`）。
 - **審查模式**：READ-ONLY（僅撰寫本審查報告；未修改任何產品程式碼、未執行任何 git 寫入指令、未連網、未更動 orchestration 狀態）。
-- **審查路徑**：`/Users/iml1s/Documents/mine/quietinbox`，HEAD `ad1b48e`。
+- **審查路徑**：`<repo>`，HEAD `ad1b48e`。
 
 ---
 

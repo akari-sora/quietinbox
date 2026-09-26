@@ -1,7 +1,7 @@
 # Round 40 審查報告：來源政策失敗分類、還原中斷防護與測試矩陣對抗性審查
 
 審查範圍：`97e631d..866b2d6`（包含 `32abcfc`、`37da486`、`866b2d6` 三個 commit）。
-審查路徑：`/Users/iml1s/Documents/mine/quietinbox`。
+審查路徑：`<repo>`。
 審查模式：READ-ONLY（未修改產品代碼，未執行任何 git write 命令）。
 
 ---
@@ -32,7 +32,7 @@
 ### Minor (觀察與提示)
 
 1. **`tools/check-instrumented.sh:12` 正則表達式匹配 `<testsuites>` 根節點的行為特性**
-   - **檔案位置**：[`tools/check-instrumented.sh:12-15`](file:///Users/iml1s/Documents/mine/quietinbox/tools/check-instrumented.sh#L12-L15)
+   - **檔案位置**：[`tools/check-instrumented.sh:12-15`](tools/check-instrumented.sh#L12-L15)
    - **現象說明**：在 `tools/check-instrumented.sh` 中：
      ```bash
      t=$(sed -n 's/.*<testsuite[^>]* tests="\([0-9]*\)".*/\1/p' "$f" | head -1)
@@ -43,7 +43,7 @@
    - **建議**：雖然目前在 Android Gradle Plugin 的標準輸出格式下完全正常工作，但若未來解析器或格式變更，建議可將 pattern 明確寫為 `<testsuite[s ]` 或使用 xml/xpath 工具解析，以避免對字串前綴匹配的隱式依賴。
 
 2. **`HealthViewModel.kt:135` 對 `Throwable` 的捕捉邊界**
-   - **檔案位置**：[`feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthViewModel.kt:137`](file:///Users/iml1s/Documents/mine/quietinbox/feature/health/HealthViewModel.kt#L137)
+   - **檔案位置**：[`feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthViewModel.kt:137`](feature/health/HealthViewModel.kt#L137)
    - **現象說明**：`policyChange` 內部採用 `catch (e: Exception)`。如果協調器端發生非 `Exception` 的 `Throwable`（例如 `AssertionError`），該錯誤會直接往外拋至協調器 CoroutineExceptionHandler 而非進入 `PolicyFailure.Kind.UNKNOWN`。這符合標準 Kotlin 慣例（不捕捉 Error），無需修改，僅在此記錄。
 
 ---
@@ -53,7 +53,7 @@
 ### 1. 來源政策失敗誠實性 (Codex I1)
 
 #### (1) 協調器寫入 vs 重載接縫分類
-在 [`CaptureCoordinator.kt:483-507`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/CaptureCoordinator.kt#L483-L507)：
+在 [`CaptureCoordinator.kt:483-507`](platform/capture/CaptureCoordinator.kt#L483-L507)：
 ```kotlin
 private suspend fun changeSourcePolicy(block: suspend () -> Unit) {
     pipelineMutex.withLock {
@@ -80,7 +80,7 @@ private suspend fun changeSourcePolicy(block: suspend () -> Unit) {
 - **金庫鎖定（Locked Vault）**：在交易開始前金庫鎖定拋出的 `VaultUnavailableException` 會原樣向外傳遞，不會被偽裝成政策變更拒絕。
 
 #### (2) UI 誠實性與對話框文案承諾
-在 [`HealthViewModel.kt:144-152`](file:///Users/iml1s/Documents/mine/quietinbox/feature/health/HealthViewModel.kt#L144-L152) 與 [`PolicyFailureDialog.kt:47-62`](file:///Users/iml1s/Documents/mine/quietinbox/feature/health/PolicyFailureDialog.kt#L47-L62)：
+在 [`HealthViewModel.kt:144-152`](feature/health/HealthViewModel.kt#L144-L152) 與 [`PolicyFailureDialog.kt:47-62`](feature/health/PolicyFailureDialog.kt#L47-L62)：
 - `PolicyFailure.Kind.COMMITTED_NOT_RELOADED` 對應 `R.string.health_policy_failed_body_reload`：
   > *"The change was saved, but the app could not read its source list back, so capture may still follow the previous setting until the vault next opens. Restarting the app does that."*
   明確向使用者告知**「變更已儲存」**，絕不承諾「未作任何變更」。
@@ -101,7 +101,7 @@ private suspend fun changeSourcePolicy(block: suspend () -> Unit) {
 
 ### 2. CI JVM 測試列表驗證 (Codex M1)
 
-- **檔案**：[`.github/workflows/ci.yml:40`](file:///Users/iml1s/.github/workflows/ci.yml#L40)
+- **檔案**：[`.github/workflows/ci.yml:40`](file://~/.github/workflows/ci.yml#L40)
 - **變更確認**：
   ```yaml
   - :feature:analytics:testDebugUnitTest :feature:search:testDebugUnitTest :feature:conversation:testDebugUnitTest :app:testDebugUnitTest
@@ -113,7 +113,7 @@ private suspend fun changeSourcePolicy(block: suspend () -> Unit) {
 
 ### 3. pendingExcluding 四值測試 (Codex M2)
 
-- **檔案**：[`JournalLossTransactionTest.kt:754-767`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/androidTest/kotlin/dev/quietinbox/platform/storage/JournalLossTransactionTest.kt#L754-L767)
+- **檔案**：[`JournalLossTransactionTest.kt:754-767`](platform/storage/src/androidTest/kotlin/dev/quietinbox/platform/storage/JournalLossTransactionTest.kt#L754-L767)
 - **測試邏輯**：
   1. 建立包含來源 `pkg` 的 4 筆事件：
      - `evt-0` (LOSS_UNSETTLED = 0)
@@ -136,23 +136,23 @@ private suspend fun changeSourcePolicy(block: suspend () -> Unit) {
 ### 4. 還原中斷與拒絕原子性 (Restore Interruption & Rejection)
 
 #### (1) 還原取消與檔案連結性
-在 [`BackupService.kt:435-446`](file:///Users/iml1s/Documents/mine/quietinbox/platform/backup/BackupService.kt#L435-L446)：
+在 [`BackupService.kt:435-446`](platform/backup/BackupService.kt#L435-L446)：
 - `writtenFiles.removeAll(usedFiles)` 置於 Room 的 `db.withTransaction` 區塊結尾處（在提交前）：
   - **若中斷發生在提交之後**：`usedFiles` 已從 `writtenFiles` 中剔除，外層 `finally` 或 `catch` 只會刪除真正未被引用的孤兒檔，已提交資料列關聯的媒體檔案得以完整保留。
   - **若中斷發生在交易內部**：資料庫交易回滾，`writtenFiles` 尚未剔除 `usedFiles`，外層 `catch` 中的 `for (f in writtenFiles) mediaDir.delete(f)` 會清除本次還原寫入的所有暫存檔案，不留任何孤兒檔。
 - `BackupCancellationTest.kt`（3 項測試）對此兩處出口進行了實測，並驗證二次還原重疊備份時的孤兒檔修剪與重複資料處理。
 
 #### (2) 無效 Base64 解碼與空間檢查
-- **無效 Base64**：[`BackupService.kt:323`](file:///Users/iml1s/Documents/mine/quietinbox/platform/backup/BackupService.kt#L323) 判定 `bytes == null || bytes.isEmpty() || bytes.size > BackupLimits.MAX_MEDIA_BYTES`。Android `Base64.decode` 遇到全無效字元（如 `"%%%%"`）會回傳長度為 0 的 byte array；代碼將空陣列視為無效媒體，記錄 `mediaState = FAILED` 並累計 `mediaNotRestored++`，絕不將 0 位元組檔案建立為 `LOCAL_COPY`。
-- **儲存空間不足**：[`BackupService.kt:282-286`](file:///Users/iml1s/Documents/mine/quietinbox/platform/backup/BackupService.kt#L282-L286) 在解密寫入磁碟前，預先檢查 `free < mediaBytes + LOW_SPACE_FLOOR_BYTES`（保留 32 MB 給資料列與 WAL），不足則直接拒絕並回傳 `LOW_SPACE`，不寫入任何檔案。
-- **標頭截斷**：[`BackupService.kt:256`](file:///Users/iml1s/Documents/mine/quietinbox/platform/backup/BackupService.kt#L256) 檢查 `read < header.size`，若檔案長度不足標頭長度，立即回傳 `TRUNCATED`，避免落入 Tink 解密被誤報為密鑰錯誤。
+- **無效 Base64**：[`BackupService.kt:323`](platform/backup/BackupService.kt#L323) 判定 `bytes == null || bytes.isEmpty() || bytes.size > BackupLimits.MAX_MEDIA_BYTES`。Android `Base64.decode` 遇到全無效字元（如 `"%%%%"`）會回傳長度為 0 的 byte array；代碼將空陣列視為無效媒體，記錄 `mediaState = FAILED` 並累計 `mediaNotRestored++`，絕不將 0 位元組檔案建立為 `LOCAL_COPY`。
+- **儲存空間不足**：[`BackupService.kt:282-286`](platform/backup/BackupService.kt#L282-L286) 在解密寫入磁碟前，預先檢查 `free < mediaBytes + LOW_SPACE_FLOOR_BYTES`（保留 32 MB 給資料列與 WAL），不足則直接拒絕並回傳 `LOW_SPACE`，不寫入任何檔案。
+- **標頭截斷**：[`BackupService.kt:256`](platform/backup/BackupService.kt#L256) 檢查 `read < header.size`，若檔案長度不足標頭長度，立即回傳 `TRUNCATED`，避免落入 Tink 解密被誤報為密鑰錯誤。
 - `BackupRejectionTest.kt`（6 項測試）針對「錯密鑰」、「密文竄改」、「內文截斷」、「標頭截斷」、「非備份檔」、「空間不足」進行完整金庫指紋比對，證明金庫資料列與媒體檔案逐位元組原樣未動。
 
 ---
 
 ### 5. 媒體刪除競態清理 (Media Deletion Race)
 
-- **檔案**：[`MediaCopier.kt:185-201`](file:///Users/iml1s/Documents/mine/quietinbox/platform/media/MediaCopier.kt#L185-L201)
+- **檔案**：[`MediaCopier.kt:185-201`](platform/media/MediaCopier.kt#L185-L201)
   ```kotlin
   val linked = db.withTransaction {
       val id = db.mediaDao().insert(...)
@@ -176,7 +176,7 @@ private suspend fun changeSourcePolicy(block: suspend () -> Unit) {
 
 ### 6. 鎖定缺口開放順序 (agy M1)
 
-- **檔案**：[`CaptureCoordinator.kt:1015-1029`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/CaptureCoordinator.kt#L1015-L1029)
+- **檔案**：[`CaptureCoordinator.kt:1015-1029`](platform/capture/CaptureCoordinator.kt#L1015-L1029)
   ```kotlin
   } catch (e: VaultUnavailableException) {
       if (!vaultGapOpen) {

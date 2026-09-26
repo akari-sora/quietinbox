@@ -196,7 +196,7 @@
 ## 四、測試門檻實測紀錄（Gates Execution Results）
 
 審查者在本地環境嚴格遵循指令與硬體限制進行了全面驗證：
-- **環境設定**：`export ANDROID_HOME=/Users/iml1s/Library/Android/sdk`，`ANDROID_SERIAL=emulator-5556`（嚴格規避 `emulator-5554` 與實機 `R5CX10VFFBA`）。
+- **環境設定**：`export ANDROID_HOME=~/Library/Android/sdk`，`ANDROID_SERIAL=emulator-5556`（嚴格規避 `emulator-5554` 與實機 `R5CX10VFFBA`）。
 
 1. **JVM 單元測試與 Debug APK 組譯**：
    ```bash

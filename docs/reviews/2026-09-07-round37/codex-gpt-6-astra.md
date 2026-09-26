@@ -23,7 +23,7 @@ Round 36 指定的 201 列公平性案例已修好，來源分頁的 SQL 成本�
 
 ### C1. 並行 replay 會把 deferred 的「未取得 claim」當成安全完成，清空尚未補記的證據
 
-**位置：** [CaptureCoordinator.kt:1137](/Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt:1137)、同檔 `:1146`、`:1162`、`:1179`、`:1209`；[IngestRepository.kt:142](/Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt:142)、`:193`；[Daos.kt:116](/Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/db/Daos.kt:116)、`:130`、`:65`。
+**位置：** [CaptureCoordinator.kt:1137](<repo>/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt:1137)、同檔 `:1146`、`:1162`、`:1179`、`:1209`；[IngestRepository.kt:142](<repo>/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt:142)、`:193`；[Daos.kt:116](<repo>/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/db/Daos.kt:116)、`:130`、`:65`。
 
 `replayJournal()` 沒有整次執行的互斥／合併機制。Ready、全域恢復、來源解除暫停、maintenance end 與新 retry 都可啟動它。resume 與 batch SELECT 位於 `pipelineMutex` 外，只有逐列處理在鎖內。
 
@@ -56,7 +56,7 @@ Round 36 指定的 201 列公平性案例已修好，來源分頁的 SQL 成本�
 
 ### I1. 每次 pass 全域重置，使第 20,001 列仍可在任意多次 replay 後永久挨餓
 
-**位置：** [CaptureCoordinator.kt:1128](/Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt:1128)、`:1132`、`:1137`；[IngestRepository.kt:195](/Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt:195)。
+**位置：** [CaptureCoordinator.kt:1128](<repo>/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt:1128)、`:1132`、`:1137`；[IngestRepository.kt:195](<repo>/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt:195)。
 
 每頁預設 200 列，每次 replay 最多 100 輪。若最早 20,000 列的 gap 都失敗，這些列會用完全部 100 輪；第 20,001 列正常事件還沒被 SELECT。下一個 trigger 又把前面全部 `2→0`，再從最早列開始，得到同樣結果。
 
@@ -70,7 +70,7 @@ Round 36 指定的 201 列公平性案例已修好，來源分頁的 SQL 成本�
 
 ### I2. 將正式 settle 變異為只讀第一頁，現有 coordinator suite 仍全綠
 
-**位置：** [CaptureCoordinator.kt:1239](/Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt:1239)；[CaptureCoordinatorTest.kt:322](/Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt:322) 的分頁 fake 與來源政策 fixtures；[JournalLossTransactionTest.kt:282](/Users/iml1s/Documents/mine/quietinbox/platform/storage/src/androidTest/kotlin/dev/quietinbox/platform/storage/JournalLossTransactionTest.kt:282)。
+**位置：** [CaptureCoordinator.kt:1239](<repo>/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt:1239)；[CaptureCoordinatorTest.kt:322](<repo>/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt:322) 的分頁 fake 與來源政策 fixtures；[JournalLossTransactionTest.kt:282](<repo>/platform/storage/src/androidTest/kotlin/dev/quietinbox/platform/storage/JournalLossTransactionTest.kt:282)。
 
 Round 36 七變異的第 1 項仍未關閉。fake 現在會分頁，但來源政策案例沒有超過 200 列；新增 instrumented walk 測試是在測試本身的 while 中呼叫 repository，沒有經過正式 coordinator 的 while。
 
@@ -84,7 +84,7 @@ Round 36 七變異的第 1 項仍未關閉。fake 現在會分頁，但來源政
 
 ### I3. 查詢計畫測試沒有測正式 DAO SQL，且 assertions 分不出「找到索引」與「seek 到完整游標」
 
-**位置：** [JournalLossTransactionTest.kt:334](/Users/iml1s/Documents/mine/quietinbox/platform/storage/src/androidTest/kotlin/dev/quietinbox/platform/storage/JournalLossTransactionTest.kt:334)、`:336`、`:349`；[Daos.kt:98](/Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/db/Daos.kt:98)。
+**位置：** [JournalLossTransactionTest.kt:334](<repo>/platform/storage/src/androidTest/kotlin/dev/quietinbox/platform/storage/JournalLossTransactionTest.kt:334)、`:336`、`:349`；[Daos.kt:98](<repo>/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/db/Daos.kt:98)。
 
 測試重新手寫 SELECT，EXPLAIN 的不是 DAO 執行的 statement。正式查詢若退化，測試裡的副本仍能得到漂亮計畫。另外，僅要求命中指定 index 且沒有 `SCAN event_journal`／`TEMP B-TREE`，也容許只用 index 的等值前綴、逐頁重掃游標以前的列。
 
@@ -104,7 +104,7 @@ Round 36 七變異的第 1 項仍未關閉。fake 現在會分頁，但來源政
 
 ### I4. 「整頁不可解碼」測試的正常分頁沒有任何一頁全部不可解碼
 
-**位置：** [JournalLossTransactionTest.kt:303](/Users/iml1s/Documents/mine/quietinbox/platform/storage/src/androidTest/kotlin/dev/quietinbox/platform/storage/JournalLossTransactionTest.kt:303)、`:308`、`:317`；[IngestRepository.kt:184](/Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt:184)。
+**位置：** [JournalLossTransactionTest.kt:303](<repo>/platform/storage/src/androidTest/kotlin/dev/quietinbox/platform/storage/JournalLossTransactionTest.kt:303)、`:308`、`:317`；[IngestRepository.kt:184](<repo>/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt:184)。
 
 fixture 有 p1 到 p5，limit=2，卻把 **p2、p3** 設為不可解碼。正常 raw pages 是 `[p1,p2]`、`[p3,p4]`、`[p5]`，每頁各有可解碼內容。它確實能抓到 decoded-last cursor mutation，因為錯誤游標先把頁面邊界改變，之後才產生 `[p2,p3]` 的空 snapshots；這不等於測到正式游標遇到整頁空 snapshots 時仍會繼續。
 
@@ -118,7 +118,7 @@ fixture 有 p1 到 p5，limit=2，卻把 **p2、p3** 設為不可解碼。正常
 
 ### M1. 「一次成功 gap 就能保證不產生 retry storm」需要明列故障前提
 
-**位置：** [CaptureCoordinator.kt:542](/Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt:542)、`:552`、`:961`、`:1173`。
+**位置：** [CaptureCoordinator.kt:542](<repo>/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt:542)、`:552`、`:961`、`:1173`。
 
 某個 gap 成功，只能證明那次寫入成功。若舊列的 gap 持續失敗、新事件的 gap 可成功，每個新 lossy acceptance 都能消耗 flag、啟動 replay，而 replay 再次失敗又重新設定 flag。「每個 deferral episode 一次」並不是重試速率上限，因為每個重試都能創造下一個 episode。
 
@@ -130,7 +130,7 @@ fixture 有 p1 到 p5，limit=2，卻把 **p2、p3** 設為不可解碼。正常
 
 ### M2. UI 測試證明 chip 有無，沒有證明新的措辭
 
-**位置：** [MessageBubbleSemanticsTest.kt:33](/Users/iml1s/Documents/mine/quietinbox/feature/conversation/src/androidTest/kotlin/dev/quietinbox/feature/conversation/MessageBubbleSemanticsTest.kt:33)、`:112`。
+**位置：** [MessageBubbleSemanticsTest.kt:33](<repo>/feature/conversation/src/androidTest/kotlin/dev/quietinbox/feature/conversation/MessageBubbleSemanticsTest.kt:33)、`:112`。
 
 expected text 與 UI 都讀同一個 `R.string.conv_truncated`。把文字改回舊文案，兩者會一起改，測試仍綠；註解「wording is checked too」不成立。移除 chip 或永遠顯示 chip，這兩個測試則確實有區分能力。
 

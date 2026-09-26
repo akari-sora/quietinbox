@@ -5,7 +5,7 @@ workflow mode. Write your report in 繁體中文 to the path you were given.
 
 ## Subject
 
-`866b2d6..a63bc63` on `main` of `/Users/iml1s/Documents/mine/quietinbox` — the
+`866b2d6..a63bc63` on `main` of `<repo>` — the
 round-40 REQUEST CHANGES follow-up:
 
 - `5723156` Codex I1: `vaultGapSince` assigned before `openGap`; Ready collector

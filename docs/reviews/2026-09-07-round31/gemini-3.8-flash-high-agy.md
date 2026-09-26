@@ -1,7 +1,7 @@
 # QuietInbox 第 31 輪程式碼審查報告（Round 31 — Round 30 fixes re-review）
 
-- **審查對象**：[`/Users/iml1s/Documents/mine/quietinbox`](file:///Users/iml1s/Documents/mine/quietinbox)
-- **審查區間**：`git -C /Users/iml1s/Documents/mine/quietinbox diff b373146..fe0a5b0`（單一修正 commit `fe0a5b0`）
+- **審查對象**：[`<repo>`](file://<repo>)
+- **審查區間**：`git -C <repo> diff b373146..fe0a5b0`（單一修正 commit `fe0a5b0`）
 - **參考基準**：`/private/tmp/claude-501/-Users-iml1s-Documents-mine-quietinbox/e93272a8-1a1d-4635-87a8-e9677fec237e/scratchpad/round31-brief-safe.md`、`docs/reviews/2026-09-07-round30/`、`CLAUDE.md`
 - **審查模式**：唯讀審查（READ-ONLY），未修改倉庫專案原始碼，未啟用任何編排工作流模式。
 
@@ -31,9 +31,9 @@
 
 ### 1. The spinner Critical（搜尋轉圈無限持續缺陷）
 - **程式碼位置**：
-  - [`feature/search/.../SearchViewModel.kt:71-74`](file:///Users/iml1s/Documents/mine/quietinbox/feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchViewModel.kt#L71-L74)（`init` 管線）
-  - [`feature/search/.../SearchViewModel.kt:140`](file:///Users/iml1s/Documents/mine/quietinbox/feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchViewModel.kt#L140)（`run()` 守衛）
-  - [`feature/search/.../SearchViewModel.kt:97`](file:///Users/iml1s/Documents/mine/quietinbox/feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchViewModel.kt#L97)（`loadMore()` 守衛）
+  - [`feature/search/.../SearchViewModel.kt:71-74`](feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchViewModel.kt#L71-L74)（`init` 管線）
+  - [`feature/search/.../SearchViewModel.kt:140`](feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchViewModel.kt#L140)（`run()` 守衛）
+  - [`feature/search/.../SearchViewModel.kt:97`](feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchViewModel.kt#L97)（`loadMore()` 守衛）
 - **覆核結果**：**確實修復（CLOSED）**。
 - **機制剖析與驗證**：
   - **根本原因**：在第 30 輪的 `b373146` 中，`run()` 加入了 `if (it.generation != s.generation) return@update it`。然而 `SearchViewModel.init` 的流管線使用 `distinctUntilChanged` 比較 `(query, range, packages)` 三個屬性；但使用者的每一次擊鍵、範圍切換或來源標籤點擊都會使 `generation` 遞增。當使用者輸入一個字元後在 250ms 防抖時間內刪除（A -> B -> A），或是快速開啟又關閉某一來源標籤時，`generation` 改變但三欄位未變，管線認定無變更而不重新觸發 `run()`，但先前飛行中的 `run()` 回傳時卻因 `it.generation != s.generation` 將有效結果拋棄，導致 `searching` 永遠停留在 `true`，介面無限轉圈。
@@ -53,9 +53,9 @@
 
 ### 2. The rest of C1（C1 剩餘缺陷：空首頁與存活游標）
 - **程式碼位置**：
-  - [`feature/search/.../SearchScreen.kt:140`](file:///Users/iml1s/Documents/mine/quietinbox/feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchScreen.kt#L140)
-  - [`feature/search/.../SearchScreen.kt:150-154`](file:///Users/iml1s/Documents/mine/quietinbox/feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchScreen.kt#L150-L154)
-  - [`feature/search/.../SearchScreen.kt:164-174`](file:///Users/iml1s/Documents/mine/quietinbox/feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchScreen.kt#L164-L174)
+  - [`feature/search/.../SearchScreen.kt:140`](feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchScreen.kt#L140)
+  - [`feature/search/.../SearchScreen.kt:150-154`](feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchScreen.kt#L150-L154)
+  - [`feature/search/.../SearchScreen.kt:164-174`](feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchScreen.kt#L164-L174)
 - **覆核結果**：**確實修復（CLOSED）**。
 - **機制剖析與驗證**：
   - **前次回歸**：在先前修正中，雖然狀態層已允許空頁攜帶存活游標（代表候選掃描預算用盡但索引未窮盡），但 `SearchScreen.kt` 的 `when` 分支卻以 `state.results.isEmpty()` 先行命中空狀態，直接宣告「找不到」，並將位於 `else -> LazyColumn` 內部的「載入更多」控制元件徹底遮蔽，使得留存的游標完全無路可走。
@@ -74,8 +74,8 @@
 
 ### 3. I2（`CommitOutcome.revisedMessageIds` 與資料庫寫入路徑守衛）
 - **程式碼位置**：
-  - [`platform/storage/.../repo/IngestRepository.kt:45, 236, 336, 386`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt#L45)
-  - [`platform/capture/.../CaptureCoordinator.kt:885-887`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L885-L887)
+  - [`platform/storage/.../repo/IngestRepository.kt:45, 236, 336, 386`](platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt#L45)
+  - [`platform/capture/.../CaptureCoordinator.kt:885-887`](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L885-L887)
 - **覆核結果**：**確實修復（CLOSED）**。
 - **機制剖析與驗證**：
   - **修訂路徑收集精確性**：
@@ -103,7 +103,7 @@
 ---
 
 ### 4. I6（純媒體選取時工具列複製按鈕禁用）
-- **程式碼位置**：[`feature/conversation/.../ConversationScreen.kt:239-246`](file:///Users/iml1s/Documents/mine/quietinbox/feature/conversation/src/main/kotlin/dev/quietinbox/feature/conversation/ConversationScreen.kt#L239-L246)
+- **程式碼位置**：[`feature/conversation/.../ConversationScreen.kt:239-246`](feature/conversation/src/main/kotlin/dev/quietinbox/feature/conversation/ConversationScreen.kt#L239-L246)
 - **覆核結果**：**確實修復（CLOSED）**。
 - **機制剖析與驗證**：
   - 在先前修正中，「無文字訊息不提供複製」僅在 Accessibility 自訂動作（行 440）中移除，但上方選取工具列的 Copy 按鈕仍對純媒體訊息響應點擊，造成點擊後靜默早退無反應。
@@ -122,8 +122,8 @@
 
 ### 5. M1/M10（日語與韓語安靜率標籤）
 - **程式碼位置**：
-  - [`core/designsystem/.../values-ja/strings_analytics.xml:12`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/main/res/values-ja/strings_analytics.xml#L12)
-  - [`core/designsystem/.../values-ko/strings_analytics.xml:12`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/main/res/values-ko/strings_analytics.xml#L12)
+  - [`core/designsystem/.../values-ja/strings_analytics.xml:12`](core/designsystem/src/main/res/values-ja/strings_analytics.xml#L12)
+  - [`core/designsystem/.../values-ko/strings_analytics.xml:12`](core/designsystem/src/main/res/values-ko/strings_analytics.xml#L12)
 - **覆核結果**：**確實修復（CLOSED）**。
 - **機制剖析與驗證**：
   - 日語 `analytics_tab_quiet` 由原本代表天數的 `静かな日` 更正為代表比例的 `静かな日の割合`。
@@ -134,8 +134,8 @@
 
 ### 6. `MessageBubbleSemanticsTest`（實機 Compose 語意測試評估）
 - **程式碼位置**：
-  - [`feature/conversation/src/androidTest/.../MessageBubbleSemanticsTest.kt`](file:///Users/iml1s/Documents/mine/quietinbox/feature/conversation/src/androidTest/kotlin/dev/quietinbox/feature/conversation/MessageBubbleSemanticsTest.kt)
-  - [`feature/conversation/.../ConversationScreen.kt:379`](file:///Users/iml1s/Documents/mine/quietinbox/feature/conversation/src/main/kotlin/dev/quietinbox/feature/conversation/ConversationScreen.kt#L379)
+  - [`feature/conversation/src/androidTest/.../MessageBubbleSemanticsTest.kt`](feature/conversation/src/androidTest/kotlin/dev/quietinbox/feature/conversation/MessageBubbleSemanticsTest.kt)
+  - [`feature/conversation/.../ConversationScreen.kt:379`](feature/conversation/src/main/kotlin/dev/quietinbox/feature/conversation/ConversationScreen.kt#L379)
 - **詳細評估**：
   1. **測試是否確實證明了合併（Does it actually prove the merge?）**：
      - **是**。在 Compose 語意架構中，氣泡容器的 `.combinedClickable` 隱含設置了 `mergeDescendants = true`。當發送者 `Text` 與本文 `Text` 均作為其直接子節點時，Compose 會將子節點的文本語意聚合至該父節點。
@@ -157,8 +157,8 @@
 
 #### 審查索引列檢查（Minor Finding）
 - **程式碼位置**：
-  - [`docs/reviews/README.md:46`](file:///Users/iml1s/Documents/mine/quietinbox/docs/reviews/README.md#L46)
-  - [`docs/zh-Hant/reviews/README.md:44`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/reviews/README.md#L44)
+  - [`docs/reviews/README.md:46`](docs/reviews/README.md#L46)
+  - [`docs/zh-Hant/reviews/README.md:44`](docs/zh-Hant/reviews/README.md#L44)
 - **問題說明**：
   - 雙語審查索引表格第 30 輪末尾記載的修正 Commit Hash 為：
     `` `088cc11` ``
@@ -174,6 +174,6 @@
 - **Critical**: 0
 - **Important**: 0
 - **Minor**: 1
-  - [`docs/reviews/README.md:46`](file:///Users/iml1s/Documents/mine/quietinbox/docs/reviews/README.md#L46) 及 [`docs/zh-Hant/reviews/README.md:44`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/reviews/README.md#L44)：審查索引表第 30 輪的修正 Commit 誤記為 `088cc11`，應修正為實際存在於 main 分支上的 `fe0a5b0`。
+  - [`docs/reviews/README.md:46`](docs/reviews/README.md#L46) 及 [`docs/zh-Hant/reviews/README.md:44`](docs/zh-Hant/reviews/README.md#L44)：審查索引表第 30 輪的修正 Commit 誤記為 `088cc11`，應修正為實際存在於 main 分支上的 `fe0a5b0`。
 - **Observations**: 1
   - `MessageBubbleSemanticsTest` 是透過 `connectedDebugAndroidTest` 執行的實機測試。正如文檔與 commit message 所述，因 Gradle 行為會自動跑在所有連線裝置上，若本機掛載多台設備，需透過 `ANDROID_SERIAL` 鎖定單一設備。在純 JVM 單元測試環境下，全部 232 項單元測試均可獨立高速運行並完全通過。

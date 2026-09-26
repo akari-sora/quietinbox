@@ -3,7 +3,7 @@
 - **審查目標**：針對 2026-09-06–09-08 審查所確認之 5 項缺陷修復（2 P1 + 3 P2）進行獨立、嚴格之代碼審查與驗證。
 - **審查範圍**：`git diff 0cca955..eff84c0`（單一 commit `eff84c0`，基準為 `0cca9552`）。
 - **審查模式**：READ-ONLY（未修改任何產品代碼、未執行任何 git write 命令、未連網、未操作實體裝置）。
-- **審查路徑**：`/Users/iml1s/Documents/mine/quietinbox`，HEAD `eff84c0`。
+- **審查路徑**：`<repo>`，HEAD `eff84c0`。
 
 ---
 

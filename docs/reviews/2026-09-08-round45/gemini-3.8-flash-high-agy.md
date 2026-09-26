@@ -3,7 +3,7 @@
 - **審查目標**：針對 Round 44 審查中提出的商店更新說明（store notes）問題（Claude I1、I2 及相關 minor 修訂）在 commit `a93762e` 上的修復情況進行精確再審，評估是否可放行 `v0.1.4` 標籤。
 - **審查範圍**：`git diff 8406bdc..a93762e`（Round 44 報告歸檔及 11 處商店文案修改）。產品代碼未變更。
 - **審查模式**：READ-ONLY（未修改任何產品代碼，未執行任何 git write 命令）。
-- **審查路徑**：`/Users/iml1s/Documents/mine/quietinbox`，HEAD `a93762e`。
+- **審查路徑**：`<repo>`，HEAD `a93762e`。
 
 ---
 

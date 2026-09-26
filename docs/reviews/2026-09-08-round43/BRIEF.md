@@ -1,7 +1,7 @@
 READ-ONLY. Do not edit product code. Do not git commit. Write 繁體中文 to
 docs/reviews/2026-09-08-round43/codex-gpt-6-astra.md.
 
-Review 44296e5..c13fdfd on /Users/iml1s/Documents/mine/quietinbox.
+Review 44296e5..c13fdfd on ~/Documents/mine/quietinbox.
 
 5d21f7c: the Ready/lock-out test now waits up to 1s for closeOpenGaps while
 openGap is parked (`settledDuringWrite`) and requires that wait to time out

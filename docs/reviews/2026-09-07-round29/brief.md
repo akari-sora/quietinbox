@@ -1,6 +1,6 @@
 # Round 29 — audit-2 fixes, part 1 (`b30761d..edd261f`)
 
-Repo: `/Users/iml1s/Documents/mine/quietinbox`, branch `main`. READ-ONLY review; do not change code.
+Repo: `<repo>`, branch `main`. READ-ONLY review; do not change code.
 
 DO NOT activate any orchestration workflow mode. This is a plain code review.
 

@@ -4,7 +4,7 @@
 
 # **APPROVE**
 
-> **總結**：本次審查涵蓋 commit [`1249be5`](file:///Users/iml1s/Documents/mine/quietinbox) 與 [`ea34339`](file:///Users/iml1s/Documents/mine/quietinbox)。這兩個 commit 精準、徹底地解決了 Round 8 審查報告中所列出的所有問題（包含 agy 指出的 Important I-1 / subagent Minor-1，以及 subagent 提出的 3 項次要改進與測試脆弱點）：
+> **總結**：本次審查涵蓋 commit [`1249be5`](file://<repo>) 與 [`ea34339`](file://<repo>)。這兩個 commit 精準、徹底地解決了 Round 8 審查報告中所列出的所有問題（包含 agy 指出的 Important I-1 / subagent Minor-1，以及 subagent 提出的 3 項次要改進與測試脆弱點）：
 > 1. **金庫外層訊號化 (`flatMapLatest`)**：以 `vault.state` 作為外層驅動訊號，在 `Ready` 時重新掛載計數流，使金庫在計數未變的情況下解鎖也能保證頁面完全復原；
 > 2. **誠實降級標籤 (`Degradation`)**：將 `orDefault` 升級為依附於單次計算生命週期的 `Degradation.orDefault`，查詢異常時在 UI 上以錯誤色明確標示誠實標籤（`analytics_degraded`，英文與繁體中文語系同步），且在載入與佔位期間有嚴格守衛保護，絕不殘留；
 > 3. **退避計數器自動歸零**：計數查詢的指數退避計數器改由 local `consecutiveFailures` 與 `.onEach { consecutiveFailures = 0 }` 控制，一旦連線成功立即重置；
@@ -19,14 +19,14 @@
 
 | # | Round-8 發現項目 | 狀態 | 檔案與行號 | 驗證證據與分析 |
 |---|---|---|---|---|
-| 1 | **agy I-1 / subagent Minor-1: 金庫解鎖但計數未變時活動頁無法復原** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:265-268`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L265-L268)<br>[`AnalyticsViewModelTest.kt:155-163`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L155-L163) | 改用 `vault.state.flatMapLatest { v -> if (v !is VaultState.Ready) flowOf(v) else merge(counts.take(1), counts.drop(1).sample(400)).map { v } }`。外層監聽 `vault.state`，一旦狀態轉變為 `Ready`，必定啟動新的計數訂閱，由 `shareIn(..., replay = 1)` 立即重播當前計數並發射首筆 tick，不再受限於 `counts.distinctUntilChanged()`。測試 4 移除人為計數修改，並新增測試 5 驗證頁面開著時鎖定再解鎖（計數完全不變）可確實復原。 |
-| 2 | **subagent M-1 (Minor-8): 測試 Harness 未鏡像 `flowWithDb`** | **VERIFIED (已修復)** | [`AnalyticsViewModelTest.kt:83-85`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L83-L85) | `Harness` 中的 `inbox.observeCounts()` 改寫為 `this@Harness.vaultState.flatMapLatest { v -> if (v is VaultState.Ready) (countsFlow ?: counts) else emptyFlow() }`，與 [`DatabaseHolder.kt:74-75`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/db/DatabaseHolder.kt#L74-L75) 的 `flowWithDb` 保持 1:1 行為一致（金庫非 Ready 時靜默且不發射）。 |
-| 3 | **subagent M-1 (Minor-7): 執行緒斷言依賴協程排程器工作執行緒名稱** | **VERIFIED (已修復)** | [`AnalyticsViewModelTest.kt:94, 101`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L94) | 移除字串比對 `shouldStartWith "DefaultDispatcher-worker"`，改以 `val testThread = Thread.currentThread().name` 搭配 `h.queryThreads.first() shouldNotBe testThread`。語意精準（確認非收集端/主執行緒），不再受 JVM 或排程器內部命名變更影響。 |
-| 4 | **subagent Minor-3: `retryWhen` 累計 `attempt` 不會在成功發射後重置** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:257-263`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L257-L263) | 抽出區域變數 `var consecutiveFailures = 0`，在 `retryWhen` 上游插入 `.onEach { consecutiveFailures = 0 }`，並在重試區塊中使用 `consecutiveFailures++`。只要有任一筆正常計數成功送出，退避延遲立即重歸 1 秒。 |
-| 5 | **subagent Minor-4: 查詢失敗被靜默降級，違反誠實標籤原則** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:85, 143, 208-223`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L208-L223)<br>[`AnalyticsScreen.kt:151-159`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L151-L159)<br>[`strings_analytics.xml`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/main/res/values/strings_analytics.xml#L77) | 新增 `AnalyticsUiState.degraded: Boolean`；在 `compute()` 引入私有輔助類別 `Degradation` 與延伸函式 `Degradation.orDefault`，遇非取消例外時設 `any = true`；UI 在 `state.degraded && !state.loading` 時呈現錯誤顏色文字標籤（英文：`analytics_degraded`，中文：`部分資料無法讀取；此報表可能不完整。`）；新增測試 8 驗證此標籤行為。 |
-| 6 | **subagent Minor-5: 「安靜重算」測試可能被 StateFlow 合併悄悄放過** | **VERIFIED (已修復)** | [`AnalyticsViewModelTest.kt:124-142`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L124-L142) | 改用 `h.gate = CompletableDeferred()` 卡住重算時的第一個訊息查詢，透過 `while (h.queries.get() <= before) delay(20)` 確保重算已在執行中且被卡住，此時明確斷言 `h.vm.state.value.loading.shouldBeFalse()` 與 `report.shouldNotBeNull()`。若實作移除了 loading 防護而發射佔位狀態，測試必定紅燈失敗。 |
-| 7 | **CI 與平台測試涵蓋不足** | **VERIFIED (已修復)** | [`.github/workflows/ci.yml:17, 31-32`](file:///Users/iml1s/Documents/mine/quietinbox/.github/workflows/ci.yml#L17) | `ci.yml` 的 `jvm-tests` 步驟完整加入 `:platform:capture:testDebugUnitTest` 與 `:feature:analytics:testDebugUnitTest`，工作名稱更新為 `JVM unit tests (core, parsers, platform, feature, app)`。 |
-| 8 | **Import 排序凌亂** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:3-54`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L3-L54)<br>[`AnalyticsViewModelTest.kt:3-44`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L3-L44) | 所有 import 依字母順序（從 `androidx`、`dagger`、`dev`、`javax`、`kotlin`、`kotlinx`）嚴格排列，無重複或未使用項目。 |
+| 1 | **agy I-1 / subagent Minor-1: 金庫解鎖但計數未變時活動頁無法復原** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:265-268`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L265-L268)<br>[`AnalyticsViewModelTest.kt:155-163`](feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L155-L163) | 改用 `vault.state.flatMapLatest { v -> if (v !is VaultState.Ready) flowOf(v) else merge(counts.take(1), counts.drop(1).sample(400)).map { v } }`。外層監聽 `vault.state`，一旦狀態轉變為 `Ready`，必定啟動新的計數訂閱，由 `shareIn(..., replay = 1)` 立即重播當前計數並發射首筆 tick，不再受限於 `counts.distinctUntilChanged()`。測試 4 移除人為計數修改，並新增測試 5 驗證頁面開著時鎖定再解鎖（計數完全不變）可確實復原。 |
+| 2 | **subagent M-1 (Minor-8): 測試 Harness 未鏡像 `flowWithDb`** | **VERIFIED (已修復)** | [`AnalyticsViewModelTest.kt:83-85`](feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L83-L85) | `Harness` 中的 `inbox.observeCounts()` 改寫為 `this@Harness.vaultState.flatMapLatest { v -> if (v is VaultState.Ready) (countsFlow ?: counts) else emptyFlow() }`，與 [`DatabaseHolder.kt:74-75`](platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/db/DatabaseHolder.kt#L74-L75) 的 `flowWithDb` 保持 1:1 行為一致（金庫非 Ready 時靜默且不發射）。 |
+| 3 | **subagent M-1 (Minor-7): 執行緒斷言依賴協程排程器工作執行緒名稱** | **VERIFIED (已修復)** | [`AnalyticsViewModelTest.kt:94, 101`](feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L94) | 移除字串比對 `shouldStartWith "DefaultDispatcher-worker"`，改以 `val testThread = Thread.currentThread().name` 搭配 `h.queryThreads.first() shouldNotBe testThread`。語意精準（確認非收集端/主執行緒），不再受 JVM 或排程器內部命名變更影響。 |
+| 4 | **subagent Minor-3: `retryWhen` 累計 `attempt` 不會在成功發射後重置** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:257-263`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L257-L263) | 抽出區域變數 `var consecutiveFailures = 0`，在 `retryWhen` 上游插入 `.onEach { consecutiveFailures = 0 }`，並在重試區塊中使用 `consecutiveFailures++`。只要有任一筆正常計數成功送出，退避延遲立即重歸 1 秒。 |
+| 5 | **subagent Minor-4: 查詢失敗被靜默降級，違反誠實標籤原則** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:85, 143, 208-223`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L208-L223)<br>[`AnalyticsScreen.kt:151-159`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L151-L159)<br>[`strings_analytics.xml`](core/designsystem/src/main/res/values/strings_analytics.xml#L77) | 新增 `AnalyticsUiState.degraded: Boolean`；在 `compute()` 引入私有輔助類別 `Degradation` 與延伸函式 `Degradation.orDefault`，遇非取消例外時設 `any = true`；UI 在 `state.degraded && !state.loading` 時呈現錯誤顏色文字標籤（英文：`analytics_degraded`，中文：`部分資料無法讀取；此報表可能不完整。`）；新增測試 8 驗證此標籤行為。 |
+| 6 | **subagent Minor-5: 「安靜重算」測試可能被 StateFlow 合併悄悄放過** | **VERIFIED (已修復)** | [`AnalyticsViewModelTest.kt:124-142`](feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L124-L142) | 改用 `h.gate = CompletableDeferred()` 卡住重算時的第一個訊息查詢，透過 `while (h.queries.get() <= before) delay(20)` 確保重算已在執行中且被卡住，此時明確斷言 `h.vm.state.value.loading.shouldBeFalse()` 與 `report.shouldNotBeNull()`。若實作移除了 loading 防護而發射佔位狀態，測試必定紅燈失敗。 |
+| 7 | **CI 與平台測試涵蓋不足** | **VERIFIED (已修復)** | [`.github/workflows/ci.yml:17, 31-32`](.github/workflows/ci.yml#L17) | `ci.yml` 的 `jvm-tests` 步驟完整加入 `:platform:capture:testDebugUnitTest` 與 `:feature:analytics:testDebugUnitTest`，工作名稱更新為 `JVM unit tests (core, parsers, platform, feature, app)`。 |
+| 8 | **Import 排序凌亂** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:3-54`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L3-L54)<br>[`AnalyticsViewModelTest.kt:3-44`](feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L3-L44) | 所有 import 依字母順序（從 `androidx`、`dagger`、`dev`、`javax`、`kotlin`、`kotlinx`）嚴格排列，無重複或未使用項目。 |
 
 ---
 
@@ -73,7 +73,7 @@
 * **分析**：
   1. `AnalyticsUiState` 定義中 `degraded: Boolean = false` 為預設值。
   2. 週期切換或金庫狀態變更發射的佔位物件皆為全新的 `AnalyticsUiState(loading = true, selection = s)`，`degraded` 均為 `false`。
-  3. 畫面端在 [`AnalyticsScreen.kt:151`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L151) 加上了雙重防護：
+  3. 畫面端在 [`AnalyticsScreen.kt:151`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L151) 加上了雙重防護：
      ```kotlin
      if (state.degraded && !state.loading) {
          Text(stringResource(R.string.analytics_degraded), ...)
@@ -83,9 +83,9 @@
 
 ### 2.5 雙語 `strings_analytics.xml` 的一致性檢驗
 * **分析**：
-  - 英文 ([`core/designsystem/.../values/strings_analytics.xml:77`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/main/res/values/strings_analytics.xml#L77))：
+  - 英文 ([`core/designsystem/.../values/strings_analytics.xml:77`](core/designsystem/src/main/res/values/strings_analytics.xml#L77))：
     `<string name="analytics_degraded">Part of the vault could not be read; this report may be incomplete.</string>`
-  - 繁中 ([`core/designsystem/.../values-b+zh+Hant/strings_analytics.xml:76`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/main/res/values-b+zh+Hant/strings_analytics.xml#L76))：
+  - 繁中 ([`core/designsystem/.../values-b+zh+Hant/strings_analytics.xml:76`](core/designsystem/src/main/res/values-b+zh+Hant/strings_analytics.xml#L76))：
     `<string name="analytics_degraded">部分資料無法讀取；此報表可能不完整。</string>`
   - 兩者資源名稱完全吻合、無格式化參數缺漏、文意通順且符合專案的「誠實資料品質」原則。
 
@@ -123,18 +123,18 @@
 ### Minor Observations (3 項，皆為極低優先級觀察，不阻擋發布)
 
 #### 1. `consecutiveFailures` 在極端長生命週期下的整數累加邊界
-* **位置**：[`AnalyticsViewModel.kt:261`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L261)
+* **位置**：[`AnalyticsViewModel.kt:261`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L261)
 * **現象**：`minOf(consecutiveFailures++, 5)` 在持續失敗時會不斷遞增 `consecutiveFailures`。
 * **分析**：雖然 `minOf(..., 5)` 限制了 bit-shift 操作數上限，但理論上若應用程式持續處於資料庫失敗狀態達 20 億次重試（需耗時數千年），`consecutiveFailures` 可能溢位為負數。
 * **建議改善**（後續優化即可）：可收斂寫法為 `minOf(consecutiveFailures + 1, 6)`，避免無上限遞增。
 
 #### 2. `Degradation.orDefault` 捕捉 `Throwable` 包含 JVM `Error`
-* **位置**：[`AnalyticsViewModel.kt:218`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L218)
+* **位置**：[`AnalyticsViewModel.kt:218`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L218)
 * **現象**：`catch (e: Throwable)` 會捕獲包含 `OutOfMemoryError`、`LinkageError` 等非 `Exception` 的嚴重 JVM 錯誤。
 * **分析**：目前已有顯式 rethrow `CancellationException`，已避開最常見的協程取消失效；但在標準 JVM 慣例中，一般建議收斂為 `catch (e: Exception)`，讓嚴重的系統級 `Error` 能夠正常中斷進程。
 
 #### 3. 測試 Harness 未顯式取消 `viewModelScope`
-* **位置**：[`AnalyticsViewModelTest.kt:87`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L87)
+* **位置**：[`AnalyticsViewModelTest.kt:87`](feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L87)
 * **現象**：測試 Harness 實例化 `AnalyticsViewModel`，但未在測試結束時呼叫 `viewModelScope.cancel()`。
 * **分析**：由於 `WhileSubscribed(5_000)` 在收集者離開後會停止上游，且每個 test 皆使用獨立的 Harness 實例，目前在 JVM 單元測試中不會造成干擾或跨測試外洩。若日後測試案例持續擴增，建議在 `afterEach` 加入清理機制。
 

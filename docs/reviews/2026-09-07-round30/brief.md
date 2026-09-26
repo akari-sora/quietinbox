@@ -1,6 +1,6 @@
 # Round 30 — mini re-review of the round-29 fixes (`edd261f..b373146`)
 
-Repo: `/Users/iml1s/Documents/mine/quietinbox`, branch `main`. READ-ONLY; do not change code.
+Repo: `<repo>`, branch `main`. READ-ONLY; do not change code.
 DO NOT activate any orchestration workflow mode.
 
 Round 29 returned a combined **REQUEST CHANGES** (1 Critical, 9 Important across two reviewers;

@@ -50,7 +50,7 @@ Minor：
 
 審查範圍與已確認事項：
 
-- 審查日期 2026-09-08；工作目錄 `/Users/iml1s/Documents/mine/quietinbox`；分支 `main`；開始及結束前讀回的 HEAD 均為 `866b2d6498adcd8b900bd49e2c2ea4580ec8b04f`。差異範圍為 `97e631d..866b2d6`，包含 `32abcfc`、`37da486`、`866b2d6`。
+- 審查日期 2026-09-08；工作目錄 `<repo>`；分支 `main`；開始及結束前讀回的 HEAD 均為 `866b2d6498adcd8b900bd49e2c2ea4580ec8b04f`。差異範圍為 `97e631d..866b2d6`，包含 `32abcfc`、`37da486`、`866b2d6`。
 - 政策失敗分類通過本次檢查：`CaptureCoordinator.kt:484` 分開包住 repository write 與 reload，reload 失敗會再試一次，兩次失敗才拋 `CommittedNotReloaded`；locked 與 cancellation 保留各自型別。`HealthViewModel.kt:145` 依例外分類，generic `IllegalStateException` 落入 UNKNOWN。`PolicyFailureDialog.kt:53` 的五種分類分別讀五個資源 key。五個 catalogue 的 committed／unknown 內文均未使用 rollback 的「沒有任何變更」保證。locked 使用獨立文案。真正的 rollback 才使用 rollback／settlement 文案。
 - CI health M1 已修正：`.github/workflows/ci.yml:40` 明列 `:feature:health:testDebugUnitTest`，不是依賴 app task 間接執行。
 - pendingExcluding M2 已修正：`platform/storage/src/androidTest/kotlin/dev/quietinbox/platform/storage/JournalLossTransactionTest.kt:734` 建出 included 的 0／1／2／3、excluded 的 0／1，先證明未排除時四個 candidate 都存在，再於 `:764` 以非空 exclusion list 呼叫真正的 `pendingJournal()`，只保留 included 的 0／1。對抽出的實際 SQL 另做記憶體 SQLite 檢查，included／excluded 各 0／1／2／3 的結果也一致；此檢查不等於 Room／SQLCipher instrumentation。

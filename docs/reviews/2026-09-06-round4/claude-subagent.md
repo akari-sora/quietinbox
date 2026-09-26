@@ -326,7 +326,7 @@ return try {
 `changelogs/1.txt` 的檔名與 `app/build.gradle.kts:48` 的 `versionCode = 1` 相符。文案四項承諾（無 INTERNET、不觸碰原通知、只能擷取通知內容、SQLCipher AES-256）逐條對得上程式碼；「activity insights (heat map, rankings, best time, quiet days, emoji and catchphrases)」與實作的五個分頁一致，未誇大。
 
 **歷史審查文件只做路徑去識別**
-`git diff` 顯示 `docs/reviews/2026-09-06-round{1,2,3}/` 的變更全部是把 `file:///Users/iml1s/…` 絕對路徑換成相對路徑，沒有任何結論或嚴重度被改寫 — 對公開 repo 而言這是正確的處理。
+`git diff` 顯示 `docs/reviews/2026-09-06-round{1,2,3}/` 的變更全部是把 `file://~/…` 絕對路徑換成相對路徑，沒有任何結論或嚴重度被改寫 — 對公開 repo 而言這是正確的處理。
 
 **`tools/demo-screenshots.sh`**
 裝置序號是必填的第一個位置參數（`:16, :20`），沒有硬編碼任何實體裝置序號。`set -euo pipefail` 齊備，唯一的 `rm -rf` 是 `trap 'rm -rf "$WORK_DIR"' EXIT`，作用於自建的暫存目錄。

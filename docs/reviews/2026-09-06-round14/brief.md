@@ -2,7 +2,7 @@
 
 DO NOT activate workflow modes; READ-ONLY review only. No edits, no state-changing git, no instrumented tests, no devices.
 
-Repository: /Users/iml1s/Documents/mine/quietinbox, branch main. Review `git diff c6b6645..eae0003` (one commit, `eae0003`, on top of the released v0.1.1 = `c6b6645`; `537ad80` in between is a docs-only SCOPE row). Round-13 reports: `docs/reviews/2026-09-06-round13/{gemini-3.8-flash-high-agy,claude-subagent}.md` — the subagent's five Minors are what this commit fixes.
+Repository: <repo>, branch main. Review `git diff c6b6645..eae0003` (one commit, `eae0003`, on top of the released v0.1.1 = `c6b6645`; `537ad80` in between is a docs-only SCOPE row). Round-13 reports: `docs/reviews/2026-09-06-round13/{gemini-3.8-flash-high-agy,claude-subagent}.md` — the subagent's five Minors are what this commit fixes.
 
 Claims to verify (each with file:line):
 - Minor-1: `settleColdStartGap()` clears `coldStartLossSince` only after its `guarded {}` write succeeded (`written && since != null`); the vault-Ready collector clears `vaultGapOpen` / `vaultGapSince` only after its write succeeded. New test "a cold-start loss whose settle failed is kept and written on the next policy load" (`recordGap` throws once, then succeeds; exactly 2 calls; a third policy load adds none).

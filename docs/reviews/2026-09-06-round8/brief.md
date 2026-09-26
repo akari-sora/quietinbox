@@ -2,7 +2,7 @@
 
 DO NOT activate workflow modes; READ-ONLY review only. No edits, no state-changing git, no instrumented tests, no devices.
 
-Repository: /Users/iml1s/Documents/mine/quietinbox, branch main. Review `git diff ad5ee31..b4e5639` (one fix commit; 652aa69 after it only edits the review index).
+Repository: <repo>, branch main. Review `git diff ad5ee31..b4e5639` (one fix commit; 652aa69 after it only edits the review index).
 Round-7 reports: `docs/reviews/2026-09-06-round7/{gemini-3.8-flash-high-agy,claude-subagent}.md`. Findings that b4e5639 claims to fix:
 - I-1 (subagent): the loading placeholder on a period switch carried the previous period's `capped` label (and report/subtitle). Now a fresh `AnalyticsUiState(loading = true, selection = s)` is emitted.
 - I-2 (subagent): a Locked / Opening vault left the activity page spinning forever because `combine` never emitted. Now `vaultSignals()` merges every non-Ready `VaultRepository.state` with the sampled count ticks, and `transformLatest` emits an explained `vaultLocked` state (rendered as an `EmptyState` "Vault locked") or keeps loading while Opening.

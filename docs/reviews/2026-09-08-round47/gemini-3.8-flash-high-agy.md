@@ -3,7 +3,7 @@
 - **審查目標**：針對 Round 46 審查所判定 REQUEST CHANGES 之兩項重要缺陷（I1：取消匯入同步呼叫 close 導致 caller-exit 破裂；I2：openInput 與 apply 退化至 UI 主執行緒）的修復進行獨立、嚴格之代碼審查與驗證。
 - **審查範圍**：`git diff eff84c0..3e8777b`（單一 commit `3e8777b`，基準為 `eff84c0`）。
 - **審查模式**：READ-ONLY（未修改任何產品代碼、未執行任何 git write 命令、未連網、未操作實體裝置）。
-- **審查路徑**：`/Users/iml1s/Documents/mine/quietinbox`，HEAD `3e8777b`。
+- **審查路徑**：`<repo>`，HEAD `3e8777b`。
 
 ---
 

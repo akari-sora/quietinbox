@@ -78,7 +78,7 @@
 | `debounce(400)` 後首次發射是否仍會抵達／選期間變更是否仍會重算 | ⚠️ 會，但首次延遲 400 ms；且 `distinctUntilChanged()` 只掛在 `observeCounts()` 上，選期間變更一定會通過 `combine` → 一定重算。見 Minor 4 |
 | `SnapshotFactory.isSelf` 各案例 | ⚠️ 大致正確，有一個方向性副作用。見 Minor 5 |
 | 文件誠實性 | ⚠️ TEST_MATRIX／SCOPE 的測試數字全部核對無誤；**但 SCOPE.md:21 與 CHANGELOG.md:16 的「the UI says so when capped」不實**（Important 1），SCOPE.md:28 的 dex 宣稱不精確（Minor 6） |
-| round-4 報告歸檔是否忠實 | ✅ `docs/reviews/2026-09-06-round4/` 三份與 `.omc/research/` 原稿逐行 diff，**唯一差異是把 `file:///Users/iml1s/…` 絕對路徑換成相對路徑**，沒有任何結論、嚴重度或措辭被改寫 |
+| round-4 報告歸檔是否忠實 | ✅ `docs/reviews/2026-09-06-round4/` 三份與 `.omc/research/` 原稿逐行 diff，**唯一差異是把 `file://~/…` 絕對路徑換成相對路徑**，沒有任何結論、嚴重度或措辭被改寫 |
 
 ---
 

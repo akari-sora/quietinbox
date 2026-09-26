@@ -1,7 +1,7 @@
 # QuietInbox 第 29 輪程式碼審查報告（Round 29 — audit-2 fixes, part 1）
 
-- **審查對象**：[`/Users/iml1s/Documents/mine/quietinbox`](file:///Users/iml1s/Documents/mine/quietinbox)
-- **審查區間**：`git -C /Users/iml1s/Documents/mine/quietinbox diff b30761d..edd261f`（包含 commit `a272344` 至 `edd261f` 共 6 個 commits）
+- **審查對象**：[`<repo>`](file://<repo>)
+- **審查區間**：`git -C <repo> diff b30761d..edd261f`（包含 commit `a272344` 至 `edd261f` 共 6 個 commits）
 - **參考基準**：`/private/tmp/claude-501/-Users-iml1s-Documents-mine-quietinbox/e93272a8-1a1d-4635-87a8-e9677fec237e/scratchpad/round29-brief-safe.md`、`CLAUDE.md`、`docs/reviews/README.md`
 - **審查模式**：唯讀審查（READ-ONLY），未修改倉庫專案原始碼，未啟用任何編排工作流模式。
 
@@ -14,7 +14,7 @@
 本輪改動（`b30761d..edd261f`）涵蓋媒體管線超時與掛起修復、大視窗自適應斷點分離、無障礙語意樹重建、擷取健康度誠實標籤、Onboarding 擷取測試判定修正與搜尋 keyset 分頁。整體工程品質極高，231 項 JVM 單元測試與權限閘門、字串完整性檢查全數綠燈。
 
 唯有一項 **Important** 級別發現建議在後續提交中補齊：
-- [`platform/capture/.../CaptureCoordinator.kt:884-889`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L884-L889)：當媒體佇列超過 32 個上限而觸發 `MEDIA_QUEUE_OVERFLOW` 時，訊息列已寫入資料庫但保持 `mediaState = PENDING`。該副本實際上永遠不會被排程執行，卻要在 UI 氣泡中顯示沙漏旋轉圖示長達 1 小時（直到 `RetentionWorker` 清理），違反了「缺口不隱瞞、資料品質即時誠實」的原則。應在丟棄當下直接將其標記為 `FAILED`。
+- [`platform/capture/.../CaptureCoordinator.kt:884-889`](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L884-L889)：當媒體佇列超過 32 個上限而觸發 `MEDIA_QUEUE_OVERFLOW` 時，訊息列已寫入資料庫但保持 `mediaState = PENDING`。該副本實際上永遠不會被排程執行，卻要在 UI 氣泡中顯示沙漏旋轉圖示長達 1 小時（直到 `RetentionWorker` 清理），違反了「缺口不隱瞞、資料品質即時誠實」的原則。應在丟棄當下直接將其標記為 `FAILED`。
 
 ---
 
@@ -28,16 +28,16 @@
 ### Important（應在 push 前修復）
 
 #### 1. `CaptureCoordinator` 媒體佇列溢位時，訊息列長時間滯留在 `PENDING` 狀態誤導 UI
-- **位置**：[`platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt:884-889`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L884-L889)
+- **位置**：[`platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt:884-889`](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L884-L889)
 - **問題描述**：
   在 `CaptureCoordinator.processJournaled` 中，當 `queuedMediaCopies.incrementAndGet() > MAX_QUEUED_MEDIA_COPIES` (32) 時，協調器記錄了 `ingest.diagnostic("MEDIA_QUEUE_OVERFLOW", ...)` 並直接 `return false`，不再啟動協程執行 `mediaCopier.copyPending(...)`。
-  然而，該訊息列在此之前已於 [`ingest.commit(...)`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L869) 中寫入 SQLite，且其欄位值預設為 `mediaState = MediaState.PENDING.name`。
+  然而，該訊息列在此之前已於 [`ingest.commit(...)`](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L869) 中寫入 SQLite，且其欄位值預設為 `mediaState = MediaState.PENDING.name`。
   程式碼註解寫道：
   > `// The copy never runs. The rows stay PENDING and the retention sweep settles them;`
   > `// the drop itself is recorded rather than left to look like a copy still in flight.`
   
-  這與 [`RetentionWorker.kt:98`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/retention/RetentionWorker.kt#L98) 的清理邏輯產生了脫節：`RetentionWorker` 每一輪 sweep 只會將 `observedAtEpochMs < now - 1小時` 的 PENDING 訊息翻轉為 `FAILED`。
-  這意味著在長達 1 小時（乃至 WorkManager 觸發間隔更久）的期間內，使用者在對話畫面 [`ConversationScreen.kt:446`](file:///Users/iml1s/Documents/mine/quietinbox/feature/conversation/src/main/kotlin/dev/quietinbox/feature/conversation/ConversationScreen.kt#L446) 中，會看見這則訊息持續顯示載入中沙漏圖示，誤以為系統仍在嘗試拉取媒體；而事實上系統早在數秒前就已永久丟棄了該媒體複製任務。
+  這與 [`RetentionWorker.kt:98`](platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/retention/RetentionWorker.kt#L98) 的清理邏輯產生了脫節：`RetentionWorker` 每一輪 sweep 只會將 `observedAtEpochMs < now - 1小時` 的 PENDING 訊息翻轉為 `FAILED`。
+  這意味著在長達 1 小時（乃至 WorkManager 觸發間隔更久）的期間內，使用者在對話畫面 [`ConversationScreen.kt:446`](feature/conversation/src/main/kotlin/dev/quietinbox/feature/conversation/ConversationScreen.kt#L446) 中，會看見這則訊息持續顯示載入中沙漏圖示，誤以為系統仍在嘗試拉取媒體；而事實上系統早在數秒前就已永久丟棄了該媒體複製任務。
 - **修復建議**：
   在判定 `queuedMediaCopies > MAX_QUEUED_MEDIA_COPIES` 丟棄複製時，呼叫端當下即位於 `pipelineMutex` 保護之內，應直接呼叫 `db.messageDao().setMedia(id, MediaState.FAILED.name, null)`（或由 `ingest` 封裝），讓 UI 立即如實呈現失敗標籤，無須等待一小時後的背景清理。
 
@@ -46,7 +46,7 @@
 ### Minor / Nitpicks（次要問題與細節）
 
 #### 1. `docs/SCOPE.md` 與 `docs/zh-Hant/SCOPE.md` 遺漏更新測試計數
-- **位置**：[`docs/SCOPE.md:26`](file:///Users/iml1s/Documents/mine/quietinbox/docs/SCOPE.md#L26) 與 [`docs/zh-Hant/SCOPE.md:24`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/SCOPE.md#L24)
+- **位置**：[`docs/SCOPE.md:26`](docs/SCOPE.md#L26) 與 [`docs/zh-Hant/SCOPE.md:24`](docs/zh-Hant/SCOPE.md#L24)
 - **問題描述**：
   在 commit `edd261f` 中，`SearchViewModelTest` 的測試案例由 2 個擴充為 4 個（補齊了 keyset 分頁游標保留與零驗證候選終止測試）。
   `docs/TEST_MATRIX.md:44` 與 `docs/zh-Hant/TEST_MATRIX.md:44` 均已正確更新為 `SearchViewModelTest (4 items: ...)` / `SearchViewModelTest（4 個：...）`。
@@ -59,7 +59,7 @@
   違反了專案規範中「文件嚴格不得落後或超前程式碼」的原則。應將兩處文件的數字更新為 `4`。
 
 #### 2. `OnboardingScreen.kt` 步驟 3 測試失敗時，同時顯示了兩個功能相同的按鈕
-- **位置**：[`feature/onboarding/src/main/kotlin/dev/quietinbox/feature/onboarding/OnboardingScreen.kt:135-146`](file:///Users/iml1s/Documents/mine/quietinbox/feature/onboarding/src/main/kotlin/dev/quietinbox/feature/onboarding/OnboardingScreen.kt#L135-L146)
+- **位置**：[`feature/onboarding/src/main/kotlin/dev/quietinbox/feature/onboarding/OnboardingScreen.kt:135-146`](feature/onboarding/src/main/kotlin/dev/quietinbox/feature/onboarding/OnboardingScreen.kt#L135-L146)
 - **問題描述**：
   在引導流程的擷取測試步驟（`step == 3`）中：
   ```kotlin
@@ -83,7 +83,7 @@
   若主要按鈕在 `state.testFailed` 或未發送測試時維持啟用，則無須額外渲染次要的 `TextButton`；或者主要按鈕僅在 `state.testSucceeded` 時啟用，而將 `TextButton` 作為唯一跳過出口。
 
 #### 3. 平板寬螢幕（≥ 840dp）從搜尋結果進入對話時無返回鍵
-- **位置**：[`app/src/main/kotlin/dev/quietinbox/ui/MainNavigation.kt:139`](file:///Users/iml1s/Documents/mine/quietinbox/app/src/main/kotlin/dev/quietinbox/ui/MainNavigation.kt#L139)
+- **位置**：[`app/src/main/kotlin/dev/quietinbox/ui/MainNavigation.kt:139`](app/src/main/kotlin/dev/quietinbox/ui/MainNavigation.kt#L139)
 - **問題描述**：
   `ConversationScreen` 的返回鍵顯示邏輯為 `showBackButton = !twoPane`（`twoPane` 為寬度 ≥ 840dp）。
   在收件匣（Inbox）進入對話的情境下，左側為收件匣清單、右側為對話內容，隱藏返回鍵是合理的（List-Detail 雙欄佈局）。
@@ -97,9 +97,9 @@
 ### Observations（觀察與架構反饋）
 
 1. **`readMedia` 將空 Payload 視為 `URI_EXPIRED` 之設計**：
-   在 [`MediaRead.kt:40`](file:///Users/iml1s/Documents/mine/quietinbox/platform/media/src/main/kotlin/dev/quietinbox/platform/media/MediaRead.kt#L40)，若讀取的位元組長度為 0，回傳 `Read.Failed(MediaState.URI_EXPIRED)`。在 Android ContentProvider 體系中，第三方 App 清空暫存檔時經常產生 0-byte 串流，將其對應為連結失效避免了建立無意義的空本機複本，邏輯嚴謹且有單元測試防護。
+   在 [`MediaRead.kt:40`](platform/media/src/main/kotlin/dev/quietinbox/platform/media/MediaRead.kt#L40)，若讀取的位元組長度為 0，回傳 `Read.Failed(MediaState.URI_EXPIRED)`。在 Android ContentProvider 體系中，第三方 App 清空暫存檔時經常產生 0-byte 串流，將其對應為連結失效避免了建立無意義的空本機複本，邏輯嚴謹且有單元測試防護。
 2. **`InboxViewModel` 的第一個 `SavedStateHandle` 典範**：
-   [`InboxViewModel.kt:67-75`](file:///Users/iml1s/Documents/mine/quietinbox/feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxViewModel.kt#L67-L75) 正確將套件過濾清單、封存狀態、未查看過濾狀態透過 `SavedStateHandle` 存入 Bundle，在 Process Death 與 Activity 重建時能完美復原篩選條件，是專案架構良性演進的重要範例。
+   [`InboxViewModel.kt:67-75`](feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxViewModel.kt#L67-L75) 正確將套件過濾清單、封存狀態、未查看過濾狀態透過 `SavedStateHandle` 存入 Bundle，在 Process Death 與 Activity 重建時能完美復原篩選條件，是專案架構良性演進的重要範例。
 3. **`MonogramTest` 中的 `rightToLeftNamesGiveTwoInitials` 為正向防禦測試**：
    該測試在舊程式碼上本就可通過（因阿拉伯文與希伯來文字元位於 BMP 單碼元區），其價值在於確立多語系字形提取的 Regression 基準，而非修復歷史缺陷。
 4. **搜尋候選與驗證分離架構**：
@@ -126,7 +126,7 @@ Brief 提出了 6 處實作偏離 Issue 原先要求的決策，經深度檢驗�
 
 ### 1. 媒體修復之正確性（Correctness of the media fix）
 - **Deferred-plus-timeout 是否確實釋放呼叫端**：
-  在 [`MediaCopier.kt:120`](file:///Users/iml1s/Documents/mine/quietinbox/platform/media/src/main/kotlin/dev/quietinbox/platform/media/MediaCopier.kt#L120) 與 [`MediaRead.kt:67-82`](file:///Users/iml1s/Documents/mine/quietinbox/platform/media/src/main/kotlin/dev/quietinbox/platform/media/MediaRead.kt#L67-L82) 中，`readWithTimeout` 於獨立的 `readScope` 中啟動 `async`，並以 `withTimeoutOrNull(timeoutMs) { read.await() }` 等候。
+  在 [`MediaCopier.kt:120`](platform/media/src/main/kotlin/dev/quietinbox/platform/media/MediaCopier.kt#L120) 與 [`MediaRead.kt:67-82`](platform/media/src/main/kotlin/dev/quietinbox/platform/media/MediaRead.kt#L67-L82) 中，`readWithTimeout` 於獨立的 `readScope` 中啟動 `async`，並以 `withTimeoutOrNull(timeoutMs) { read.await() }` 等候。
   `await()` 是標準的協程暫停點（Suspension Point）。當 10 秒逾時觸發時，`withTimeoutOrNull` 取消區塊並回傳 `null`，進而呼叫 `read.cancel()`。呼叫端立刻收到 `null` 並回傳 `MediaState.FAILED`，完全脫離等候。
 - **是否仍有物件持有 `VaultMaintenance` 工作槽**：
   呼叫端脫離後，`copyPending` 內的 `supervisorScope` 順利結束，`maintenance.work { ... }` 正常退出並在 `finally` 區塊中解除註冊。因此不會殘留任何 Job 於 `VaultMaintenance.workers` 內。
@@ -143,7 +143,7 @@ Brief 提出了 6 處實作偏離 Issue 原先要求的決策，經深度檢驗�
 
 ### 2. 保留清理邏輯（The retention sweep）
 - **目錄與資料庫讀取順序**：
-  [`RetentionWorker.kt:90-93`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/retention/RetentionWorker.kt#L90-L93) 的順序為：
+  [`RetentionWorker.kt:90-93`](platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/retention/RetentionWorker.kt#L90-L93) 的順序為：
   1. 先列出檔案系統：`val onDisk = mediaDir.namesWithAge()`
   2. 再向資料庫查詢存活列：`val live = db.mediaDao().allFileNames().toHashSet()`
   3. 雙重防護過濾：`onDisk.filter { (name, modified) -> name !in live && modified < strayCutoff }`
@@ -167,7 +167,7 @@ Brief 提出了 6 處實作偏離 Issue 原先要求的決策，經深度檢驗�
 
 ### 5. Compose 正確性（Compose correctness）
 - **`rememberSaveable` 的 `landed` 旗標**：
-  [`ConversationScreen.kt:134`](file:///Users/iml1s/Documents/mine/quietinbox/feature/conversation/src/main/kotlin/dev/quietinbox/feature/conversation/ConversationScreen.kt#L134) 使用 `rememberSaveable(conversationId, messageId) { mutableStateOf(false) }`。在螢幕旋轉或 Process Death 重建時，`landed` 的 true 值能從 Bundle 恢復，且 `rememberLazyListState` 自帶的捲動位置恢復機制得以生效，不會在每次重組時被 `LaunchedEffect` 強制覆蓋至最新訊息。
+  [`ConversationScreen.kt:134`](feature/conversation/src/main/kotlin/dev/quietinbox/feature/conversation/ConversationScreen.kt#L134) 使用 `rememberSaveable(conversationId, messageId) { mutableStateOf(false) }`。在螢幕旋轉或 Process Death 重建時，`landed` 的 true 值能從 Bundle 恢復，且 `rememberLazyListState` 自帶的捲動位置恢復機制得以生效，不會在每次重組時被 `LaunchedEffect` 強制覆蓋至最新訊息。
 - **清單短於視口時的 `atEnd` 檢查**：
   `val atEnd = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index?.let { it >= lastIndex - 1 } ?: true`。當訊息較少、全域可見時，最後一項之索引必大於等於 `lastIndex - 1`，`atEnd` 恆為 true，新訊息進入能順暢捲動到底部；而向上捲動時則能精準鎖定當前閱讀位置。
 - **語意樹合併與 `SelectionContainer`**：

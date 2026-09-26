@@ -1,6 +1,6 @@
 # Review round 12 — Claude subagent（round-11 修復確認 mini re-review）
 
-- **審查範圍**：`825d708..a3fd01b`（單一 commit，分支 `wave2`，worktree `/Users/iml1s/Documents/mine/quietinbox-wave2`）
+- **審查範圍**：`825d708..a3fd01b`（單一 commit，分支 `wave2`，worktree `~/Documents/mine/quietinbox-wave2`）
 - **審查性質**：mini re-review。逐條確認 round-11 的發現是否修好，並專找修復本身引入的回歸。
 
 ### ⚠️ 審查基準與工作區狀態（請先讀這段）

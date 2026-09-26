@@ -30,7 +30,7 @@ Critical：未發現。Important：1 項。Minor：1 項。
 
 驗證紀錄與限制：
 
-- 日期 2026-09-08；目錄 `/Users/iml1s/Documents/mine/quietinbox`；分支 `main`；HEAD 前後均為 `44296e56e735378a8d937d80449c8310392ba866`。範圍為 `a63bc63..44296e5`。
+- 日期 2026-09-08；目錄 `<repo>`；分支 `main`；HEAD 前後均為 `44296e56e735378a8d937d80449c8310392ba866`。範圍為 `a63bc63..44296e5`。
 - JVM 驗證使用 JDK 17.0.15、快取 Kotlin 2.4.10 編譯器與現有依賴，重新編譯目前 `CaptureCoordinator`、`PolicyChangeException` 及聚焦測試。測試只更名為獨立 FunSpec；Harness 與目標 body 已逐字核對一致。原版與移除鎖版本均為 **1 found／1 started／1 successful／0 failed**。
 - 暫存驗證產物位於 `/private/tmp/qi-r42-astra-3zxck_xf/`；`config.json` 記錄來源 SHA-256 與 classpath，`baseline-test.log`、`no_ready_lock-test.log` 保存本輪執行結果。mutation 僅存在於暫存驗證副本，diff 已確認只有 Ready 區塊的鎖被移除；repository 來源 SHA-256 維持不變。
 - SQL 探針讀取 `platform/storage/schemas/dev.quietinbox.platform.storage.db.QuietInboxDatabase/4.json` 的建表語句，在 SQLite `:memory:` 中驗證 body 與 diagnostic。移除 diagnostic 項目後，現有兩個不等於原始快照的斷言均仍成立；改與 body 更新後的快照比較，才會辨識 diagnostic 項目是否缺漏。

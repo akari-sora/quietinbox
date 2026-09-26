@@ -2,7 +2,7 @@
 
 DO NOT activate workflow modes; READ-ONLY review only. No edits, no state-changing git, no instrumented tests, no devices, no Play Console access.
 
-Repository: /Users/iml1s/Documents/mine/quietinbox, branch main, HEAD `0bf44ba` (local, not pushed). Review `git diff 996f8d7..0bf44ba` (one commit: the 0.1.2 version bump) **and** the release as a whole: everything on main since tag `v0.1.1` (`git log v0.1.1..0bf44ba`, rounds 13–23 already reviewed, reports under `docs/reviews/2026-09-06-round{13..23}/`).
+Repository: <repo>, branch main, HEAD `0bf44ba` (local, not pushed). Review `git diff 996f8d7..0bf44ba` (one commit: the 0.1.2 version bump) **and** the release as a whole: everything on main since tag `v0.1.1` (`git log v0.1.1..0bf44ba`, rounds 13–23 already reviewed, reports under `docs/reviews/2026-09-06-round{13..23}/`).
 
 ## What ships
 - `versionCode` 6 / `versionName` 0.1.2 (`app/build.gradle.kts`).

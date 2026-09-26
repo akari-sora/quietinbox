@@ -2,11 +2,11 @@
 DO NOT activate any orchestration workflow mode. READ-ONLY review only. No code changes.
 
 ## Repository
-`/Users/iml1s/Documents/mine/quietinbox` — QuietInbox / 靜讀. This is the last gate before the
+`<repo>` — QuietInbox / 靜讀. This is the last gate before the
 `v0.1.3` tag (versionCode 7), the GitHub release and the Google Play upload.
 
 ## What to review
-`git -C /Users/iml1s/Documents/mine/quietinbox diff b9b49cc..fd99784`, the fixes for round 27.
+`git -C <repo> diff b9b49cc..fd99784`, the fixes for round 27.
 Round 27's reports are archived verbatim in `docs/reviews/2026-09-06-round27/` — read them first and
 check each finding against the diff, saying per finding whether it is fixed, partly fixed, or not
 addressed.

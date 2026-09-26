@@ -2,7 +2,7 @@
 
 DO NOT activate workflow modes; READ-ONLY review only. No edits, no state-changing git, no devices, no Play Console.
 
-Repository: /Users/iml1s/Documents/mine/quietinbox, branch main, HEAD `1fbf693` (local, not pushed). Review `git diff 0bf44ba..1fbf693` (one commit). Round-24 reports: `docs/reviews/2026-09-06-round24/{gemini-3.8-flash-high-agy,kimi-k3,claude-subagent}.md`; this commit claims to fix:
+Repository: <repo>, branch main, HEAD `1fbf693` (local, not pushed). Review `git diff 0bf44ba..1fbf693` (one commit). Round-24 reports: `docs/reviews/2026-09-06-round24/{gemini-3.8-flash-high-agy,kimi-k3,claude-subagent}.md`; this commit claims to fix:
 
 - Kimi Important 1 / subagent I-1 / agy nit 1: the English versionCode-6 note carries "expired copies are hidden at once" again (shortened elsewhere; 468 chars).
 - Subagent I-2: all five notes say unviewed / 尚未查看的副本 / 未閲覧のコピー / 미확인 사본 instead of unread; ja/ko notes no longer mention Chinese pickers (subagent M-6) and say dates, times and pickers follow the app language; Japanese full-width colon.

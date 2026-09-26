@@ -2,12 +2,12 @@
 DO NOT activate any orchestration workflow mode. READ-ONLY review only. No code changes.
 
 ## Repository
-`/Users/iml1s/Documents/mine/quietinbox` — QuietInbox / 靜讀 (Android, Kotlin, Compose,
+`<repo>` — QuietInbox / 靜讀 (Android, Kotlin, Compose,
 Room/SQLCipher). This commit bumps it to 0.1.3 / `versionCode` 7, to be tagged and uploaded to
 Google Play immediately after this review.
 
 ## What to review
-`git -C /Users/iml1s/Documents/mine/quietinbox diff 78e7487..b9b49cc` — the fixes for round 26 plus
+`git -C <repo> diff 78e7487..b9b49cc` — the fixes for round 26 plus
 two app-string defects the round-26 reviewers found in the store screenshots.
 
 Round 26's combined verdict was REQUEST CHANGES. Its findings, all of which this commit claims to

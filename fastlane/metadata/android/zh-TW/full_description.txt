@@ -22,6 +22,6 @@
 • 針對 LINE、WhatsApp、Telegram、Instagram、Messenger 的個別處理只以合成通知測試過，尚未對真實 App 驗證。
 
 開放原始碼
-靜讀是 GPL-3.0-or-later 授權的自由軟體。原始碼與免費版本在 GitHub（github.com/ImL1s/quietinbox）。在 Google Play 購買可獲得自動更新並支持開發；功能完全相同。
+靜讀是 GPL-3.0-or-later 授權的自由軟體。原始碼與免費版本在 GitLab（gitlab.com/aa22396584/quietinbox）。在 Google Play 購買可獲得自動更新並支持開發；功能完全相同。
 
 通知存取權限只用來建立你自己的本機副本。靜讀不會讀取其他 App 的儲存空間，也沒有任何管道把資料送出去。

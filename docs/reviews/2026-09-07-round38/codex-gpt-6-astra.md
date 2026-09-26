@@ -223,7 +223,7 @@ JVM 命令：
 裝置命令：
 
 ```sh
-ANDROID_HOME=/Users/iml1s/Library/Android/sdk ANDROID_SERIAL=emulator-5556 \
+ANDROID_HOME=~/Library/Android/sdk ANDROID_SERIAL=emulator-5556 \
   ./gradlew :platform:storage:connectedDebugAndroidTest \
   -Pandroid.testInstrumentationRunnerArguments.class=dev.quietinbox.platform.storage.JournalLossTransactionTest,dev.quietinbox.platform.storage.SourcePolicyTransactionTest \
   --rerun --console=plain

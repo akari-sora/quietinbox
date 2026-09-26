@@ -5,7 +5,7 @@ workflow mode. Write your report in 繁體中文 to the path you were given.
 
 ## Subject
 
-`29cfaf0..4ba8652` on `main` of `/Users/iml1s/Documents/mine/quietinbox` — the five fix commits
+`29cfaf0..4ba8652` on `main` of `<repo>` — the five fix commits
 that close what rounds 35–38 left open, plus their docs:
 
 - `bb8c2ba` round-35 Codex I1 — a WhatsApp group body cut on a line separator records the missing

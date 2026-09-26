@@ -46,7 +46,7 @@ Minor：
 
 驗證紀錄與限制：
 
-- 日期 2026-09-08；目錄 `/Users/iml1s/Documents/mine/quietinbox`；分支 `main`；HEAD 為 `a63bc63a9cb38e3b21b01e38e76594307d5f23f6`。檢查範圍 `866b2d6..a63bc63`，包含 `5723156` 與文件索引提交 `a63bc63`；對照 round-40 原始報告，未把其既有測試結果當成本輪結果。
+- 日期 2026-09-08；目錄 `<repo>`；分支 `main`；HEAD 為 `a63bc63a9cb38e3b21b01e38e76594307d5f23f6`。檢查範圍 `866b2d6..a63bc63`，包含 `5723156` 與文件索引提交 `a63bc63`；對照 round-40 原始報告，未把其既有測試結果當成本輪結果。
 - 使用 JDK 17.0.15、Kotlin 2.4.10，重新編譯目前的 `CaptureCoordinator`、`PolicyChangeException` 與整份 `CaptureCoordinatorTest`，JUnit Platform 結果為 **77 found／77 started／77 successful，0 skipped／0 failed**。第一次 JVM 啟動因 MockK 無法 self-attach 而失敗；以快取 Byte Buddy 的 `-javaagent` 啟動後取得上述通過結果。
 - 新增測試的四個聚焦版本均重新編譯執行，各 **1 found／1 successful**：原版、移除 collector 鎖、恢復晚寫 bound、兩者回退。測試 body 與 Harness 保持原內容，只抽成獨立測試類別；mutation 僅在 `/private/tmp` 的副本，未套用至 repository。
 - 受控 gap 探針：目前來源的成功、失敗正向控制均通過；雙重回退的遺失反例與移除鎖的成功寫入反例均由完整性斷言拒絕。後兩者 exit 1 是預期抓到缺陷的結果。

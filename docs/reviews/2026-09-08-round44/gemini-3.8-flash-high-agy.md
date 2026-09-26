@@ -5,7 +5,7 @@
   1. 版本遞增變更 `git diff c2db4a8..8406bdc`（versionCode 8 / versionName 0.1.4、CHANGELOG 折疊、五國語言商店更新說明）。
   2. 自 `v0.1.3` 發布以來的所有 main 分支變更（`v0.1.3..8406bdc`，共 176 個檔案、21,384 行新增、503 行刪除）。
 - **審查模式**：READ-ONLY（未修改任何產品代碼，未執行任何 git write 命令）。
-- **審查路徑**：`/Users/iml1s/Documents/mine/quietinbox`。
+- **審查路徑**：`<repo>`。
 
 ---
 
@@ -39,9 +39,9 @@ CHANGELOG 折疊完全符合規範，`[Unreleased]` 為空，導言真實且明�
 
 1. **繁體中文（zh-TW）商店更新說明中「保險庫」與字串目錄「金庫」之術語微差**
    - **檔案位置**：
-     - [`fastlane/metadata/android/zh-TW/changelogs/8.txt:1`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/metadata/android/zh-TW/changelogs/8.txt#L1)
-     - [`fastlane/whatsnew/whatsnew-zh-TW:1`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/whatsnew/whatsnew-zh-TW#L1)
-     - [`fastlane/release-notes.json:8`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/release-notes.json#L8)
+     - [`fastlane/metadata/android/zh-TW/changelogs/8.txt:1`](fastlane/metadata/android/zh-TW/changelogs/8.txt#L1)
+     - [`fastlane/whatsnew/whatsnew-zh-TW:1`](fastlane/whatsnew/whatsnew-zh-TW#L1)
+     - [`fastlane/release-notes.json:8`](fastlane/release-notes.json#L8)
    - **現狀描述**：
      目前 zh-TW 的更新說明末句為：
      > 「來源變更被**保險庫**拒絕時會跳出對話框，不再默默沒動。」
@@ -49,7 +49,7 @@ CHANGELOG 折疊完全符合規範，`[Unreleased]` 為空，導言真實且明�
      - 依據 Round 18（commit `ee48710`）定義之專案術語對照標準：
        - `zh-Hans vault = 保险库`
        - `zh-Hant vault = 金庫`
-     - 查閱 [`core/designsystem/src/main/res/values-b+zh+Hant/strings.xml`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/main/res/values-b+zh+Hant/strings.xml)，所有涉及 vault 的使用者可見字串均統一使用**「金庫」**（共 13 處，例如 `health_policy_failed_body_locked`：「金庫已鎖定，所以沒有做這項變更。請先解鎖再試一次。」、`backup_failed_vault`：「金庫已鎖定。」、`vault_locked_title`：「金庫已鎖定」、`delete_everything_desc`：「移除金庫、媒體、金鑰與設定…」），絕無使用「保險庫」。
+     - 查閱 [`core/designsystem/src/main/res/values-b+zh+Hant/strings.xml`](core/designsystem/src/main/res/values-b+zh+Hant/strings.xml)，所有涉及 vault 的使用者可見字串均統一使用**「金庫」**（共 13 處，例如 `health_policy_failed_body_locked`：「金庫已鎖定，所以沒有做這項變更。請先解鎖再試一次。」、`backup_failed_vault`：「金庫已鎖定。」、`vault_locked_title`：「金庫已鎖定」、`delete_everything_desc`：「移除金庫、媒體、金鑰與設定…」），絕無使用「保險庫」。
      - 「保險庫」為簡體中文目錄（`values-b+zh+Hans/strings.xml`）所採用的翻譯。
    - **建議修訂**：
      將該句改為：
@@ -106,11 +106,11 @@ CHANGELOG 折疊完全符合規範，`[Unreleased]` 為空，導言真實且明�
 - **內容完整性**：未發生任何條目丟失或重複，`### Fixed` 與 `### Changed` 分類結構清晰。
 
 ### 維度 3：文檔未超前代碼（Docs not ahead of code）
-- [`README.md:29,136`](file:///Users/iml1s/Documents/mine/quietinbox/README.md#L29) 明確指出 Google Play 提供的是 0.1.3（2026-09-07 上架），並未提前修改為 0.1.4。
-- [`docs/SCOPE.md:37`](file:///Users/iml1s/Documents/mine/quietinbox/docs/SCOPE.md#L37) 與 [`docs/zh-Hant/SCOPE.md:35`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/SCOPE.md#L35) 均正確記錄 Play 為 0.1.3，GitHub 為 0.1.3，沒有任何文檔宣稱 GitHub release `v0.1.4` 標籤已存在。
+- [`README.md:29,136`](README.md#L29) 明確指出 Google Play 提供的是 0.1.3（2026-09-07 上架），並未提前修改為 0.1.4。
+- [`docs/SCOPE.md:37`](docs/SCOPE.md#L37) 與 [`docs/zh-Hant/SCOPE.md:35`](docs/zh-Hant/SCOPE.md#L35) 均正確記錄 Play 為 0.1.3，GitHub 為 0.1.3，沒有任何文檔宣稱 GitHub release `v0.1.4` 標籤已存在。
 
 ### 維度 4：發布流程機制（Release mechanics）
-- [`.github/workflows/release.yml`](file:///Users/iml1s/Documents/mine/quietinbox/.github/workflows/release.yml)：
+- [`.github/workflows/release.yml`](.github/workflows/release.yml)：
   - 觸發條件：`push: tags: ["v*"]`。
   - 建置產物：簽章 APK、AAB、mapping.txt 及 gzip 版本。
   - 檢驗閘門：

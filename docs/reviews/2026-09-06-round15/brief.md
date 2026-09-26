@@ -2,7 +2,7 @@
 
 DO NOT activate workflow modes; READ-ONLY review only. No edits, no state-changing git, no instrumented tests, no devices.
 
-Repository: /Users/iml1s/Documents/mine/quietinbox, branch main. Review `git diff eae0003..6225719` (one commit, `6225719`). Round-14 reports: `docs/reviews/2026-09-06-round14/{gemini-3.8-flash-high-agy,claude-subagent}.md` — the subagent's five Minors (and its observations 4 and 5) are what this commit addresses.
+Repository: <repo>, branch main. Review `git diff eae0003..6225719` (one commit, `6225719`). Round-14 reports: `docs/reviews/2026-09-06-round14/{gemini-3.8-flash-high-agy,claude-subagent}.md` — the subagent's five Minors (and its observations 4 and 5) are what this commit addresses.
 
 Claims to verify (each with file:line):
 - Minor-1: `releaseHeld()` writes the overflow gap and the stale-held gap through `recordColdStartLoss(start)`, which runs `recordGap` under `guarded {}` and, when it fails, sets `coldStartLossSince = start ?: now` if it was null, so the next `settleColdStartGap()` writes it. New test "an overflow gap whose write failed is kept and written on the next policy load" (300 notifications, `recordGap` throws once then succeeds, exactly 1 then exactly 2, a third policy load adds none).

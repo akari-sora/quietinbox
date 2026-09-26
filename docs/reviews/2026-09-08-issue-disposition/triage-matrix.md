@@ -5,7 +5,7 @@
 
 # Issue #22 — triage
 
-Verified against `/Users/iml1s/Documents/mine/quietinbox` at HEAD `29cfaf0` (branch `main`, 21 ahead
+Verified against `<repo>` at HEAD `29cfaf0` (branch `main`, 21 ahead
 of origin). Read-only: no file touched, no gradle run. Line numbers are the ones in the tree now;
 several have drifted from the ones the issue quotes (see Notes).
 
@@ -128,7 +128,7 @@ several have drifted from the ones the issue quotes (see Notes).
 
 # Issue #24 — triage
 
-Tree: `/Users/iml1s/Documents/mine/quietinbox`, branch `main`, HEAD `29cfaf0`, working tree clean.
+Tree: `<repo>`, branch `main`, HEAD `29cfaf0`, working tree clean.
 Every row below was settled by reading the code and the tests, not the CHANGELOG. Line numbers are
 from that HEAD.
 
@@ -178,7 +178,7 @@ from that HEAD.
 
 # Issue #25 — triage
 
-Tree: `/Users/iml1s/Documents/mine/quietinbox`, branch `main`, HEAD `29cfaf0`. Every row was settled by
+Tree: `<repo>`, branch `main`, HEAD `29cfaf0`. Every row was settled by
 reading the file, not the CHANGELOG. All paths are relative to that root.
 
 | id | disposition | evidence (file:line, test) | remaining work | cost |
@@ -256,8 +256,8 @@ reading the file, not the CHANGELOG. All paths are relative to that root.
 
 ## Notes
 
-- **Tree read**: `/Users/iml1s/Documents/mine/quietinbox`, HEAD `29cfaf0`, clean, via the linked worktree
-  `/Users/iml1s/Documents/mine/quietinbox-wt-28` at the same commit. Every row was settled by reading the
+- **Tree read**: `<repo>`, HEAD `29cfaf0`, clean, via the linked worktree
+  `~/Documents/mine/quietinbox-wt-28` at the same commit. Every row was settled by reading the
   file and the test, not the CHANGELOG.
 - **Two things the fixes got right that were worth checking, because getting them wrong would have been
   worse than the bug.** The stray-file sweep's protected set is a `UNION` over `fileName` and
@@ -347,7 +347,7 @@ reading the file, not the CHANGELOG. All paths are relative to that root.
 
 ## Notes
 
-- **Tree read**: `/Users/iml1s/Documents/mine/quietinbox`, HEAD `29cfaf0`, working tree clean, 21 commits
+- **Tree read**: `<repo>`, HEAD `29cfaf0`, working tree clean, 21 commits
   ahead of `origin/main` (`7df415f`). A worktree `quietinbox-wt-28` on `fix/issue-28` sits at the same
   commit; nothing differs between them.
 - **Counts**: DONE 1, DONE_UNTESTED 2, PARTIAL 10, OPEN 4. No REAL_DEVICE and no CONFLICT among the 17

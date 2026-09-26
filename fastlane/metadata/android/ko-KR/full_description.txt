@@ -22,6 +22,6 @@ QuietInbox는 Android 표준 알림 액세스(Notification Listener)를 사용�
 • LINE, WhatsApp, Telegram, Instagram, Messenger의 앱별 처리는 합성 알림으로만 테스트했으며 실제 앱에서는 아직 검증되지 않았습니다.
 
 오픈소스
-QuietInbox는 GPL-3.0-or-later 라이선스의 자유 소프트웨어입니다. 소스 코드와 무료 빌드는 GitHub(github.com/ImL1s/quietinbox)에 있습니다. Google Play에서 구매하면 자동 업데이트를 받고 개발을 지원하게 됩니다. 기능은 동일합니다.
+QuietInbox는 GPL-3.0-or-later 라이선스의 자유 소프트웨어입니다. 소스 코드와 무료 빌드는 GitLab(gitlab.com/aa22396584/quietinbox)에 있습니다. Google Play에서 구매하면 자동 업데이트를 받고 개발을 지원하게 됩니다. 기능은 동일합니다.
 
 알림 액세스는 오직 나만의 로컬 사본을 만드는 데에만 사용됩니다. QuietInbox는 다른 앱의 저장소에서 메시지를 읽지 않으며, 데이터를 어디로든 보낼 방법이 없습니다.

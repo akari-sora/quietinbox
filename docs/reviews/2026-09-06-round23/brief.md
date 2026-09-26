@@ -2,7 +2,7 @@
 
 DO NOT activate workflow modes; READ-ONLY review only. No edits, no state-changing git, no instrumented tests, no devices.
 
-Repository: /Users/iml1s/Documents/mine/quietinbox, branch main. Review `git diff b813c41..800f65b` (one commit, `800f65b`). Round-22 reports: `docs/reviews/2026-09-06-round22/{gemini-3.8-flash-high-agy,claude-subagent}.md` — this commit answers the subagent's Minors 1–5 and observations 1, 2, 4, 5. Verify against the diff:
+Repository: <repo>, branch main. Review `git diff b813c41..800f65b` (one commit, `800f65b`). Round-22 reports: `docs/reviews/2026-09-06-round22/{gemini-3.8-flash-high-agy,claude-subagent}.md` — this commit answers the subagent's Minors 1–5 and observations 1, 2, 4, 5. Verify against the diff:
 
 1. `TimeFormat.time/date/dateTime(epochMs, zone = systemDefault, locale: Locale)` — locale required; every caller passes `currentLocale()` (grep). Is the KDoc accurate? `TimeFormatTest`: `septemberThirdMorning = ZonedDateTime.of(2026, 9, 3, 9, 0, 0, 0, zone)`; do both tests still discriminate (Japanese date has no "Sep"; Korean time has 오; US has "M")?
 2. `tools/demo-screenshots.sh`: `conversation-ready` helper command (title present AND no inbox tab in the bottom 15%) decided from one dump; timeout → `die`; `has-english-clock "$APP_ID"` filters `node.package`; `has_tab` returns 2 on a failed dump; `wait_text` removed (no callers left — grep). Any remaining caller of `has_tab` that treats 2 as "gone"?

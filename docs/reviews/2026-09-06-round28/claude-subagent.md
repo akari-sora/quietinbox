@@ -1,6 +1,6 @@
 # 第 28 輪獨立審查（迷你再審） — Claude Opus 5 subagent
 
-- **對象**：`/Users/iml1s/Documents/mine/quietinbox`，diff `b9b49cc..fd99784`（`main`，領先 `origin/main` 3 個 commit）
+- **對象**：`<repo>`，diff `b9b49cc..fd99784`（`main`，領先 `origin/main` 3 個 commit）
 - **範圍**：70 個檔案、+700 / −80。其中 56 張 PNG（28 張 `docs/screenshots/**` + 28 張對應的 fastlane 資產）、14 個文字檔，含 `tools/demo-screenshots.sh`（+87 −67，helper 重寫）、`InboxScreen.kt`、`.github/workflows/release.yml`、`CHANGELOG.md`、中英 `RELEASE.md` / `TEST_MATRIX.md` / `reviews/README.md`，以及第 27 輪四份報告的逐字歸檔。
 - **方式**：唯讀。實跑 `python3 tools/check-strings.py`、49 對 PNG 逐檔 `cmp`、五份 `changelogs/7.txt` 字元數、`gplay deobfuscation upload --help`、release.yml 的 glob 展開模擬、**把新舊兩版 python helper 抽出來對合成 UI dump 跑了 9 組對照實驗**、用 PIL 量測真實截圖的導覽列/rail 邊界，並用 Read 目視開過 **14 張 PNG**（含平板 zh-TW 全部 7 張）。未做任何編輯／stage／commit。
 
@@ -130,7 +130,7 @@ fun goTop(route: NavKey) {
 
 `docs/zh-Hant/RELEASE.md:40` 是同一行的中文版，同樣寫 `--version-code <n>`。
 
-我實跑本機的 `gplay`（`/Users/iml1s/.local/bin/gplay`，就是 0.1.2 上傳用的那一支）：
+我實跑本機的 `gplay`（`~/.local/bin/gplay`，就是 0.1.2 上傳用的那一支）：
 
 ```
 USAGE

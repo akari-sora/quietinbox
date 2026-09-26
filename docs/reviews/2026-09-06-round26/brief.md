@@ -2,7 +2,7 @@
 DO NOT activate any orchestration workflow mode. READ-ONLY review only. No code changes.
 
 ## Repository
-`/Users/iml1s/Documents/mine/quietinbox` — QuietInbox / 靜讀, an Android app (Kotlin, Compose,
+`<repo>` — QuietInbox / 靜讀, an Android app (Kotlin, Compose,
 Room/SQLCipher, Hilt) that keeps on-device encrypted copies of messaging notifications.
 Public repo `ImL1s/quietinbox`, GPL-3.0-or-later. Released as 0.1.2 / versionCode 6 on GitHub;
 Google Play currently serves 0.1.0 with 0.1.2 in review.
@@ -11,9 +11,9 @@ Google Play currently serves 0.1.0 with 0.1.2 in review.
 The single commit `78e7487` on `main`. Run:
 
 ```
-git -C /Users/iml1s/Documents/mine/quietinbox log -1 --stat 78e7487
-git -C /Users/iml1s/Documents/mine/quietinbox diff 78e7487~1..78e7487 -- tools/demo-screenshots.sh
-git -C /Users/iml1s/Documents/mine/quietinbox diff 78e7487~1..78e7487 -- '*.md' '*.yml' '*.toml'
+git -C <repo> log -1 --stat 78e7487
+git -C <repo> diff 78e7487~1..78e7487 -- tools/demo-screenshots.sh
+git -C <repo> diff 78e7487~1..78e7487 -- '*.md' '*.yml' '*.toml'
 ```
 
 ## Background — the defect this commit fixes
