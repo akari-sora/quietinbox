@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows Keep
 
 ## [Unreleased]
 
+### Changed
+- **About names GitLab as the source and issue tracker.** Settings showed
+  `github.com/ImL1s/quietinbox`; those GitHub accounts 404. All five catalogues now
+  name `gitlab.com/aa22396584/quietinbox`.
+
 ### Fixed
 - **Search paging could mix a previous query's cursor into a new search**, and a stale page
   completing could clear a newer load-more spinner. Query, sources, frozen time range, cursor and
@@ -21,6 +26,8 @@ All notable changes to this project are documented here. The format follows Keep
   write after a key-epoch change does not land. Not a timeout around the exclusive section.
 
 ### Tests / CI
+- `tools/check-strings.py` rejects owner GitHub URLs in catalogues and requires
+  `about_source` to name the GitLab project.
 - Search ViewModel tests cover mixed-cursor paging, stale load-more unlock, A→B→A, a source toggle
   during debounce, first-page vs load-more interleaving, failed vs empty, load-more failure, and
   cancellation. Instrumented backup: hung-read cancel, epoch-change refuse, export-skip → wipe →
