@@ -3,6 +3,9 @@
 exactly the string and plurals names of the default `values` directory (all resource XML files of a
 directory are merged), with the same format placeholders, and every plurals must have an `other` item.
 
+The owner's GitHub accounts 404. Catalogues must not name github.com/aa22396584 or github.com/ImL1s,
+and `about_source` (when present) must name the canonical GitLab project.
+
     python3 tools/check-strings.py            # all modules with a res/values/strings.xml
     python3 tools/check-strings.py --locales  # also print the locale set per module
 
@@ -19,6 +22,8 @@ PLACEHOLDER = re.compile(r"%(\d+\$)?[-#+ 0,(]*\d*(\.\d+)?[sdf]|%%")
 # values-ja, values-ko, values-zh-rTW, values-b+zh+Hant …; never values-night / values-v31 / values-sw600dp.
 LOCALE_DIR = re.compile(r"values-(?!(?:tv|car|desk|watch|vrheadset|night|land|port)$)(b\+[A-Za-z0-9+]+|[a-z]{2,3}(-r[A-Z]{2})?)")
 SHARED_OK = {"app_name", "backup_file_name", "analytics_share", "analytics_range_line", "analytics_emoji_title"}
+DEAD_OWNER_GITHUB = re.compile(r"github\.com/(?:aa22396584|ImL1s)\b", re.I)
+CANONICAL_PROJECT = "gitlab.com/aa22396584/quietinbox"
 
 
 def catalogue(directory: Path):
@@ -42,6 +47,27 @@ def placeholders(text: str):
     return sorted(m.group(0) for m in PLACEHOLDER.finditer(text))
 
 
+def catalogue_texts(strings, plurals):
+    """Yields (name, text) for every translatable value in one catalogue."""
+    for name, text in strings.items():
+        yield name, text
+    for name, items in plurals.items():
+        for quantity, text in items.items():
+            yield f"{name}/{quantity}", text
+
+
+def owner_github_errors(rel, strings, plurals):
+    errors = []
+    for name, text in catalogue_texts(strings, plurals):
+        if DEAD_OWNER_GITHUB.search(text):
+            errors.append(
+                f"{rel}: {name} still names github.com/aa22396584 or github.com/ImL1s"
+            )
+    if "about_source" in strings and CANONICAL_PROJECT not in strings["about_source"]:
+        errors.append(f"{rel}: about_source must name {CANONICAL_PROJECT}")
+    return errors
+
+
 def main() -> int:
     show = "--locales" in sys.argv
     failures, warnings = [], []
@@ -51,6 +77,7 @@ def main() -> int:
         base_s, base_p = catalogue(base_dir)
         if not base_s and not base_p:
             continue
+        failures.extend(owner_github_errors(base_dir.relative_to(ROOT), base_s, base_p))
         # Only locale-qualified directories are catalogues; values-night / values-v31 restyle, they do not translate.
         locales = sorted(d for d in base_dir.parent.glob("values-*") if LOCALE_DIR.fullmatch(d.name) and any(catalogue(d)))
         if show:
@@ -58,6 +85,7 @@ def main() -> int:
         for loc in locales:
             rel = loc.relative_to(ROOT)
             s, p = catalogue(loc)
+            failures.extend(owner_github_errors(rel, s, p))
             for missing in sorted(set(base_s) - set(s)):
                 failures.append(f"{rel}: missing string {missing}")
             for extra in sorted(set(s) - set(base_s)):
