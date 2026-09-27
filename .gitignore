@@ -34,3 +34,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Agent state & local run files
+.agents/
+.grok/
+ORIGINAL_REQUEST.md
