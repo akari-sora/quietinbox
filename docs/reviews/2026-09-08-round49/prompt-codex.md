@@ -1,0 +1,1 @@
+Follow docs/reviews/2026-09-08-round49/BRIEF.md. Read the uncommitted diff (git diff) and the listed Kotlin files. Write the report only to docs/reviews/2026-09-08-round49/codex-gpt-6-astra.md. Do not edit product code or git. Do not commit.
