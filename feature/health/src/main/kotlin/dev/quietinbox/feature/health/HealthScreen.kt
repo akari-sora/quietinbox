@@ -11,8 +11,10 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,6 +35,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material.icons.outlined.PauseCircle
+import androidx.compose.material.icons.outlined.RemoveCircleOutline
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Send
 import androidx.compose.material.icons.outlined.Sync
@@ -400,41 +403,48 @@ private fun HeroCard(state: HealthUiState, onGrant: () -> Unit, onPause: (Boolea
     }
 }
 
+@androidx.annotation.VisibleForTesting(otherwise = androidx.annotation.VisibleForTesting.PRIVATE)
 @Composable
-private fun SourceRow(source: SourceConfiguration, onEnabled: (Boolean) -> Unit, onPaused: (Boolean) -> Unit, onRemove: () -> Unit) {
+internal fun SourceRow(source: SourceConfiguration, onEnabled: (Boolean) -> Unit, onPaused: (Boolean) -> Unit, onRemove: () -> Unit) {
     val context = LocalContext.current
-    ListItem(
-        leadingContent = { SourceBadge(source.packageName, size = 40.dp) },
-        headlineContent = { Text(source.displayName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        supportingContent = {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(stringResource(R.string.health_adapter, source.adapterId ?: stringResource(R.string.health_adapter_standard)), style = MaterialTheme.typography.bodySmall)
-                    SourceVerificationTag(source.verificationTier)
+    Column(Modifier.background(MaterialTheme.colorScheme.surface)) {
+        ListItem(
+            leadingContent = { SourceBadge(source.packageName, size = 40.dp, label = source.displayName) },
+            headlineContent = { Text(source.displayName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            trailingContent = {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    // Opens the system's notification settings for the source app — a Settings screen,
+                    // never the source's own UI and never a notification. It is the only place the user
+                    // can turn message previews back on, and the app had no way of saying so (H9).
+                    IconButton(onClick = { openSourceNotificationSettings(context, source.packageName) }) {
+                        Icon(Icons.Outlined.Tune, stringResource(R.string.health_source_notification_settings), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    IconButton(onClick = { onPaused(!source.paused) }) {
+                        Icon(Icons.Outlined.PauseCircle, stringResource(if (source.paused) R.string.health_resume else R.string.health_pause), tint = if (source.paused) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(checked = source.enabled, onCheckedChange = onEnabled)
+                    IconButton(onClick = onRemove) { Icon(Icons.Outlined.RemoveCircleOutline, stringResource(R.string.health_remove_source), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
-                if (source.paused) QualityTag(stringResource(R.string.health_source_paused), Icons.Outlined.PauseCircle, QualityColors.uncertain)
-            }
-        },
-        trailingContent = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                // Opens the system's notification settings for the source app — a Settings screen,
-                // never the source's own UI and never a notification. It is the only place the user
-                // can turn message previews back on, and the app had no way of saying so (H9).
-                IconButton(onClick = { openSourceNotificationSettings(context, source.packageName) }) {
-                    Icon(Icons.Outlined.Tune, stringResource(R.string.health_source_notification_settings), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                IconButton(onClick = { onPaused(!source.paused) }) {
-                    Icon(Icons.Outlined.PauseCircle, stringResource(if (source.paused) R.string.health_resume else R.string.health_pause), tint = if (source.paused) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Switch(checked = source.enabled, onCheckedChange = onEnabled)
-                IconButton(onClick = onRemove) { Icon(Icons.Outlined.ErrorOutline, stringResource(R.string.health_remove_source), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
-            }
-        },
-        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
-    )
+            },
+            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
+        )
+        // The four controls leave the supporting slot about 110dp on a phone, too narrow for the
+        // tier label, so the labels go under the row at full width, aligned with the name.
+        FlowRow(
+            modifier = Modifier.padding(start = 72.dp, end = 16.dp, bottom = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(R.string.health_adapter, source.adapterId ?: stringResource(R.string.health_adapter_standard)),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            SourceVerificationTag(source.verificationTier)
+            if (source.paused) QualityTag(stringResource(R.string.health_source_paused), Icons.Outlined.PauseCircle, QualityColors.uncertain)
+        }
+    }
 }
 
 @androidx.annotation.VisibleForTesting(otherwise = androidx.annotation.VisibleForTesting.PRIVATE)
@@ -460,7 +470,7 @@ internal fun AddSourceSheet(onDismiss: () -> Unit, search: suspend (String) -> L
             LazyColumn(contentPadding = PaddingValues(bottom = 32.dp)) {
                 items(apps, key = { it.packageName }) { app ->
                     ListItem(
-                        leadingContent = { SourceBadge(app.packageName, size = 36.dp) },
+                        leadingContent = { SourceBadge(app.packageName, size = 36.dp, label = app.label) },
                         headlineContent = { Text(app.label) },
                         supportingContent = {
                             when {

@@ -195,7 +195,7 @@ internal fun SourcesStep(state: OnboardingUiState, onToggle: (String) -> Unit) {
     Column {
         for (c in state.choices) {
             ListItem(
-                leadingContent = { SourceBadge(c.packageName, size = 40.dp) },
+                leadingContent = { SourceBadge(c.packageName, size = 40.dp, label = c.label) },
                 headlineContent = { Text(c.label) },
                 supportingContent = {
                     if (!c.installed) Text(stringResource(R.string.ob_sources_not_installed), color = MaterialTheme.colorScheme.onSurfaceVariant)
