@@ -111,13 +111,21 @@ Use the project's own AVDs (`QuietInbox_Phone`, `Foldable_Test`); never a phone 
 
 ## Release
 
-`docs/RELEASE.md`: tag `vX.Y.Z` → `release.yml` builds the signed APK/AAB, runs the permission gate,
-publishes the GitHub release; Google Play uploads (internal or production) are a deliberate
-`workflow_dispatch` (bundle + what's-new) or one `gplay` edit from the CI artifact (bundle, listings,
-screenshots, release notes; recipe in `docs/RELEASE.md`), never a side effect of a tag. After touching dependencies, regenerate
+`docs/RELEASE.md`: the free edition is a GitLab Release, made by hand (build the signed APK locally
+with the upload key, upload it to the generic package registry, create the release with that asset
+link). `.gitlab-ci.yml` has no release job. `v0.1.4` was created that way on 2026-09-26; its asset
+is the signed APK
+`https://gitlab.com/api/v4/projects/aa22396584%2Fquietinbox/packages/generic/quietinbox/0.1.4/quietinbox-0.1.4-release.apk`,
+plus a link to Google Play. Google Play uploads are deliberate and never a side effect of a tag:
+0.1.4 went to production on 2026-09-08 via the old GitHub `workflow_dispatch` (historical); from now
+on, one `gplay` edit from a maintainer machine (recipe in `docs/RELEASE.md`). The upload keystore
+lives with the maintainer; no keystore is in the repo, and the old `QUIETINBOX_KEYSTORE_*` GitHub
+Actions secrets are unusable. The privacy policy is
+<https://iml1s.codeberg.page/quietinbox-privacy.html>; the Play Console field (App content →
+Privacy policy) has to be changed to that URL by hand. After touching dependencies, regenerate
 `gradle/verification-metadata.xml` from a cold `GRADLE_USER_HOME` (recipe in `docs/RELEASE.md`);
-CI fails on any unlisted artifact. Play edition is paid, GitHub edition free, same binary (ADR-0006). Never add
-Play Billing / Play Services / any SDK that merges `INTERNET`.
+CI fails on any unlisted artifact. Play edition is paid, the free edition is the same binary
+(ADR-0006). Never add Play Billing / Play Services / any SDK that merges `INTERNET`.
 
 ## Device verification recipe
 
@@ -139,14 +147,17 @@ notifications into the debug vault. Use an emulator for screenshots. On foldable
 
 ## Audit trail
 
-The 2026-09-06 audit findings are GitHub issues #1–#17 (labels P0/P1/P2/audit); #17 (real-source
-fixtures) stays open because it needs real devices and accounts. A second GPT-5.5 Pro re-review on
-2026-09-07 was triaged item by item against the code — most of what it asked for was already there —
-and the confirmed gaps are issues #22–#27 (label `audit-2`, one per area). Every fix cites its issue
-and its review round (`docs/reviews/2026-09-06-round{10,…,27}/`; rounds 13–17 re-reviewed each fix
-commit until both reviewers approved with no finding; rounds 18–23 reviewed the localisation until
-both approved with no finding; rounds 26–27 the tablet screenshot blocker and 0.1.3). ADR-0007
-records the design.
+The 2026-09-06 audit findings are issues #1–#17 on the original GitHub tracker `ImL1s/quietinbox`
+(labels P0/P1/P2/audit); #17 (real-source fixtures) was left open because it needs real devices and
+accounts. A second GPT-5.5 Pro re-review on 2026-09-07 was triaged item by item against the code —
+most of what it asked for was already there — and the confirmed gaps are issues #22–#27 on that same
+tracker (label `audit-2`, one per area). Commits and docs written before 2026-09-13 cite those
+`ImL1s/quietinbox` numbers; GitLab issues have their own. Open work is GitLab issues #18, #26–#32
+(`https://gitlab.com/aa22396584/quietinbox`); #18 continues `ImL1s/quietinbox` #17. Every fix cites
+its issue and its review round (`docs/reviews/2026-09-06-round{10,…,27}/`; rounds 13–17 re-reviewed
+each fix commit until both reviewers approved with no finding; rounds 18–23 reviewed the
+localisation until both approved with no finding; rounds 26–27 the tablet screenshot blocker and
+0.1.3). ADR-0007 records the design.
 
 ## Review gate before a push
 
