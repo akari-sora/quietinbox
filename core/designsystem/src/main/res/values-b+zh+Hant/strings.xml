@@ -23,6 +23,8 @@
     <string name="action_remove">移除</string>
     <string name="action_show">顯示</string>
     <string name="action_hide">隱藏</string>
+    <string name="action_export">匯出</string>
+    <string name="action_restore">還原</string>
 
     <!-- Navigation -->
     <string name="nav_inbox">收件匣</string>

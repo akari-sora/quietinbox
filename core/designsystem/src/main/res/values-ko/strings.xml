@@ -23,6 +23,8 @@
     <string name="action_remove">제거</string>
     <string name="action_show">표시</string>
     <string name="action_hide">숨기기</string>
+    <string name="action_export">내보내기</string>
+    <string name="action_restore">복원</string>
 
     <!-- Navigation -->
     <string name="nav_inbox">받은편지함</string>

@@ -23,6 +23,8 @@
     <string name="action_remove">Remove</string>
     <string name="action_show">Show</string>
     <string name="action_hide">Hide</string>
+    <string name="action_export">Export</string>
+    <string name="action_restore">Restore</string>
 
     <!-- Navigation -->
     <string name="nav_inbox">Inbox</string>

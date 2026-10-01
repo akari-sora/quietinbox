@@ -52,6 +52,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -259,9 +260,9 @@ fun SettingsScreen(
                     supportingContent = { Text(stringResource(R.string.backup_export_desc)) },
                     trailingContent = {
                         when {
-                            state.backupInProgress -> TextButton(onClick = viewModel::abortBackup) { Text(stringResource(R.string.backup_abort)) }
-                            state.busy -> LoadingIndicator()
-                            else -> TextButton(onClick = { exportLauncher.launch(fileName) }, enabled = s.recoveryKeyAcknowledged) { Text(stringResource(R.string.backup_export)) }
+                            state.backupOperation == BackupOperation.EXPORT -> BackupRunning(onStop = viewModel::abortBackup)
+                            state.busy && !state.backupInProgress -> LoadingIndicator()
+                            else -> TextButton(onClick = { exportLauncher.launch(fileName) }, enabled = s.recoveryKeyAcknowledged && !state.busy) { Text(stringResource(R.string.action_export)) }
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -273,9 +274,9 @@ fun SettingsScreen(
                     headlineContent = { Text(stringResource(R.string.backup_import)) },
                     supportingContent = { Text(stringResource(R.string.backup_import_desc)) },
                     trailingContent = {
-                        when {
-                            state.backupInProgress -> TextButton(onClick = viewModel::abortBackup) { Text(stringResource(R.string.backup_abort)) }
-                            else -> TextButton(onClick = { importLauncher.launch(arrayOf("*/*")) }, enabled = !state.busy) { Text(stringResource(R.string.backup_import)) }
+                        when (state.backupOperation) {
+                            BackupOperation.IMPORT -> BackupRunning(onStop = viewModel::abortBackup)
+                            else -> TextButton(onClick = { importLauncher.launch(arrayOf("*/*")) }, enabled = !state.busy) { Text(stringResource(R.string.action_restore)) }
                         }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -378,7 +379,7 @@ fun SettingsScreen(
                     OutlinedTextField(value = key, onValueChange = { key = it }, minLines = 3, textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace))
                 }
             },
-            confirmButton = { TextButton(onClick = { viewModel.import(uri, key); importDialog = null }, enabled = key.isNotBlank()) { Text(stringResource(R.string.backup_import)) } },
+            confirmButton = { TextButton(onClick = { viewModel.import(uri, key); importDialog = null }, enabled = key.isNotBlank()) { Text(stringResource(R.string.action_restore)) } },
             dismissButton = { TextButton(onClick = { importDialog = null }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
@@ -406,6 +407,14 @@ fun SettingsScreen(
             text = { Text(stringResource(R.string.about_licenses_body)) },
             confirmButton = { TextButton(onClick = { licenses = false }) { Text(stringResource(R.string.action_close)) } },
         )
+    }
+}
+
+@Composable
+private fun BackupRunning(onStop: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        LoadingIndicator()
+        TextButton(onClick = onStop) { Text(stringResource(R.string.backup_abort)) }
     }
 }
 

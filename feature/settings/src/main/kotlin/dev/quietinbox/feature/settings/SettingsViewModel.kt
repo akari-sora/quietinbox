@@ -33,15 +33,19 @@ data class SettingsUiState(
     val versionName: String = "",
     val recoveryKey: String? = null,
     val busy: Boolean = false,
-    /** True only while an export or import is running; abort must not cancel delete-everything. */
-    val backupInProgress: Boolean = false,
+    /** Set only while an export or import is running; abort must not cancel delete-everything. */
+    val backupOperation: BackupOperation? = null,
     /** Set when "delete everything" did not complete; names the step that failed. */
     val resetFailedStep: String? = null,
     val lastBackup: BackupResult? = null,
     /** Gates the Developer section; false in every release build. */
     val developerTools: Boolean = false,
     val lastDemo: DemoResult? = null,
-)
+) {
+    val backupInProgress: Boolean get() = backupOperation != null
+}
+
+enum class BackupOperation { EXPORT, IMPORT }
 
 /** Outcome of a developer demo action, mapped to a localised string by the screen. */
 sealed interface DemoResult {
@@ -103,29 +107,29 @@ class SettingsViewModel @Inject constructor(
 
     fun export(target: Uri) {
         backupJob = viewModelScope.launch {
-            local.update { it.copy(busy = true, backupInProgress = true, lastBackup = null) }
+            local.update { it.copy(busy = true, backupOperation = BackupOperation.EXPORT, lastBackup = null) }
             val result = try {
                 backup.export(target, state.value.versionName)
             } catch (cancellation: CancellationException) {
                 val settled = backup.settledExport() ?: BackupResult.Failed(BackupResult.Reason.EXPORT_ABORTED)
-                local.update { it.copy(busy = false, backupInProgress = false, lastBackup = settled) }
+                local.update { it.copy(busy = false, backupOperation = null, lastBackup = settled) }
                 throw cancellation
             }
-            local.update { it.copy(busy = false, backupInProgress = false, lastBackup = result) }
+            local.update { it.copy(busy = false, backupOperation = null, lastBackup = result) }
         }
     }
 
     fun import(source: Uri, key: String) {
         backupJob = viewModelScope.launch {
-            local.update { it.copy(busy = true, backupInProgress = true, lastBackup = null) }
+            local.update { it.copy(busy = true, backupOperation = BackupOperation.IMPORT, lastBackup = null) }
             val result = try {
                 backup.import(source, key)
             } catch (cancellation: CancellationException) {
                 val settled = backup.settledImport() ?: BackupResult.Failed(BackupResult.Reason.ABORTED)
-                local.update { it.copy(busy = false, backupInProgress = false, lastBackup = settled) }
+                local.update { it.copy(busy = false, backupOperation = null, lastBackup = settled) }
                 throw cancellation
             }
-            local.update { it.copy(busy = false, backupInProgress = false, lastBackup = result) }
+            local.update { it.copy(busy = false, backupOperation = null, lastBackup = result) }
         }
     }
 
