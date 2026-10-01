@@ -32,7 +32,7 @@ mutation diff 只有 `platform/capture/src/main/kotlin/dev/quietinbox/platform/c
 
 **驗證紀錄與界限**
 
-- 日期：2026-09-08。目錄：`/Users/iml1s/Documents/mine/quietinbox`；分支 `main`；HEAD 前後均為 `c13fdfd33a0cf4948b039fb7e526b11766b4f127`。
+- 日期：2026-09-08。目錄：`<repo>`；分支 `main`；HEAD 前後均為 `c13fdfd33a0cf4948b039fb7e526b11766b4f127`。
 - JVM 使用 JDK 17.0.15、快取 Kotlin 2.4.10 編譯器、Kotest 6.2.4 與現有依賴，直接重新編譯後由 JUnit Platform 執行；兩版各執行一次。沒有把其餘 76 項略過測試算成通過。
 - 證據目錄：`/private/tmp/qi-r43-astra-5fsizp79/`。`baseline-test.log`、`no_ready_lock-test.log` 保存結果與載入位置；`ready-lock.patch` 保存唯一 mutation；`config.json` 記錄來源 SHA-256 與 classpath；`commands.json` 保存實際編譯／執行參數；`fingerprint-results.json` 保存 SQL 探針結果。
 - 未執行完整 Gradle suite、Android Room／SQLCipher／Tink instrumentation 或 GitHub CI。SQL 探針只驗證比較基準的辨識力。

@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows Keep
 
 ## [Unreleased]
 
+### Changed
+- **About names GitLab as the source and issue tracker.** Settings showed
+  `github.com/ImL1s/quietinbox`; those GitHub accounts 404. All five catalogues now
+  name `gitlab.com/aa22396584/quietinbox`.
+
 ### Fixed
 - **Empty-conversation cleanup treated `messageCount = 0` as empty** and then cascade-deleted
   remaining rows. That projection excludes `AMBIGUOUS_REPEAT`, and a scan-then-delete could also
@@ -49,6 +54,8 @@ All notable changes to this project are documented here. The format follows Keep
   write after a key-epoch change does not land. Not a timeout around the exclusive section.
 
 ### Tests / CI
+- `tools/check-strings.py` rejects owner GitHub URLs in catalogues and requires
+  `about_source` to name the GitLab project.
 - Instrumented storage: empty-conversation sweep keeps an unexpired `AMBIGUOUS_REPEAT` and a copy
   committed after the empty-id scan, and still removes a truly empty old conversation; inbox
   preview/counts hide an expired copy on a fresh query, when the clock crosses expiry with no

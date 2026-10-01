@@ -2,7 +2,7 @@
 
 DO NOT activate workflow modes; READ-ONLY review only. No edits, no state-changing git, no instrumented tests, no devices.
 
-Repository: /Users/iml1s/Documents/mine/quietinbox, branch main. Review `git diff 6225719..a9609e0` (one commit, `a9609e0`). Round-15 reports: `docs/reviews/2026-09-06-round15/{gemini-3.8-flash-high-agy,claude-subagent}.md` — the subagent's three Minors (all in `releaseHeld()`'s stale-key suppression) are what this commit fixes. Only `CaptureCoordinator.kt` (`releaseHeld`, `Held.postId`) and `CaptureCoordinatorTest.kt` changed in code.
+Repository: <repo>, branch main. Review `git diff 6225719..a9609e0` (one commit, `a9609e0`). Round-15 reports: `docs/reviews/2026-09-06-round15/{gemini-3.8-flash-high-agy,claude-subagent}.md` — the subagent's three Minors (all in `releaseHeld()`'s stale-key suppression) are what this commit fixes. Only `CaptureCoordinator.kt` (`releaseHeld`, `Held.postId`) and `CaptureCoordinatorTest.kt` changed in code.
 
 Claims to verify (each with file:line):
 - Minor-1 (mid-release disconnect): `releaseHeld()` reads `activeGeneration` and `paused` once (`liveGeneration`, `livePaused`) and classifies every item of the batch against those; stale items are collected and decided after the loop. New test "a disconnect landing while held notifications are released does not let a later one suppress itself" (`factory.create` for the first item calls `onDisconnected()`; the second is still snapshotted and queued, both fenced by the consumer → `droppedAfterRevoke == 2`, no COLD_START gap, `create` exactly 2).

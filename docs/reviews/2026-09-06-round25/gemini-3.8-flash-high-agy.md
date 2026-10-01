@@ -69,7 +69,7 @@ Commit `1fbf693` 精準且完全修復了 Round 24 所指出的所有實質與�
 #### (3) Subagent M-1：CHANGELOG 0.1.2 導言修正
 - **現狀核對**：
   - 修正前：`Play users update from 0.1.0 straight to 0.1.2 (0.1.1 was released on GitHub only)...`（在 0.1.2 尚未上架 Play 前，預先將更新路徑作為事實陳述，存在「文件領先程式碼與現實」之缺陷）。
-  - 修正後（[CHANGELOG.md:11](file:///Users/iml1s/Documents/mine/quietinbox/CHANGELOG.md#L11)）：
+  - 修正後（[CHANGELOG.md:11](CHANGELOG.md#L11)）：
     ```markdown
     `versionCode` 6. Three more UI languages and the review rounds 13–23 fixes on top of 0.1.1. 0.1.1 was a GitHub-only release, so the store notes for `versionCode` 6 also carry the 0.1.1 audit fixes in one clause.
     ```
@@ -78,7 +78,7 @@ Commit `1fbf693` 精準且完全修復了 Round 24 所指出的所有實質與�
 #### (4) Kimi Minor 2：CLAUDE.md 架構行更新
 - **現狀核對**：
   - 修正前：`all strings (en + zh-Hant, parity checked)`。
-  - 修正後（[CLAUDE.md:48](file:///Users/iml1s/Documents/mine/quietinbox/CLAUDE.md#L48)）：
+  - 修正後（[CLAUDE.md:48](CLAUDE.md#L48)）：
     ```markdown
     `core/designsystem` theme, components, all strings (en, zh-Hant, zh-Hans, ja, ko; parity checked in CI) · `core/testing`.
     ```
@@ -86,7 +86,7 @@ Commit `1fbf693` 精準且完全修復了 Round 24 所指出的所有實質與�
 
 #### (5) 審查索引第 24 列與檔案歸檔
 - **現狀核對**：
-  - [docs/reviews/README.md](file:///Users/iml1s/Documents/mine/quietinbox/docs/reviews/README.md) 與 [docs/zh-Hant/reviews/README.md](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/reviews/README.md) 皆已正確追加第 24 列，詳實摘要 Gemini 3.8 Flash high (agy)、Kimi K3、Claude Fable 5.1 subagent 的審查結論（合併為 APPROVE WITH MINOR FIXES）與後續處置。
+  - [docs/reviews/README.md](docs/reviews/README.md) 與 [docs/zh-Hant/reviews/README.md](docs/zh-Hant/reviews/README.md) 皆已正確追加第 24 列，詳實摘要 Gemini 3.8 Flash high (agy)、Kimi K3、Claude Fable 5.1 subagent 的審查結論（合併為 APPROVE WITH MINOR FIXES）與後續處置。
   - `docs/reviews/2026-09-06-round24/` 目錄內完整保留並追蹤了 `brief.md`、`gemini-3.8-flash-high-agy.md`、`kimi-k3.md`、`claude-subagent.md`。
 
 ---
@@ -109,7 +109,7 @@ Commit `1fbf693` 精準且完全修復了 Round 24 所指出的所有實質與�
 
 ### 3. 發布工作流 CHANGELOG 提取驗證
 
-- 在 [.github/workflows/release.yml](file:///Users/iml1s/Documents/mine/quietinbox/.github/workflows/release.yml)（第 89 行）使用之指令：
+- 在 [.github/workflows/release.yml](.github/workflows/release.yml)（第 89 行）使用之指令：
   ```bash
   TAG="v0.1.2"
   awk -v ver="${TAG#v}" '/^## \[/{p = index($0, "[" ver "]") > 0} p' CHANGELOG.md
@@ -135,4 +135,4 @@ Commit `1fbf693` 精準且完全修復了 Round 24 所指出的所有實質與�
 Commit `1fbf693` 處理極具水準，乾淨俐落地解決了 Round 24 所發現的所有細節分歧，且完全維持了字元長度、跨載體一致性、術語真實性與工作流相容性。QuietInbox 0.1.2（versionCode 6）發布準備工作已經完全就緒。
 
 ---
-*(完整繁體中文審查報告已同步寫入 `/Users/iml1s/Documents/mine/quietinbox/.omc/research/dual-review-round25-agy.md`)*
+*(完整繁體中文審查報告已同步寫入 `<repo>/.omc/research/dual-review-round25-agy.md`)*

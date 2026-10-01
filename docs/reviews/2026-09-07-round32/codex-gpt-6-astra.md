@@ -162,7 +162,7 @@ setup-gradle v6 移除的是 action 對 project Configuration Cache 的跨執行
 - `git diff --check 68dd97f..17bc5b0` 通過。
 - 兩份 workflow 皆以 `git show 17bc5b0:<path>` 傳入 `actionlint` stdin；actionlint 1.7.12 與可用的 ShellCheck 0.11.0 未報錯。
 - 七組 SHA/tag 全數核對成功，包含兩個 annotated tag object；22 個 `uses:` 均納入核對。
-- 審查終點的 [CI run 34085614005](https://github.com/ImL1s/quietinbox/actions/runs/34085614005) 已 `completed / success`，`head_sha` 正是 `17bc5b089dd622b011972aac0d802da6c14a4f5f`。JVM tests、assemble／permission gate 與 emulator jobs 的一般 CI 流程已有這次升級的實跑證據。
+- 審查終點的 CI run 34085614005 已 `completed / success`，`head_sha` 正是 `17bc5b089dd622b011972aac0d802da6c14a4f5f`。JVM tests、assemble／permission gate 與 emulator jobs 的一般 CI 流程已有這次升級的實跑證據。
 - Exact-head workflow runs 查詢只回傳 CI 與 Dependabot 動態工作，沒有 Release run。CI 本身沒有 download-artifact call site，也沒有執行 signed APK／AAB 的 release job；不能把 CI 綠燈寫成 signed release／Play upload 已成功。
 
 具體補強：在 CI 加入不使用 secrets、也不發布產品的兩個 job，使用本次相同 pins 上傳及下載模擬 dist 內容，確認檔名、目錄布局與下載後 SHA-256；另外用「事件 ref 與輸入 tag 不同」的資料驗證 release 文案來源。這些可覆蓋本輪最容易漏掉的實際行為。簽署、真實 GitHub Release 與 Play 發布仍需各自的授權環境驗證，本次唯讀審查未執行。

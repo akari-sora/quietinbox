@@ -1,6 +1,6 @@
 # QuietInbox 第 27 輪程式碼審查報告（Round 27 Mini Re-review）
 
-- **審查對象**：[`/Users/iml1s/Documents/mine/quietinbox`](file:///Users/iml1s/Documents/mine/quietinbox)
+- **審查對象**：[`<repo>`](file://<repo>)
 - **審查區間**：`git diff 78e7487..b9b49cc`（涵蓋第 26 輪審查發現之修正、兩處 App 字串缺陷修復、49 張商店截圖重拍、以及升級至 0.1.3 / versionCode 7 之發行準備）
 - **審查模式**：唯讀審查（READ-ONLY），未修改任何倉庫程式碼，未啟用任何自動編排模式。
 
@@ -19,7 +19,7 @@
 ### 1. 第 26 輪審查發現之修正驗證（Round-26 Findings）
 
 #### Important-1：`tap_tab` 點擊生效確認與畫面驗證
-- **實作位置**：[`tools/demo-screenshots.sh:143-175`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L143-L175)（`tab-selected` helper）、[`tools/demo-screenshots.sh:348-363`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L348-L363)（`tap_tab` 函式）
+- **實作位置**：[`tools/demo-screenshots.sh:143-175`](tools/demo-screenshots.sh#L143-L175)（`tab-selected` helper）、[`tools/demo-screenshots.sh:348-363`](tools/demo-screenshots.sh#L348-L363)（`tap_tab` 函式）
 - **機制分析**：
   1. Compose Material 3 的 `NavigationBarItem` 與 `NavigationRailItem` 透過 `Modifier.selectable(role = Role.Tab)` 將選中狀態寫入語意樹（`AccessibilityNodeInfo.isSelected` 在 `uiautomator dump` 中表現為 `selected="true"`）。
   2. 新增的 `tab-selected` 指令首先搜尋帶有目標標籤（文字或 content-desc）且位於導覽區間（窄版底部 15% 或寬版左側 15%）的節點，計算其幾何中心點 `centre(box)`。
@@ -33,21 +33,21 @@
 
 #### 其他 Round-26 項目之收斂確認
 - **Minor-1（`in_bottom_bar` 窄版守衛）**：
-  [`tools/demo-screenshots.sh:132`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L132) 已補上 `layout == "narrow"` 守衛，寬版面不再可能誤匹配底部 15% 區域。
+  [`tools/demo-screenshots.sh:132`](tools/demo-screenshots.sh#L132) 已補上 `layout == "narrow"` 守衛，寬版面不再可能誤匹配底部 15% 區域。
 - **Minor-2（`in_left_rail` 左緣邊界守衛）**：
-  [`tools/demo-screenshots.sh:137`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L137) 已補上 `box[0] <= int(width * 0.15) and box[2] <= int(width * 0.15)`，嚴格限定候選節點左右邊界皆在最左 15% 內。
+  [`tools/demo-screenshots.sh:137`](tools/demo-screenshots.sh#L137) 已補上 `box[0] <= int(width * 0.15) and box[2] <= int(width * 0.15)`，嚴格限定候選節點左右邊界皆在最左 15% 內。
 - **Minor-3（`LAYOUT` 前向引用）**：
-  [`tools/demo-screenshots.sh:53-55`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L53-L55) 在檔案全域常數區宣告 `LAYOUT="narrow"`，消除 `set -u` 下的前向引用風險。
+  [`tools/demo-screenshots.sh:53-55`](tools/demo-screenshots.sh#L53-L55) 在檔案全域常數區宣告 `LAYOUT="narrow"`，消除 `set -u` 下的前向引用風險。
 - **Minor-4（`dump_ui` 重試）**：
-  [`tools/demo-screenshots.sh:318-328`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L318-L328) 新增 3 次重試循環（間隔 1 秒），避免窗口未 idle 導致單次 dump 失敗使整個 run 退出。
+  [`tools/demo-screenshots.sh:318-328`](tools/demo-screenshots.sh#L318-L328) 新增 3 次重試循環（間隔 1 秒），避免窗口未 idle 導致單次 dump 失敗使整個 run 退出。
 - **Minor-5（`screen_dp_width` 實體螢幕假設）**：
-  [`tools/demo-screenshots.sh:487-490`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L487-L490) 於註解中清楚說明其假設直立、全螢幕，誤判時會 fail loud（`tap_tab dies`）。
+  [`tools/demo-screenshots.sh:487-490`](tools/demo-screenshots.sh#L487-L490) 於註解中清楚說明其假設直立、全螢幕，誤判時會 fail loud（`tap_tab dies`）。
 - **Minor-6（`TEST_MATRIX` 對話頁描述）**：
-  [`docs/TEST_MATRIX.md:74`](file:///Users/iml1s/Documents/mine/quietinbox/docs/TEST_MATRIX.md#L74) 與 [`docs/zh-Hant/TEST_MATRIX.md:65`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/TEST_MATRIX.md#L65) 均已標註「(on the narrow layout)」／「在窄版面」。
+  [`docs/TEST_MATRIX.md:74`](docs/TEST_MATRIX.md#L74) 與 [`docs/zh-Hant/TEST_MATRIX.md:65`](docs/zh-Hant/TEST_MATRIX.md#L65) 均已標註「(on the narrow layout)」／「在窄版面」。
 - **夜間模式失敗防護**：
-  [`tools/demo-screenshots.sh:661`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L661) 由原先的 `|| warn` 改為 `|| die "could not switch the device to night mode — 7_inbox_dark would be the light inbox"`，防止淺色截圖混入深色資產。
+  [`tools/demo-screenshots.sh:661`](tools/demo-screenshots.sh#L661) 由原先的 `|| warn` 改為 `|| die "could not switch the device to night mode — 7_inbox_dark would be the light inbox"`，防止淺色截圖混入深色資產。
 - **JVM 與真機測試指令完整性**：
-  [`CONTRIBUTING.md:21-22`](file:///Users/iml1s/Documents/mine/quietinbox/CONTRIBUTING.md#L21-L22)、[`docs/zh-Hant/CONTRIBUTING.md:20-21`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/CONTRIBUTING.md#L20-L21) 與 [`README.md:85-87,187`](file:///Users/iml1s/Documents/mine/quietinbox/README.md#L85-L87) 均已同步納入 CI 實際執行的完整測試組（包含 `:platform:backup`）。
+  [`CONTRIBUTING.md:21-22`](CONTRIBUTING.md#L21-L22)、[`docs/zh-Hant/CONTRIBUTING.md:20-21`](docs/zh-Hant/CONTRIBUTING.md#L20-L21) 與 [`README.md:85-87,187`](README.md#L85-L87) 均已同步納入 CI 實際執行的完整測試組（包含 `:platform:backup`）。
 
 ---
 
@@ -55,7 +55,7 @@
 
 #### (1) `inbox_summary` 轉為雙 `plurals` 與 joiner
 - **資源定義**：
-  - 預設目錄 [`values/strings.xml:51-59`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/main/res/values/strings.xml#L51-L59)：
+  - 預設目錄 [`values/strings.xml:51-59`](core/designsystem/src/main/res/values/strings.xml#L51-L59)：
     - `inbox_summary_saved` 包含 `one`（`"%1$d recognisable message saved."`）與 `other`（`"%1$d recognisable messages saved."`）。
     - `inbox_summary_uncertain` 包含 `one`（`"Plus %1$d observation with uncertain identity."`）與 `other`（`"Plus %1$d observations with uncertain identity."`）。
     - `inbox_summary_join` 定義為 `"%1$s %2$s"`（中間留空格）。
@@ -63,7 +63,7 @@
     - 均只有 `other` 項目，無多餘的 `one` 項目，完全符合東亞語言無單複數語法區隔之規範。
     - 中文與日文的 `inbox_summary_join` 為 `"%1$s%2$s"`（無空格），韓文為 `"%1$s %2$s"`（分詞空格），符號與格式完全精準。
 - **呼叫端邏輯**：
-  [`feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxScreen.kt:222-232`](file:///Users/iml1s/Documents/mine/quietinbox/feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxScreen.kt#L222-L232)：
+  [`feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxScreen.kt:222-232`](feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxScreen.kt#L222-L232)：
   ```kotlin
   val saved = state.counts.messages - state.counts.ambiguous
   val savedText = pluralStringResource(R.plurals.inbox_summary_saved, saved, saved)
@@ -90,7 +90,7 @@
     - ja: `"%1$s から接続していますが、送信元がすべてのメッセージに通知を出すとは限りません。"`
     - ko: `"%1$s부터 연결되어 있지만, 소스 앱이 모든 메시지에 알림을 보낸다는 보장은 없습니다。"`
 - **呼叫端邏輯**：
-  [`feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthScreen.kt:332-334`](file:///Users/iml1s/Documents/mine/quietinbox/feature/health/HealthScreen.kt#L332-L334)：
+  [`feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthScreen.kt:332-334`](feature/health/HealthScreen.kt#L332-L334)：
   ```kotlin
   ListenerState.CONNECTED -> state.capture.connectedSinceEpochMs?.let {
       stringResource(R.string.health_connected_body_since, TimeFormat.time(it, locale = currentLocale()))
@@ -110,7 +110,7 @@
   - 2 個平板語系（`en-US`、`zh-TW`）× 7 張 = 14 張（解析度 2076×2152）。
   - 共計 49 張 PNG 檔案。
 - **Byte-identical 驗證**：
-  比對 [`docs/screenshots/**`](file:///Users/iml1s/Documents/mine/quietinbox/docs/screenshots) 與 [`fastlane/metadata/android/**`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/metadata/android) 對應路徑之 SHA-256 雜湊值，**全部 49 對檔案位元組完全一致**。
+  比對 [`docs/screenshots/**`](docs/screenshots) 與 [`fastlane/metadata/android/**`](fastlane/metadata/android) 對應路徑之 SHA-256 雜湊值，**全部 49 對檔案位元組完全一致**。
 - **畫面內容與文字 OCR 驗證**：
   1. **英文收件匣單數驗證**：
      對 `phone/en-US/1_inbox.png` 與 `tablet/en-US/1_inbox.png` 執行 OCR，均清晰呈現：
@@ -128,16 +128,16 @@
 ### 4. 0.1.3 / versionCode 7 發行就緒性檢驗（Release Readiness）
 
 - **Gradle 設定**：
-  [`app/build.gradle.kts:50-51`](file:///Users/iml1s/Documents/mine/quietinbox/app/build.gradle.kts#L50-L51) 已將 `versionCode` 升至 `7`，`versionName` 升至 `"0.1.3"`。
+  [`app/build.gradle.kts:50-51`](app/build.gradle.kts#L50-L51) 已將 `versionCode` 升至 `7`，`versionName` 升至 `"0.1.3"`。
 - **變更記錄（CHANGELOG）**：
-  [`CHANGELOG.md:9-44`](file:///Users/iml1s/Documents/mine/quietinbox/CHANGELOG.md#L9-L44) 建立 `## [0.1.3] — 2026-09-06` 區塊，詳實記錄兩處使用者可見之字串修正、平板截圖工具之重構與防禦加固。
+  [`CHANGELOG.md:9-44`](CHANGELOG.md#L9-L44) 建立 `## [0.1.3] — 2026-09-06` 區塊，詳實記錄兩處使用者可見之字串修正、平板截圖工具之重構與防禦加固。
 - **Google Play 商店更新說明一致性與長度限制（<= 500 字）**：
   - `en-US`：428 字元
   - `ja-JP`：155 字元
   - `ko-KR`：178 字元
   - `zh-CN`：97 字元
   - `zh-TW`：97 字元
-  五語系之 [`fastlane/metadata/android/*/changelogs/7.txt`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/metadata/android)、[`fastlane/whatsnew/whatsnew-*`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/whatsnew) 與 [`fastlane/release-notes.json`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/release-notes.json) 經自動化指令比對，內容與位元組 100% 相同。
+  五語系之 [`fastlane/metadata/android/*/changelogs/7.txt`](fastlane/metadata/android)、[`fastlane/whatsnew/whatsnew-*`](fastlane/whatsnew) 與 [`fastlane/release-notes.json`](fastlane/release-notes.json) 經自動化指令比對，內容與位元組 100% 相同。
 - **文案語氣與範疇**：
   更新說明專注於向一般使用者解釋兩處文案的具體修正（收件匣摘要單複數及 0 筆省略、連線健康時間整合），明確強調「擷取、儲存與你的資料都沒有改變」，未夾帶開發內部工具或重構細節，符合商店使用者的預期與信任感。
 
@@ -146,9 +146,9 @@
 ### 5. 文件真實性檢驗（Docs Never Run Ahead of Code）
 
 - 本專案規範嚴禁文件領先於程式碼狀態（特別是尚未發生的發行或上傳）：
-  - [`README.md:29, 129`](file:///Users/iml1s/Documents/mine/quietinbox/README.md#L29) 均明確維持：「目前上架的是 0.1.0；0.1.2（審計修正、簡中／日／韓）已於 2026-09-06 送 Google 審查，通過後自動更新。要立刻拿到 0.1.2 請用 GitHub 版」，未將 0.1.3 宣稱為已發布或已送審。
-  - [`docs/SCOPE.md:35`](file:///Users/iml1s/Documents/mine/quietinbox/docs/SCOPE.md#L35) 與 [`docs/zh-Hant/SCOPE.md:35`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/SCOPE.md#L35) 維持狀態為「完成（Play：0.1.0 於 2026-09-06 上架、0.1.2 審查中；GitHub：0.1.2）」。
-  - [`docs/reviews/README.md:42`](file:///Users/iml1s/Documents/mine/quietinbox/docs/reviews/README.md#L42) 與 [`docs/zh-Hant/reviews/README.md:40`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/reviews/README.md#L40) 將第 26 輪處理結果正確登記為 `pending`，反映當前正處於 mini re-review 之事實。
+  - [`README.md:29, 129`](README.md#L29) 均明確維持：「目前上架的是 0.1.0；0.1.2（審計修正、簡中／日／韓）已於 2026-09-06 送 Google 審查，通過後自動更新。要立刻拿到 0.1.2 請用 GitHub 版」，未將 0.1.3 宣稱為已發布或已送審。
+  - [`docs/SCOPE.md:35`](docs/SCOPE.md#L35) 與 [`docs/zh-Hant/SCOPE.md:35`](docs/zh-Hant/SCOPE.md#L35) 維持狀態為「完成（Play：0.1.0 於 2026-09-06 上架、0.1.2 審查中；GitHub：0.1.2）」。
+  - [`docs/reviews/README.md:42`](docs/reviews/README.md#L42) 與 [`docs/zh-Hant/reviews/README.md:40`](docs/zh-Hant/reviews/README.md#L40) 將第 26 輪處理結果正確登記為 `pending`，反映當前正處於 mini re-review 之事實。
   - 全倉庫無任何超前聲稱 0.1.3 已在 GitHub 發布或已在 Google Play 上線的語句。
 
 ---
@@ -156,13 +156,13 @@
 ### 6. 中英雙語對稱性檢查（English / Traditional Chinese Parity）
 
 - **工作流程指引**：
-  [`CONTRIBUTING.md:21-22`](file:///Users/iml1s/Documents/mine/quietinbox/CONTRIBUTING.md#L21-L22) 與 [`docs/zh-Hant/CONTRIBUTING.md:20-21`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/CONTRIBUTING.md#L20-L21) 均同步新增 `./gradlew test` 及 CI 實際跑的 14 個測試模組命令。
+  [`CONTRIBUTING.md:21-22`](CONTRIBUTING.md#L21-L22) 與 [`docs/zh-Hant/CONTRIBUTING.md:20-21`](docs/zh-Hant/CONTRIBUTING.md#L20-L21) 均同步新增 `./gradlew test` 及 CI 實際跑的 14 個測試模組命令。
 - **README 測試指引**：
-  [`README.md:85-87`](file:///Users/iml1s/Documents/mine/quietinbox/README.md#L85-L87)（繁中）與 [`README.md:187`](file:///Users/iml1s/Documents/mine/quietinbox/README.md#L187)（英文）均同步加入 `:platform:backup:connectedDebugAndroidTest`。
+  [`README.md:85-87`](README.md#L85-L87)（繁中）與 [`README.md:187`](README.md#L187)（英文）均同步加入 `:platform:backup:connectedDebugAndroidTest`。
 - **測試矩陣**：
-  [`docs/TEST_MATRIX.md:74`](file:///Users/iml1s/Documents/mine/quietinbox/docs/TEST_MATRIX.md#L74)（"the conversation shot waits (on the narrow layout) until..."）與 [`docs/zh-Hant/TEST_MATRIX.md:65`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/TEST_MATRIX.md#L65)（"對話頁截圖在窄版面會等到..."）精準對稱。
+  [`docs/TEST_MATRIX.md:74`](docs/TEST_MATRIX.md#L74)（"the conversation shot waits (on the narrow layout) until..."）與 [`docs/zh-Hant/TEST_MATRIX.md:65`](docs/zh-Hant/TEST_MATRIX.md#L65)（"對話頁截圖在窄版面會等到..."）精準對稱。
 - **審查記錄索引**：
-  [`docs/reviews/README.md:42`](file:///Users/iml1s/Documents/mine/quietinbox/docs/reviews/README.md#L42) 與 [`docs/zh-Hant/reviews/README.md:40`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/reviews/README.md#L40) 第 26 輪記錄逐字對應。
+  [`docs/reviews/README.md:42`](docs/reviews/README.md#L42) 與 [`docs/zh-Hant/reviews/README.md:40`](docs/zh-Hant/reviews/README.md#L40) 第 26 輪記錄逐字對應。
 
 ---
 
@@ -188,27 +188,27 @@
 
 ### Minor / nitpicks
 
-1. [`tools/demo-screenshots.sh:137`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L137)、[`tools/demo-screenshots.sh:168`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L168)
+1. [`tools/demo-screenshots.sh:137`](tools/demo-screenshots.sh#L137)、[`tools/demo-screenshots.sh:168`](tools/demo-screenshots.sh#L168)
    ```python
    in_left_rail = layout == "wide" and box[0] <= int(width * 0.15) and box[2] <= int(width * 0.15)
    ```
    **說明**：幾何定義上 `box[0]` 為節點 left，`box[2]` 為節點 right，恆有 `box[0] <= box[2]`。當 `box[2] <= int(width * 0.15)` 成立時，`box[0] <= int(width * 0.15)` 必然成立。此處雙重檢查屬於防禦性冗餘，不影響邏輯正確性，但代碼上略顯贅述。
 
-2. [`CHANGELOG.md:28-29`](file:///Users/iml1s/Documents/mine/quietinbox/CHANGELOG.md#L28-L29)
+2. [`CHANGELOG.md:28-29`](CHANGELOG.md#L28-L29)
    ```markdown
    Both locales are re-shot from the demo vault and inspected one by one.
    ```
-   **說明**：第 26 輪審查曾建議在此處補述「Play listing 仍待發布流程執行 `gplay images sync`」，避免讀者誤以為商店線上資產已自動更新。雖然 0.1.3 本身的發行流程（[`docs/RELEASE.md:38-43`](file:///Users/iml1s/Documents/mine/quietinbox/docs/RELEASE.md#L38-L43)）即包含在維護者機器上執行 `images delete-all --type tenInchScreenshots --confirm` 與 `images sync`，使此條目作為 0.1.3 正式發布後的歷史紀錄完全合情合理，但在當前尚未上傳前，若能隨附一句提醒，將更符合極致嚴密的文檔規範。
+   **說明**：第 26 輪審查曾建議在此處補述「Play listing 仍待發布流程執行 `gplay images sync`」，避免讀者誤以為商店線上資產已自動更新。雖然 0.1.3 本身的發行流程（[`docs/RELEASE.md:38-43`](docs/RELEASE.md#L38-L43)）即包含在維護者機器上執行 `images delete-all --type tenInchScreenshots --confirm` 與 `images sync`，使此條目作為 0.1.3 正式發布後的歷史紀錄完全合情合理，但在當前尚未上傳前，若能隨附一句提醒，將更符合極致嚴密的文檔規範。
 
 ---
 
 ### Other observations（其他觀察）
 
-1. [`fastlane/metadata/android/zh-TW/changelogs/7.txt:1`](file:///Users/iml1s/Documents/mine/quietinbox/fastlane/metadata/android/zh-TW/changelogs/7.txt#L1)
+1. [`fastlane/metadata/android/zh-TW/changelogs/7.txt:1`](fastlane/metadata/android/zh-TW/changelogs/7.txt#L1)
    五語系的更新說明極為精確簡練，且繁中、簡中皆精準控管在 97 字元，遠低於 Google Play 的 500 字上限，在地化文案風格自然流暢。
-2. [`tools/demo-screenshots.sh:318-328`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L318-L328)
+2. [`tools/demo-screenshots.sh:318-328`](tools/demo-screenshots.sh#L318-L328)
    `dump_ui` 加入 3 次重試後，大幅降低了 CI 或本機模擬器因窗口動畫尚未靜止導致的瞬態失敗，截圖生成管線的穩定度與強韌度（robustness）明顯提升。
-3. [`feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxScreen.kt:222`](file:///Users/iml1s/Documents/mine/quietinbox/feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxScreen.kt#L222)
+3. [`feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxScreen.kt:222`](feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxScreen.kt#L222)
    `saved = state.counts.messages - state.counts.ambiguous`：在資料庫層面，`ambiguous` 是 `messages` 計數加上 `is_ambiguous = 1` 條件查詢之子集，因此相減值恆大於等於 0，無負數風險。
 
 ---

@@ -5,7 +5,7 @@ workflow mode. Write your report in 繁體中文 to the path you were given.
 
 ## Subject
 
-`44ce484..4797b13` on `main` of `/Users/iml1s/Documents/mine/quietinbox` — three commits
+`44ce484..4797b13` on `main` of `<repo>` — three commits
 closing round 36:
 
 - `f3d4407` the fix

@@ -1,18 +1,14 @@
 # QuietInbox／靜讀
 
-> **Development home:** https://gitlab.com/aa22396584/quietinbox  
-> Please open issues and merge requests there.  
-> **Mirrors:** [GitHub](https://github.com/aa22396584/quietinbox) · [Codeberg](https://codeberg.org/ImL1s/quietinbox)
-
+**Development, issues & merge requests:** https://gitlab.com/aa22396584/quietinbox  
+**Mirror:** [Codeberg](https://codeberg.org/ImL1s/quietinbox)
 
 > 使用者自主啟用、本機優先、對資料來源與缺口誠實的 Android 通知副本收件匣。
 > A user-enabled, local-first Android inbox that keeps encrypted copies of messaging notifications and is honest about what it could not observe.
 
 [English](#english) · [繁體中文](#繁體中文) · [Docs／文件](docs/) · [Privacy／隱私](PRIVACY.md) · [Security／安全](SECURITY.md)
 
-[![GitLab](https://gitlab.com/aa22396584/quietinbox/badges/main/pipeline.svg)](https://gitlab.com/aa22396584/quietinbox/-/pipelines)
-[![CI](https://github.com/aa22396584/quietinbox/actions/workflows/ci.yml/badge.svg)](https://github.com/aa22396584/quietinbox/actions/workflows/ci.yml)
-[![Release](https://github.com/aa22396584/quietinbox/actions/workflows/release.yml/badge.svg)](https://github.com/aa22396584/quietinbox/actions/workflows/release.yml)
+[![pipeline](https://gitlab.com/aa22396584/quietinbox/badges/main/pipeline.svg)](https://gitlab.com/aa22396584/quietinbox/-/pipelines)
 [![Licence: GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue.svg)](LICENSE)
 
 ---
@@ -32,12 +28,12 @@
 
 | 管道 | 價格 | 說明 |
 | --- | --- | --- |
-| [Google Play](https://play.google.com/store/apps/details?id=dev.quietinbox.app) | 付費（一次性） | 自動更新、支持開發；功能與開源版完全相同。0.1.4 已於 2026-09-08 上傳 production；0.1.3 於 2026-09-07 上架，172 個國家／地區 |
-| [GitHub Releases](https://github.com/aa22396584/quietinbox/releases) | 免費（GPL-3.0-or-later） | 直接安裝 APK，附 SHA-256。目前是 [v0.1.4](https://github.com/aa22396584/quietinbox/releases/tag/v0.1.4)（2026-09-08） |
+| [Google Play](https://play.google.com/store/apps/details?id=dev.quietinbox.app) | 付費（一次性） | 自動更新、支持開發；功能與開源版完全相同。0.1.4 已於 2026-09-08 上傳 production（workflow_dispatch）；0.1.3 於 2026-09-07 上架，172 個國家／地區 |
+| [GitLab Releases](https://gitlab.com/aa22396584/quietinbox/-/releases/permalink/latest) | 免費（GPL-3.0-or-later） | 目前是 [v0.1.4](https://gitlab.com/aa22396584/quietinbox/-/releases/v0.1.4)（2026-09-08）。簽章 APK：[quietinbox-0.1.4-release.apk](https://gitlab.com/aa22396584/quietinbox/-/releases/v0.1.4/downloads/quietinbox-0.1.4-release.apk)（sha256 `c8185f20d21fb8cd816786b4896f77d008a96fb0d80559c40af3ffd54fb8e503`，QuietInbox Upload）。也可自行建置，或用 Google Play |
 
 兩邊套件名相同但簽章不同（Play 由 Google Play App Signing 重新簽章），因此無法互相覆蓋安裝，請擇一使用。沒有訂閱、沒有內購、沒有廣告、沒有功能鎖，理由見 [ADR-0006](docs/adr/0006-distribution-and-monetisation.md)。
 
-用免費的 GitHub 版、又想支持開發的話，可以[請我喝杯咖啡](https://buymeacoffee.com/iml1s)（單次或每月都行）。這件事完全在 App 之外：APK 裡沒有任何贊助入口，也沒有連外的路徑——它連 `INTERNET` 權限都沒有。
+用免費版、又想支持開發的話，可以[請我喝杯咖啡](https://buymeacoffee.com/iml1s)（單次或每月都行）。這件事完全在 App 之外：APK 裡沒有任何贊助入口，也沒有連外的路徑——它連 `INTERNET` 權限都沒有。
 
 ### 這是什麼
 
@@ -139,12 +135,12 @@ adb shell cmd notification post -S messaging -t "Alice" tag "hello from shell"
 
 | Channel | Price | Notes |
 | --- | --- | --- |
-| [Google Play](https://play.google.com/store/apps/details?id=dev.quietinbox.app) | paid, one-time | auto-updates and supports development; identical features. 0.1.4 was uploaded to production on 2026-09-08; 0.1.3 was published on 2026-09-07 in 172 countries |
-| [GitHub Releases](https://github.com/aa22396584/quietinbox/releases) | free (GPL-3.0-or-later) | install the APK directly; SHA-256 checksums attached. Current is [v0.1.4](https://github.com/aa22396584/quietinbox/releases/tag/v0.1.4) (2026-09-08) |
+| [Google Play](https://play.google.com/store/apps/details?id=dev.quietinbox.app) | paid, one-time | auto-updates and supports development; identical features. 0.1.4 was uploaded to production on 2026-09-08 (workflow_dispatch); 0.1.3 was published on 2026-09-07 in 172 countries |
+| [GitLab Releases](https://gitlab.com/aa22396584/quietinbox/-/releases/permalink/latest) | free (GPL-3.0-or-later) | current is [v0.1.4](https://gitlab.com/aa22396584/quietinbox/-/releases/v0.1.4) (2026-09-08). Signed APK: [quietinbox-0.1.4-release.apk](https://gitlab.com/aa22396584/quietinbox/-/releases/v0.1.4/downloads/quietinbox-0.1.4-release.apk) (sha256 `c8185f20d21fb8cd816786b4896f77d008a96fb0d80559c40af3ffd54fb8e503`, QuietInbox Upload). Build from source, or use Google Play |
 
 Both use the same package name but different signatures (Play re-signs with Google Play App Signing), so one cannot update over the other: pick one. No subscription, no in-app purchases, no ads, no locked features; the reasoning is in [ADR-0006](docs/adr/0006-distribution-and-monetisation.md).
 
-If you use the free GitHub build and would like to support the work, you can [buy me a coffee](https://buymeacoffee.com/iml1s) — one-off or monthly. It lives entirely outside the app: there is no donation prompt in the APK and no way out of it, which is what having no `INTERNET` permission means.
+If you use the free build and would like to support the work, you can [buy me a coffee](https://buymeacoffee.com/iml1s) — one-off or monthly. It lives entirely outside the app: there is no donation prompt in the APK and no way out of it, which is what having no `INTERNET` permission means.
 
 ### What it is
 

@@ -1,6 +1,6 @@
 # Round 31 — mini re-review of the round-30 fixes (`b373146..fe0a5b0`)
 
-Repo: `/Users/iml1s/Documents/mine/quietinbox`, branch `main`. READ-ONLY; do not change code.
+Repo: `<repo>`, branch `main`. READ-ONLY; do not change code.
 DO NOT activate any orchestration workflow mode.
 
 Round 30 returned a combined **REQUEST CHANGES**: agy approved, the Claude subagent found one

@@ -22,6 +22,6 @@ LIMITS, STATED PLAINLY
 • The per-app handling for LINE, WhatsApp, Telegram, Instagram and Messenger is tested against synthetic notifications, not verified against the real apps.
 
 OPEN SOURCE
-QuietInbox is free software under the GPL-3.0-or-later licence. The source is on GitLab (gitlab.com/aa22396584/quietinbox); a free build is on GitHub Releases (github.com/aa22396584/quietinbox). Buying it on Google Play gives you automatic updates and supports development; the features are identical.
+QuietInbox is free software under the GPL-3.0-or-later licence. The source code and a free build are on GitLab (gitlab.com/aa22396584/quietinbox). Buying it on Google Play gives you automatic updates and supports development; the features are identical.
 
 Notification access is used solely to create your own local copies. QuietInbox does not read messages from other apps' storage and has no way to send data anywhere.

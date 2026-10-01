@@ -4,15 +4,15 @@
 
 **APPROVE WITH MINOR FIXES**
 
-> **總結**：Commit [`b4e5639`](file:///Users/iml1s/Documents/mine/quietinbox) 針對 Round 7 報告中所提出的所有重要缺陷（I-1、I-2）與次要改進項目（M-1、M-2、M-5、M-6、M-7、New）提出了精確且完整的實作。
+> **總結**：Commit [`b4e5639`](file://<repo>) 針對 Round 7 報告中所提出的所有重要缺陷（I-1、I-2）與次要改進項目（M-1、M-2、M-5、M-6、M-7、New）提出了精確且完整的實作。
 > 
 > 核心改進包含：
-> 1. 切換期間發射全新的 [`AnalyticsUiState(loading = true, selection = s)`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L121)，徹底根除前一期間的 `capped` 截斷告示與副標題殘留；
-> 2. 將金庫狀態納入管線，鎖定或解鎖中提供專門的狀態與 [`EmptyState`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L152) 說明，終結無限轉圈；
-> 3. 抽取 [`orDefault`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L207-L213) 工具函式確保 5 處查詢站點皆正確傳播協程取消異常，且計數流改用具備指數退避的 `retryWhen`；
-> 4. `last` 的讀寫完全收斂至 [`transformLatest`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L108-L123) 區塊內部，消除了 consumer/producer 間的並行資料競爭，並在 CPU 密集運算間插入 [`coroutineContext.ensureActive()`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L148)；
-> 5. 新增 [`AnalyticsViewModelTest`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt)（6 支 JVM 測試），在真實的 `Dispatchers.Default` 驗證管線規則；
-> 6. 將期間選項獨立為 [`selectedPeriod`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L95) 狀態流直接綁定 UI，點擊時即時反饋。
+> 1. 切換期間發射全新的 [`AnalyticsUiState(loading = true, selection = s)`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L121)，徹底根除前一期間的 `capped` 截斷告示與副標題殘留；
+> 2. 將金庫狀態納入管線，鎖定或解鎖中提供專門的狀態與 [`EmptyState`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L152) 說明，終結無限轉圈；
+> 3. 抽取 [`orDefault`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L207-L213) 工具函式確保 5 處查詢站點皆正確傳播協程取消異常，且計數流改用具備指數退避的 `retryWhen`；
+> 4. `last` 的讀寫完全收斂至 [`transformLatest`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L108-L123) 區塊內部，消除了 consumer/producer 間的並行資料競爭，並在 CPU 密集運算間插入 [`coroutineContext.ensureActive()`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L148)；
+> 5. 新增 [`AnalyticsViewModelTest`](feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt)（6 支 JVM 測試），在真實的 `Dispatchers.Default` 驗證管線規則；
+> 6. 將期間選項獨立為 [`selectedPeriod`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L95) 狀態流直接綁定 UI，點擊時即時反饋。
 >
 > 經深入追蹤，新 Flow 鏈路在「已訂閱畫面且 5 秒內鎖定又解鎖且訊息數量未變」的情境下存在微小的重算訊號遺失邊界（見 Important 發現），但由於使用者通常需跳轉至其他頁面解鎖（超過 5 秒即重設 Flow），實務影響極低。文件、版本與測試矩陣均精準同步，建議核准。
 
@@ -22,14 +22,14 @@
 
 | # | Round-7 發現項目 | 狀態 | 檔案與行號 | 驗證證據與分析 |
 |---|---|---|---|---|
-| 1 | **I-1: 期間切換載入佔位帶有舊週期 `capped` 標籤與副標題** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:121`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L121) | 不再使用 `last.copy(...)`，而是發射全新的 `AnalyticsUiState(loading = true, selection = s)`。預設的 `capped = false` 與 `report = null` 確保頂部不會出現紅色的截斷警語，且 [`AnalyticsScreen.kt:101`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L101) 的 `subtitle` 在 `report == null` 時為 null，不會攜帶舊週期的訊息數。 |
-| 2 | **I-2: 金庫鎖定 (Locked) 或開啟中 (Opening) 導致活動頁無限轉圈** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:109-115, 244-255`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L109-L115)<br>[`AnalyticsScreen.kt:151-158`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L151-L158) | `vaultSignals()` 將非 Ready 狀態與 counts ticks 合併；`transformLatest` 遇 `Locked` 立即發射 `AnalyticsUiState(loading = false, vaultLocked = true)`，UI 以 `EmptyState(icon = SyncProblem, title = vault_locked_title)` 呈現明確說明；`Opening` 則維持 loading。冷啟動不再卡在無限轉圈。 |
-| 3 | **M-1: 協程取消異常遭 `runCatching` 吞噬 (部分站點)** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:141, 142, 146, 183, 207-213, 221`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L207-L213) | 抽出 `inline fun orDefault`，捕獲 `CancellationException` 時顯式 rethrow，其它 `Throwable` 回傳預設值。全部 5 處查詢站點（`messagesBetween`、`observeGaps`、`summaryCountBetween`、`labels`、`earliestTimestamp`）均套用此 helper。 |
-| 4 | **M-2: `catch { emit }` 導致計數 Flow 永久終止** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:246-250`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L246-L250) | 改用 `.retryWhen { _, attempt -> emit(InboxCounts(0,0,0,0)); delay(...); true }`。查詢失敗時發射保底值避免卡死，並以指數退避（1s 至 30s）定期重試，資料庫恢復後可自動恢復計數監聽。 |
-| 5 | **M-5: `last` 狀態讀寫存在跨協程並行競爭** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:111, 113, 121, 122`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L111) | 移除下游的 `.onEach { last = it }`。`last` 變數現在**僅在 `transformLatest` 收集 block 內部**進行讀寫更新。由於 `transformLatest` 保證在前一個 block 完成／取消前不啟動下一個 block，讀寫具有嚴格的單執行緒順序保證。 |
-| 6 | **M-6: 被取消的週期計算在純 CPU 階段無 suspension point** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:148, 159, 168, 171`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L148) | 在 DB 查詢之後、`ActivityAnalytics.compute` 之後、排名前後、Emoji 計算前分別插入 `coroutineContext.ensureActive()`。一旦切換期間觸發取消，CPU 密集運算會及早退出。 |
-| 7 | **M-7 / M-3: `AnalyticsViewModel` 缺乏單元測試** | **VERIFIED (已修復)** | [`feature/analytics/src/test/.../AnalyticsViewModelTest.kt`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt)<br>[`feature/analytics/build.gradle.kts:15-26`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/build.gradle.kts#L15-L26) | 新增 6 支 Kotest 規格測試，覆蓋：Default 執行緒驗證、週期切換佔位乾淨度（無前次截斷標籤）、背景變更靜默重算、鎖定狀態呈現與解鎖恢復、開啟中保持 loading、計數查詢失敗降級處理。 |
-| 8 | **New: 期間晶片列反應延遲** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:92-95`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L92-L95)<br>[`AnalyticsScreen.kt:89, 132`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L89) | 獨立暴露 `selectedPeriod: StateFlow<PeriodSelection>`，`PeriodRow` 直接綁定此狀態。使用者點擊晶片時 UI 立即更新選中高亮，不需等待慢速查詢取消完成。 |
+| 1 | **I-1: 期間切換載入佔位帶有舊週期 `capped` 標籤與副標題** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:121`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L121) | 不再使用 `last.copy(...)`，而是發射全新的 `AnalyticsUiState(loading = true, selection = s)`。預設的 `capped = false` 與 `report = null` 確保頂部不會出現紅色的截斷警語，且 [`AnalyticsScreen.kt:101`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L101) 的 `subtitle` 在 `report == null` 時為 null，不會攜帶舊週期的訊息數。 |
+| 2 | **I-2: 金庫鎖定 (Locked) 或開啟中 (Opening) 導致活動頁無限轉圈** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:109-115, 244-255`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L109-L115)<br>[`AnalyticsScreen.kt:151-158`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L151-L158) | `vaultSignals()` 將非 Ready 狀態與 counts ticks 合併；`transformLatest` 遇 `Locked` 立即發射 `AnalyticsUiState(loading = false, vaultLocked = true)`，UI 以 `EmptyState(icon = SyncProblem, title = vault_locked_title)` 呈現明確說明；`Opening` 則維持 loading。冷啟動不再卡在無限轉圈。 |
+| 3 | **M-1: 協程取消異常遭 `runCatching` 吞噬 (部分站點)** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:141, 142, 146, 183, 207-213, 221`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L207-L213) | 抽出 `inline fun orDefault`，捕獲 `CancellationException` 時顯式 rethrow，其它 `Throwable` 回傳預設值。全部 5 處查詢站點（`messagesBetween`、`observeGaps`、`summaryCountBetween`、`labels`、`earliestTimestamp`）均套用此 helper。 |
+| 4 | **M-2: `catch { emit }` 導致計數 Flow 永久終止** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:246-250`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L246-L250) | 改用 `.retryWhen { _, attempt -> emit(InboxCounts(0,0,0,0)); delay(...); true }`。查詢失敗時發射保底值避免卡死，並以指數退避（1s 至 30s）定期重試，資料庫恢復後可自動恢復計數監聽。 |
+| 5 | **M-5: `last` 狀態讀寫存在跨協程並行競爭** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:111, 113, 121, 122`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L111) | 移除下游的 `.onEach { last = it }`。`last` 變數現在**僅在 `transformLatest` 收集 block 內部**進行讀寫更新。由於 `transformLatest` 保證在前一個 block 完成／取消前不啟動下一個 block，讀寫具有嚴格的單執行緒順序保證。 |
+| 6 | **M-6: 被取消的週期計算在純 CPU 階段無 suspension point** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:148, 159, 168, 171`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L148) | 在 DB 查詢之後、`ActivityAnalytics.compute` 之後、排名前後、Emoji 計算前分別插入 `coroutineContext.ensureActive()`。一旦切換期間觸發取消，CPU 密集運算會及早退出。 |
+| 7 | **M-7 / M-3: `AnalyticsViewModel` 缺乏單元測試** | **VERIFIED (已修復)** | [`feature/analytics/src/test/.../AnalyticsViewModelTest.kt`](feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt)<br>[`feature/analytics/build.gradle.kts:15-26`](feature/analytics/build.gradle.kts#L15-L26) | 新增 6 支 Kotest 規格測試，覆蓋：Default 執行緒驗證、週期切換佔位乾淨度（無前次截斷標籤）、背景變更靜默重算、鎖定狀態呈現與解鎖恢復、開啟中保持 loading、計數查詢失敗降級處理。 |
+| 8 | **New: 期間晶片列反應延遲** | **VERIFIED (已修復)** | [`AnalyticsViewModel.kt:92-95`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L92-L95)<br>[`AnalyticsScreen.kt:89, 132`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L89) | 獨立暴露 `selectedPeriod: StateFlow<PeriodSelection>`，`PeriodRow` 直接綁定此狀態。使用者點擊晶片時 UI 立即更新選中高亮，不需等待慢速查詢取消完成。 |
 
 ---
 
@@ -91,7 +91,7 @@ private fun vaultSignals(): Flow<VaultState> {
 
 ## 3. 測試套件審查 (Test Suite Review)
 
-針對 [`AnalyticsViewModelTest.kt`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt) 的 6 個測試進行檢驗：
+針對 [`AnalyticsViewModelTest.kt`](feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt) 的 6 個測試進行檢驗：
 
 1. **非同義反覆（Not Tautological）**：
    - 測試真實建構了 `AnalyticsViewModel`，透過 `gate: CompletableDeferred` 攔截 suspend 函式以精確捕捉期間切換瞬間的中間狀態（`loading = true, capped = false, report = null`），確實測試了管線邏輯而非 mock 行為。
@@ -113,7 +113,7 @@ private fun vaultSignals(): Flow<VaultState> {
 ### Important Findings (1 項)
 
 #### I-1. 在已訂閱狀態下，金庫解鎖且訊息筆數未變時活動頁無法自動復原
-* **位置**：[`AnalyticsViewModel.kt:254`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L254)
+* **位置**：[`AnalyticsViewModel.kt:254`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModel.kt#L254)
 * **機制**：
   ```kotlin
   return merge(vault.state.filter { it !is VaultState.Ready }, ticks.map { vault.state.value })
@@ -144,13 +144,13 @@ private fun vaultSignals(): Flow<VaultState> {
 ### Minor Findings (2 項)
 
 #### M-1. `AnalyticsViewModelTest.Harness` Mock 與 `flowWithDb` 真實行為存在偏差
-* **位置**：[`feature/analytics/src/test/.../AnalyticsViewModelTest.kt:63, 81`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L63)
+* **位置**：[`feature/analytics/src/test/.../AnalyticsViewModelTest.kt:63, 81`](feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L63)
 * **說明**：
   真實環境下 `inbox.observeCounts()` 透過 `flowWithDb` 實作，金庫在 `Locked` 或 `Opening` 時會輸出 `emptyFlow()`（完全不發射）。但測試 harness 的 `counts = MutableStateFlow(InboxCounts(1, 1, 0, 0))` 在金庫為 Locked 時依然會立即發射第一筆值。這提早耗盡了 `counts.take(1)`，也是促成測試必須手動修改 `counts.value` 才能通過的原因。
 * **影響**：不影響生產代碼，但降低了單元測試對生產環境生命週期的還原度。
 
 #### M-2. 測試 1 斷言依賴特定的執行緒名稱字串
-* **位置**：[`feature/analytics/src/test/.../AnalyticsViewModelTest.kt:95`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L95)
+* **位置**：[`feature/analytics/src/test/.../AnalyticsViewModelTest.kt:95`](feature/analytics/src/test/kotlin/dev/quietinbox/feature/analytics/AnalyticsViewModelTest.kt#L95)
 * **說明**：
   `h.queryThreads.first() shouldStartWith "DefaultDispatcher-worker"` 依賴了 Kotlin 協程底層 worker 執行緒的命名。若未來 CI 或測試框架調整了協程 scheduler 名稱，可能產生非預期的測試失敗。建議後續可改為比對 `Thread.currentThread() != mainThread`。
 
@@ -159,16 +159,16 @@ private fun vaultSignals(): Flow<VaultState> {
 ## 5. 文件、版本與測試矩陣核對 (Documentation & Review Matrix)
 
 1. **CHANGELOG.md [Unreleased]**：
-   - [`CHANGELOG.md:8-11`](file:///Users/iml1s/Documents/mine/quietinbox/CHANGELOG.md#L8-L11) 精確記錄了本次 Round 7 修正（包括乾淨佔位、金庫鎖定/解鎖處理、`retryWhen` 退避重試、協程取消保護、CPU 階段取消檢查、`selectedPeriod` 即時晶片列，以及 6 支 JVM 測試）。
+   - [`CHANGELOG.md:8-11`](CHANGELOG.md#L8-L11) 精確記錄了本次 Round 7 修正（包括乾淨佔位、金庫鎖定/解鎖處理、`retryWhen` 退避重試、協程取消保護、CPU 階段取消檢查、`selectedPeriod` 即時晶片列，以及 6 支 JVM 測試）。
 2. **SCOPE.md**：
-   - [`docs/SCOPE.md:21`](file:///Users/iml1s/Documents/mine/quietinbox/docs/SCOPE.md#L21) 記錄了 `32 JVM tests in core:analytics plus 6 in AnalyticsViewModelTest (state rules, off-main-thread computation, locked/opening vault)`，與代碼實體完全相符。
+   - [`docs/SCOPE.md:21`](docs/SCOPE.md#L21) 記錄了 `32 JVM tests in core:analytics plus 6 in AnalyticsViewModelTest (state rules, off-main-thread computation, locked/opening vault)`，與代碼實體完全相符。
 3. **TEST_MATRIX.md**：
-   - 英文版 [`docs/TEST_MATRIX.md:21, 76`](file:///Users/iml1s/Documents/mine/quietinbox/docs/TEST_MATRIX.md#L21) 與繁體中文版 [`docs/zh-Hant/TEST_MATRIX.md:21, 65`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/TEST_MATRIX.md#L21) 同步更新，明確記錄 `AnalyticsViewModelTest` 的 6 個測試規格，並在「尚未涵蓋」章節誠實標註該狀態尚未在實體裝置上完整走過。
+   - 英文版 [`docs/TEST_MATRIX.md:21, 76`](docs/TEST_MATRIX.md#L21) 與繁體中文版 [`docs/zh-Hant/TEST_MATRIX.md:21, 65`](docs/zh-Hant/TEST_MATRIX.md#L21) 同步更新，明確記錄 `AnalyticsViewModelTest` 的 6 個測試規格，並在「尚未涵蓋」章節誠實標註該狀態尚未在實體裝置上完整走過。
 4. **獨立審查紀錄索引**：
-   - [`docs/reviews/README.md:18`](file:///Users/iml1s/Documents/mine/quietinbox/docs/reviews/README.md#L18) 與 [`docs/zh-Hant/reviews/README.md:16`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/reviews/README.md#L16) 已將 Round 7 的 Fix commit 指向本次提交 `b4e5639`。
+   - [`docs/reviews/README.md:18`](docs/reviews/README.md#L18) 與 [`docs/zh-Hant/reviews/README.md:16`](docs/zh-Hant/reviews/README.md#L16) 已將 Round 7 的 Fix commit 指向本次提交 `b4e5639`。
 
 ---
 
 ## 6. 總結
 
-Commit [`b4e5639`](file:///Users/iml1s/Documents/mine/quietinbox) 扎實解決了先前審查的所有阻擋項與重要體驗瑕疵。除了新提出的 I-1 邊界條件可在下一版本維護中簡化外，本 PR 代碼結構優雅、取消安全、效能防禦完善且具備良好測試覆蓋，判定為 **APPROVE WITH MINOR FIXES**。
+Commit [`b4e5639`](file://<repo>) 扎實解決了先前審查的所有阻擋項與重要體驗瑕疵。除了新提出的 I-1 邊界條件可在下一版本維護中簡化外，本 PR 代碼結構優雅、取消安全、效能防禦完善且具備良好測試覆蓋，判定為 **APPROVE WITH MINOR FIXES**。

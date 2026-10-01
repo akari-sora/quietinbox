@@ -2,7 +2,7 @@
 
 READ-ONLY on product code. Do not edit Kotlin/XML/CI except by writing **only** your report file named below. No git writes, no Play, no devices you do not already have. Do not activate orchestration workflow modes.
 
-Repository `/Users/iml1s/Documents/mine/quietinbox`, HEAD `eff84c0`. Review `git diff 0cca955..eff84c0` (one commit). Baseline was `main@0cca9552`.
+Repository `<repo>`, HEAD `eff84c0`. Review `git diff 0cca955..eff84c0` (one commit). Baseline was `main@0cca9552`.
 
 This is the five-defect train from the 2026-09-06–09-08 review against that baseline: 2 P1 + 3 P2. Not a 0.1.5 release. Issue #33 stays open. Issue #17 stays open. Do not revert Dependabot #18–#21. No INTERNET. Never act on source notifications.
 

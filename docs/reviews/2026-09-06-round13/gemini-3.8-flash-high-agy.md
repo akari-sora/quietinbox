@@ -1,6 +1,6 @@
 # 審查報告：Round 13（針對 Round-12 後續 commit 與 v0.1.1 之迷你複審）
 
-- **工作目錄**：`/Users/iml1s/Documents/mine/quietinbox`
+- **工作目錄**：`<repo>`
 - **分支與版本**：分支 `main`，檢視範圍 `git diff a3fd01b..c6b6645`（涵蓋 commit `d409d4b`、`c8e4c9d`、`c6b6645`，對應 GitHub Release 標籤 `v0.1.1`）
 - **審查模式**：唯讀審查（READ-ONLY），無任何程式碼修改或狀態變更指令
 
@@ -12,7 +12,7 @@
 
 > 本次審查範圍（`a3fd01b..c6b6645`）完整且嚴謹地落實了 Round-12 所列出的全部 8 項 Minor 缺失、2 項既有觀察項（金庫鎖定遺失與還原 gap 關閉）以及兩位審查者（Claude subagent 與 Gemini/agy）的所有建議。
 >
-> 此外，commit [`c6b6645`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L383-L392) 針對 CI 偶發的事件超車問題（`[evt-ok, evt-busy]`）進行了精確的順序調度修復（先釋放保留通知再翻轉政策旗標，並於翻轉後追加掃尾清空），配合決定論的媒體佇列測試，徹底消除了並發競爭。全 repo 所有 198 項 JVM 單元測試與 19 項真機測試（Storage 15 / Crypto 2 / Backup 2）全數實測全綠，Lint 零錯誤，字串雙語對齊無落差，文件統計與程式碼完全吻合。無任何阻礙發布之缺陷或安全迴歸。
+> 此外，commit [`c6b6645`](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L383-L392) 針對 CI 偶發的事件超車問題（`[evt-ok, evt-busy]`）進行了精確的順序調度修復（先釋放保留通知再翻轉政策旗標，並於翻轉後追加掃尾清空），配合決定論的媒體佇列測試，徹底消除了並發競爭。全 repo 所有 198 項 JVM 單元測試與 19 項真機測試（Storage 15 / Crypto 2 / Backup 2）全數實測全綠，Lint 零錯誤，字串雙語對齊無落差，文件統計與程式碼完全吻合。無任何阻礙發布之缺陷或安全迴歸。
 
 ---
 
@@ -20,19 +20,19 @@
 
 | 編號 | Round-12 發現項摘要 | 狀態 | 驗證結果與程式碼依據 (File:Line) |
 | :--- | :--- | :---: | :--- |
-| **sub Minor-1** | `CHANGELOG.md` 自相矛盾：一處寫緩衝 64、一處寫 256 | ✅ **已修復** | [CHANGELOG.md:25](file:///Users/iml1s/Documents/mine/quietinbox/CHANGELOG.md#L25)：原 `(64)` 已更正為 `(256)`，與同檔案第 34 行及程式碼常數完全一致。 |
-| **sub Minor-2** | `docs/SCOPE.md` 仍描述 #13 之前的冷啟動行為（提及每套件皆 snapshot） | ✅ **已修復** | [docs/SCOPE.md:76](file:///Users/iml1s/Documents/mine/quietinbox/docs/SCOPE.md#L76)：過期文字已完整改寫為現行行為（政策未知前僅以框架物件保留上限 256、淘汰或金庫超時記為 `COLD_START` 有界缺口）。 |
-| **sub Minor-3** | `writeRecords` KDoc 宣稱「只有 row reads 在交易內（milliseconds）」過度承諾 | ✅ **已修復** | [BackupService.kt:126-137](file:///Users/iml1s/Documents/mine/quietinbox/platform/backup/src/main/kotlin/dev/quietinbox/platform/backup/BackupService.kt#L126-L137)：KDoc 已如實改寫，明確說明資料表列的序列化在單一讀取交易內以確保一致性，而耗時的媒體解密與串流則在交易外按頁執行。 |
-| **sub Minor-4** | `mediaRows` 為無上限累積清單，抵消了媒體表分頁效果 | ✅ **已修復** | [BackupService.kt:140-208](file:///Users/iml1s/Documents/mine/quietinbox/platform/backup/src/main/kotlin/dev/quietinbox/platform/backup/BackupService.kt#L140-L208)：移除 `mediaRows` 記憶體清單，改為在交易**外**以 keyset 分頁（`db.mediaDao().exportPage(after, PAGE, now)`）邊讀邊解密串流，維持「絕不整表進記憶體」之紀律。 |
-| **sub Minor-5** | 「IDs 不同且某一側缺乏 post time」翻轉為抑制，但未有測試覆蓋 | ✅ **已修復** | [SuppressionRuleTest.kt:28-29](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/test/kotlin/dev/quietinbox/platform/storage/repo/SuppressionRuleTest.kt#L28-L29)：測試補充 `SuppressionRule.applies("m2", null, "m1", 1_000L) shouldBe true` 與 `("m2", 1_000L, "m1", null) shouldBe true` 兩行負向控制斷言。 |
-| **sub Minor-6** | `settingsIntent()` 相關包裝函式為無人呼叫之死程式碼 | ✅ **已修復** | [ListenerAccess.kt:39](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/ListenerAccess.kt#L39)、[HealthViewModel.kt:96](file:///Users/iml1s/Documents/mine/quietinbox/feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthViewModel.kt#L96)、[InboxViewModel.kt:108](file:///Users/iml1s/Documents/mine/quietinbox/feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxViewModel.kt#L108)、[OnboardingViewModel.kt:85](file:///Users/iml1s/Documents/mine/quietinbox/feature/onboarding/src/main/kotlin/dev/quietinbox/feature/onboarding/OnboardingViewModel.kt#L85)：四處死包裝函式已徹底刪除，UI 全面走 `openListenerSettings`。全儲存庫搜尋零命中。 |
-| **sub Minor-7** | Manifest 媒體計數語意與 `End.skippedMedia` 記錄性差異 | ✅ **已文件化** | [BackupService.kt:133-135](file:///Users/iml1s/Documents/mine/quietinbox/platform/backup/src/main/kotlin/dev/quietinbox/platform/backup/BackupService.kt#L133-L135)：KDoc 明確補充說明 Manifest 的 media 計數為該當下考慮的資料庫總列數，還原與檢驗端以 `End.actual.media` 與 `End.skippedMedia` 為準。 |
-| **sub Minor-8** | `COLD_START` gap 起點取自倖存項目而非被淘汰項目 | ✅ **已修復** | [CaptureCoordinator.kt:147, 424-427, 463, 492](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L147-L492)：新增 `heldDroppedSince`，於第一次緩衝溢位驅逐時記錄時間戳，`releaseHeld()` 與 `dropHeld()` 優先採 `heldDroppedSince` 作為缺口起點，真實反映遺失視窗。 |
-| **sub 觀察 1** | 金庫處於 `Locked` 時，冷啟動丟棄完全不留缺口 | ✅ **已修復** | [CaptureCoordinator.kt:162, 502, 402-407](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L162-L502)：`dropHeld()` 若開 gap 失敗則將時間記於 `coldStartLossSince`；當金庫解鎖載入政策時，由 `settleColdStartGap()` 補記有界缺口。管線鎖定亦同步由 `vaultGapSince` 補記。[CaptureCoordinatorTest.kt:617-652](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L617-L652) 補上 2 個單元測試。 |
-| **sub 觀察 3** | `coldStartJob` 結束前可能殘留新保留項目 | ✅ **已修復** | [CaptureCoordinator.kt:447](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L447)：`coldStart()` 結束前加入 `if (synchronized(held) { held.isNotEmpty() }) pipelineMutex.withLock { releaseHeld() }`，徹底收斂。 |
-| **sub 觀察 4** | 維護開始時清空 `coldStartGapId` 可能導致還原後缺口永遠關不掉 | ✅ **已修復** | [CaptureCoordinator.kt:405, 539](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L405-L539)：`onMaintenance(true)` 設 `coldStartGapId = null`；而 `settleColdStartGap()` 中改為**無條件**呼叫 `health.closeOpenGaps(now, GapReason.COLD_START)`，不再依賴 ID 存在與否，完美兼容 Reset 與 Restore。 |
-| **agy Minor-1** | `onMaintenance(true)` 可考慮主動將 `coldStartGapId` 置空 | ✅ **已修復** | 同上，[CaptureCoordinator.kt:539](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L539) 於維護開始時顯式置空。 |
-| **agy Minor-2** | 獨立模組執行 `lintDebug` 存在歷史警告／錯誤 | ✅ **已修復** | [Formatting.kt:31](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/main/kotlin/dev/quietinbox/core/designsystem/components/Formatting.kt#L31)：改用 `LocalConfiguration.current`。<br>[SyntheticNotifications.kt:62-92](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/SyntheticNotifications.kt#L62-L92)：於 `notify()` 同方法直接檢查 `POST_NOTIFICATIONS` 並宣告於 [AndroidManifest.xml:6](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/AndroidManifest.xml#L6)，全模組 Lint 0 錯誤。 |
+| **sub Minor-1** | `CHANGELOG.md` 自相矛盾：一處寫緩衝 64、一處寫 256 | ✅ **已修復** | [CHANGELOG.md:25](CHANGELOG.md#L25)：原 `(64)` 已更正為 `(256)`，與同檔案第 34 行及程式碼常數完全一致。 |
+| **sub Minor-2** | `docs/SCOPE.md` 仍描述 #13 之前的冷啟動行為（提及每套件皆 snapshot） | ✅ **已修復** | [docs/SCOPE.md:76](docs/SCOPE.md#L76)：過期文字已完整改寫為現行行為（政策未知前僅以框架物件保留上限 256、淘汰或金庫超時記為 `COLD_START` 有界缺口）。 |
+| **sub Minor-3** | `writeRecords` KDoc 宣稱「只有 row reads 在交易內（milliseconds）」過度承諾 | ✅ **已修復** | [BackupService.kt:126-137](platform/backup/src/main/kotlin/dev/quietinbox/platform/backup/BackupService.kt#L126-L137)：KDoc 已如實改寫，明確說明資料表列的序列化在單一讀取交易內以確保一致性，而耗時的媒體解密與串流則在交易外按頁執行。 |
+| **sub Minor-4** | `mediaRows` 為無上限累積清單，抵消了媒體表分頁效果 | ✅ **已修復** | [BackupService.kt:140-208](platform/backup/src/main/kotlin/dev/quietinbox/platform/backup/BackupService.kt#L140-L208)：移除 `mediaRows` 記憶體清單，改為在交易**外**以 keyset 分頁（`db.mediaDao().exportPage(after, PAGE, now)`）邊讀邊解密串流，維持「絕不整表進記憶體」之紀律。 |
+| **sub Minor-5** | 「IDs 不同且某一側缺乏 post time」翻轉為抑制，但未有測試覆蓋 | ✅ **已修復** | [SuppressionRuleTest.kt:28-29](platform/storage/src/test/kotlin/dev/quietinbox/platform/storage/repo/SuppressionRuleTest.kt#L28-L29)：測試補充 `SuppressionRule.applies("m2", null, "m1", 1_000L) shouldBe true` 與 `("m2", 1_000L, "m1", null) shouldBe true` 兩行負向控制斷言。 |
+| **sub Minor-6** | `settingsIntent()` 相關包裝函式為無人呼叫之死程式碼 | ✅ **已修復** | [ListenerAccess.kt:39](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/ListenerAccess.kt#L39)、[HealthViewModel.kt:96](feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthViewModel.kt#L96)、[InboxViewModel.kt:108](feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxViewModel.kt#L108)、[OnboardingViewModel.kt:85](feature/onboarding/src/main/kotlin/dev/quietinbox/feature/onboarding/OnboardingViewModel.kt#L85)：四處死包裝函式已徹底刪除，UI 全面走 `openListenerSettings`。全儲存庫搜尋零命中。 |
+| **sub Minor-7** | Manifest 媒體計數語意與 `End.skippedMedia` 記錄性差異 | ✅ **已文件化** | [BackupService.kt:133-135](platform/backup/src/main/kotlin/dev/quietinbox/platform/backup/BackupService.kt#L133-L135)：KDoc 明確補充說明 Manifest 的 media 計數為該當下考慮的資料庫總列數，還原與檢驗端以 `End.actual.media` 與 `End.skippedMedia` 為準。 |
+| **sub Minor-8** | `COLD_START` gap 起點取自倖存項目而非被淘汰項目 | ✅ **已修復** | [CaptureCoordinator.kt:147, 424-427, 463, 492](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L147-L492)：新增 `heldDroppedSince`，於第一次緩衝溢位驅逐時記錄時間戳，`releaseHeld()` 與 `dropHeld()` 優先採 `heldDroppedSince` 作為缺口起點，真實反映遺失視窗。 |
+| **sub 觀察 1** | 金庫處於 `Locked` 時，冷啟動丟棄完全不留缺口 | ✅ **已修復** | [CaptureCoordinator.kt:162, 502, 402-407](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L162-L502)：`dropHeld()` 若開 gap 失敗則將時間記於 `coldStartLossSince`；當金庫解鎖載入政策時，由 `settleColdStartGap()` 補記有界缺口。管線鎖定亦同步由 `vaultGapSince` 補記。[CaptureCoordinatorTest.kt:617-652](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L617-L652) 補上 2 個單元測試。 |
+| **sub 觀察 3** | `coldStartJob` 結束前可能殘留新保留項目 | ✅ **已修復** | [CaptureCoordinator.kt:447](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L447)：`coldStart()` 結束前加入 `if (synchronized(held) { held.isNotEmpty() }) pipelineMutex.withLock { releaseHeld() }`，徹底收斂。 |
+| **sub 觀察 4** | 維護開始時清空 `coldStartGapId` 可能導致還原後缺口永遠關不掉 | ✅ **已修復** | [CaptureCoordinator.kt:405, 539](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L405-L539)：`onMaintenance(true)` 設 `coldStartGapId = null`；而 `settleColdStartGap()` 中改為**無條件**呼叫 `health.closeOpenGaps(now, GapReason.COLD_START)`，不再依賴 ID 存在與否，完美兼容 Reset 與 Restore。 |
+| **agy Minor-1** | `onMaintenance(true)` 可考慮主動將 `coldStartGapId` 置空 | ✅ **已修復** | 同上，[CaptureCoordinator.kt:539](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L539) 於維護開始時顯式置空。 |
+| **agy Minor-2** | 獨立模組執行 `lintDebug` 存在歷史警告／錯誤 | ✅ **已修復** | [Formatting.kt:31](core/designsystem/src/main/kotlin/dev/quietinbox/core/designsystem/components/Formatting.kt#L31)：改用 `LocalConfiguration.current`。<br>[SyntheticNotifications.kt:62-92](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/SyntheticNotifications.kt#L62-L92)：於 `notify()` 同方法直接檢查 `POST_NOTIFICATIONS` 並宣告於 [AndroidManifest.xml:6](platform/capture/src/main/AndroidManifest.xml#L6)，全模組 Lint 0 錯誤。 |
 
 ---
 
@@ -41,7 +41,7 @@
 針對 Brief 第 12 行指定之 7 項潛在迴歸檢查點，分析結果如下：
 
 ### 1. `loadSourcePolicy()` 變更呼叫順序後的併發行為分析
-- **程式碼依據**：[CaptureCoordinator.kt:383-392](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L383-L392)
+- **程式碼依據**：[CaptureCoordinator.kt:383-392](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L383-L392)
   ```kotlin
   settleColdStartGap()
   releaseHeld()
@@ -61,7 +61,7 @@
      - 現行代碼確保在所有已保留通知釋放進佇列之前，新通知一律走緩衝排隊，徹底維護了到達時間的偏序關係。
 
 ### 2. `settleColdStartGap()` 執行時機與 `coldStartLossSince ?: now` 保底機制
-- **程式碼依據**：[CaptureCoordinator.kt:399-408, 490-503](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L399-L503)
+- **程式碼依據**：[CaptureCoordinator.kt:399-408, 490-503](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L399-L503)
 - **分析**：
   1. **金庫鎖定情境下的安全性**：
      - `settleColdStartGap()` 僅由 `loadSourcePolicy()` 呼叫。在 `settleColdStartGap()` 執行前，第一行必先呼叫 `val list = sources.sources()`。若金庫處於鎖定狀態，`sources.sources()` 會直接拋出 `VaultUnavailableException`，因此**在金庫鎖定期間根本不會執行到 `settleColdStartGap()`**。
@@ -72,7 +72,7 @@
      - `if (!written && coldStartLossSince == null)` 保證在金庫持續鎖定期間多次丟棄時，始終維持**最早那次遺失**的時間戳，保證缺口區間的真實與完整。
 
 ### 3. `vaultGapSince` 與 `vaultGapOpen` 狀態機生命週期
-- **程式碼依據**：[CaptureCoordinator.kt:221-232, 683-696](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L221-L696)
+- **程式碼依據**：[CaptureCoordinator.kt:221-232, 683-696](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L221-L696)
 - **分析**：
   - 當事件處理因金庫鎖定拋出 `VaultUnavailableException` 時：
     - 首筆失敗事件進入 `if (!vaultGapOpen)`，將 `vaultGapOpen` 設為 `true`，並嘗試 `openGap`。
@@ -84,14 +84,14 @@
     - 狀態重設只在 `VaultState.Ready` 進行，保證資料庫可寫時才完成結算，設計精確無漏洞。
 
 ### 4. 備份匯出：媒體表交易外分頁與例外安全性
-- **程式碼依據**：[BackupService.kt:100-120, 185-212](file:///Users/iml1s/Documents/mine/quietinbox/platform/backup/src/main/kotlin/dev/quietinbox/platform/backup/BackupService.kt#L100-L212)
+- **程式碼依據**：[BackupService.kt:100-120, 185-212](platform/backup/src/main/kotlin/dev/quietinbox/platform/backup/BackupService.kt#L100-L212)
 - **分析**：
   1. **分頁期間碰上 Retention 刪除資料**：
      - 查詢採用主鍵遞增之 keyset 分頁：`WHERE id > :afterId ORDER BY id LIMIT :limit`。
      - 游標 `after` 嚴格單調遞增，即便 Retention 同步刪除早於或晚於游標的 row，不會造成無窮迴圈或跳筆，只會使刪除列自然消失於後續分頁。
-     - 若實體媒體檔先被 Retention 刪除，[BlobCipher.kt:111-116](file:///Users/iml1s/Documents/mine/quietinbox/platform/crypto/src/main/kotlin/dev/quietinbox/platform/crypto/BlobCipher.kt#L111-L116) 會捕捉 `FileNotFoundException` 並回傳 `KeyResult.Failed`，匯出邏輯僅累加 `skipped++` 並安全跳至下一筆，絕不拋出例外。
+     - 若實體媒體檔先被 Retention 刪除，[BlobCipher.kt:111-116](platform/crypto/src/main/kotlin/dev/quietinbox/platform/crypto/BlobCipher.kt#L111-L116) 會捕捉 `FileNotFoundException` 並回傳 `KeyResult.Failed`，匯出邏輯僅累加 `skipped++` 並安全跳至下一筆，絕不拋出例外。
   2. **是否存在缺少 `End` 記錄的殘留輸出流？**
-     - **絕不可能**。匯出採用「先在 private 快取暫存檔（`staging`）建立完整密文，成功後才原子拷貝至使用者 Document URI」的雙重保護機制（[BackupService.kt:99-112](file:///Users/iml1s/Documents/mine/quietinbox/platform/backup/src/main/kotlin/dev/quietinbox/platform/backup/BackupService.kt#L99-L112)）。
+     - **絕不可能**。匯出採用「先在 private 快取暫存檔（`staging`）建立完整密文，成功後才原子拷貝至使用者 Document URI」的雙重保護機制（[BackupService.kt:99-112](platform/backup/src/main/kotlin/dev/quietinbox/platform/backup/BackupService.kt#L99-L112)）。
      - 若 `writeRecords` 在寫入 `End` 記錄前發生任何不可預期之例外，協程會立刻跳入 `catch` 區塊，`finally` 保證執行 `staging.delete()`，使用者的目標 URI 連開啟都不會執行，絕無可能產生缺少 `End` 記錄之殘缺備份檔。
 
 ### 5. 移除死包裝函式之全域影響評估
@@ -136,11 +136,11 @@
 ## 五、其他觀察 (Other Observations)
 
 1. **`settleColdStartGap()` 中 `coldStartLossSince` 的重設順序**：
-   - 在 [CaptureCoordinator.kt:403](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L403) 中，`coldStartLossSince = null` 先於 `guarded { ... }` 執行。若寫入資料庫時拋出非 CancellationException，該遺失時間戳不會保留至下一輪。但由於此處是在 `sources.sources()` 剛成功查詢金庫後緊接著執行，資料庫為健康狀態，此行為完全符合專案既定之「best-effort 記帳不阻礙主流程」原則，無需變更。
+   - 在 [CaptureCoordinator.kt:403](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L403) 中，`coldStartLossSince = null` 先於 `guarded { ... }` 執行。若寫入資料庫時拋出非 CancellationException，該遺失時間戳不會保留至下一輪。但由於此處是在 `sources.sources()` 剛成功查詢金庫後緊接著執行，資料庫為健康狀態，此行為完全符合專案既定之「best-effort 記帳不阻礙主流程」原則，無需變更。
 2. **`c6b6645` 對決定論測試的改進**：
    - 舊版 `bitmaps in flight at the copier still count against the queue bound` 僅在第一張圖片拷貝時掛起，後續 7 張依靠非同步調度完成，偶爾受排程抖動影響；`c6b6645` 將每張圖片拷貝皆透過 `release.await()` 維持在 in-flight 狀態，直到斷言完成後才釋放，使「第 9 張圖片因超過上限而被剝除 Bitmap」的測試轉為 100% 決定論（deterministic），顯著提升 CI 穩定度。
 3. **ADR 與架構文件的完備性**：
-   - 本波次補充了完整的 [ADR-0007（維護閘門與 fail-closed 的擷取）](file:///Users/iml1s/Documents/mine/quietinbox/docs/adr/0007-maintenance-gate-and-fail-closed-capture.md) 與繁體中文版 [ADR-0007](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/adr/0007-maintenance-gate-and-fail-closed-capture.md)，並補齊了 [ADR-0006](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/adr/0006-distribution-and-monetisation.md) 的中文翻譯，使專案技術決策具備極佳的審計追蹤能力。
+   - 本波次補充了完整的 [ADR-0007（維護閘門與 fail-closed 的擷取）](docs/adr/0007-maintenance-gate-and-fail-closed-capture.md) 與繁體中文版 [ADR-0007](docs/zh-Hant/adr/0007-maintenance-gate-and-fail-closed-capture.md)，並補齊了 [ADR-0006](docs/zh-Hant/adr/0006-distribution-and-monetisation.md) 的中文翻譯，使專案技術決策具備極佳的審計追蹤能力。
 
 ---
 

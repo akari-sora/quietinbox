@@ -5,7 +5,7 @@ workflow mode. Write your report in 繁體中文 to the path you were given.
 
 ## Subject
 
-`97e631d..866b2d6` on `main` of `/Users/iml1s/Documents/mine/quietinbox` — three
+`97e631d..866b2d6` on `main` of `<repo>` — three
 commits after the round-39 reports were archived:
 
 - `32abcfc` audit-2 batches 1–2: restore cancellation vs commit, restore refusal

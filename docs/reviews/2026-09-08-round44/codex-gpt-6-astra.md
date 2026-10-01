@@ -2,7 +2,7 @@ Verdict: APPROVE WITH MINOR FIXES
 
 本席未發現應阻擋 `v0.1.4` GitHub tag 的問題。Critical：0；Important：0；Minor：2，皆為商店文案與既有介面不完全一致，最小修正只涉及文案。本席不以這兩項 Minor 阻擋 tag；Google Play 仍是後續刻意執行的發布步驟。合併 roster 依最嚴格 verdict 判定，其他席若提出 REQUEST CHANGES，仍會阻擋 tag。
 
-審查日期：2026-09-08。唯讀審查模式，未啟動任何 orchestration workflow。已確認 repository 為 `/Users/iml1s/Documents/mine/quietinbox`，分支 `main`，HEAD `8406bdcaa3f1542e35af87f8e5f355d36faf13cf`；本機 `origin/main` 指向 `c2db4a8d89617dc81ad92e5b61cdb1bb3d53f88a`。完整發布範圍 `v0.1.3..8406bdc` 共 62 個提交；`v0.1.3` 解參照後為 `d3cd83f4015c5e15d9c7fe5698c2890ebe85f1d5`。
+審查日期：2026-09-08。唯讀審查模式，未啟動任何 orchestration workflow。已確認 repository 為 `<repo>`，分支 `main`，HEAD `8406bdcaa3f1542e35af87f8e5f355d36faf13cf`；本機 `origin/main` 指向 `c2db4a8d89617dc81ad92e5b61cdb1bb3d53f88a`。完整發布範圍 `v0.1.3..8406bdc` 共 62 個提交；`v0.1.3` 解參照後為 `d3cd83f4015c5e15d9c7fe5698c2890ebe85f1d5`。
 
 已閱讀完整提交列表、版本提交差異、相關發布文件與 round 43 報告。`c2db4a8..8406bdc` 僅變更 13 個版本／發布文案檔案，其中 `app/build.gradle.kts:50`、`:51` 僅將版本改成 8／0.1.4；產品邏輯、測試與工作流程沒有新增差異。13 個檔案的工作樹內容均與指定 HEAD 的 Git blob 相同。
 
@@ -103,7 +103,7 @@ Verdict: APPROVE WITH MINOR FIXES
 | 現存本機 release APK | permission gate、version gate 通過；aapt2 為 `versionCode='8' versionName='0.1.4'`；apksigner 驗證成功，v2／v3 簽章均有效，憑證 SHA-256 與 `docs/RELEASE.md:17` 相符。 |
 | 現存 JVM XML | 讀回 34 份報表，共 294 tests、0 failures、0 errors、0 skipped。這是已有報表的查核，本席沒有重跑 Gradle，也不將報表單獨當成精確 HEAD 的新測試紀錄。 |
 | 已提供的本機建置 | `docs/reviews/2026-09-08-round44/BRIEF.md:17` 記錄 `8406bdc` 的 JVM／release／debug 建置成功；本輪以現存 APK 的版本、權限與簽章補充查核。 |
-| 已提供的 GitHub CI | `docs/reviews/2026-09-08-round44/BRIEF.md:16` 記錄 [run 34153773217](https://github.com/ImL1s/quietinbox/actions/runs/34153773217) 在 `c2db4a8` 成功，涵蓋 JVM、Assemble／permission、API 29／35 instrumentation。此次 `gh api` 無法連線，網頁讀取亦失敗，因此這仍是已提供的前一提交 CI 證據。 |
+| 已提供的 GitHub CI | `docs/reviews/2026-09-08-round44/BRIEF.md:16` 記錄 run 34153773217 在 `c2db4a8` 成功，涵蓋 JVM、Assemble／permission、API 29／35 instrumentation。此次 `gh api` 無法連線，網頁讀取亦失敗，因此這仍是已提供的前一提交 CI 證據。 |
 | 已提供的裝置走查 | `docs/reviews/2026-09-08-round44/BRIEF.md:18` 的 FLAG_SECURE、onboarding、搜尋定位、720dp 返回等紀錄已核對；政策失敗 dialog 與 backup SAF 未注入。依本輪限制，沒有重跑裝置或 instrumentation。 |
 
 現存 release APK SHA-256：`0385e62113b2c93140fa5db64ed4e3d021b1689d534d059f31e3286de39bca78`。

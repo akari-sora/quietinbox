@@ -1,7 +1,7 @@
 # QuietInbox 全庫 Code Review（第四輪，獨立唯讀）
 
 - 審查範圍：`4b825dc`（空樹）→ `d117ec3`，即整個 repository（21 個 Gradle module、192 個檔案、19,230 行）
-- 對照依據：`/Users/iml1s/Downloads/QuietInbox_開源專案完整計劃.md`（§3 v0.1 範圍、§4 技術選型、§5 擷取管線、§7.2 去重、§8 儲存、§9 金鑰、§11 備份、§14–§17 測試與交付）、`docs/SCOPE.md`、`docs/ARCHITECTURE.md`、`docs/adr/*`
+- 對照依據：`~/Downloads/QuietInbox_開源專案完整計劃.md`（§3 v0.1 範圍、§4 技術選型、§5 擷取管線、§7.2 去重、§8 儲存、§9 金鑰、§11 備份、§14–§17 測試與交付）、`docs/SCOPE.md`、`docs/ARCHITECTURE.md`、`docs/adr/*`
 - **審查基準的精確說明（重要）**：brief 指定的 head 是 `d117ec3`，但我開始讀檔時 HEAD 已經是 `96b0cf9`（`chore: relicense to GPL-3.0-or-later, add repository CLAUDE.md`）。`git diff --stat d117ec3..96b0cf9` 只動了 `LICENSE`／`NOTICE`／`README.md`／`CHANGELOG.md`／`CLAUDE.md`／兩份 strings.xml，**沒有任何 Kotlin 或建置檔案改動**，所以下列所有程式碼 file:line 對 `d117ec3` 與 `96b0cf9` 都成立；授權相關的觀察（GPL-3.0-or-later、`NOTICE` 措辭、根目錄 `CLAUDE.md`）描述的是 `96b0cf9`。計劃 §17 把授權選擇留給 repository owner，因此 Apache-2.0 → GPL-3.0-or-later 是合法的 owner 決定，不列為偏離
 - 交報告當下 `git status --short --branch` 顯示另一個 agent 已在工作樹修改四個檔案（`SnapshotFactory.kt`、`CaptureCoordinator.kt`、`IngestRepository.kt`、`BackupService.kt`），其中 `SnapshotFactory` 已加入 `selfName` 參數——也就是 **I3 的修正正在進行中**。本報告的所有發現都是對已提交狀態的判讀，請以「有沒有進 commit」為準來銷案
 - 本次審查未改動任何受版控檔案；唯一寫入是本報告，位於 `.gitignore` 排除的 `.omc/` 下

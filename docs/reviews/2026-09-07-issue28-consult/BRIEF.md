@@ -1,6 +1,6 @@
 # Issue #28 — design consult (read-only; answer on stdout, do not write files, do not change code)
 
-Repository: /Users/iml1s/Documents/mine/quietinbox-wt-28 (a git worktree of QuietInbox at
+Repository: ~/Documents/mine/quietinbox-wt-28 (a git worktree of QuietInbox at
 29cfaf0, branch fix/issue-28). Read `docs/SCOPE.md`, `platform/storage/.../db/Daos.kt`,
 `platform/storage/.../db/Entities.kt`, `platform/storage/.../repo/IngestRepository.kt`
 (`claimEventLoss`, `markJournalRetryable`, `journal`), and

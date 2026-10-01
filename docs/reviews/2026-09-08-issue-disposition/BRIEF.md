@@ -1,6 +1,6 @@
 # Issue disposition consult (read-only; answer on stdout; do not write files; do not change code)
 
-Repository: /Users/iml1s/Documents/mine/quietinbox, branch main at 29cfaf0. Public repo, GPL-3.0-or-later,
+Repository: <repo>, branch main at 29cfaf0. Public repo, GPL-3.0-or-later,
 Android app (QuietInbox) that keeps on-device encrypted copies of what messaging apps post to the
 notification shade. Hard product rules in CLAUDE.md: no INTERNET permission ever; never act on source
 notifications; only notification content is captured; gaps shown never hidden; honest data-quality

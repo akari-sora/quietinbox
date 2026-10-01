@@ -1,6 +1,6 @@
 # 第 26 輪獨立審查 — Claude Opus 5 subagent
 
-- **對象**：`/Users/iml1s/Documents/mine/quietinbox`，單一 commit `78e7487`（`main`，領先 origin 1 個 commit）
+- **對象**：`<repo>`，單一 commit `78e7487`（`main`，領先 origin 1 個 commit）
 - **範圍**：46 個檔案、+242 / −77，含 `tools/demo-screenshots.sh`（126 行變動）、28 張 PNG（14 張 `docs/screenshots/tablet/` + 14 張 `fastlane/.../tenInchScreenshots/`）、以及 16 份文件／設定
 - **方式**：唯讀。實際跑過 git 指令、逐行讀過改動後的 shell 與 python helper、用 Read 開過全部 14 張新 PNG 與 3 張舊 PNG、逐項數過測試檔裡的測試數、逐項比對過文件宣稱與樹上的事實。未做任何編輯／stage／commit。
 

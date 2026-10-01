@@ -2,7 +2,7 @@
 
 DO NOT activate workflow modes; READ-ONLY review only. No edits, no state-changing git, no instrumented tests, no devices.
 
-Repository: /Users/iml1s/Documents/mine/quietinbox, branch main, HEAD f64ae7b. Review `git diff 3685469..f64ae7b` (one commit).
+Repository: <repo>, branch main, HEAD f64ae7b. Review `git diff 3685469..f64ae7b` (one commit).
 Context: GPT-5.5 Pro audited the repo (base 96b0cf9) and the findings were filed as GitHub issues ImL1s/quietinbox #1–#17 (bodies also under the same numbers in the issue tracker; the summary is in CHANGELOG.md "[Unreleased]"). This commit claims to fix the five P0s (#1 #2 #3 #4 #5), #7, and the transactional part of #6:
 
 - #1 `CaptureCoordinator`: `admitted()` fence evaluated before waiting for `pipelineMutex` and again inside it; `commitFenced()` at the start of `processJournaled` and right before `ingest.commit`; source add/enable/pause/remove go through the coordinator (`changeSourcePolicy` → vault write + `loadSourcePolicy()` under the lock); the `observeSources` collector only triggers a reload under the lock; disabling/removing a source discards pending journal rows (`JournalDao.discardPending`, new `packageName` column); `replayJournal` runs inside `VaultMaintenance.work`, stops while paused, is triggered on resume / vault ready / maintenance end / source unpause, and marks rows of disabled sources `DISCARDED`; paused sources leave rows PENDING.

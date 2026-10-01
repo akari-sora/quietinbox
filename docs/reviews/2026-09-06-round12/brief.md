@@ -2,7 +2,7 @@
 
 DO NOT activate workflow modes; READ-ONLY review only. No edits, no state-changing git, no instrumented tests, no devices.
 
-Repository worktree: /Users/iml1s/Documents/mine/quietinbox-wave2 (branch `wave2`), HEAD a3fd01b. Review `git diff 825d708..a3fd01b` (one commit on top of the round-11 base 825d708).
+Repository worktree: ~/Documents/mine/quietinbox-wave2 (branch `wave2`), HEAD a3fd01b. Review `git diff 825d708..a3fd01b` (one commit on top of the round-11 base 825d708).
 Round-11 reports: `docs/reviews/2026-09-06-round11/{gemini-3.8-flash-high-agy,claude-subagent}.md`. This commit claims to fix every round-11 finding:
 
 - agy I-1 / subagent Important-2: `BackupService.writeRecords` reads rows inside one `withTransaction` (counts + conversations + messages + revisions + media *metadata* pages) and decrypts/streams media **after** the transaction; `BackupRecord.End` carries `skippedMedia`; an export refused during maintenance returns `Reason.MAINTENANCE` with its own string; `BackupRoundTripTest` +1 (export refused inside `maintenance.exclusive`).

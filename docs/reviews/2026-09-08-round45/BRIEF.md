@@ -2,7 +2,7 @@
 
 READ-ONLY. No product-code edits, no git writes, no devices, no Play. Do not activate orchestration workflow modes.
 
-Repository `/Users/iml1s/Documents/mine/quietinbox`, HEAD `a93762e`. Review `git diff 8406bdc..a93762e` (round-44 reports plus the store-note copy). Product APK unchanged.
+Repository `<repo>`, HEAD `a93762e`. Review `git diff 8406bdc..a93762e` (round-44 reports plus the store-note copy). Product APK unchanged.
 
 Round 44 combined **REQUEST CHANGES** (Claude I1, I2). Codex and agy were APPROVE WITH MINOR FIXES. Claude then hit its weekly limit; it is not a seat this round.
 

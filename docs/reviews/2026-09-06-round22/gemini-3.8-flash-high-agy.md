@@ -1,6 +1,6 @@
 # Review Round 22（第 21 輪修正之迷你再審）— 審查報告
 
-- **審查範圍**：`git diff 8954af1..b813c41`（單一 commit [`b813c41`](file:///Users/iml1s/Documents/mine/quietinbox)，branch `main`）
+- **審查範圍**：`git diff 8954af1..b813c41`（單一 commit [`b813c41`](file://<repo>)，branch `main`）
 - **審查模式**：唯讀審查（READ-ONLY Review），無任何檔案建立／修改／刪除、無狀態變更之 git 指令、無裝置與儀器化測試。
 - **驗證指令與結果**：
   1. `python3 tools/check-strings.py` → `OK: 0 error(s), 0 warning(s)`（exit 0）。
@@ -22,7 +22,7 @@
 
 Commit `b813c41` 完整且徹底地解決了 Round 21 提出的所有問題（Claude subagent 之 Important I-1、Minor 1–4、觀察 1、3、4、6、7）：
 1. **重要缺陷 I-1 徹底解決**：
-   - **App 端（根因消除）**：在 [`Formatting.kt`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/main/kotlin/dev/quietinbox/core/designsystem/components/Formatting.kt#L37) 引入 `@Composable fun currentLocale(): Locale`，從 Composition 取得 `LocalConfiguration.current.locales`；所有畫面（[`InboxScreen.kt`](file:///Users/iml1s/Documents/mine/quietinbox/feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxScreen.kt#L224-L225)、[`HealthScreen.kt`](file:///Users/iml1s/Documents/mine/quietinbox/feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthScreen.kt#L236-L237)、[`AnalyticsScreen.kt`](file:///Users/iml1s/Documents/mine/quietinbox/feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L544)、[`ConversationScreen.kt`](file:///Users/iml1s/Documents/mine/quietinbox/feature/conversation/src/main/kotlin/dev/quietinbox/feature/conversation/ConversationScreen.kt#L377)）與 `dayLabel` 均改傳 `currentLocale()`，全 codebase 的 UI 層零殘留 `Locale.getDefault()`。新增 [`TimeFormatTest.kt`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/test/kotlin/dev/quietinbox/core/designsystem/components/TimeFormatTest.kt#L13)（2 個 JVM 測試）建立防護網。
+   - **App 端（根因消除）**：在 [`Formatting.kt`](core/designsystem/src/main/kotlin/dev/quietinbox/core/designsystem/components/Formatting.kt#L37) 引入 `@Composable fun currentLocale(): Locale`，從 Composition 取得 `LocalConfiguration.current.locales`；所有畫面（[`InboxScreen.kt`](feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxScreen.kt#L224-L225)、[`HealthScreen.kt`](feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthScreen.kt#L236-L237)、[`AnalyticsScreen.kt`](feature/analytics/src/main/kotlin/dev/quietinbox/feature/analytics/AnalyticsScreen.kt#L544)、[`ConversationScreen.kt`](feature/conversation/src/main/kotlin/dev/quietinbox/feature/conversation/ConversationScreen.kt#L377)）與 `dayLabel` 均改傳 `currentLocale()`，全 codebase 的 UI 層零殘留 `Locale.getDefault()`。新增 [`TimeFormatTest.kt`](core/designsystem/src/test/kotlin/dev/quietinbox/core/designsystem/components/TimeFormatTest.kt#L13)（2 個 JVM 測試）建立防護網。
    - **工具端（雙層防護）**：語言設定與確認提前至 `allow_listener` 之前執行，並在啟動前呼叫 `am force-stop` 杜絕行程搶先以系統語言啟動；針對非英文語系加入 `assert_locale_clock`，若畫面上出現英文 AM/PM 或月份字樣立即中斷。
    - **素材端**：全數重新拍攝，ja-JP 與 ko-KR 截圖已完全回歸正確的在地化時間與日期格式。
 2. **截圖工具健壯性完善**：
@@ -39,16 +39,16 @@ Commit `b813c41` 完整且徹底地解決了 Round 21 提出的所有問題（Cl
 
 | Round-21 發現項目 | 狀態 | 具體證據與檔案行號 |
 | :--- | :---: | :--- |
-| **I-1 [Important] ja-JP 與 ko-KR 截圖出現英文日期與 AM/PM 時間**<br>（`TimeFormat` 走 `Locale.getDefault()`，NotificationListener 使 process 常駐導致無法跟隨 per-app 語言） | **已修復** | 1. **App 根因修復**：[`Formatting.kt:37`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/main/kotlin/dev/quietinbox/core/designsystem/components/Formatting.kt#L37) 新增 `@Composable fun currentLocale(): Locale = LocalConfiguration.current.locales.let { if (it.isEmpty) Locale.ENGLISH else it[0] }`。`dayLabel`（`:65`）、`InboxScreen.kt:224-225`、`HealthScreen.kt:236-237, 332`、`AnalyticsScreen.kt:544, 662-663, 723`、`ConversationScreen.kt:377, 388` 全數顯式傳入 `currentLocale()`。<br>2. **單元測試保護**：新增 [`TimeFormatTest.kt:13-45`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/test/kotlin/dev/quietinbox/core/designsystem/components/TimeFormatTest.kt#L13-L45)（2 個測試），將 process default 設為 `Locale.US`，斷言日韓格式化結果不含 `Sep`、韓文含 `오`、日文不含 `M`。<br>3. **工具端保險**：[`tools/demo-screenshots.sh:410-431`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L410-L431) 在 `allow_listener` 之前即透過 `app_locale_is` 輪詢確認語言設定生效，並在 `am start` 之前執行 `am force-stop`；`:287-294` 新增 `assert_locale_clock`，以 regex 檢查非英文語系畫面上是否有 `\b(AM|PM)\b|\b(Jan|...|Dec) \d`。<br>4. **素材查核**：ja-JP 與 ko-KR 全部重拍，像素檢驗確認已完全顯示為 24 小時制與 `yyyy/MM/dd`（ja）及 `오전/오후` 與 `yyyy. M. d.`（ko）。 |
-| **Minor 1 `wait_text "$DEMO_PINNED_TITLE"` 可被收件匣本身滿足** | **已修復** | [`tools/demo-screenshots.sh:468-475`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L468-L475)：改寫為 `conversation_ready() { has_text "$DEMO_PINNED_TITLE" && ! has_tab "$NAV_INBOX"; }`，利用手機版進入對話頁會隱藏底部導覽列的特性，確保非收件匣畫面。 |
-| **Minor 2 reviews 索引第 20 列描述 BACK 而非 ENTER** | **已修復** | [`docs/reviews/README.md:31`](file:///Users/iml1s/Documents/mine/quietinbox/docs/reviews/README.md#L31) 與繁中版：改寫為「ENTER dismisses the input method and one still visible is reported」／「以 ENTER 收起輸入法、仍顯示時回報」，並填入 commit `8954af1`。 |
-| **Minor 3 輸入法仍顯示時只警告，照樣拍搜尋圖** | **已修復** | [`tools/demo-screenshots.sh:499-502`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L499-L502)：`if ime_shown; then sleep 2; ime_shown && die "an input method is still showing; a store screenshot must not include it"; fi`，改為直接 `die` 拒絕殘缺素材。 |
-| **Minor 4 「the field's search action (ENTER)」措辭與 Compose 不符** | **已修復** | [`docs/TEST_MATRIX.md:90`](file:///Users/iml1s/Documents/mine/quietinbox/docs/TEST_MATRIX.md#L90)、[`docs/zh-Hant/TEST_MATRIX.md:78`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/TEST_MATRIX.md#L78) 與 [`tools/demo-screenshots.sh:494`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L494)：改為「ENTER (the single-line field's Done action; the search is live, nothing is submitted)」／「ENTER（單行欄位的 Done 動作；搜尋是即時的，沒有送出）」。 |
-| **觀察 1 `grep -q` 與 pipefail 提早退出風險** | **已修復** | [`tools/demo-screenshots.sh:411-414`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L411-L414)：`app_locale_is()` 先將 dump 存入 `local current` 變數並去除 `\r`，再以 `case "$current" in *"$LOCALE"*)` 比對，避免管線中斷問題。 |
-| **觀察 3 `MIN_SHOT_BYTES` 解析度假設未註明** | **已修復** | [`docs/TEST_MATRIX.md:90`](file:///Users/iml1s/Documents/mine/quietinbox/docs/TEST_MATRIX.md#L90) 與繁中版：加註說明「calibrated on the 1080×2400 `QuietInbox_Phone`」／「以 1080×2400 的 `QuietInbox_Phone` 校準」。 |
-| **觀察 4 `wait_text` 警告寫「within 10 s」低估實際開銷** | **已修復** | [`tools/demo-screenshots.sh:235`](file:///Users/iml1s/Documents/mine/quietinbox/tools/demo-screenshots.sh#L235)：註解由 `[seconds]` 改為 `[attempts]`；`:475` 警告文字改為「after 10 attempts」。 |
-| **觀察 6 zh-Hant TEST_MATRIX 句號後多餘空格** | **已修復** | [`docs/zh-Hant/TEST_MATRIX.md:78`](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/TEST_MATRIX.md#L78)：「複製進 debug 資料庫。Android 13 以上」已移除句號後多餘之 ASCII 空格。 |
-| **觀察 7 `DemoReceiver` 常數排序拆開** | **已修復** | [`DemoReceiver.kt:78-79`](file:///Users/iml1s/Documents/mine/quietinbox/app/src/debug/kotlin/dev/quietinbox/debug/DemoReceiver.kt#L78-L79)：`EXTRA_LANG` 移至 `OP_SEED` 與 `OP_CLEAR` 之後，維持操作常數相鄰。 |
+| **I-1 [Important] ja-JP 與 ko-KR 截圖出現英文日期與 AM/PM 時間**<br>（`TimeFormat` 走 `Locale.getDefault()`，NotificationListener 使 process 常駐導致無法跟隨 per-app 語言） | **已修復** | 1. **App 根因修復**：[`Formatting.kt:37`](core/designsystem/src/main/kotlin/dev/quietinbox/core/designsystem/components/Formatting.kt#L37) 新增 `@Composable fun currentLocale(): Locale = LocalConfiguration.current.locales.let { if (it.isEmpty) Locale.ENGLISH else it[0] }`。`dayLabel`（`:65`）、`InboxScreen.kt:224-225`、`HealthScreen.kt:236-237, 332`、`AnalyticsScreen.kt:544, 662-663, 723`、`ConversationScreen.kt:377, 388` 全數顯式傳入 `currentLocale()`。<br>2. **單元測試保護**：新增 [`TimeFormatTest.kt:13-45`](core/designsystem/src/test/kotlin/dev/quietinbox/core/designsystem/components/TimeFormatTest.kt#L13-L45)（2 個測試），將 process default 設為 `Locale.US`，斷言日韓格式化結果不含 `Sep`、韓文含 `오`、日文不含 `M`。<br>3. **工具端保險**：[`tools/demo-screenshots.sh:410-431`](tools/demo-screenshots.sh#L410-L431) 在 `allow_listener` 之前即透過 `app_locale_is` 輪詢確認語言設定生效，並在 `am start` 之前執行 `am force-stop`；`:287-294` 新增 `assert_locale_clock`，以 regex 檢查非英文語系畫面上是否有 `\b(AM|PM)\b|\b(Jan|...|Dec) \d`。<br>4. **素材查核**：ja-JP 與 ko-KR 全部重拍，像素檢驗確認已完全顯示為 24 小時制與 `yyyy/MM/dd`（ja）及 `오전/오후` 與 `yyyy. M. d.`（ko）。 |
+| **Minor 1 `wait_text "$DEMO_PINNED_TITLE"` 可被收件匣本身滿足** | **已修復** | [`tools/demo-screenshots.sh:468-475`](tools/demo-screenshots.sh#L468-L475)：改寫為 `conversation_ready() { has_text "$DEMO_PINNED_TITLE" && ! has_tab "$NAV_INBOX"; }`，利用手機版進入對話頁會隱藏底部導覽列的特性，確保非收件匣畫面。 |
+| **Minor 2 reviews 索引第 20 列描述 BACK 而非 ENTER** | **已修復** | [`docs/reviews/README.md:31`](docs/reviews/README.md#L31) 與繁中版：改寫為「ENTER dismisses the input method and one still visible is reported」／「以 ENTER 收起輸入法、仍顯示時回報」，並填入 commit `8954af1`。 |
+| **Minor 3 輸入法仍顯示時只警告，照樣拍搜尋圖** | **已修復** | [`tools/demo-screenshots.sh:499-502`](tools/demo-screenshots.sh#L499-L502)：`if ime_shown; then sleep 2; ime_shown && die "an input method is still showing; a store screenshot must not include it"; fi`，改為直接 `die` 拒絕殘缺素材。 |
+| **Minor 4 「the field's search action (ENTER)」措辭與 Compose 不符** | **已修復** | [`docs/TEST_MATRIX.md:90`](docs/TEST_MATRIX.md#L90)、[`docs/zh-Hant/TEST_MATRIX.md:78`](docs/zh-Hant/TEST_MATRIX.md#L78) 與 [`tools/demo-screenshots.sh:494`](tools/demo-screenshots.sh#L494)：改為「ENTER (the single-line field's Done action; the search is live, nothing is submitted)」／「ENTER（單行欄位的 Done 動作；搜尋是即時的，沒有送出）」。 |
+| **觀察 1 `grep -q` 與 pipefail 提早退出風險** | **已修復** | [`tools/demo-screenshots.sh:411-414`](tools/demo-screenshots.sh#L411-L414)：`app_locale_is()` 先將 dump 存入 `local current` 變數並去除 `\r`，再以 `case "$current" in *"$LOCALE"*)` 比對，避免管線中斷問題。 |
+| **觀察 3 `MIN_SHOT_BYTES` 解析度假設未註明** | **已修復** | [`docs/TEST_MATRIX.md:90`](docs/TEST_MATRIX.md#L90) 與繁中版：加註說明「calibrated on the 1080×2400 `QuietInbox_Phone`」／「以 1080×2400 的 `QuietInbox_Phone` 校準」。 |
+| **觀察 4 `wait_text` 警告寫「within 10 s」低估實際開銷** | **已修復** | [`tools/demo-screenshots.sh:235`](tools/demo-screenshots.sh#L235)：註解由 `[seconds]` 改為 `[attempts]`；`:475` 警告文字改為「after 10 attempts」。 |
+| **觀察 6 zh-Hant TEST_MATRIX 句號後多餘空格** | **已修復** | [`docs/zh-Hant/TEST_MATRIX.md:78`](docs/zh-Hant/TEST_MATRIX.md#L78)：「複製進 debug 資料庫。Android 13 以上」已移除句號後多餘之 ASCII 空格。 |
+| **觀察 7 `DemoReceiver` 常數排序拆開** | **已修復** | [`DemoReceiver.kt:78-79`](app/src/debug/kotlin/dev/quietinbox/debug/DemoReceiver.kt#L78-L79)：`EXTRA_LANG` 移至 `OP_SEED` 與 `OP_CLEAR` 之後，維持操作常數相鄰。 |
 
 ---
 
@@ -57,9 +57,9 @@ Commit `b813c41` 完整且徹底地解決了 Round 21 提出的所有問題（Cl
 ### 1. App 端時間格式化查核
 - **全全域 `Locale.getDefault()` 掃描**：
   - 於 `feature/` 與 `app/` 進行全文 grep，**UI 格式化呼叫點已完全清零**。
-  - 唯一存在的 `Locale.getDefault()` 僅在 [`Formatting.kt:16-23`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/main/kotlin/dev/quietinbox/core/designsystem/components/Formatting.kt#L16-L23) 的預設參數引數中（保留供非 Composable 呼叫端相容），以及 [`TimeFormatTest.kt`](file:///Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/test/kotlin/dev/quietinbox/core/designsystem/components/TimeFormatTest.kt) 用於設定測試情境的 process default。
+  - 唯一存在的 `Locale.getDefault()` 僅在 [`Formatting.kt:16-23`](core/designsystem/src/main/kotlin/dev/quietinbox/core/designsystem/components/Formatting.kt#L16-L23) 的預設參數引數中（保留供非 Composable 呼叫端相容），以及 [`TimeFormatTest.kt`](core/designsystem/src/test/kotlin/dev/quietinbox/core/designsystem/components/TimeFormatTest.kt) 用於設定測試情境的 process default。
 - **Compose 外部的 `ReminderScheduler` / 通知機制**：
-  - 查核 [`ReminderScheduler.kt:147-148`](file:///Users/iml1s/Documents/mine/quietinbox/app/src/main/kotlin/dev/quietinbox/reminders/ReminderScheduler.kt#L147-L148)：通知內容透過 `context.getString(R.string.reminder_title)` 與 `context.resources.getQuantityString(R.plurals.reminder_body_count, unviewed, unviewed)` 產生。
+  - 查核 [`ReminderScheduler.kt:147-148`](app/src/main/kotlin/dev/quietinbox/reminders/ReminderScheduler.kt#L147-L148)：通知內容透過 `context.getString(R.string.reminder_title)` 與 `context.resources.getQuantityString(R.plurals.reminder_body_count, unviewed, unviewed)` 產生。
   - 提醒通知僅格式化純整數計數，**完全不包含任何日期或時間字串**。其讀取走 Android Resources 系統，本質上跟隨 App 與系統資源配置，不需要亦未曾使用 `Locale.getDefault()` 或 `currentLocale()`。
 - **inline lambda (`let`, `buildString`) 內呼叫 `currentLocale()` 的有效性**：
   - Kotlin 標準函式庫之 `let` 與 `buildString` 均為 `inline` 函式。
@@ -109,7 +109,7 @@ Commit `b813c41` 完整且徹底地解決了 Round 21 提出的所有問題（Cl
 ## 四、其他觀察 (Observations)
 
 1. **reviews 索引第 21 列佔位文字**：
-   [`docs/reviews/README.md:32`](file:///Users/iml1s/Documents/mine/quietinbox/docs/reviews/README.md#L32) 與繁中版中，第 21 列的修復 commit 欄位維持填寫「follow-up commit」／「後續 commit」。這屬於正常的過渡狀態（commit 建立時無法預知自身的 SHA），待下一次文檔提交時回填 `b813c41` 即可。
+   [`docs/reviews/README.md:32`](docs/reviews/README.md#L32) 與繁中版中，第 21 列的修復 commit 欄位維持填寫「follow-up commit」／「後續 commit」。這屬於正常的過渡狀態（commit 建立時無法預知自身的 SHA），待下一次文檔提交時回填 `b813c41` 即可。
 
 ---
 

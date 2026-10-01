@@ -1,6 +1,6 @@
 # 第 27 輪獨立審查（迷你再審） — Claude Opus 5 subagent
 
-- **對象**：`/Users/iml1s/Documents/mine/quietinbox`，diff `78e7487..b9b49cc`（`main`，領先 `origin/main` 2 個 commit）
+- **對象**：`<repo>`，diff `78e7487..b9b49cc`（`main`，領先 `origin/main` 2 個 commit）
 - **範圍**：131 個檔案、+628 / −48。其中 98 張 PNG（49 張 `docs/screenshots/**` + 49 張對應的 fastlane 資產）、33 個文字檔，含 `tools/demo-screenshots.sh`（+72 −11）、`InboxScreen.kt` / `HealthScreen.kt`、五份 `strings.xml`、五份 `changelogs/7.txt` + `whatsnew-*` + `release-notes.json`、`app/build.gradle.kts` 版本跳號、以及 CHANGELOG / CLAUDE.md / CONTRIBUTING / README / TEST_MATRIX / reviews 索引。
 - **方式**：唯讀。實際跑過 git 指令、`python3 tools/check-strings.py`、49 張 PNG 的逐檔 `cmp`、changelog 字數統計、`release-notes.json` 與 `whatsnew-*` 的程式化比對、`./gradlew :core:designsystem:lintDebug :feature:inbox:lintDebug :feature:health:lintDebug`（BUILD SUCCESSFUL）、`gh issue list`，並用 Read 目視開過 10 張 PNG（涵蓋 5 個手機語系與 2 個平板語系）。未做任何編輯／stage／commit。
 

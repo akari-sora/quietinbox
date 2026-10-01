@@ -2,7 +2,7 @@
 
 DO NOT activate workflow modes; READ-ONLY review only. No edits, no state-changing git, no instrumented tests, no devices.
 
-Repository: /Users/iml1s/Documents/mine/quietinbox, branch main. Review `git diff a626b32..e5ad1a3` (one commit, small).
+Repository: <repo>, branch main. Review `git diff a626b32..e5ad1a3` (one commit, small).
 Round-6 reports: `.omc/research/dual-review-round6-{agy,subagent}.md`. Both flagged two Important findings in
 `feature/analytics/.../AnalyticsViewModel.kt`: (1) `.flowOn(Dispatchers.Default)` had been dropped, so the analytics
 computation ran on the main dispatcher; (2) every vault change flipped the screen into a loading state (flicker) instead of

@@ -3,7 +3,7 @@
 READ-ONLY review. Do not change product code. Do not activate any orchestration
 workflow mode. Write 繁體中文 to docs/reviews/2026-09-08-round42/codex-gpt-6-astra.md.
 
-Subject: `a63bc63..44296e5` on main of /Users/iml1s/Documents/mine/quietinbox.
+Subject: `a63bc63..44296e5` on main of ~/Documents/mine/quietinbox.
 
 Round-41 Codex I1: the Ready/lock-out test now fails if closeOpenGaps runs while
 openGap is parked (`check(openReturned)`). Ready publishes unlocked only after

@@ -2,7 +2,7 @@
 
 DO NOT activate workflow modes; READ-ONLY review only. No edits, no state-changing git, no instrumented tests, no devices.
 
-Repository: /Users/iml1s/Documents/mine/quietinbox, branch main, HEAD ea34339. Review `git diff 652aa69..ea34339` (two commits: 1249be5 and ea34339).
+Repository: <repo>, branch main, HEAD ea34339. Review `git diff 652aa69..ea34339` (two commits: 1249be5 and ea34339).
 Round-8 reports: `docs/reviews/2026-09-06-round8/{gemini-3.8-flash-high-agy,claude-subagent}.md`. What the two commits claim:
 - agy I-1 / subagent Minor: `vaultSignals()` now uses `vault.state.flatMapLatest`; every transition to Ready restarts the inner count subscription (replayed first value ticks at once), so Locked → Ready recovers with unchanged counts. A seventh test locks the vault while the page is open and unlocks it without a count change (verified to fail on the previous implementation).
 - subagent M-1: the test harness mirrors `flowWithDb` (counts observable only while Ready); the off-main-thread check compares against the collector's thread instead of a worker thread name.

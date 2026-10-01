@@ -18,13 +18,13 @@ Round-14 Claude subagent 所提出的 5 個 Minor 與 2 項觀察（Observation 
 
 | # | Round-14 發現 | 是否修復 | 證據（以 commit `6225719` 為準） |
 |---|---|:---:|---|
-| **Minor-1** | `releaseHeld()` 溢位與 stale-held 缺口為 fire-and-forget 寫入，失敗即遺失（ADR-0007「只有成功寫入後才會忘記」承諾過頭） | ✅ 已修 | 抽取 [CaptureCoordinator.kt:521-531](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L521-L531) 之 `recordColdStartLoss(start)`：寫入若失敗且 `coldStartLossSince == null`，將保留至 `coldStartLossSince`，由下次 `settleColdStartGap()` 補寫。於 [:485](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L485) 與 [:513](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L513) 統一調用。新測試 [CaptureCoordinatorTest.kt:740-759](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L740-L759) 驗證溢位寫入失敗後保留並於下次 policy load 補寫（負面對照 E）。 |
-| **Minor-2** | `dropHeld()` 立即關閉之時序視窗未完全關死（落地在 settle 查詢之後、`sourcesLoaded = true` 之前） | ✅ 已修 | [CaptureCoordinator.kt:405-409](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L405-L409)：在 `sourcesLoaded = true` 後增加重檢 volatile `coldStartGapId`，若非 null 則補調用 `closeOpenGaps(COLD_START)` 並清空。與 `dropHeld()` 之 volatile 寫讀（先寫 `coldStartGapId` 再讀 `sourcesLoaded`）構成 Dekker 序列一致性。舊測試改用 `atLeast = 2`；新增測試 [CaptureCoordinatorTest.kt:709-738](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L709-L738)（負面對照 D）。 |
-| **Minor-3** | stale 缺口 over-report：未排除暫停來源，且連線重繫（rebind）的 active resync 導致同一則通知被擷取又被記為缺口 | ✅ 已修 | [CaptureCoordinator.kt:489](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L489)：建立 `liveKeys`（收集當前代且未全域暫停之 `sbn?.key`）。[:497-499](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L497-L499) 排除 `pausedPackages`，且僅在 `h.sbn?.key !in liveKeys` 時才記錄 stale 缺口。[CaptureCoordinatorTest.kt:525](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L525) 讓 `sbnOf` 提供相異 key；新增測試 [:761-784](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L761-L784)（負面對照 F）。 |
-| **Minor-4** | `MediaDao.maxId()` 與帶上限分頁之 `exportPage` 無任何層級之測試覆蓋 | ✅ 已修 | 新增儀器化測試 [MediaExportBoundTest.kt](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/androidTest/kotlin/dev/quietinbox/platform/storage/MediaExportBoundTest.kt)：驗證空資料表時 `maxId()` 為 0L 且首頁為空；兩筆記錄情境下驗證 `exportPage(0, bound, ...)` 正確邊界排除後續 commit 之 blob。 |
-| **Minor-5** | Bitmap 上限測試依賴 `scope.launch` 之啟動順序，實測 10 跑 1 紅（flake） | ✅ 已修 | [CaptureCoordinatorTest.kt:839](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L839)：將斷言改為與順序無關之 `bitmaps.count { it == null } shouldBe 1`，消除多執行緒排程順序差異造成的假性失敗。 |
-| **Obs-4** | `coldStartTimeoutMs` 未標註 `@VisibleForTesting` | ✅ 已修 | [CaptureCoordinator.kt:118](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L118) 已加上 `@androidx.annotation.VisibleForTesting(otherwise = androidx.annotation.VisibleForTesting.PRIVATE)`。 |
-| **Obs-5** | `docs/SCOPE.md` 冷啟動描述漏列跨事件保留之通知與寫入成功才忘記之語意 | ✅ 已修 | [docs/SCOPE.md:76](file:///Users/iml1s/Documents/mine/quietinbox/docs/SCOPE.md#L76) 補齊：「a notification of a capturable source held across a disconnect / pause / maintenance run... forgotten only once that write succeeded」。 |
+| **Minor-1** | `releaseHeld()` 溢位與 stale-held 缺口為 fire-and-forget 寫入，失敗即遺失（ADR-0007「只有成功寫入後才會忘記」承諾過頭） | ✅ 已修 | 抽取 [CaptureCoordinator.kt:521-531](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L521-L531) 之 `recordColdStartLoss(start)`：寫入若失敗且 `coldStartLossSince == null`，將保留至 `coldStartLossSince`，由下次 `settleColdStartGap()` 補寫。於 [:485](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L485) 與 [:513](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L513) 統一調用。新測試 [CaptureCoordinatorTest.kt:740-759](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L740-L759) 驗證溢位寫入失敗後保留並於下次 policy load 補寫（負面對照 E）。 |
+| **Minor-2** | `dropHeld()` 立即關閉之時序視窗未完全關死（落地在 settle 查詢之後、`sourcesLoaded = true` 之前） | ✅ 已修 | [CaptureCoordinator.kt:405-409](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L405-L409)：在 `sourcesLoaded = true` 後增加重檢 volatile `coldStartGapId`，若非 null 則補調用 `closeOpenGaps(COLD_START)` 並清空。與 `dropHeld()` 之 volatile 寫讀（先寫 `coldStartGapId` 再讀 `sourcesLoaded`）構成 Dekker 序列一致性。舊測試改用 `atLeast = 2`；新增測試 [CaptureCoordinatorTest.kt:709-738](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L709-L738)（負面對照 D）。 |
+| **Minor-3** | stale 缺口 over-report：未排除暫停來源，且連線重繫（rebind）的 active resync 導致同一則通知被擷取又被記為缺口 | ✅ 已修 | [CaptureCoordinator.kt:489](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L489)：建立 `liveKeys`（收集當前代且未全域暫停之 `sbn?.key`）。[:497-499](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L497-L499) 排除 `pausedPackages`，且僅在 `h.sbn?.key !in liveKeys` 時才記錄 stale 缺口。[CaptureCoordinatorTest.kt:525](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L525) 讓 `sbnOf` 提供相異 key；新增測試 [:761-784](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L761-L784)（負面對照 F）。 |
+| **Minor-4** | `MediaDao.maxId()` 與帶上限分頁之 `exportPage` 無任何層級之測試覆蓋 | ✅ 已修 | 新增儀器化測試 [MediaExportBoundTest.kt](platform/storage/src/androidTest/kotlin/dev/quietinbox/platform/storage/MediaExportBoundTest.kt)：驗證空資料表時 `maxId()` 為 0L 且首頁為空；兩筆記錄情境下驗證 `exportPage(0, bound, ...)` 正確邊界排除後續 commit 之 blob。 |
+| **Minor-5** | Bitmap 上限測試依賴 `scope.launch` 之啟動順序，實測 10 跑 1 紅（flake） | ✅ 已修 | [CaptureCoordinatorTest.kt:839](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L839)：將斷言改為與順序無關之 `bitmaps.count { it == null } shouldBe 1`，消除多執行緒排程順序差異造成的假性失敗。 |
+| **Obs-4** | `coldStartTimeoutMs` 未標註 `@VisibleForTesting` | ✅ 已修 | [CaptureCoordinator.kt:118](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L118) 已加上 `@androidx.annotation.VisibleForTesting(otherwise = androidx.annotation.VisibleForTesting.PRIVATE)`。 |
+| **Obs-5** | `docs/SCOPE.md` 冷啟動描述漏列跨事件保留之通知與寫入成功才忘記之語意 | ✅ 已修 | [docs/SCOPE.md:76](docs/SCOPE.md#L76) 補齊：「a notification of a capturable source held across a disconnect / pause / maintenance run... forgotten only once that write succeeded」。 |
 
 ---
 
@@ -43,7 +43,7 @@ Round-14 Claude subagent 所提出的 5 個 Minor 與 2 項觀察（Observation 
 
 ### 2. 全域 `paused` 為 true 時，`liveKeys` 與 stale gap 的行為是否正確？
 * **機制分析**：
-  * 當全域 `paused == true` 時，[CaptureCoordinator.kt:489](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L489) 之 `liveKeys` 確為空集合（因 `!paused` 條件不成立）。
+  * 當全域 `paused == true` 時，[CaptureCoordinator.kt:489](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L489) 之 `liveKeys` 確為空集合（因 `!paused` 條件不成立）。
   * 此時遍歷 held 緩衝區，所有項目皆滿足 `h.generation != activeGeneration || paused`。
   * 若此項目的來源為啟用且該來源未暫停（`capturable == true`），則會將其加入 `staleSince`，並記錄為 `COLD_START` 缺口。
 * **是否應由全域暫停抑制 stale 缺口？**
@@ -57,7 +57,7 @@ Round-14 Claude subagent 所提出的 5 個 Minor 與 2 項觀察（Observation 
   3. **去重必要性**：真機環境下 rebind 觸發之 active resync 會將通知欄既有通知再次 offer，比對 framework key 乃避免同一通知「既被成功擷取又被誤報為缺口」之唯一安全機制。
 
 ### 4. 旗標翻轉後的重檢成本確認
-* **程式碼核對**：[CaptureCoordinator.kt:405-409](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L405-L409)
+* **程式碼核對**：[CaptureCoordinator.kt:405-409](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L405-L409)
   ```kotlin
   val late = coldStartGapId
   if (late != null) guarded {
@@ -69,13 +69,13 @@ Round-14 Claude subagent 所提出的 5 個 Minor 與 2 項觀察（Observation 
 
 ### 5. `coldStartGapId = null` 與重複關閉之冪等性
 * **分析**：
-  * [HealthRepository.kt:56-59](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/HealthRepository.kt#L56-L59) 的 `closeOpenGaps` 透過 SQL `WHERE endEpochMs IS NULL` 查詢並關閉。若呼叫第二次，查詢結果為空集合，為純粹的 no-op。
+  * [HealthRepository.kt:56-59](platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/HealthRepository.kt#L56-L59) 的 `closeOpenGaps` 透過 SQL `WHERE endEpochMs IS NULL` 查詢並關閉。若呼叫第二次，查詢結果為空集合，為純粹的 no-op。
   * `coldStartGapId = null` 亦為冪等寫入。雙方同時看到對方寫入並執行關閉的情形完全安全。
 
 ### 6. 三個新測試之決定論分析（Test Determinism）
-* **測試 1**（settle 與 flag flip 間落地之 gap 關閉，[:709-738](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L709-L738)）：透過 4 個 `CompletableDeferred`（`policyReady`、`gapGate`、`closeStarted`、`closeGate`）精準閂鎖時序，完全排除任意 `delay()`。
-* **測試 2**（溢位失敗保留並補寫，[:740-759](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L740-L759)）：使用 `awaitUntil { h.journaled.size shouldBe 256 }` 與 `coVerify(timeout)` 條件輪詢，確定性高。
-* **測試 3**（跨連線保留遇暫停或 resync 不記缺口，[:761-784](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L761-L784)）：同線程同步派發搭配 `stillHolds` 斷言。
+* **測試 1**（settle 與 flag flip 間落地之 gap 關閉，[:709-738](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L709-L738)）：透過 4 個 `CompletableDeferred`（`policyReady`、`gapGate`、`closeStarted`、`closeGate`）精準閂鎖時序，完全排除任意 `delay()`。
+* **測試 2**（溢位失敗保留並補寫，[:740-759](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L740-L759)）：使用 `awaitUntil { h.journaled.size shouldBe 256 }` 與 `coVerify(timeout)` 條件輪詢，確定性高。
+* **測試 3**（跨連線保留遇暫停或 resync 不記缺口，[:761-784](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L761-L784)）：同線程同步派發搭配 `stillHolds` 斷言。
 * 三個測試無時序競態（timing guess），決定論保證充分。
 
 ### 7. 文件與程式碼統計計數交叉驗證

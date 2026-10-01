@@ -1,10 +1,10 @@
 # QuietInbox 程式庫第 36 輪審查報告 (gemini-3.8-flash-high)
 
 - **審查日期**：2026-09-07
-- **審查標的**：`f7a09ed..HEAD`（重點提交：[`f410809`](file:///Users/iml1s/Documents/mine/quietinbox) 與 [`8e3bb3b`](file:///Users/iml1s/Documents/mine/quietinbox)）
+- **審查標的**：`f7a09ed..HEAD`（重點提交：[`f410809`](file://<repo>) 與 [`8e3bb3b`](file://<repo>)）
 - **當前 Git HEAD**：`c7a882e377e1cbba3c055a45aabf73ddd0721207`
 - **審查模式**：唯讀審查（READ-ONLY Review）
-- **依據文件**：[`docs/reviews/2026-09-07-round36/BRIEF.md`](file:///Users/iml1s/Documents/mine/quietinbox/docs/reviews/2026-09-07-round36/BRIEF.md)
+- **依據文件**：[`docs/reviews/2026-09-07-round36/BRIEF.md`](docs/reviews/2026-09-07-round36/BRIEF.md)
 - **總體結論（Verdict）**：**APPROVE WITH MINOR FIXES**
   - **Critical 缺陷**：**0 項**
   - **Important 缺陷**：**2 項**（測試偽陽性 / Fake 行為測試）
@@ -37,7 +37,7 @@
 
 #### 【Important 1】`removeSource` 的 settle/discard 順序完全缺乏具鑑別力的測試覆蓋
 - **相關程式碼**：
-  - 生產端：[`CaptureCoordinator.kt:726-731`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L726-L731)
+  - 生產端：[`CaptureCoordinator.kt:726-731`](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L726-L731)
     ```kotlin
     sources.remove(pkg) {
         // Must settle before removing journal rows, else caller loses carried-over losses.
@@ -45,13 +45,13 @@
         ingest.discardPendingJournal(pkg)
     }
     ```
-  - 測試端：[`CaptureCoordinatorTest.kt:1443-1466`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L1443-L1466) 及 [`CaptureCoordinatorTest.kt:387-410`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L387-L410)
+  - 測試端：[`CaptureCoordinatorTest.kt:1443-1466`](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L1443-L1466) 及 [`CaptureCoordinatorTest.kt:387-410`](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L387-L410)
 - **問題分析**：
   1. 提交 `8e3bb3b` 為 `setSourceEnabled(pkg, false)` 撰寫了反轉即翻紅（`0 shouldBe 1`）的高鑑別力測試（`CaptureCoordinatorTest.kt:1443`）。
-  2. 然而，對於另一處具有相同順序不變式（Invariant: Must settle before discard）的 `removeSource`（[`CaptureCoordinator.kt:726`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L726)），**現有測試完全沒有驗證其順序，甚至完全沒有驗證其呼叫**。
+  2. 然而，對於另一處具有相同順序不變式（Invariant: Must settle before discard）的 `removeSource`（[`CaptureCoordinator.kt:726`](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L726)），**現有測試完全沒有驗證其順序，甚至完全沒有驗證其呼叫**。
   3. 檢視 `CaptureCoordinatorTest.kt` 中唯一測試 `removeSource` 的案例（第 387 行），該測試執行前，`ingest.pendingByPackage` 內根本沒有該 package 的待處理 journal 列。
-  4. 此外，測試夾具 [`Harness.sources.remove`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L309-L313) 僅呼叫回呼，根本沒有模擬底層刪除或清空 journal。
-  5. **實證結果**：若將 [`CaptureCoordinator.kt:726`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L726) 的 `settleCarriedOverLosses(pkg)` 整行刪除，或顛倒 `settle` 與 `discard` 的順序，全套測試依然 **100% 全部通過**。這形成了保護機制的盲區。
+  4. 此外，測試夾具 [`Harness.sources.remove`](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L309-L313) 僅呼叫回呼，根本沒有模擬底層刪除或清空 journal。
+  5. **實證結果**：若將 [`CaptureCoordinator.kt:726`](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L726) 的 `settleCarriedOverLosses(pkg)` 整行刪除，或顛倒 `settle` 與 `discard` 的順序，全套測試依然 **100% 全部通過**。這形成了保護機制的盲區。
 - **改進建議**：
   比照 `CaptureCoordinatorTest.kt:1443`，為 `removeSource` 撰寫專門的反轉鑑別測試：在調用 `removeSource` 前注入含 `lossRecorded = 0` 的 pending journal，斷言 `recordGap` 必須在 `discardPendingJournal` 清除資料前被呼叫。
 
@@ -59,27 +59,27 @@
 
 #### 【Important 2】存在「測試測試夾具（Test about a fake）」的虛假安全感測試
 - **相關程式碼**：
-  - 測試案例 1：[`CaptureCoordinatorTest.kt:1260-1282`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L1260-L1282)
+  - 測試案例 1：[`CaptureCoordinatorTest.kt:1260-1282`](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L1260-L1282)
     *測試名稱*：`"an event the journal already holds does not record its loss a second time"`
-  - 測試案例 2：[`CaptureCoordinatorTest.kt:1084-1100`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L1084-L1100)
+  - 測試案例 2：[`CaptureCoordinatorTest.kt:1084-1100`](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L1084-L1100)
     *測試名稱*：`"setting a source flag to the value it already has is not a second gap"`
 - **問題分析**：
   1. **針對案例 1**：
-     - 生產程式碼 [`CaptureCoordinator.kt:283-294`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L283-L294) 在收到 notification 時，無條件構建 `lossOnAccept = { gap.recordLoss(...) }` 並傳給 `ingest.enqueueJournalEntry`。協調器自身**完全沒有檢查**該事件是否已在 journal 中。
+     - 生產程式碼 [`CaptureCoordinator.kt:283-294`](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L283-L294) 在收到 notification 時，無條件構建 `lossOnAccept = { gap.recordLoss(...) }` 並傳給 `ingest.enqueueJournalEntry`。協調器自身**完全沒有檢查**該事件是否已在 journal 中。
      - 測試案例 1 斷言「重複事件不會記錄第二次 loss」，然而斷言之所以成功（`gapRecorded.get() shouldBe 1`），完全是因為測試自定義的 Harness 偽造實作（第 272 行 `if (!seen.add(uniqueKey)) return false`）自行擋下了重複回呼！
      - 也就是說，這個測試是在**驗證測試夾具 Harness 內寫的 `seen.add` 邏輯**，而非驗證 `CaptureCoordinator` 或真實 SQL/Room 的唯一鍵衝突處理。
   2. **針對案例 2**：
-     - 生產程式碼 [`CaptureCoordinator.kt:709-722`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L709-L722) 的 `setSourceEnabled`，直接呼叫 `sources.setEnabled(pkg, enabled) { ... }`，協調器自身**沒有檢查來源當前狀態是否已等於目標狀態**。
-     - 測試之所以通過，完全依賴 [`Harness.kt:298-308`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L298-L308) 中自寫的 `if (prev == enabled) return false`。如果真實的 `SourceRepository` 沒有此防護，協調器就會發出重複的 gap。
+     - 生產程式碼 [`CaptureCoordinator.kt:709-722`](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L709-L722) 的 `setSourceEnabled`，直接呼叫 `sources.setEnabled(pkg, enabled) { ... }`，協調器自身**沒有檢查來源當前狀態是否已等於目標狀態**。
+     - 測試之所以通過，完全依賴 [`Harness.kt:298-308`](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L298-L308) 中自寫的 `if (prev == enabled) return false`。如果真實的 `SourceRepository` 沒有此防護，協調器就會發出重複的 gap。
 - **改進建議**：
-  應在生產端 [`CaptureCoordinator`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt) 層級明確狀態防護責任；或在整合測試 / Room DAO 真實測試層級驗證重複寫入與重複狀態設定的行為，避免測試只驗證了測試端 Fake 的自製行為。
+  應在生產端 [`CaptureCoordinator`](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt) 層級明確狀態防護責任；或在整合測試 / Room DAO 真實測試層級驗證重複寫入與重複狀態設定的行為，避免測試只驗證了測試端 Fake 的自製行為。
 
 ---
 
 ### 3. Minor 缺陷 / 程式碼小瑕疵（1 項）
 
 #### 【Minor 1】`IngestRepository.kt` 出現重複的 KDoc 註解區塊
-- **相關檔案**：[`IngestRepository.kt:142-158`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt#L142-L158)
+- **相關檔案**：[`IngestRepository.kt:142-158`](platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt#L142-L158)
 - **問題分析**：
   在函數 `pendingJournalForPackage` 前方，連續出現了兩段幾乎相同的 KDoc 註解區塊（行 142-149 與行 151-157），顯然是提交 `8e3bb3b` 在合併或修改註解時未清理乾淨的遺留物：
   ```kotlin
@@ -110,7 +110,7 @@
 ---
 
 ### 2. 認領位置新機制（`recordCarriedOverLoss`）分析
-- **檢驗標的**：[`CaptureCoordinator.kt:479-567`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L479-L567)
+- **檢驗標的**：[`CaptureCoordinator.kt:479-567`](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L479-L567)
 - **分析與驗證**：
   1. **迴圈是否會空轉 (Does not spin)？**
      - 在 `drainPendingJournal()` 的 `while (progressed && rounds++ < 100 && !paused)` 迴圈中，`progressed` 初始為 `false`。
@@ -121,7 +121,7 @@
      - 若 batch 內第 1 筆失敗，後續項目在本輪被跳過；但因為 `progressed = false`，排程迴圈退出，避免 CPU 100% 狂飆。
      - 該失敗項目在 DB 內維持 `lossRecorded = 0` 與 `state = 'PENDING'`，等待下一輪排程（如新事件到達或定時任務）再次嘗試，既不丟失狀態，也不會阻塞整個執行緒。
   3. **例外處理與協程取消傳播**：
-     - 檢查 [`CaptureCoordinator.kt:530-534`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L530-L534)：
+     - 檢查 [`CaptureCoordinator.kt:530-534`](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L530-L534)：
        ```kotlin
        val settled = runCatching { recordCarriedOverLoss(replay) }
        settled.exceptionOrNull()?.let {
@@ -135,8 +135,8 @@
 
 ### 3. 分頁查詢（Keyset Pagination）正確性
 - **檢驗標的**：
-  - DAO SQL：[`Daos.kt:182-192`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/db/Daos.kt#L182-L192)
-  - 儲存庫實作：[`IngestRepository.kt:142-181`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt#L142-L181)
+  - DAO SQL：[`Daos.kt:182-192`](platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/db/Daos.kt#L182-L192)
+  - 儲存庫實作：[`IngestRepository.kt:142-181`](platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt#L142-L181)
 - **SQL Keyset 語意分析**：
   ```sql
   SELECT * FROM event_journal
@@ -159,7 +159,7 @@
        a) 當資料總筆數恰為 `limit` 的倍數時（例如總共 200 筆，`limit = 200`），第一頁取滿 200 筆；下一輪以第 200 筆為 cursor 查詢，回傳 0 筆，`next = null`，迴圈立即安全結束。
        b) 硬性保護上限：`while (cursor != null && loopGuard++ < 100)`，杜絕任何潛在死循環。
   3. **資料損毀容錯**：
-     - 若遇到 payload 損毀而無法被 `mapper` 解碼的 row，在 [`IngestRepository.kt:170`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt#L170)：
+     - 若遇到 payload 損毀而無法被 `mapper` 解碼的 row，在 [`IngestRepository.kt:170`](platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt#L170)：
        ```kotlin
        cursor = rows.lastOrNull()?.let { it.receivedAtEpochMs to it.eventId }
        ```
@@ -171,8 +171,8 @@
 - **檢驗標的**：`CaptureCoordinatorTest.kt` 中驗證 `settleCarriedOverLosses` 先於 `discardPendingJournal` 的測試案例。
 - **分析與驗證**：
   1. **`setSourceEnabled(pkg, false)` 測試鑑別力**：
-     - 檢查 [`CaptureCoordinatorTest.kt:1443-1466`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L1443-L1466)：
-     - 若將生產端 [`CaptureCoordinator.kt:713-714`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L713-L714) 的順序由：
+     - 檢查 [`CaptureCoordinatorTest.kt:1443-1466`](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L1443-L1466)：
+     - 若將生產端 [`CaptureCoordinator.kt:713-714`](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L713-L714) 的順序由：
        ```kotlin
        settleCarriedOverLosses(pkg)
        ingest.discardPendingJournal(pkg)
@@ -197,7 +197,7 @@
   3. **解碼毀損不可讀**：`markJournalCorrupt`。將狀態設為 `FAILED`，子狀態記為 `DECODE`。因 payload 損毀無法辨識內容，不結清 loss。
   4. **重試次數超限淘汰**：`failExhaustedJournalEntry`（Issue #28）。重試超過 3 次標記為 `FAILED`，清空 payload，不記錄 gap。
 - **文件查驗**：
-  查驗 [`Daos.kt:182`](file:///Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/db/Daos.kt#L182)、[`CaptureCoordinator.kt:482`](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L482)、[`ARCHITECTURE.md:120`](file:///Users/iml1s/Documents/mine/quietinbox/ARCHITECTURE.md#L120) 及 [`ARCHITECTURE.zh-TW.md:120`](file:///Users/iml1s/Documents/mine/quietinbox/ARCHITECTURE.zh-TW.md#L120)，四處文件對這 4 條離開路徑的陳述完全精確、一致。
+  查驗 [`Daos.kt:182`](platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/db/Daos.kt#L182)、[`CaptureCoordinator.kt:482`](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L482)、[`ARCHITECTURE.md:120`](ARCHITECTURE.md#L120) 及 [`ARCHITECTURE.zh-TW.md:120`](ARCHITECTURE.zh-TW.md#L120)，四處文件對這 4 條離開路徑的陳述完全精確、一致。
 
 ---
 
@@ -220,7 +220,7 @@
 - **檢驗標的**：`markTruncated` 與通知內文截短之歷史模型。
 - **分析與驗證**：
   1. **行為分析**：
-     - 在 [`Reconciler.kt:224`](file:///Users/iml1s/Documents/mine/quietinbox/core/reconciler/src/main/kotlin/dev/quietinbox/core/reconciler/Reconciler.kt#L224)，當動作為 `ReconcilerAction.Known`（同一則訊息重複送達）時，`markTruncated` 呈現 **set-only** 語意（一旦設為 true 就不會因重複送達被抹除為 false）。
+     - 在 [`Reconciler.kt:224`](core/reconciler/src/main/kotlin/dev/quietinbox/core/reconciler/Reconciler.kt#L224)，當動作為 `ReconcilerAction.Known`（同一則訊息重複送達）時，`markTruncated` 呈現 **set-only** 語意（一旦設為 true 就不會因重複送達被抹除為 false）。
      - 當新修訂內容送達並進入 `applyRevision`（換內文）時，系統會依據新內文重新評估是否截短，若新內文未截短，則允許重置為 null。
   2. **歷史模型一致性**：
      - 欄位定義代表的是**歷史觀測事實**（該訊息在生命週期中曾被觀測到文字過長而遭系統截短）。

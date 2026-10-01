@@ -2,7 +2,7 @@
 
 READ-ONLY review. No product-code edits, no state-changing git, no instrumented tests, no devices, no Play Console. Do not activate orchestration workflow modes.
 
-Repository: `/Users/iml1s/Documents/mine/quietinbox`, branch `main`, HEAD `8406bdc` (local, one commit ahead of origin). Review `git diff c2db4a8..8406bdc` (the version bump) **and** the release as a whole: everything on main since tag `v0.1.3` (`git log v0.1.3..8406bdc`). Product code through round 43 is already reviewed (`docs/reviews/2026-09-08-round43/`); this round is whether the **tag** may be cut.
+Repository: `<repo>`, branch `main`, HEAD `8406bdc` (local, one commit ahead of origin). Review `git diff c2db4a8..8406bdc` (the version bump) **and** the release as a whole: everything on main since tag `v0.1.3` (`git log v0.1.3..8406bdc`). Product code through round 43 is already reviewed (`docs/reviews/2026-09-08-round43/`); this round is whether the **tag** may be cut.
 
 Write the complete report in 繁體中文 to the path named in your launcher prompt, and print it to stdout.
 
@@ -13,7 +13,7 @@ Write the complete report in 繁體中文 to the path named in your launcher pro
 - Play still serves **0.1.3**. This tag is GitHub-only until a deliberate Play step. Do not demand README/SCOPE Play lines to say 0.1.4.
 
 ## Evidence already collected (verify the files, do not repeat on devices)
-- GitHub CI run 34153773217 on `c2db4a8`: success (JVM, Assemble + permission gate, Instrumented API 29, Instrumented API 35). https://github.com/ImL1s/quietinbox/actions/runs/34153773217
+- GitHub CI run 34153773217 on `c2db4a8`: success (JVM, Assemble + permission gate, Instrumented API 29, Instrumented API 35). a former GitHub Actions run
 - Local on `8406bdc`: `./gradlew test :app:assembleRelease :app:assembleDebug` BUILD SUCCESSFUL; `tools/check-permissions.sh` OK (no INTERNET); `tools/check-version.sh … 0.1.4` OK; aapt2 `versionCode='8' versionName='0.1.4'`.
 - Device walkthrough on emulator-5556 (QuietInbox_Phone) only: release APK FLAG_SECURE (screencap all-black); onboarding 5/5 with "3 of 3 messages captured and saved."; inbox "3 recognisable messages saved."; Capture "admitted" + "last copy saved"; recovery-key copy names Delete everything; Activity Quiet rate + preview-hidden count. Debug demo seed: 128 recognisable messages; search "the" → "41 results"; search hit opened at that message; 720dp rail + single pane still shows Back. Policy-failure dialog and backup SAF not injected. `mobile_list_crashes` empty.
 

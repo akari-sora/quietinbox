@@ -161,4 +161,4 @@ QuietInbox 0.1.2 在歷經 rounds 13–17 的安全審計修復收尾、rounds 1
 
 ---
 
-*報告檔案已寫入：`/Users/iml1s/Documents/mine/quietinbox/.omc/research/dual-review-round24-agy.md`*
+*報告檔案已寫入：`<repo>/.omc/research/dual-review-round24-agy.md`*

@@ -16,11 +16,11 @@ Critical 0 項、Important 1 項、Minor 2 項。兩位元欄位、提交失敗�
 
 ### I1．捕捉到例外不等於交易回滾；對話框卻一律保證「沒有任何變更」
 
-**位置：** [HealthViewModel.kt:139](/Users/iml1s/Documents/mine/quietinbox/feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthViewModel.kt:139)、[PolicyFailureDialog.kt:32](/Users/iml1s/Documents/mine/quietinbox/feature/health/src/main/kotlin/dev/quietinbox/feature/health/PolicyFailureDialog.kt:32)、[繁中字串:197](/Users/iml1s/Documents/mine/quietinbox/core/designsystem/src/main/res/values-b+zh+Hant/strings.xml:197) 與 :198；相同語意存在於其餘四份 catalogue。
+**位置：** [HealthViewModel.kt:139](<repo>/feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthViewModel.kt:139)、[PolicyFailureDialog.kt:32](<repo>/feature/health/src/main/kotlin/dev/quietinbox/feature/health/PolicyFailureDialog.kt:32)、[繁中字串:197](<repo>/core/designsystem/src/main/res/values-b+zh+Hant/strings.xml:197) 與 :198；相同語意存在於其餘四份 catalogue。
 
 新 wrapper 只知道 coordinator 丟出 Exception，卻把它解讀為「變更完全沒有發生」。這個前提不成立：
 
-1. **交易已完成，重載才失敗。** [CaptureCoordinator.kt:484](/Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt:484) 先執行 block()，接著才在 :487 呼叫 loadSourcePolicy()；後者於 :497 重新查詢來源。SourceRepository.setFlag 的交易在 :66–72 完成，remove 的交易也在 :99–112 完成。因此，若後續來源查詢拋出資料庫讀取例外，已完成的停用、移除，甚至刪除副本，仍會落入新 catch，顯示「沒有任何變更」。這個訊息無法作為刪除結果或隱私設定的可信回報。
+1. **交易已完成，重載才失敗。** [CaptureCoordinator.kt:484](<repo>/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt:484) 先執行 block()，接著才在 :487 呼叫 loadSourcePolicy()；後者於 :497 重新查詢來源。SourceRepository.setFlag 的交易在 :66–72 完成，remove 的交易也在 :99–112 完成。因此，若後續來源查詢拋出資料庫讀取例外，已完成的停用、移除，甚至刪除副本，仍會落入新 catch，顯示「沒有任何變更」。這個訊息無法作為刪除結果或隱私設定的可信回報。
 2. **尚未走到結清，就被說成結清失敗。** 停用時 CaptureCoordinator.kt:748 的 SOURCE_DISABLED_BY_USER gap-open 在 :752 的 settlement 之前。前者失敗也會收到 settlement 文案。金庫鎖定時，DatabaseHolder.kt:61–66 更可能在交易開始前就丟出 VaultUnavailableException，與待處理通知的結清寫入無關。
 3. **原本就沒有擷取，仍會宣稱擷取繼續。** remove 一律傳 settle = true（HealthViewModel.kt:123），來源卻可以原本已停用、暫停，或整體擷取已暫停。移除失敗並不代表「擷取仍在進行」。鎖定原因也可能是金鑰問題，不能由這個 Boolean 推定需要清出儲存空間。
 
@@ -34,7 +34,7 @@ Critical 0 項、Important 1 項、Minor 2 項。兩位元欄位、提交失敗�
 
 ### M1．CI 沒有執行新增的 HealthViewModel JVM 測試
 
-**位置：** [.github/workflows/ci.yml:40](/Users/iml1s/Documents/mine/quietinbox/.github/workflows/ci.yml:40)。
+**位置：** [.github/workflows/ci.yml:40](<repo>/.github/workflows/ci.yml:40)。
 
 本輪在 :112 加入 health 的 connectedDebugAndroidTest，但 JVM lane 的明列任務仍沒有 :feature:health:testDebugUnitTest。App 測試需要編譯 health 的產品類別，不會順帶執行 health 的單元測試。因此新增的五個 policy failure／cancellation 測試可以在本機通過，卻不受目前 PR CI 保護。
 
@@ -46,7 +46,7 @@ Critical 0 項、Important 1 項、Minor 2 項。兩位元欄位、提交失敗�
 
 ### M2．四值測試沒有走到 pendingExcluding，無法守住有暫停來源時的查詢
 
-**位置：** [JournalLossTransactionTest.kt:734](/Users/iml1s/Documents/mine/quietinbox/platform/storage/src/androidTest/kotlin/dev/quietinbox/platform/storage/JournalLossTransactionTest.kt:734)，對應 [Daos.kt:73](/Users/iml1s/Documents/mine/quietinbox/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/db/Daos.kt:73)。
+**位置：** [JournalLossTransactionTest.kt:734](<repo>/platform/storage/src/androidTest/kotlin/dev/quietinbox/platform/storage/JournalLossTransactionTest.kt:734)，對應 [Daos.kt:73](<repo>/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/db/Daos.kt:73)。
 
 theCandidateReadsAgreeOnAllFourValues 建出 0、1、2、3，卻只透過 pendingIds() 呼叫沒有 exclusions 的 pendingJournal()。IngestRepository.kt:233 因此只選 pending()，完全沒有選 pendingExcluding()。其餘 storage instrumented 呼叫也沒有提供非空的 excludingPackages；coordinator 測試則 mock 掉 repository，不能補上這條真實 SQL 的驗證。
 

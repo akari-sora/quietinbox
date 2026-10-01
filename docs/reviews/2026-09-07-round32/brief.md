@@ -1,6 +1,6 @@
 # Round 32 — the GitHub Actions upgrade (`68dd97f..17bc5b0`)
 
-Repo: `/Users/iml1s/Documents/mine/quietinbox`, branch `main`. READ-ONLY review of code; the ONLY
+Repo: `<repo>`, branch `main`. READ-ONLY review of code; the ONLY
 file you may write is your own report, named in the launcher prompt. Do not merge, comment on a PR,
 push, or edit any source file. DO NOT activate any orchestration workflow mode.
 

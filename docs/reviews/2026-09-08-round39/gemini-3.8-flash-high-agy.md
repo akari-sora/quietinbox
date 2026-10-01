@@ -353,13 +353,13 @@ vault.state.collectLatest { s ->
 ### Minor 缺陷
 
 #### Minor 1：金庫鎖定狀態流發布早於內部缺口閉鎖賦值的時序競態（測試 Flake 根因）
-- **位置**：[CaptureCoordinator.kt:994-1006](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L994-L1006) 與 [CaptureCoordinatorTest.kt:980](file:///Users/iml1s/Documents/mine/quietinbox/platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L980)
+- **位置**：[CaptureCoordinator.kt:994-1006](platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/CaptureCoordinator.kt#L994-L1006) 與 [CaptureCoordinatorTest.kt:980](platform/capture/src/test/kotlin/dev/quietinbox/platform/capture/CaptureCoordinatorTest.kt#L980)
 - **問題描述**：在 `offerCaptured` 捕獲 `VaultUnavailableException` 時，代碼先調用 `_status.update { it.copy(vaultLocked = true) }`，隨後才執行 `vaultGapOpen = true` 與 `vaultGapSince = ...`。依賴 `status.value.vaultLocked == true` 作為同步點的測試會在內部變數完成賦值前搶先發布 `VaultState.Ready`，導致 `collectLatest` 讀到 `vaultGapOpen == false` 而漏記缺口，造成測試偶發紅燈。
 - **修復建議**：將 `_status.update { it.copy(vaultLocked = true, ...) }` 移至 `if (!vaultGapOpen) { ... }` 區塊完成之後執行；或在狀態流中攜帶更精確的狀態信號。
 - **驗證方式與限制**：源碼時序交錯追蹤與代碼推演。已確定其因果鏈，非隨機硬體雜訊。
 
 #### Minor 2：TEST_MATRIX.md 測試計數與實際代碼不一致
-- **位置**：[docs/TEST_MATRIX.md:18](file:///Users/iml1s/Documents/mine/quietinbox/docs/TEST_MATRIX.md#L18) 與 [docs/zh-Hant/TEST_MATRIX.md:18](file:///Users/iml1s/Documents/mine/quietinbox/docs/zh-Hant/TEST_MATRIX.md#L18)
+- **位置**：[docs/TEST_MATRIX.md:18](docs/TEST_MATRIX.md#L18) 與 [docs/zh-Hant/TEST_MATRIX.md:18](docs/zh-Hant/TEST_MATRIX.md#L18)
 - **問題描述**：文件表格中針對 `platform:storage` 的測試矩陣描述仍寫著 `JournalLossTransactionTest (21: ...)`，雖然內文已詳盡補充了 Round 38/39 的各項新測試案例描述，但括號前綴的測試數量未從 21 更新為實際的 32（且總數標記仍為 63）。
 - **修復建議**：將兩份文件中的 `JournalLossTransactionTest (21: ...)` 更新為 `JournalLossTransactionTest (32: ...)`。
 - **驗證方式與限制**：檔案字串比對與 `@Test` 標註計數（實際為 32 項，3+3+1+5+2+1+13+32+3=63）。

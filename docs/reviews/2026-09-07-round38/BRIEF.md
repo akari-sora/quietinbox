@@ -5,7 +5,7 @@ workflow mode. Write your report in 繁體中文 to the path you were given.
 
 ## Subject
 
-`21ccbc5..50bfc10` on `main` of `/Users/iml1s/Documents/mine/quietinbox` — two commits
+`21ccbc5..50bfc10` on `main` of `<repo>` — two commits
 closing round 37:
 
 - `392e80c` the fix (12 files, +591/−85)

@@ -2,7 +2,7 @@ APPROVE
 
 第 45 輪迷你複審：Critical 0、Important 0、Minor 0。第 44 輪 Claude 的 I1、I2 均已修正；本輪指定的附帶文案修正也全部成立。五語字數、三載體一致性與純文字檢查通過，未發現此次差異引入過度承諾。本席對這批商店文案修正不再提出阻擋 tag 的要求。
 
-審查日期：2026-09-08。審查者：Codex GPT-6 Astra。採直接唯讀複審，未啟動 orchestration workflow。已確認工作目錄為 `/Users/iml1s/Documents/mine/quietinbox`、分支為 `main`、HEAD 為 `a93762ebf4be9e20c200f357109204bed13a6bd8`。
+審查日期：2026-09-08。審查者：Codex GPT-6 Astra。採直接唯讀複審，未啟動 orchestration workflow。已確認工作目錄為 `<repo>`、分支為 `main`、HEAD 為 `a93762ebf4be9e20c200f357109204bed13a6bd8`。
 
 審查範圍為 `git diff 8406bdc..a93762e`：共 17 個檔案，其中 6 個是第 44 輪報告、brief 與索引，11 個是商店文案。17 個工作樹檔案均逐位元組符合指定 HEAD 的 Git blob。差異沒有產品程式碼、測試、建置設定或發布工作流程變更。
 
