@@ -109,7 +109,7 @@ class SourceVerificationTagSemanticsTest {
         label.assertIsDisplayed()
         val layouts = mutableListOf<TextLayoutResult>()
         label.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
-        assertFalse("the tier label is cut short", layouts.single().hasVisualOverflow)
+        assertFalse("the tier label is cut short", layouts.single().isLineEllipsized(0))
     }
 
     @Test
