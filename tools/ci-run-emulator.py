@@ -44,25 +44,41 @@ def exit_code(rc: int) -> int:
     return rc if rc >= 0 else 128 - rc
 
 
+def signal_group(proc: subprocess.Popen, sig: int) -> bool:
+    """Signal proc's process group; False once the group is gone.
+
+    Darwin answers EPERM, not ESRCH, while the group leader is exiting or an unreaped zombie.
+    Reap the leader and ask again so descendants still in the group are reached.
+    """
+    try:
+        os.killpg(proc.pid, sig)
+        return True
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        try:
+            proc.wait(timeout=0.05)
+        except subprocess.TimeoutExpired:
+            pass
+    try:
+        os.killpg(proc.pid, sig)
+        return True
+    except ProcessLookupError:
+        return False
+
+
 def stop_group(proc: subprocess.Popen, grace: float = 0.2) -> None:
     """Escalate for descendants too, even when the direct child has already exited."""
-    try:
-        os.killpg(proc.pid, signal.SIGTERM)
-    except ProcessLookupError:
+    if not signal_group(proc, signal.SIGTERM):
         proc.wait(timeout=grace)
         return
     # Do not let a TERM-ignoring child or inherited output pipe defeat the deadline.
     until = time.monotonic() + grace
     while time.monotonic() < until:
-        try:
-            os.killpg(proc.pid, 0)
-        except ProcessLookupError:
+        if not signal_group(proc, 0):
             break
         time.sleep(0.01)
-    try:
-        os.killpg(proc.pid, signal.SIGKILL)
-    except ProcessLookupError:
-        pass
+    signal_group(proc, signal.SIGKILL)
     proc.wait(timeout=1)
 
 
