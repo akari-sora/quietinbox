@@ -4,6 +4,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
@@ -110,6 +114,12 @@ class SourceVerificationTagSemanticsTest {
         val layouts = mutableListOf<TextLayoutResult>()
         label.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
         assertFalse("the tier label is cut short", layouts.single().isLineEllipsized(0))
+        // TalkBack reads the merged row before its controls; the tier must be part of it.
+        rule.onNodeWithText("WhatsApp").assert(
+            SemanticsMatcher("the row announces the tier") {
+                it.config.getOrNull(SemanticsProperties.StateDescription)?.contains(syntheticOnlyLabel) == true
+            },
+        )
     }
 
     @Test

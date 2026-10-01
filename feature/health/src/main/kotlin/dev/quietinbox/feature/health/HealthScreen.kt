@@ -74,6 +74,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -92,6 +95,7 @@ import dev.quietinbox.core.designsystem.components.diagnosticLabel
 import dev.quietinbox.core.designsystem.components.gapReasonLabel
 import dev.quietinbox.core.designsystem.components.listenerStateLabel
 import dev.quietinbox.core.designsystem.components.relativeTime
+import dev.quietinbox.core.designsystem.components.sourceTierLabel
 import dev.quietinbox.core.designsystem.theme.QualityColors
 import dev.quietinbox.core.model.ListenerState
 import dev.quietinbox.core.model.SourceConfiguration
@@ -407,8 +411,16 @@ private fun HeroCard(state: HealthUiState, onGrant: () -> Unit, onPause: (Boolea
 @Composable
 internal fun SourceRow(source: SourceConfiguration, onEnabled: (Boolean) -> Unit, onPaused: (Boolean) -> Unit, onRemove: () -> Unit) {
     val context = LocalContext.current
+    val adapterText = stringResource(R.string.health_adapter, source.adapterId ?: stringResource(R.string.health_adapter_standard))
+    val tierText = sourceTierLabel(source.verificationTier).text
+    val pausedText = stringResource(R.string.health_source_paused)
     Column(Modifier.background(MaterialTheme.colorScheme.surface)) {
         ListItem(
+            // ListItem merges its content into one node read before the trailing controls; the
+            // labels below are outside it, so it carries them here to keep name and tier together.
+            modifier = Modifier.semantics {
+                stateDescription = listOfNotNull(adapterText, tierText, pausedText.takeIf { source.paused }).joinToString(", ")
+            },
             leadingContent = { SourceBadge(source.packageName, size = 40.dp, label = source.displayName) },
             headlineContent = { Text(source.displayName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
             trailingContent = {
@@ -431,18 +443,16 @@ internal fun SourceRow(source: SourceConfiguration, onEnabled: (Boolean) -> Unit
         // The four controls leave the supporting slot about 110dp on a phone, too narrow for the
         // tier label, so the labels go under the row at full width, aligned with the name.
         FlowRow(
-            modifier = Modifier.padding(start = 72.dp, end = 16.dp, bottom = 8.dp),
+            modifier = Modifier
+                .padding(start = 72.dp, end = 16.dp, bottom = 8.dp)
+                .semantics { hideFromAccessibility() },
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                stringResource(R.string.health_adapter, source.adapterId ?: stringResource(R.string.health_adapter_standard)),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Text(adapterText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             SourceVerificationTag(source.verificationTier)
-            if (source.paused) QualityTag(stringResource(R.string.health_source_paused), Icons.Outlined.PauseCircle, QualityColors.uncertain)
+            if (source.paused) QualityTag(pausedText, Icons.Outlined.PauseCircle, QualityColors.uncertain)
         }
     }
 }
