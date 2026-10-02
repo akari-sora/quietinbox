@@ -120,6 +120,8 @@ class SourceVerificationTagSemanticsTest {
                 it.config.getOrNull(SemanticsProperties.StateDescription)?.contains(syntheticOnlyLabel) == true
             },
         )
+        // ...and not a second time from the visible label after the controls.
+        rule.onNode(hasText(syntheticOnlyLabel)).assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.HideFromAccessibility))
     }
 
     @Test

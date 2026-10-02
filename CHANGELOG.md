@@ -66,8 +66,8 @@ All notable changes to this project are documented here. The format follows Keep
   tier is not inherited across adapter id or version, source version, API level, OEM, device or
   language, and an empty catalog does not become synthetic just because an adapter is present.
   On Capture the tier label sits under the source row at full width, so a phone does not squeeze
-  it to nothing or cut it with an ellipsis, and TalkBack reads it with the source name, before the
-  row's controls. Remove uses a remove icon. A source badge uses the
+  it to nothing or cut it with an ellipsis, and TalkBack reads it once, with the source name, before
+  the row's controls. Remove uses a remove icon. A source badge uses the
   name the caller already has, so an app that is not installed is not monogrammed from the last
   segment of its package (LINE was "AN", Messenger "OR").
 - **Retention could delete a message whose expiry had already been extended, because it selected
@@ -115,8 +115,9 @@ All notable changes to this project are documented here. The format follows Keep
   `OnboardingViewModelTest` (7): the five adapters stay `SYNTHETIC_ONLY`, and Capture and
   onboarding show that tier rather than "Versioned adapter available".
   `aSourceRowOnANarrowPhoneShowsTheWholeTierLabel` requires the whole label on a 360dp row
-  (displayed, line 0 not ellipsized) and the row's merged node to announce it; three negative
-  controls (the old Row layout, a FlowRow in the supporting slot, no state description) fail.
+  (displayed, line 0 not ellipsized) and the row's merged node to announce it; four negative
+  controls (the old Row layout, a FlowRow in the supporting slot, no state description, the
+  visible labels hidden without merging) fail.
 - `RetentionExpiredBatchTest` (5): expired ids are chosen inside the delete transaction; a
   retimed copy is kept; a projection failure rolls the batch back and leaves the files;
   overlapping sweeps do not count the same row twice; more than one batch reports the exact

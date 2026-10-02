@@ -445,7 +445,7 @@ internal fun SourceRow(source: SourceConfiguration, onEnabled: (Boolean) -> Unit
         FlowRow(
             modifier = Modifier
                 .padding(start = 72.dp, end = 16.dp, bottom = 8.dp)
-                .semantics { hideFromAccessibility() },
+                .semantics(mergeDescendants = true) { hideFromAccessibility() },
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
