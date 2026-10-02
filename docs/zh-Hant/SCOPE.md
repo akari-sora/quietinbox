@@ -8,38 +8,38 @@
 
 | 項目 | 狀態 | 證據 |
 | --- | --- | --- |
-| 授權 onboarding | 完成 | SM-S9280 / Android 16 實機走過（畫面：範圍 → 來源 → 授權 → 測試 → 預覽） |
+| 授權 onboarding | 完成 | SM-S9280 / Android 16 實機走過（畫面：範圍 → 來源 → 授權 → 測試 → 預覽）。來源步驟會顯示每個已安裝選項的驗證分級 |
 | 合成測試通知發送器（L2） | 完成 | `SyntheticNotifications`；實機擷取 3/3 則訊息 |
 | NotificationListenerService 擷取、有界 snapshot | 完成 | `platform:capture`；callback 執行緒上沒有 DB／網路／解碼 |
 | 多訊息 parser（MessagingStyle / Inbox / BigText / summary） | 完成 | `core:parser` 13 個 JVM 測試 |
 | 不跨串流合併的身分判定 | 完成 | `core:identity` 5 個 JVM 測試 |
 | 去重（`AMBIGUOUS_REPEAT`、revision、過期視窗處理、resync 視為重貼） | 完成 | `core:reconcile` 22 個 JVM 測試，含兩個 1,000 次迭代的 property test（§7.2 的六個例子加上關閉視窗的歧義重複都是字面測試案例） |
 | 加密金庫（Room + SQLCipher、每次安裝隨機金鑰、Keystore 包裝） | 完成 | 真機測試 `VaultRoundTripTest` + `MigrationTest`（1→2、2→3、3→4）+ `KeystoreWrapperTest`（序列化的 KEK 建立）；`KeystoreWrapper` 設定 `setUserAuthenticationRequired(false)` |
-| Journal-first commit；撤權／暫停／來源變更／維護時的 commit 圍籬 | 完成 | `CaptureCoordinator`：等鎖前與鎖內各一次 admission 圍籬、寫入前的 commit 圍籬；來源政策變更在鎖內；`CaptureCoordinatorTest`（77） |
+| Journal-first commit；撤權／暫停／來源變更／維護時的 commit 圍籬 | 完成 | `CaptureCoordinator`：等鎖前與鎖內各一次 admission 圍籬、寫入前的 commit 圍籬；來源政策變更在鎖內；`CaptureCoordinatorTest`（85）。已接受事件的 PARSE 或 DECODE 失敗會在終結 journal 寫入的同一個交易裡記一筆有界缺口（`GapReason.PARSE_FAILED`、`GapReason.PAYLOAD_UNREADABLE`）（GitLab #30，原追蹤單的 #33）；`JournalLossTransactionTest`（50） |
 | 「刪除全部」是經驗證的獨佔維護執行；cipher 快取綁定金鑰 epoch | 完成 | `VaultMaintenance`、`VaultRepository.deleteEverything` → `ResetResult`；`VaultMaintenanceTest`（5）、真機 `DeletionGraphTest`；AVD 上實際走過重設 |
-| 刪除圖與讀取時到期（journal payload 清空、媒體列／檔案隨訊息刪除、投影重算、到期副本隱藏） | 完成 | `DeletionGraphTest`（5，真機） |
+| 刪除圖與讀取時到期（journal payload 清空、媒體列／檔案隨訊息刪除、投影重算、到期副本隱藏） | 完成 | `DeletionGraphTest`（17） |
 | 帶品質標籤的收件匣／對話 UI | 完成 | 實機截圖 |
 | 搜尋（CJK 二元組 + 拉丁三元組、參數化、keyset 分頁、驗證到頁面填滿） | 完成 | 真機 `VaultRoundTripTest`（開會 / hel）與 `SearchPagingTest`（250 筆假陽性候選、可續的游標）；實機 UI |
 | 冷啟動 fail closed：來源政策未知前不讀任何通知 | 完成 | `CaptureCoordinatorTest`（原封保留、金庫打不開時以 `COLD_START` 缺口丟棄）；AVD 冷啟動後的合成擷取 |
-| 搜尋與對話頁面的鎖定／開啟中金庫 | 完成 | `SearchViewModelTest`（5，其中 2 項是鎖定與開啟中的金庫）、`ConversationViewModelTest`（1）；未在裝置上演練（AVD 無法隨時把金庫鎖上） |
+| 搜尋與對話頁面的鎖定／開啟中金庫 | 完成 | `SearchViewModelTest`（13，其中 2 項是鎖定與開啟中的金庫）、`ConversationViewModelTest`（1）；未在裝置上演練（AVD 無法隨時把金庫鎖上） |
 | 活動洞察（僅觀測：概觀、熱區圖、排行、最佳時段、好聊度、安靜率、emoji、口頭禪） | 完成 | `core:analytics` 34 個 JVM 測試加 `AnalyticsViewModelTest` 8 個（狀態規則、非主執行緒計算、鎖定／開啟中金庫）；實機 UI；每個期間最多載入 50,000 則（超過時每個分頁都顯示提示） |
-| 擷取健康頁（缺口與診斷） | 完成 | 實機 UI |
-| 保留期限 TTL worker | 完成（未做 soak 測試） | `RetentionWorker`，12 小時週期 |
+| 擷取健康頁（缺口與診斷） | 完成 | 實機 UI。擷取頁與 onboarding 顯示驗證分級；五個 adapter 都是 `SYNTHETIC_ONLY`（「僅合成測試」），不是「有版本化 adapter」。擷取頁的分級標籤在來源列下方、占滿寬度 |
+| 保留期限 TTL worker | 完成（未做 soak 測試） | `RetentionWorker`，12 小時週期。到期訊息的 id 在刪除交易內選出（`RetentionExpiredBatchTest`，5） |
 | 媒體複製（content:// + 通知 bitmap，加密） | 已實作，**未經裝置驗證** | `MediaCopier`；`MediaReadTest`（10 個 JVM 測試：失敗對應——沒有串流、超過上限、授權被撤銷、檔案不存在、讀到一半斷掉、空內容——再加上「provider 永不回應時必須放棄而不是把呼叫端卡住」與「被取消的呼叫端必須維持取消」）。尚無測試碰過真實 `content://` URI：那仍然需要真機與來源 App |
-| 帶復原金鑰的加密備份匯出／匯入（在維護閘門內、分頁匯出、部分媒體回報） | 完成（模擬器） | `BackupService` + HKDF RFC 向量；`BackupStagerTest`（21 個 JVM 測試）；API 36 AVD 上的真機 `BackupRoundTripTest`（匯出 → 清空 → 匯入、排除到期副本、回報略過的媒體、媒體以現行金鑰解密）、`BackupCancellationTest`（提交後被切斷的還原保留已連結的檔；位元組解不出來的 blob 計為未還原）與 `BackupRejectionTest`（錯金鑰、竄改、截斷、標頭被切、非備份檔、空間不足：金庫逐位元組維持原樣）；尚未在裝置上走 SAF 選檔流程 |
+| 帶復原金鑰的加密備份匯出／匯入（在維護閘門內、分頁匯出、部分媒體回報） | 完成（模擬器） | `BackupService` + HKDF RFC 向量；`BackupStagerTest`（21 個 JVM 測試）與 `BackupStagingBoundsTest`（10 個：媒體中繼資料計入文字預算；裸 CR 會被拒絕）；API 36 AVD 上的真機 `BackupRoundTripTest`（匯出 → 清空 → 匯入、排除到期副本、回報略過的媒體、媒體以現行金鑰解密）、`BackupCancellationTest`（提交後被切斷的還原保留已連結的檔；位元組解不出來的 blob 計為未還原）與 `BackupRejectionTest`（錯金鑰、竄改、截斷、標頭被切、非備份檔、空間不足：金庫逐位元組維持原樣）；尚未在裝置上走 SAF 選檔流程 |
 | 自己的提醒（預設關閉、DST 安全的本地時間、只在有未查看時） | 已實作，**未經裝置驗證** | `ReminderSchedulerTest`（5 個 JVM 測試：`delayUntilNext`、`ReminderPolicy`）；worker 本身尚無裝置測試 |
 | UI 鎖（BiometricPrompt）、截圖保護 | 已實作，**部分驗證** | 在加入 debug 專用豁免前，已驗證 FLAG_SECURE 會擋掉 `screencap`；生物辨識流程未演練 |
 | 示範模式（僅 debug 版） | 完成 | `DemoDataRepository` 位於 `platform:storage` 的 `debug` source set，藏在 `DemoData` 介面後；release 綁定 no-op，其 dex 不含任何示範類別或文字（以 `strings` 檢查 `classes.dex`）；真機 `DemoDataTest` |
 | 沒有 INTERNET 權限 | 完成 | debug APK 的 `aapt2 dump permissions`；CI 的 `tools/check-permissions.sh` |
 | 在地化：en、zh-Hant、zh-Hans、ja、ko（UI 字串、App 內語言清單、商店文案） | 完成 | `core/designsystem/res/values*`、`app/res/xml/locales_config.xml`、`fastlane/metadata/android/{en-US,zh-TW,zh-CN,ja-JP,ko-KR}`；CI 的 `tools/check-strings.py` 保證每份目錄完整（名稱、佔位符、複數形）；示範金庫也在地化（`DemoLocalisation`，debug source set）；三種新語言由專案內部翻譯、在第 18 輪審查並在 API 36 AVD 上檢查，尚未經母語審閱 |
-| 發行：付費 Google Play + 免費 GitHub Releases，同一個二進位（ADR-0006） | 完成（Play：0.1.4 於 2026-09-08 上傳 production；GitHub：0.1.4） | `versionCode` 8 / 0.1.4 是 GitHub release `v0.1.4`（tag 在 `72fffb2`，簽章 APK、壓縮後的 R8 mapping + `SHA256SUMS.txt`），也是 2026-09-08 以 `release.yml` `workflow_dispatch` 上傳的 Play production（run 34159710460，`track=production`，`status: completed`，edit `11532890483479106515`；AAB sha256 `6fc3a46d…` 與 GitHub 產物相同）。Google 對 production 上架的審查在此環境無法獨立確認。該 job 不上傳 mapping。`versionCode` 7 / 0.1.3（三處文案修正、第 26–28 輪審查）是 GitHub release `v0.1.3`（tag 在 `d3cd83f`），也是 2026-09-07 以 `gplay` 用同一份 CI 建置的 AAB 發布的 Play production 版本（取代了仍在審查中的 0.1.2；Google 當天核准並上架，含 zh-CN / ja-JP / ko-KR 商店語言，172 個國家／地區）（單一 edit：bundle sha256 `f5aa8a6d…`、五語商店文案、重新上傳全部 49 張截圖、更新說明，以及 R8 mapping——這是第一個帶 mapping 的版本，所以 0.1.2 的 Play Vitals 堆疊仍是混淆的）。`versionCode` 6 / 0.1.2（新增三種語言、第 13–25 輪審查）是 `v0.1.2`（tag 在 `f6afecd`）。`versionCode` 5 / 0.1.1（審計修正，issue #1–#16）只在 GitHub 發行（`v0.1.1`，tag 在 `c6b6645`）；`versionCode` 4 / 0.1.0 是第一次送 Play（付費、172 個國家、無 INTERNET 權限、無 Play Billing）。tag → `release.yml` 建置簽章 APK + `SHA256SUMS.txt` 並跑權限閘門；商店文案與圖片放在 `fastlane/metadata/android/`，截圖參考版在 `docs/screenshots/` |
+| 發行：付費 Google Play + 免費 GitLab Releases，同一個二進位（ADR-0006） | 完成（Play：0.1.4 於 2026-09-08 上傳 production；GitLab：0.1.4） | `versionCode` 8 / 0.1.4 是 GitLab release `v0.1.4`（2026-09-26 手動建立；簽章 APK 放在 generic package registry）。在那之前它是 GitHub release `v0.1.4`（tag 在 `72fffb2`，簽章 APK、壓縮後的 R8 mapping + `SHA256SUMS.txt`），也是 2026-09-08 以 `release.yml` `workflow_dispatch` 上傳的 Play production（run 34159710460，`track=production`，`status: completed`，edit `11532890483479106515`；AAB sha256 `6fc3a46d…` 與 GitHub 產物相同）。Google 對 production 上架的審查在此環境無法獨立確認。該 job 不上傳 mapping。`versionCode` 7 / 0.1.3（三處文案修正、第 26–28 輪審查）是 GitHub release `v0.1.3`（tag 在 `d3cd83f`），也是 2026-09-07 以 `gplay` 用同一份 CI 建置的 AAB 發布的 Play production 版本（取代了仍在審查中的 0.1.2；Google 當天核准並上架，含 zh-CN / ja-JP / ko-KR 商店語言，172 個國家／地區）（單一 edit：bundle sha256 `f5aa8a6d…`、五語商店文案、重新上傳全部 49 張截圖、更新說明，以及 R8 mapping——這是第一個帶 mapping 的版本，所以 0.1.2 的 Play Vitals 堆疊仍是混淆的）。`versionCode` 6 / 0.1.2（新增三種語言、第 13–25 輪審查）是 `v0.1.2`（tag 在 `f6afecd`）。`versionCode` 5 / 0.1.1（審計修正，issue #1–#16）只在 GitHub 發行（`v0.1.1`，tag 在 `c6b6645`）；`versionCode` 4 / 0.1.0 是第一次送 Play（付費、172 個國家、無 INTERNET 權限、無 Play Billing）。GitHub releases 已隨 GitHub 帳號消失（404），`release.yml` 也無法再執行：GitLab release 改為手動建立（見 `docs/RELEASE.md`）；商店文案與圖片放在 `fastlane/metadata/android/`，截圖參考版在 `docs/screenshots/` |
 | 自適應版面（600dp 起 rail、840dp 起 list-detail） | 完成（模擬器） | Foldable_Test AVD（API 36，2076×2152，851dp）：`NavigationRail` + `ListDetailSceneStrategy` 讓收件匣與對話並排；手機（411dp）顯示底部列；600–839dp 這一段——有 rail、但只有一欄——以手機 AVD 加 `wm size` 在 720dp 驗證，該處對話頁必須保留返回鍵 |
 
 ## 未完成（計畫 v1.0 中明確不在本里程碑的項目）
 
-- **真實來源 E2E（L3）**：LINE / WhatsApp / Telegram / Instagram / Messenger 各用兩個同意的測試帳號。五個 adapter 都是 `SYNTHETIC_ONLY`；沒有從真實 App 觀測到任何東西。見 `docs/COMPATIBILITY.md`。
-- **72 小時 soak、OEM 矩陣、API 26 lane、16 KB page-size 驗證**（計畫 §15）。本機只演練過一台實機（Samsung SM-S9280，Android 16）與一台可摺疊模擬器（API 36）；CI workflow 定義了 API 29/35 的模擬器 lane，但尚未執行過。
-- **可重現建置比對、SBOM、F-Droid 上架**（計畫 §17）。發行簽章本身已完成：`release.yml` 會用上傳金鑰簽出 APK／AAB，金鑰存放在 repo 之外（見 `docs/RELEASE.md`）。
+- **真實來源 E2E（L3）**：LINE / WhatsApp / Telegram / Instagram / Messenger 各用兩個同意的測試帳號。五個 adapter 都是 `SYNTHETIC_ONLY`；沒有從真實 App 觀測到任何東西。擷取頁與 onboarding 標的是這個分級，畫面不寫「有版本化 adapter」。見 `docs/COMPATIBILITY.md`。
+- **72 小時 soak、OEM 矩陣、API 26 lane、16 KB page-size 驗證**（計畫 §15）。本機只演練過一台實機（Samsung SM-S9280，Android 16）與一台可摺疊模擬器（API 36）。GitLab CI（`.gitlab-ci.yml`）定義了 host-gate、jvm-tests、assemble，以及 instrumented-api29／instrumented-api35（runner 標籤 `kvm`）。截至 2026-10-02 沒有帶 `kvm` 標籤的 runner，專案的 runner 也是暫停或過期的，所以這些 instrumented job 從未在 GitLab CI 執行過。`.github/workflows/ci.yml` 仍定義 API 29/35 lane、主機工具套件，以及 `tools/check-instrumented.sh`（含 onboarding），但 GitHub repo 已回 404，無法執行。七個 instrumented 模組於 2026-10-02 在 macOS 模擬器本機跑過：API 29 與 API 35 各 162 個測試、0 失敗（`evidence/20261002-1fb9bc6/`）；這不是 CI 閘門。API 26 lane 沒有定義。
+- **可重現建置比對、SBOM、F-Droid 上架**（計畫 §17）。發行簽章本身已完成：維護者用上傳金鑰簽出 APK／AAB，金鑰存放在 repo 之外；CI 沒有 release job（見 `docs/RELEASE.md`）。
 - **密碼式備份（Argon2id）**、高安全的鎖定金庫模式、遠端設定的規則更新、聯網媒體版本——依計畫皆為 P2。
 - **開啟來源 App 時重用原始通知的 `PendingIntent`**：v0.1 一律退回 launcher intent（snapshot 刻意不保留任何 `PendingIntent`）。
 - **每個 profile 的來源控制與非空的 account key**（審計 #8）：來源只以套件為鍵，會話身分裡的 `accountKey` 可為 null。改成 `NOT NULL` 需要重建 `conversation` 表（`message` 的 FK 指向它），延後到之後的 schema 版本；收件匣會標記工作設定檔的會話，`docs/COMPATIBILITY.md` 記錄其限制。
@@ -72,7 +72,7 @@
 - material3 1.5.0-alpha27 的 `ShortNavigationBar` / `WideNavigationRail` 只渲染一個項目；改用 `NavigationBar` / `NavigationRail`（見 ADR-0002）。
 - 擷取頁的管線計數是每個程序各自的（重啟即歸零）；持久化的 journal 計數另外顯示。
 - Android 11+ 的套件可見性需要 `<queries>`；未列在其中且沒有 launcher activity 的來源可以用精確的套件名稱新增。
-- 還原會在原子合併前把整個備份暫存在記憶體。上限（2,000,000 筆記錄、16M 字元文字、以 base64 文字持有的 256 MB 媒體）只是名目值：刻意做大的檔案可能在觸發上限前就耗盡 heap，而真的超過這些上限的金庫也無法還原。把暫存串流到暫存檔是 v1.0 的項目。在計數核對通過之前金庫本身絕不會被碰。
+- 還原會在原子合併前把整個備份暫存在記憶體。上限（2,000,000 筆記錄、16M 字元的暫存文字——含媒體中繼資料與 JSON 信封、不含 base64 payload——以及 256 MB 的媒體 payload）只是名目值：刻意做大的檔案可能在觸發上限前就耗盡 heap，而真的超過這些上限的金庫也無法還原。記錄串流裡的裸 CR 會被拒絕；LF 與 CRLF 才是一筆記錄的結尾。把暫存串流到暫存檔是 v1.0 的項目。在計數核對通過之前金庫本身絕不會被碰。
 - 冷啟動期間、第一份來源清單載入前，第三方通知只以框架物件保留（不從中讀取任何東西；最多 256 則，最舊的先淘汰）；一次淘汰、15 秒內沒開的金庫、跨越斷線／暫停／維護仍被保留的可擷取來源通知（除非重連的 resync 再次提供了同一個 post）、或當時鎖定金庫記不下來的遺失，都會在金庫可寫時寫成一筆有界的 `COLD_START` 缺口，而且只有寫入成功後才會忘掉（審計 #13）。
 - `closeWindow` / `closeAllWindows` 在管線 mutex 之外執行，所以一次關閉可能與進行中 commit 的 checkpoint upsert 競爭（同 post 時間規則把影響限制在可能多一個 `AMBIGUOUS_REPEAT` 標籤）。
 - commit 重試額度用盡的列會被放棄，並把整個事件的損失記錄在標記它的同一個 transaction 內（issue #28，已關閉）。那筆紀錄寫不進去時，該列會像被拒絕的結清一樣停放，下一輪 pass 恢復時再嘗試一次；它與延後結清共有的殘餘是：裝置等待一次成功的缺口寫入或生命週期觸發，payload 完整；另外多一條進入的路徑：恢復剛好落在 pass 最後一輪時，那批列被放回卻沒有被嘗試，之後只能等生命週期觸發而不是等證據。第 38 輪審查接受這比計時器好，在此寫明以免兩種成因混淆。

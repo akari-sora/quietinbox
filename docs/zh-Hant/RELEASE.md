@@ -19,7 +19,7 @@ Play 會重新簽章商店版本，所以兩種安裝無法互相更新；使用
 與 `.github/workflows/ci.yml`。
 
 CI 是 `.gitlab-ci.yml`，跑在專案自己的 runner（標籤 `grok-box`、`ondemand`、`quietinbox`；
-這個專案已停用 GitLab shared runners）。階段：`host-gate`（`python3 tools/check-strings.py`，接著
+這個專案已停用 GitLab shared runners）。job：`host-gate`（`python3 tools/check-strings.py`，接著
 `python3 -m unittest discover -s tools/tests -p 'test_*.py' -v`）、`jvm-tests`（`./gradlew test`）、
 `assemble`（另外跑 `tools/check-strings.py`；然後 `:app:assembleDebug`、`:app:assembleRelease`、
 `:app:lintDebug`，以及對 `app-release-unsigned.apk` 跑 `tools/check-permissions.sh`）、

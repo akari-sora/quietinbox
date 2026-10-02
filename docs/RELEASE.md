@@ -19,7 +19,7 @@ Mirror: `https://codeberg.org/ImL1s/quietinbox`. `https://github.com/ImL1s/quiet
 and `.github/workflows/ci.yml`.
 
 CI is `.gitlab-ci.yml`, on the project's own runners (tags `grok-box`, `ondemand`, `quietinbox`;
-GitLab shared runners are disabled). Stages: `host-gate` (`python3 tools/check-strings.py`, then
+GitLab shared runners are disabled). Jobs: `host-gate` (`python3 tools/check-strings.py`, then
 `python3 -m unittest discover -s tools/tests -p 'test_*.py' -v`), `jvm-tests` (`./gradlew test`),
 `assemble` (also `tools/check-strings.py`; then `:app:assembleDebug`, `:app:assembleRelease`,
 `:app:lintDebug`, and `tools/check-permissions.sh` on `app-release-unsigned.apk`),

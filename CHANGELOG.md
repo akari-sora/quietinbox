@@ -52,6 +52,40 @@ All notable changes to this project are documented here. The format follows Keep
   exclusive; cancelling does not `close()` the provider on the caller thread (a `close` that shares
   a lock with `read` would otherwise hang). Open, decode and apply run on IO, not the UI thread. A
   write after a key-epoch change does not land. Not a timeout around the exclusive section.
+- **An accepted notification vanished when parsing it failed, or when its saved payload would not
+  decode.** The journal row was filed `FAILED`, its payload cleared, and the health page showed no
+  gap. The terminal write now records one bounded gap in the same transaction: `PARSE_FAILED`
+  ("could not be parsed") or `PAYLOAD_UNREADABLE` ("unreadable notification payload"). GitLab #30
+  is the original tracker's #33. If the gap cannot be written, the row stays pending and is parked
+  so later rows are still reached; a row a source change already discarded is not overwritten.
+  Cancellation is not filed as a failure.
+- **Capture and onboarding called a source "Versioned adapter available" whenever an adapter
+  existed.** That is not a real-device result. Both now show a verification tier (GitLab #18,
+  RS-04). The five adapters are `SYNTHETIC_ONLY` ("Synthetic tests only"), with a science mark
+  rather than the verified tick; a package with no evidence is "Untested parser". A real-device
+  tier is not inherited across adapter id or version, source version, API level, OEM, device or
+  language, and an empty catalog does not become synthetic just because an adapter is present.
+  On Capture the tier label sits under the source row at full width, so a phone does not squeeze
+  it to nothing or cut it with an ellipsis, and TalkBack reads it with the source name, before the
+  row's controls. Remove uses a remove icon. A source badge uses the
+  name the caller already has, so an app that is not installed is not monogrammed from the last
+  segment of its package (LINE was "AN", Messenger "OR").
+- **Retention could delete a message whose expiry had already been extended, because it selected
+  expired ids and deleted them in a later statement.** The sweep now selects those ids inside the
+  deletion transaction, together with their media rows and the projection rebuild. A projection
+  failure rolls that batch back and does not delete the files (GitLab #26, #27).
+- **Restore staging ignored media metadata when enforcing the text budget, and skipped a bare CR
+  as padding.** An empty media payload with a huge mime type bypassed both budgets. Metadata and
+  the JSON envelope now count toward the 16M-character text budget; only the base64 payload counts
+  toward the media-byte budget. A bare CR is rejected; LF and CRLF still end a record, and an
+  escaped `\r` stays in the decoded string (GitLab #26).
+- **During an export or import, both backup rows became identical Stop buttons and neither showed
+  progress.** Progress and Stop now appear only on the running row; the other row's action is
+  disabled. The buttons say Export and Restore, so a large font does not squeeze the row title
+  down to one letter a line (GitLab #26, #28).
+- **At a large font, navigation labels broke mid-word ("Searc/h", "Settin/gs") and a pipeline
+  tile broke "admitted" as "admitt/ed".** Navigation labels are one line with an ellipsis; the
+  accessible name stays the whole string. Stat-tile labels hyphenate (GitLab #28).
 
 ### Tests / CI
 - `tools/check-strings.py` rejects owner GitHub URLs in catalogues and requires
@@ -71,7 +105,44 @@ All notable changes to this project are documented here. The format follows Keep
   either. Search ViewModel tests cover mixed-cursor paging, stale load-more
   unlock, A→B→A, a source toggle during debounce, first-page vs load-more interleaving, failed vs
   empty, load-more failure, and cancellation. CI JVM unit tests run `./gradlew test` so
-  `:platform:media` (and every other module with `src/test`) is on the job. Issue #33 stays open.
+  `:platform:media` (and every other module with `src/test`) is on the job.
+- GitLab #30 (the original tracker's #33) is fixed on this branch: a PARSE or DECODE failure of
+  an accepted event records one bounded gap. `JournalLossTransactionTest` (50) and
+  `CaptureCoordinatorTest` (85) cover that transaction, rollback when the gap write fails, no
+  second gap on a repeat, and a run of bad rows that does not starve the row after them.
+- `SourceEvidenceTest` (22), `SourceVerificationTagSemanticsTest` (5),
+  `SourcesStepSemanticsTest` (1), and one case each in `HealthViewModelTest` (9) and
+  `OnboardingViewModelTest` (7): the five adapters stay `SYNTHETIC_ONLY`, and Capture and
+  onboarding show that tier rather than "Versioned adapter available".
+  `aSourceRowOnANarrowPhoneShowsTheWholeTierLabel` requires the whole label on a 360dp row
+  (displayed, line 0 not ellipsized) and the row's merged node to announce it; three negative
+  controls (the old Row layout, a FlowRow in the supporting slot, no state description) fail.
+- `RetentionExpiredBatchTest` (5): expired ids are chosen inside the delete transaction; a
+  retimed copy is kept; a projection failure rolls the batch back and leaves the files;
+  overlapping sweeps do not count the same row twice; more than one batch reports the exact
+  number removed. `InboxVisibilityTest` (4) covers the inbox clock that rebinds when expiry
+  is crossed without a write. `BackupStagingBoundsTest` (10) and `BackupStagerTest` (21) cover
+  the text budget and CR framing. `BackupErrorClassificationTest` (4): an `IOException` stays a
+  user-facing IO result; an `AssertionError` completes exceptionally.
+- `tools/tests/test_check_instrumented.py` (37) fails closed on a missing, empty, skipped,
+  malformed or inconsistent instrumented report (GitLab #31). `tools/tests/test_ci_emulator.py`
+  (34) covers emulator ownership, bounded hangs, and not cleaning up a device the supervisor
+  does not own (GitLab #29, #31). `signal_group` in `tools/ci-run-emulator.py` reaps a zombie
+  group leader when Darwin `killpg` raises `EPERM`, then retries the signal.
+  `tools/tests/test_compatibility_docs.py` (6) locks the bilingual scenario contracts
+  (GitLab #18).
+- `.gitlab-ci.yml` defines host-gate (string catalogues and
+  `python3 -m unittest discover -s tools/tests -p 'test_*.py'`), jvm-tests (`./gradlew test`),
+  assemble (debug and release, lint, the permission gate), and instrumented-api29 /
+  instrumented-api35 (runner tag `kvm`; `tools/ci-run-emulator.sh --require-kvm`, then
+  `tools/check-instrumented.sh`, including onboarding). As of 2026-10-02 no runner with tag
+  `kvm` exists and the project's runners are paused or stale, so the instrumented jobs have
+  never run in GitLab CI. `.github/workflows/ci.yml` still defines API 29/35 lanes, the same
+  host suite, and `tools/check-instrumented.sh` (including onboarding), but cannot run: the
+  GitHub repositories return 404.
+- Local emulator runs of the seven instrumented modules on 2026-10-02 (macOS, Hypervisor.Framework,
+  not the CI gate): API 29 and API 35, 162 tests each, 0 failures, and `tools/check-instrumented.sh`
+  passes on both report sets (`evidence/20261002-1fb9bc6/MANIFEST.md`).
 
 ## [0.1.4] — 2026-09-08
 
