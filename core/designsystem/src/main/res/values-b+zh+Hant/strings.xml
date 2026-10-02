@@ -54,7 +54,7 @@
         <item quantity="other">已保存 %1$d 則可辨識通知訊息。</item>
     </plurals>
     <plurals name="inbox_summary_uncertain">
-        <item quantity="other">另有 %1$d 筆身分不明觀測。</item>
+        <item quantity="other">另有 %1$d 則可能是重複。</item>
     </plurals>
     <string name="inbox_summary_join">%1$s%2$s</string>
     <string name="inbox_summary_gap">%1$s 至 %2$s 可能中斷；缺失訊息數未知。</string>
@@ -69,6 +69,10 @@
     <string name="inbox_banner_not_granted">尚未授權通知存取，目前沒有任何擷取。</string>
     <string name="inbox_banner_disconnected">已授權但監聽器尚未連線，正在重新連線…</string>
     <string name="inbox_banner_paused">擷取已暫停，新的通知不會被保存。</string>
+    <string name="inbox_banner_degraded">擷取在錯誤後停了。新的通知可能不會被保存。</string>
+    <plurals name="inbox_banner_summaries">
+        <item quantity="other">有 %1$d 則通知只有摘要，那些訊息沒有存成副本。</item>
+    </plurals>
     <string name="inbox_banner_locked">無法開啟加密金庫，請到「擷取」頁查看復原選項。</string>
     <string name="inbox_pinned">已釘選</string>
     <string name="inbox_unviewed">未查看</string>
@@ -186,6 +190,8 @@
     <string name="health_dropped">撤權後丟棄</string>
     <string name="health_pending_journal">待處理日誌</string>
     <string name="health_vault_locked">加密金庫已鎖定：金鑰無法使用，目前沒有任何新內容被保存。</string>
+    <string name="health_degraded_overflow">佇列溢位，所以有些通知沒有保存。缺失的數量未知。</string>
+    <string name="health_degraded_error">擷取在錯誤後停了。這不是漏掉的訊息數。</string>
     <string name="health_sources_title">來源</string>
     <string name="health_add_source">新增來源</string>
     <string name="health_source_enabled">已啟用</string>
@@ -303,6 +309,7 @@
     <string name="backup_key_ack">我已保存復原金鑰</string>
     <string name="backup_export">匯出加密備份</string>
     <string name="backup_export_desc">以串流方式把加密檔寫到你選的位置。若選雲端資料夾，密文會離開這台裝置。</string>
+    <string name="backup_export_needs_key">先在上方顯示復原金鑰，並確認已經抄下。在那之前無法匯出。</string>
     <string name="backup_import">從備份還原</string>
     <string name="backup_import_desc">驗證每個區塊後合併到這個金庫。這可能把你先前刪除的內容帶回來。還原的來源會保持停用，請到「擷取」頁重新啟用。</string>
     <string name="backup_abort">停止</string>

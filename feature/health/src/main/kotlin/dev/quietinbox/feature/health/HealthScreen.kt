@@ -382,7 +382,11 @@ private fun HeroCard(state: HealthUiState, onGrant: () -> Unit, onPause: (Boolea
             stringResource(R.string.health_connected_body_since, TimeFormat.time(it, locale = currentLocale()))
         } ?: stringResource(R.string.health_connected_body)
         ListenerState.NOT_GRANTED -> stringResource(R.string.health_not_granted_body)
-        ListenerState.DEGRADED -> if (state.vaultFailure != null) stringResource(R.string.health_vault_locked) else stringResource(R.string.gap_reason_overflow)
+        ListenerState.DEGRADED -> when {
+            state.vaultFailure != null -> stringResource(R.string.health_vault_locked)
+            state.capture.overflowCount > 0 -> stringResource(R.string.health_degraded_overflow)
+            else -> stringResource(R.string.health_degraded_error)
+        }
         else -> ""
     }
     // Rendered in every state, not only the fall-through one. A listener that looks connected and

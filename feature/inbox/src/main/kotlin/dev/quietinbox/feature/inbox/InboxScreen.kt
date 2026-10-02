@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Group
 import androidx.compose.material.icons.outlined.Work
 import androidx.compose.material.icons.outlined.Inbox
@@ -38,6 +39,7 @@ import androidx.compose.material.icons.outlined.PauseCircle
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.Send
 import androidx.compose.material.icons.outlined.SyncProblem
+import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material.icons.outlined.Unarchive
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -120,6 +122,7 @@ fun InboxScreen(
     }
 
     var pendingDelete by remember { mutableStateOf<Conversation?>(null) }
+    val gapText = gapSummary(state)
 
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -148,6 +151,25 @@ fun InboxScreen(
             contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 96.dp),
         ) {
             item(key = "banner") { HealthBanner(state, onOpenHealth) }
+            // The gap sentence used to share the two-line subtitle with the counts, so the part that
+            // says a window was missed was the part the ellipsis ate. It gets its own banner.
+            if (gapText != null) {
+                item(key = "gap") {
+                    NoticeBanner(
+                        text = gapText,
+                        icon = Icons.Outlined.Timeline,
+                        action = { TextButton(onClick = onOpenHealth) { Text(stringResource(R.string.nav_health)) } },
+                    )
+                }
+            }
+            if (state.counts.summaries > 0) {
+                item(key = "summaries") {
+                    NoticeBanner(
+                        text = pluralStringResource(R.plurals.inbox_banner_summaries, state.counts.summaries, state.counts.summaries),
+                        icon = Icons.Outlined.Inbox,
+                    )
+                }
+            }
             item(key = "filters") {
                 SourceFilters(
                     packages = state.availablePackages,
@@ -247,19 +269,22 @@ private fun summaryLine(state: InboxUiState): String {
             pluralStringResource(R.plurals.inbox_summary_uncertain, state.counts.ambiguous, state.counts.ambiguous),
         )
     }
-    val gap = state.latestGap ?: return base
-    val gapText = if (gap.startEpochMs != null) {
+    return base
+}
+
+/** The honesty line for the newest gap, or null when the vault has recorded none. */
+@Composable
+private fun gapSummary(state: InboxUiState): String? {
+    val gap = state.latestGap ?: return null
+    return if (gap.startEpochMs != null) {
         stringResource(
             R.string.inbox_summary_gap,
-            TimeFormat.time(gap.startEpochMs!!, locale = currentLocale()),
-            gap.endEpochMs?.let { TimeFormat.time(it, locale = currentLocale()) } ?: stringResource(R.string.health_gap_open),
+            TimeFormat.dateTime(gap.startEpochMs!!, locale = currentLocale()),
+            gap.endEpochMs?.let { TimeFormat.dateTime(it, locale = currentLocale()) } ?: stringResource(R.string.health_gap_open),
         )
     } else {
         stringResource(R.string.inbox_summary_gap_unknown)
     }
-    // Joined through the same locale-aware string as the two halves above: Chinese and Japanese do
-    // not want the ASCII space that English and Korean do.
-    return stringResource(R.string.inbox_summary_join, base, gapText)
 }
 
 @Composable
@@ -277,6 +302,13 @@ private fun HealthBanner(state: InboxUiState, onOpenHealth: () -> Unit) {
             text = stringResource(R.string.inbox_banner_not_granted),
             icon = Icons.Outlined.NotificationsOff,
             action = { TextButton(onClick = onOpenHealth) { Text(stringResource(R.string.action_settings)) } },
+        )
+        state.capture.listenerState == ListenerState.DEGRADED -> NoticeBanner(
+            text = if (state.capture.overflowCount > 0) stringResource(R.string.health_degraded_overflow) else stringResource(R.string.inbox_banner_degraded),
+            icon = Icons.Outlined.ErrorOutline,
+            container = MaterialTheme.colorScheme.errorContainer,
+            content = MaterialTheme.colorScheme.onErrorContainer,
+            action = { TextButton(onClick = onOpenHealth) { Text(stringResource(R.string.nav_health)) } },
         )
         state.capture.listenerState == ListenerState.PAUSED -> NoticeBanner(
             text = stringResource(R.string.inbox_banner_paused),

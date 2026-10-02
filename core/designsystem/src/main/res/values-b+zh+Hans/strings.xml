@@ -54,7 +54,7 @@
         <item quantity="other">已保存 %1$d 条可识别的消息。</item>
     </plurals>
     <plurals name="inbox_summary_uncertain">
-        <item quantity="other">另有 %1$d 条身份不明的观测。</item>
+        <item quantity="other">另有 %1$d 条可能是重复。</item>
     </plurals>
     <string name="inbox_summary_join">%1$s%2$s</string>
     <string name="inbox_summary_gap">%1$s 至 %2$s 可能有中断；缺失消息数未知。</string>
@@ -69,6 +69,10 @@
     <string name="inbox_banner_not_granted">尚未授予通知使用权，目前没有任何捕获。</string>
     <string name="inbox_banner_disconnected">已授权但监听器尚未连接，正在重新连接…</string>
     <string name="inbox_banner_paused">捕获已暂停，新的通知不会被保存。</string>
+    <string name="inbox_banner_degraded">捕获在出错后停了。新的通知可能不会被保存。</string>
+    <plurals name="inbox_banner_summaries">
+        <item quantity="other">有 %1$d 条通知只有摘要，那些消息没有存成副本。</item>
+    </plurals>
     <string name="inbox_banner_locked">无法打开加密保险库，请到“捕获”页查看恢复选项。</string>
     <string name="inbox_pinned">已置顶</string>
     <string name="inbox_unviewed">未查看</string>
@@ -186,6 +190,8 @@
     <string name="health_dropped">撤权后丢弃</string>
     <string name="health_pending_journal">待处理日志</string>
     <string name="health_vault_locked">加密保险库已锁定：密钥无法使用，目前没有任何新内容被保存。</string>
+    <string name="health_degraded_overflow">队列溢出，所以有些通知没有保存。缺失的数量未知。</string>
+    <string name="health_degraded_error">捕获在出错后停了。这不是漏掉的消息数。</string>
     <string name="health_sources_title">来源</string>
     <string name="health_add_source">添加来源</string>
     <string name="health_source_enabled">已启用</string>
@@ -303,6 +309,7 @@
     <string name="backup_key_ack">我已保存恢复密钥</string>
     <string name="backup_export">导出加密备份</string>
     <string name="backup_export_desc">以流式方式把加密文件写到你选择的位置。若选择云端文件夹，密文会离开这台设备。</string>
+    <string name="backup_export_needs_key">先在上方显示恢复密钥，并确认已经抄下。在那之前无法导出。</string>
     <string name="backup_import">从备份恢复</string>
     <string name="backup_import_desc">验证每个数据块后合并到这个保险库。这可能把你先前删除的内容带回来。恢复的来源会保持停用，请到“捕获”页重新启用。</string>
     <string name="backup_abort">停止</string>

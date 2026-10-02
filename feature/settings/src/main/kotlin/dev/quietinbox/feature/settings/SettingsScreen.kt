@@ -257,7 +257,14 @@ fun SettingsScreen(
                 ListItem(
                     leadingContent = { Icon(Icons.Outlined.Backup, null) },
                     headlineContent = { Text(stringResource(R.string.backup_export)) },
-                    supportingContent = { Text(stringResource(R.string.backup_export_desc)) },
+                    supportingContent = {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(stringResource(R.string.backup_export_desc))
+                            if (!s.recoveryKeyAcknowledged) {
+                                Text(stringResource(R.string.backup_export_needs_key))
+                            }
+                        }
+                    },
                     trailingContent = {
                         when {
                             state.backupOperation == BackupOperation.EXPORT -> BackupRunning(onStop = viewModel::abortBackup)

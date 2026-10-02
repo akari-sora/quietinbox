@@ -34,6 +34,7 @@ import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.WifiOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -267,7 +268,7 @@ private fun PreviewStep(state: OnboardingUiState) {
     StepTitle(stringResource(R.string.ob_preview_title), stringResource(R.string.ob_preview_body))
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         QualityTag(stringResource(R.string.identity_inferred), Icons.Outlined.Label, QualityColors.inferred)
-        QualityTag(stringResource(R.string.conv_preview_restricted), Icons.Outlined.Visibility, QualityColors.uncertain)
+        QualityTag(stringResource(R.string.conv_preview_restricted), Icons.Outlined.VisibilityOff, QualityColors.uncertain)
         QualityTag(stringResource(R.string.conv_ambiguous_tag), Icons.Outlined.Label, QualityColors.uncertain)
         // The last screen of onboarding used to end without ever saying how the capture test went
         // (O8), what to do about a hidden preview (O6), or that three further features exist and

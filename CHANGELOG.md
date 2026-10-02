@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows Keep
 
 ## [Unreleased]
 
+## [0.1.5] — 2026-10-02
+
+### Fixed
+- **The inbox called a possible repeat "uncertain identity", and hid the gap sentence in a two-line subtitle.** The count is `AMBIGUOUS_REPEAT`. The subtitle now says possible repeat, and the gap is its own banner with the date, not only the clock time. Summary-only notifications get their own banner. A stalled capture (`DEGRADED`) is announced on the inbox, and the health page says "queue overflow" only when the queue actually overflowed.
+- **Export stayed off with no reason until the recovery key was acknowledged.** The export row now says to show the key and confirm it was written down.
+- **A resynced or replayed message wore the same science icon as a synthetic test.** Only synthetic copies use that icon.
+- **Removing a notification channel was labelled a lockdown.** `REASON_CHANNEL_REMOVED` is 20; lockdown is 23.
+- **The English activity tile said "median gap" for the median time between messages.** It now says "median interval", which is what the other four languages already said.
+
 ### Changed
 - **About names GitLab as the source and issue tracker.** Settings showed
   `github.com/ImL1s/quietinbox`; those GitHub accounts 404. All five catalogues now

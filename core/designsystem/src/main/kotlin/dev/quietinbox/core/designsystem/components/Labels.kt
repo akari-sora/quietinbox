@@ -11,7 +11,9 @@ import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.PhotoSizeSelectLarge
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Science
+import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material.icons.outlined.VisibilityOff
@@ -63,11 +65,11 @@ fun mediaLabel(state: MediaState): Labelled? = when (state) {
 }
 
 @Composable
-fun originLabel(origin: CaptureOrigin): String? = when (origin) {
+fun originLabel(origin: CaptureOrigin): Labelled? = when (origin) {
     CaptureOrigin.LIVE -> null
-    CaptureOrigin.ACTIVE_RESYNC -> stringResource(R.string.conv_origin_resync)
-    CaptureOrigin.SYNTHETIC -> stringResource(R.string.conv_origin_synthetic)
-    CaptureOrigin.REPLAY -> stringResource(R.string.conv_origin_replay)
+    CaptureOrigin.ACTIVE_RESYNC -> Labelled(stringResource(R.string.conv_origin_resync), Icons.Outlined.Sync, QualityColors.inferred)
+    CaptureOrigin.SYNTHETIC -> Labelled(stringResource(R.string.conv_origin_synthetic), Icons.Outlined.Science, QualityColors.inferred)
+    CaptureOrigin.REPLAY -> Labelled(stringResource(R.string.conv_origin_replay), Icons.Outlined.History, QualityColors.inferred)
 }
 
 @Composable

@@ -55,8 +55,8 @@
         <item quantity="other">%1$d recognisable messages saved.</item>
     </plurals>
     <plurals name="inbox_summary_uncertain">
-        <item quantity="one">Plus %1$d observation with uncertain identity.</item>
-        <item quantity="other">Plus %1$d observations with uncertain identity.</item>
+        <item quantity="one">Plus %1$d possible repeat.</item>
+        <item quantity="other">Plus %1$d possible repeats.</item>
     </plurals>
     <string name="inbox_summary_join">%1$s %2$s</string>
     <string name="inbox_summary_gap">Possible gap %1$s – %2$s; missing count unknown.</string>
@@ -71,6 +71,11 @@
     <string name="inbox_banner_not_granted">Notification access is not granted, so nothing is being captured.</string>
     <string name="inbox_banner_disconnected">Access is granted but the listener is not connected. Reconnecting…</string>
     <string name="inbox_banner_paused">Capture is paused. New notifications are not saved.</string>
+    <string name="inbox_banner_degraded">Capture stopped after an error. New notifications may not be saved.</string>
+    <plurals name="inbox_banner_summaries">
+        <item quantity="one">%1$d notification was summary-only. Those messages were not saved as copies.</item>
+        <item quantity="other">%1$d notifications were summary-only. Those messages were not saved as copies.</item>
+    </plurals>
     <string name="inbox_banner_locked">The vault could not be opened. Open Capture for recovery options.</string>
     <string name="inbox_pinned">Pinned</string>
     <string name="inbox_unviewed">Unviewed</string>
@@ -151,7 +156,7 @@
     <string name="analytics_tile_captured">captured</string>
     <string name="analytics_tile_conversations">conversations</string>
     <string name="analytics_tile_sources">sources</string>
-    <string name="analytics_tile_median">median gap</string>
+    <string name="analytics_tile_median">median interval</string>
     <string name="analytics_hourly_title">By hour of day</string>
     <string name="analytics_daily_title">By day</string>
     <string name="analytics_top_conversations">Most active conversations</string>
@@ -188,6 +193,8 @@
     <string name="health_dropped">dropped after revoke</string>
     <string name="health_pending_journal">pending journal</string>
     <string name="health_vault_locked">The encrypted vault is locked: the key could not be used. Nothing new is being saved.</string>
+    <string name="health_degraded_overflow">The queue overflowed, so some notifications were not saved. The missing count is unknown.</string>
+    <string name="health_degraded_error">Capture stopped after an error. This is not a count of missed messages.</string>
     <string name="health_sources_title">Sources</string>
     <string name="health_add_source">Add source</string>
     <string name="health_source_enabled">Enabled</string>
@@ -306,6 +313,7 @@
     <string name="backup_key_ack">I have saved my recovery key</string>
     <string name="backup_export">Export encrypted backup</string>
     <string name="backup_export_desc">Streams an encrypted file to a location you choose. If you pick a cloud folder, the ciphertext leaves this device.</string>
+    <string name="backup_export_needs_key">Show the recovery key above and confirm you wrote it down. Export stays off until then.</string>
     <string name="backup_import">Restore from backup</string>
     <string name="backup_import_desc">Merges a backup into this vault after verifying every block. This can bring back content you deleted earlier. Restored sources come back disabled; re-enable them in Capture.</string>
     <string name="backup_abort">Stop</string>

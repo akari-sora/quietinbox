@@ -1463,7 +1463,8 @@ class CaptureCoordinator @Inject constructor(
 
     companion object {
         private const val DAY_MS = 24L * 60 * 60 * 1000
-        private const val REASON_LOCKDOWN = 20 // NotificationListenerService.REASON_LOCKDOWN (API 29)
+        // 20 is REASON_CHANNEL_REMOVED. Lockdown is 23 (API 29).
+        private const val REASON_LOCKDOWN = 23
         private const val MAX_QUEUED_BITMAPS = 8
 
         /** Truncation that means content was discarded, not merely shortened. */

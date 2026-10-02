@@ -504,7 +504,7 @@ private fun MetaLine(message: Message, contentColor: androidx.compose.ui.graphic
         // A body that was cut used to be drawn exactly like a complete one.
         truncationLabel(message.bodyTruncated)?.let { QualityTag(it.text, it.icon, it.tint) }
         mediaLabel(message.mediaState)?.let { QualityTag(it.text, it.icon, it.tint) }
-        originLabel(message.origin)?.let { QualityTag(it, Icons.Outlined.Science, QualityColors.inferred) }
+        originLabel(message.origin)?.let { QualityTag(it.text, it.icon, it.tint) }
     }
 }
 
