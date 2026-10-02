@@ -13,6 +13,7 @@ Every instrumented run was bound with `ANDROID_SERIAL` to an emulator; no physic
 | `66c9cf5` | first full API 35 run (before the health assertion fix) |
 | `1fb9bc6` | code for the API 29 run and the second full API 35 run; JVM/lint/assemble run |
 | `04f6e5a` | TalkBack order fix in `SourceRow` (round 51 reviewer A); health module re-run in full, health lint and release assemble re-run |
+| `e09fccd` | the visible labels become one merged node hidden from accessibility (round 52 Minor 1); health module re-run in full, health lint and release assemble re-run |
 
 `04f6e5a` changes only `feature/health` (`HealthScreen.kt`, `SourceVerificationTagSemanticsTest.kt`).
 
@@ -41,6 +42,7 @@ tools/check-instrumented.sh platform/storage platform/crypto platform/backup pla
 | API 35 second run (`instrumented-api35/`) | `1fb9bc6` | 98/0 | 2/0 | 43/0 | 2/0 | 5/0 | 11/0 | 1/0 | **162 run, 0 failed** | exit 0 (`check-instrumented-api35.txt`) |
 | API 35 first run (`instrumented-api35-first-run-66c9cf5/`) | `66c9cf5` | 98/1 | 2/0 | 43/0 | 2/0 | 5/0 | 11/1 | 1/0 | 162 run, 2 failed | exit 1, fails closed on storage and health (`check-instrumented-api35-first-run-66c9cf5.txt`) |
 | health only (`health-after-a11y-fix/`) | `04f6e5a` | — | — | — | — | — | 11/0 | — | 11 run, 0 failed | — |
+| health only (`health-after-round52-fix/`) | `e09fccd` | — | — | — | — | — | 11/0 | — | 11 run, 0 failed | — |
 
 The two failures of the first API 35 run:
 
@@ -62,6 +64,7 @@ The two failures of the first API 35 run:
 | `health-old-row-layout/` | the candidate's original layout: adapter text and tier label in a `Row` inside `ListItem.supportingContent` | fails: "… contains 'Synthetic tests only' … is not displayed!" |
 | `health-flowrow-in-supporting-slot/` | a `FlowRow` inside `supportingContent` | fails: "the tier label is cut short" |
 | `health-row-without-state-description/` | `04f6e5a` without the row's `stateDescription` | fails: "the row announces the tier" |
+| `health-labels-hidden-without-merging/` | the round-52 fix reverted to `04f6e5a`: `hideFromAccessibility()` on the `FlowRow` without `mergeDescendants` | fails: "HideFromAccessibility is defined" on the tier text node |
 
 ## Host and JVM gates (at `1fb9bc6`)
 

@@ -2,6 +2,7 @@ c6eb55e4ca3f4c673ebba657711d9b57a3b52cf778cadc307ff920fde44984ac  ./check-instru
 c0289dcfb9274d972eca537fa3e63d95dbfbe3c437eb4c9ef852d3b348757f5a  ./check-instrumented-api35-first-run-66c9cf5.txt
 c6eb55e4ca3f4c673ebba657711d9b57a3b52cf778cadc307ff920fde44984ac  ./check-instrumented-api35.txt
 f87d32f066ea831a61ba171d34f80ff7b25b31407ddf38b196f270758ba650b4  ./health-after-a11y-fix/TEST-QuietInbox_API35(AVD) - 15.xml
+6a2cd9747e7638391ed7d8ab6de266a20c6a37fcc12a427b0a58e70fe8bbc200  ./health-after-round52-fix/TEST-QuietInbox_API35(AVD) - 15.xml
 af94498161cdebb5e1021c7ad8b3bdb1be944bb54631512a8906f287f1cb09a9  ./instrumented-api29/feature/conversation/TEST-QuietInbox_API29(AVD) - 10.xml
 d7a0a37857c125d1a8795aa2753a8c7bc02a23030a033df8fdb63f264b1bdbc9  ./instrumented-api29/feature/health/TEST-QuietInbox_API29(AVD) - 10.xml
 c80e87120e2b20262fd23a4f9fe94bc3213aabbf36b69489521a52b6447be6ea  ./instrumented-api29/feature/onboarding/TEST-QuietInbox_API29(AVD) - 10.xml
@@ -24,5 +25,6 @@ e3e6c8e5ee34c808aaab6412f46dc4bc88bbd49d13e0b43ede80ff06a6503d4d  ./instrumented
 6f2c3821a171c8273b871940461e945840d65cb3d49c6a769b9e97122314b2d2  ./instrumented-api35/platform/media/TEST-QuietInbox_API35(AVD) - 15.xml
 70cacfe187dae3bf1a8c26ebe3fb712ed4de10ae6b5e31a574ecbc878e0e2e56  ./instrumented-api35/platform/storage/TEST-QuietInbox_API35(AVD) - 15.xml
 f1007ac0bb7ea16bae6e692bc03220197a86a32d00b21f843956954d450e1718  ./negative-controls/health-flowrow-in-supporting-slot/TEST-QuietInbox_API35(AVD) - 15.xml
+fc909d4f088579637499ca46c694571824b4c1414be43aefd4dcbeb7d10807e0  ./negative-controls/health-labels-hidden-without-merging/TEST-QuietInbox_API35(AVD) - 15.xml
 8c41476acdc6559df8ac1f9487027c1d14f8f20020351b2179d8fbc1dd6b36ab  ./negative-controls/health-old-row-layout/TEST-QuietInbox_API35(AVD) - 15.xml
 b96d9119a3562179ef0acf46d7dc23d63d911d57ef646b894709352193e8ed71  ./negative-controls/health-row-without-state-description/TEST-QuietInbox_API35(AVD) - 15.xml
