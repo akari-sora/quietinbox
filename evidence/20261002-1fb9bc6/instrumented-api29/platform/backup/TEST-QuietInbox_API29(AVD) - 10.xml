@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="43" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-10-01T19:57:04" hostname="localhost">
+  <testsuite name="dev.quietinbox.platform.backup.BackupCancellationTest" tests="3" failures="0" errors="0" skipped="0" time="2.250" timestamp="2026-10-01T19:57:04" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="aBlobWhoseBytesDoNotDecodeLeavesItsMessageMarkedAndIsCountedInTheResult" classname="dev.quietinbox.platform.backup.BackupCancellationTest" time="0.715" />
+    <testcase name="aCancellationLandingInsideTheTransactionRollsTheRowsBackAndRemovesEveryFile" classname="dev.quietinbox.platform.backup.BackupCancellationTest" time="0.620" />
+    <testcase name="aCancellationLandingAfterTheCommitKeepsTheFilesTheRowsPointAtAndRemovesTheRest" classname="dev.quietinbox.platform.backup.BackupCancellationTest" time="0.915" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.platform.backup.BackupErrorClassificationTest" tests="4" failures="0" errors="0" skipped="0" time="1.812" timestamp="2026-10-01T19:57:04" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="applyIOExceptionRemainsAnIoResult" classname="dev.quietinbox.platform.backup.BackupErrorClassificationTest" time="0.318" />
+    <testcase name="exportAssertionErrorCompletesExceptionally" classname="dev.quietinbox.platform.backup.BackupErrorClassificationTest" time="0.598" />
+    <testcase name="exportIOExceptionRemainsAnIoResult" classname="dev.quietinbox.platform.backup.BackupErrorClassificationTest" time="0.587" />
+    <testcase name="applyAssertionErrorCompletesExceptionally" classname="dev.quietinbox.platform.backup.BackupErrorClassificationTest" time="0.309" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.platform.backup.BackupHangTest" tests="21" failures="0" errors="0" skipped="0" time="10.976" timestamp="2026-10-01T19:57:04" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="aLateValidImportStreamAfterWaiterCancelDoesNotApply" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.633" />
+    <testcase name="aLateValidImportStreamAfterStopDoesNotApply" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.626" />
+    <testcase name="aSecondIdempotentCloseDoesNotReleaseTheWriteSlotBeforeTheFirstCloseFinishes" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.763" />
+    <testcase name="cancellingANeverReturningExportWriteReleasesTheCallerAndDoesNotHoldExclusive" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.635" />
+    <testcase name="aLateValidExportStreamAfterWaiterCancelIsNotWritten" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.322" />
+    <testcase name="cancellingANeverReturningReadReleasesTheCallerAndDoesNotHoldExclusive" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.329" />
+    <testcase name="cancellingExportBDoesNotSurfaceExportAResult" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.620" />
+    <testcase name="abortInsideApplyDoesNotLandTheWrite" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.897" />
+    <testcase name="abortAfterStagingDoesNotApply" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.609" />
+    <testcase name="abandonedBlockedExportClosesHoldTheWriteSlotCap" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.635" />
+    <testcase name="cancellingOneHungImportDoesNotCloseAnotherStream" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.565" />
+    <testcase name="exportCloseThrowIsFailedIoNotOk" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.307" />
+    <testcase name="aLateValidExportStreamAfterStopIsNotWritten" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.330" />
+    <testcase name="retriesDoNotEnqueueAnotherBlockedCloseOnTheSameStream" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.313" />
+    <testcase name="aWriteAfterKeyEpochChangeDoesNotLand" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.601" />
+    <testcase name="aBlockingExportCloseDoesNotReportOkAndDoesNotPinExclusive" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.311" />
+    <testcase name="cancellingAfterEncryptedStagingIsReadyDoesNotLeaveAStagingFile" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.633" />
+    <testcase name="cancellingANeverReturningImportOpenReleasesTheCallerAndDoesNotHoldExclusive" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.315" />
+    <testcase name="abortAfterCommitStillReportsTheRestore" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.608" />
+    <testcase name="openAndApplyDoNotRunOnMain" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.614" />
+    <testcase name="cancellingANeverReturningExportOpenReleasesTheCallerAndDoesNotHoldExclusive" classname="dev.quietinbox.platform.backup.BackupHangTest" time="0.310" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.platform.backup.BackupRejectionTest" tests="7" failures="0" errors="0" skipped="0" time="2.225" timestamp="2026-10-01T19:57:04" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="aFlippedCiphertextByteIsRefusedAsTamperedAndChangesNothing" classname="dev.quietinbox.platform.backup.BackupRejectionTest" time="0.311" />
+    <testcase name="aFileThatIsNotABackupIsRefusedAsABadHeaderAndChangesNothing" classname="dev.quietinbox.platform.backup.BackupRejectionTest" time="0.317" />
+    <testcase name="aVaultWithoutRoomForTheMediaRefusesBeforeWritingAnything" classname="dev.quietinbox.platform.backup.BackupRejectionTest" time="0.319" />
+    <testcase name="aFileCutInsideTheHeaderIsRefusedAsIncompleteAndChangesNothing" classname="dev.quietinbox.platform.backup.BackupRejectionTest" time="0.317" />
+    <testcase name="aWrongRecoveryKeyIsRefusedAndChangesNothing" classname="dev.quietinbox.platform.backup.BackupRejectionTest" time="0.315" />
+    <testcase name="aHalfCopiedFileIsRefusedUnderTheLabelThatNamesAnIncompleteFileAndChangesNothing" classname="dev.quietinbox.platform.backup.BackupRejectionTest" time="0.314" />
+    <testcase name="aBodyRewriteThatDoesNotChangeRowCountsIsVisibleToTheFingerprint" classname="dev.quietinbox.platform.backup.BackupRejectionTest" time="0.332" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.platform.backup.BackupRoundTripTest" tests="4" failures="0" errors="0" skipped="0" time="2.584" timestamp="2026-10-01T19:57:04" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="aSecondCompleteImportAttachesMediaToAnExistingFailedCopy" classname="dev.quietinbox.platform.backup.BackupRoundTripTest" time="0.663" />
+    <testcase name="exportHoldsOnlyVisibleCopiesReportsSkippedMediaAndRestoreRebuildsTheProjection" classname="dev.quietinbox.platform.backup.BackupRoundTripTest" time="0.650" />
+    <testcase name="exportIsRefusedWhileAnExclusiveMaintenanceRunIsActive" classname="dev.quietinbox.platform.backup.BackupRoundTripTest" time="0.312" />
+    <testcase name="aMergeAddsTheTruncationEvidenceARowWasMissingWhicheverBackupComesFirst" classname="dev.quietinbox.platform.backup.BackupRoundTripTest" time="0.959" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.platform.backup.SettingsBackupAbortTest" tests="4" failures="0" errors="0" skipped="0" time="2.655" timestamp="2026-10-01T19:57:04" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="settingsStopAfterCommitShowsTheRestoreNotNoChange" classname="dev.quietinbox.platform.backup.SettingsBackupAbortTest" time="0.695" />
+    <testcase name="settingsStopAfterEncryptedStagingIsReadyDoesNotLeaveAStagingFile" classname="dev.quietinbox.platform.backup.SettingsBackupAbortTest" time="0.586" />
+    <testcase name="settingsStopBeforeApplyLeavesTheVaultUnchanged" classname="dev.quietinbox.platform.backup.SettingsBackupAbortTest" time="0.678" />
+    <testcase name="settingsStopBetweenSqlCommitAndTransactionReturnShowsTheRestore" classname="dev.quietinbox.platform.backup.SettingsBackupAbortTest" time="0.696" />
+  </testsuite>
+</testsuites>

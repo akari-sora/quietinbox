@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-10-01T19:55:17" hostname="localhost">
+  <testsuite name="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" tests="1" failures="1" errors="0" skipped="0" time="3.197" timestamp="2026-10-01T19:55:17" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5560" />
+    </properties>
+    <testcase name="aSourceRowOnANarrowPhoneShowsTheWholeTierLabel" classname="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" time="3.197">
+      <failure>java.lang.AssertionError: the tier label is cut short
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest.aSourceRowOnANarrowPhoneShowsTheWholeTierLabel(SourceVerificationTagSemanticsTest.kt:112)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-10-01T19:51:23" hostname="localhost">
+  <testsuite name="dev.quietinbox.feature.onboarding.SourcesStepSemanticsTest" tests="1" failures="0" errors="0" skipped="0" time="3.247" timestamp="2026-10-01T19:51:23" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5560" />
+    </properties>
+    <testcase name="sourcesStepRendersHonestTierPerChoice" classname="dev.quietinbox.feature.onboarding.SourcesStepSemanticsTest" time="3.247" />
+  </testsuite>
+</testsuites>
