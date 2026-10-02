@@ -43,10 +43,26 @@ host-gate:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_PROJECT_ID == "86385773" && $CI_MERGE_REQUEST_SOURCE_PROJECT_ID == $CI_PROJECT_ID'
     - if: '$CI_PIPELINE_SOURCE == "web"'
 
+# Public image with JDK 17 (the build pins jvmToolchain(17)) and python3. Its SDK lives in
+# /opt/android-sdk-linux; AGP downloads the compileSdk platform it lacks. The instrumented jobs keep
+# the global /opt/android-sdk of the kvm runner.
+# The grok-box job cgroup is capped at about 7.3 GiB: the project's -Xmx4g daemon, a separate Kotlin
+# daemon and parallel test JVMs at 25% of the cgroup each were OOM-killed there. The user-home
+# gradle.properties outranks the project one.
+.android_image: &android_image
+  image: mobiledevops/android-sdk-image:34.0.0-jdk17
+  variables:
+    ANDROID_HOME: "/opt/android-sdk-linux"
+    ANDROID_SDK_ROOT: "/opt/android-sdk-linux"
+    JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=12.5"
+  before_script:
+    - mkdir -p "$GRADLE_USER_HOME"
+    - printf '%s\n' 'org.gradle.jvmargs=-Xmx3584m -Dfile.encoding=UTF-8 -XX:+UseParallelGC' 'org.gradle.workers.max=2' 'kotlin.compiler.execution.strategy=in-process' > "$GRADLE_USER_HOME/gradle.properties"
+
 # 1. JVM 單元測試 (core, parsers, platform, feature, app)
 jvm-tests:
   stage: test
-  image: mobiledevops/android-sdk-image:34-jdk17
+  <<: *android_image
   tags:
     - grok-box
     - ondemand
@@ -71,7 +87,7 @@ jvm-tests:
 # 2. 組裝與離線無網路權限門禁
 assemble:
   stage: assemble
-  image: mobiledevops/android-sdk-image:34-jdk17
+  <<: *android_image
   needs: ["jvm-tests"]
   tags:
     - grok-box
@@ -80,8 +96,6 @@ assemble:
   cache:
     <<: *gradle_cache
     policy: pull
-  before_script:
-    - apt-get update && apt-get install -y --no-install-recommends python3
   script:
     - python3 tools/check-strings.py
     - ./gradlew $GRADLE_OPTS :app:assembleDebug :app:assembleRelease :app:lintDebug
