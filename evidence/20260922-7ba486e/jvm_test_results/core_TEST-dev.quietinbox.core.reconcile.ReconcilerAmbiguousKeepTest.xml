@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.core.reconcile.ReconcilerAmbiguousKeepTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:17.104Z" hostname="MacBook-Pro-5.local" time="0.277">
+  <properties/>
+  <testcase name="an ambiguous single repeat after a closed window keeps the window, so the next post cannot duplicate" classname="dev.quietinbox.core.reconcile.ReconcilerAmbiguousKeepTest" time="0.072"/>
+  <testcase name="an ambiguous repeat of a single-item window still records the new post time" classname="dev.quietinbox.core.reconcile.ReconcilerAmbiguousKeepTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

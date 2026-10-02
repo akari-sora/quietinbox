@@ -1,0 +1,8 @@
+OK: platform/storage ran 98 instrumented tests
+OK: platform/crypto ran 2 instrumented tests
+OK: platform/backup ran 43 instrumented tests
+OK: platform/media ran 2 instrumented tests
+OK: feature/conversation ran 5 instrumented tests
+OK: feature/health ran 11 instrumented tests
+OK: feature/onboarding ran 1 instrumented tests
+GATE_EXIT=0

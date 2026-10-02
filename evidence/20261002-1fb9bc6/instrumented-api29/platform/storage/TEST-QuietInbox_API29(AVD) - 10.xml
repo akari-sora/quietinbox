@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="98" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-10-01T19:56:24" hostname="localhost">
+  <testsuite name="dev.quietinbox.platform.storage.DeletionGraphTest" tests="17" failures="0" errors="0" skipped="0" time="8.895" timestamp="2026-10-01T19:56:24" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="emptyConversationSweepDoesNotDeleteACopyCommittedAfterTheEmptyScan" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.373" />
+    <testcase name="deleteEverythingIsVerifiedAndNoCachedCipherOutlivesTheOldKey" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.651" />
+    <testcase name="concurrentCommitDuringEmptyConversationSweepDoesNotDropMessages" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.593" />
+    <testcase name="emptyOlderThanDoesNotReturnConversationWithUnexpiredAmbiguousRepeat" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.590" />
+    <testcase name="inboxPreviewIsNotAnExpiredCopyOnAFreshQuery" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.312" />
+    <testcase name="nextExpirySeeksTheExistingExpiryIndex" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.297" />
+    <testcase name="emptyConversationSweepStillRemovesATrulyEmptyOldConversation" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.309" />
+    <testcase name="emptyConversationSweepKeepsAnUnexpiredAmbiguousRepeat" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.587" />
+    <testcase name="automaticClockChecksHideExpiredCopiesAndHandleBackwardTime" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="1.182" />
+    <testcase name="journalPayloadIsClearedTheMomentTheRowLeavesPending" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.581" />
+    <testcase name="removingASourceWithItsDataLeavesNothingBehind" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.313" />
+    <testcase name="inboxAndThreadHideACopyWhenTheClockCrossesExpiryWithNoWrite" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.607" />
+    <testcase name="leavingAndReturningStillHidesAnExpiredCopyWithNoWrite" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.596" />
+    <testcase name="expiredCopiesAreHiddenBeforeRetentionRunsAndRetentionRebuildsTheProjection" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.603" />
+    <testcase name="deletingTheNewestMessageRebuildsTheConversationProjection" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.305" />
+    <testcase name="retentionSweepDeletesExpiredAmbiguousRepeatAndThenRemovesEmptyConversation" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.398" />
+    <testcase name="emptyConversationSweepPreservesYoungEmptyConversation" classname="dev.quietinbox.platform.storage.DeletionGraphTest" time="0.598" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.platform.storage.DemoDataTest" tests="2" failures="0" errors="0" skipped="0" time="1.013" timestamp="2026-10-01T19:56:24" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="seededDataIsShapedTheWayTheReadPathsExpect" classname="dev.quietinbox.platform.storage.DemoDataTest" time="0.645" />
+    <testcase name="seedsEveryScreenThenClearsCompletely" classname="dev.quietinbox.platform.storage.DemoDataTest" time="0.368" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.platform.storage.JournalLossTransactionTest" tests="50" failures="0" errors="0" skipped="0" time="21.063" timestamp="2026-10-01T19:56:24" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="theCandidateReadsAgreeOnAllFourValues" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.599" />
+    <testcase name="anEventWhoseLossCannotBeWrittenIsNotAcceptedEither" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.295" />
+    <testcase name="anExhaustedRowRecordsTheWholeEventWithItsFilingAndOnlyOnce" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.302" />
+    <testcase name="aRecordWhoseFilingFailsIsRolledBackWithIt" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.301" />
+    <testcase name="realCoordinatorAndRoomReplayFailingDeferralExitsBoundedAndPreservesPayloadAndAttempts" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.594" />
+    <testcase name="aLossTheParserProvedIsWrittenInTheCommitThatStoresTheBatch" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.301" />
+    <testcase name="terminalFailureRollsBackOnGapFailureAndParksTheRow" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.302" />
+    <testcase name="aRowThatAlreadyLeftPendingIsNeitherChargedNorRecorded" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.593" />
+    <testcase name="aSettlementThatKeepsFailingNeverCostsTheEventItsAttempts" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.590" />
+    <testcase name="acceptingAnEventWritesItsLossWithIt" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.296" />
+    <testcase name="aRecordThatCannotBeWrittenLeavesTheRowPendingAndParksItUntilAPassResumesIt" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.581" />
+    <testcase name="theSettleWalkSkipsRowsWhoseLossIsAlreadyRecorded" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.583" />
+    <testcase name="theSettleWalkSeeksToItsCursorInsideTheIndex" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.300" />
+    <testcase name="repeatedOrConcurrentTerminalCallDoesNotDuplicateGaps" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.297" />
+    <testcase name="triggerFailureDuringTerminalUpdateRollsBackBothGapAndJournalRow" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.579" />
+    <testcase name="deferLossPreservesSourceIsolation" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.308" />
+    <testcase name="aSettlementThatCannotBeWrittenLeavesTheRowDeferredAndItsEvidenceIntact" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.299" />
+    <testcase name="aParkThatFailsTooLeavesTheRowWhereItWas" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.304" />
+    <testcase name="aPageThatWillNotDecodeStillMovesTheWalkOn" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.298" />
+    <testcase name="rowsThatCannotSettleStopBlockingTheRowsBehindThem" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.304" />
+    <testcase name="aClaimWhoseGapCannotBeWrittenIsNotSpent" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.302" />
+    <testcase name="realCoordinatorAndRoomReplay200And400BadRowsWithFailingGapAndSuccessfulDeferralCommitsTailRow" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="1.856" />
+    <testcase name="aLossTheParserProvedIsWrittenOnTheCommitExitThatStoresNothingToo" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.295" />
+    <testcase name="aCarriedOverClaimSpentBeforeAParkIsStillSpentAfterIt" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.296" />
+    <testcase name="anEventThisReleaseAcceptedIsAlreadySettled" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.298" />
+    <testcase name="aCommitWhoseLossCannotBeWrittenStoresNothingAndStaysPending" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.297" />
+    <testcase name="aPageOfUndecodableRowsIsEmptyAndStillPointsOn" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.297" />
+    <testcase name="resumingOneSourcesDeferredRowsLeavesAnothersAlone" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.297" />
+    <testcase name="concurrentPolicyDiscardDoesNotGetOverwrittenByTerminalFailure" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.297" />
+    <testcase name="lossBitsDeferAndResumePreservesSettledState" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.301" />
+    <testcase name="aLossCarriedInFromAnOlderReleaseIsRecordedByExactlyOneClaim" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.296" />
+    <testcase name="aClaimSaysWhetherTheGapIsOnDiskOrOnlyThatItTookNothing" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.300" />
+    <testcase name="concurrentCoroutinesCallingTerminalDoNotDuplicateGapsOrDeadlock" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.294" />
+    <testcase name="realCoordinatorAndRoomReplay200And400BadRowsWithSuccessfulGapsCommitsTailRow" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="1.306" />
+    <testcase name="aDeferredRowIsStillSettledBeforeItsSourceIsDiscarded" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.299" />
+    <testcase name="theSettleWalkVisitsEveryPendingRowOfTheSourceOnceInOrder" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.312" />
+    <testcase name="cancellationDuringTerminalTransitionRollsBackAndKeepsPendingNotDeferred" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.297" />
+    <testcase name="aRowWhoseArrivalLossIsSettledIsParkedAndResumedWithItStillSettled" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.301" />
+    <testcase name="twoHundredDeferredBadRowsDoNotStarveReplayOfTailRows" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.484" />
+    <testcase name="aSettledRowParkedIsNeverWalkedBackToUnsettled" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.298" />
+    <testcase name="oneHundredNinetyNineBadRowsPlusNormalTailRowCommitsTailRowInOneBatch" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.453" />
+    <testcase name="badRowsWithFailingDeferralPreservesPayloadAndAttemptsWithBoundedExit" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.295" />
+    <testcase name="aRowParkedBeforeItsClaimAnswersDeferredAndTakesNoGap" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.297" />
+    <testcase name="badRowsWithFailingGapAndSuccessfulDeferralAdvancesToTailRow" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.488" />
+    <testcase name="redeliveringTheSameEventDoesNotRecordItsLossTwice" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.296" />
+    <testcase name="parseFailureFailsTerminalWithBoundedParseFailedGap" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.296" />
+    <testcase name="missingReadySignalTimesOutAndCleansUpWorkersPromptly" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="1.297" />
+    <testcase name="unreadablePayloadFailsTerminalWithBoundedPayloadUnreadableGap" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.299" />
+    <testcase name="aParkedRowResumedAndCommittedLosesNothing" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.300" />
+    <testcase name="aRowThatHasAlreadyLeftPendingCannotBeClaimed" classname="dev.quietinbox.platform.storage.JournalLossTransactionTest" time="0.293" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.platform.storage.MediaExportBoundTest" tests="1" failures="0" errors="0" skipped="0" time="0.300" timestamp="2026-10-01T19:56:24" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="mediaExportPagesAreBoundedToTheSnapshotsHighestBlobId" classname="dev.quietinbox.platform.storage.MediaExportBoundTest" time="0.300" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.platform.storage.MigrationTest" tests="4" failures="0" errors="0" skipped="0" time="0.162" timestamp="2026-10-01T19:56:24" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="migrate2To3AddsNullableColumnsAndKeepsRows" classname="dev.quietinbox.platform.storage.MigrationTest" time="0.054" />
+    <testcase name="migrate1To2RecreatesSuppressionKeyedByIdentity" classname="dev.quietinbox.platform.storage.MigrationTest" time="0.036" />
+    <testcase name="migrate1To2ReKeysExistingSuppressionTokens" classname="dev.quietinbox.platform.storage.MigrationTest" time="0.036" />
+    <testcase name="migrate3To4AddsNullableColumnsAndKeepsRows" classname="dev.quietinbox.platform.storage.MigrationTest" time="0.036" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.platform.storage.RetentionExpiredBatchTest" tests="5" failures="0" errors="0" skipped="0" time="2.593" timestamp="2026-10-01T19:56:24" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="projectionFailureRollsBackMessagesMediaAndLeavesFilesUntouched" classname="dev.quietinbox.platform.storage.RetentionExpiredBatchTest" time="0.314" />
+    <testcase name="moreThanOneBatchReportsTheExactNumberRemoved" classname="dev.quietinbox.platform.storage.RetentionExpiredBatchTest" time="0.525" />
+    <testcase name="expiredBatchDeletesItsMediaButPreservesUnexpiredAndIndefiniteCopies" classname="dev.quietinbox.platform.storage.RetentionExpiredBatchTest" time="0.586" />
+    <testcase name="retimedCopyIsReevaluatedInsteadOfUsingAnEarlierExpiredIdList" classname="dev.quietinbox.platform.storage.RetentionExpiredBatchTest" time="0.584" />
+    <testcase name="overlappingSweepsNeverCountTheSameExpiredRowTwice" classname="dev.quietinbox.platform.storage.RetentionExpiredBatchTest" time="0.584" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.platform.storage.SearchPagingTest" tests="2" failures="0" errors="0" skipped="0" time="1.104" timestamp="2026-10-01T19:56:24" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="aRunOfFalsePositiveCandidatesNeitherHidesATrueHitNorUnderFillsThePage" classname="dev.quietinbox.platform.storage.SearchPagingTest" time="0.800" />
+    <testcase name="aDeletionTokenSuppressesAReplayOfTheSamePostButNotALaterPostWithTheSameText" classname="dev.quietinbox.platform.storage.SearchPagingTest" time="0.304" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.platform.storage.SourcePolicyTransactionTest" tests="13" failures="0" errors="0" skipped="0" time="3.894" timestamp="2026-10-01T19:56:24" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="settingTheFlagToTheValueItAlreadyHasWritesNothing" classname="dev.quietinbox.platform.storage.SourcePolicyTransactionTest" time="0.297" />
+    <testcase name="aRemoveWithoutDataRollsBackWhatItsCallbackHadAlreadyWritten" classname="dev.quietinbox.platform.storage.SourcePolicyTransactionTest" time="0.296" />
+    <testcase name="aRemoveWithoutDataWhoseCallbackFailsChangesNothing" classname="dev.quietinbox.platform.storage.SourcePolicyTransactionTest" time="0.295" />
+    <testcase name="aDiscardWhoseSettlementFailsLeavesTheRowAndTheSourceWhereTheyWere" classname="dev.quietinbox.platform.storage.SourcePolicyTransactionTest" time="0.302" />
+    <testcase name="removingASourceAndItsDataTakesTheNameOffItsGapsInOneGo" classname="dev.quietinbox.platform.storage.SourcePolicyTransactionTest" time="0.300" />
+    <testcase name="retentionExpiresClosedGapsAndKeepsTheOnesStillHappening" classname="dev.quietinbox.platform.storage.SourcePolicyTransactionTest" time="0.304" />
+    <testcase name="aRemoveThatFailsPartWayThroughTheGraphRollsAllOfItBack" classname="dev.quietinbox.platform.storage.SourcePolicyTransactionTest" time="0.311" />
+    <testcase name="removingASourceClosesItsGapInTheSameTransaction" classname="dev.quietinbox.platform.storage.SourcePolicyTransactionTest" time="0.311" />
+    <testcase name="forgettingASourceKeepsTheIntervalAndDropsTheName" classname="dev.quietinbox.platform.storage.SourcePolicyTransactionTest" time="0.298" />
+    <testcase name="aRemoveWithDataWhoseCallbackFailsLeavesTheWholeGraphInPlace" classname="dev.quietinbox.platform.storage.SourcePolicyTransactionTest" time="0.293" />
+    <testcase name="disablingASourceSettlesItsPendingRowsAndDiscardsThemTogether" classname="dev.quietinbox.platform.storage.SourcePolicyTransactionTest" time="0.298" />
+    <testcase name="aFlagChangeWhoseGapFailsIsNotCommittedEither" classname="dev.quietinbox.platform.storage.SourcePolicyTransactionTest" time="0.293" />
+    <testcase name="disablingWritesTheFlagAndItsGapTogether" classname="dev.quietinbox.platform.storage.SourcePolicyTransactionTest" time="0.296" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.platform.storage.VaultRoundTripTest" tests="4" failures="0" errors="0" skipped="0" time="2.354" timestamp="2026-10-01T19:56:24" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="aRepostThatKnowsTheBodyWasCutMarksARowThatSaidItWasWhole" classname="dev.quietinbox.platform.storage.VaultRoundTripTest" time="0.595" />
+    <testcase name="keyWrapOpenCommitQuerySearch" classname="dev.quietinbox.platform.storage.VaultRoundTripTest" time="0.597" />
+    <testcase name="deletedConversationDoesNotResurrectOnReplay" classname="dev.quietinbox.platform.storage.VaultRoundTripTest" time="0.298" />
+    <testcase name="vaultReopensWithPersistedKey" classname="dev.quietinbox.platform.storage.VaultRoundTripTest" time="0.864" />
+  </testsuite>
+</testsuites>

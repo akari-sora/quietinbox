@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-10-02T03:39:34" hostname="localhost">
+  <testsuite name="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" tests="1" failures="1" errors="0" skipped="0" time="0.687" timestamp="2026-10-02T03:39:34" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5560" />
+    </properties>
+    <testcase name="aSourceRowOnANarrowPhoneShowsTheWholeTierLabel" classname="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" time="0.687">
+      <failure>java.lang.AssertionError: Failed to assert the following: (HideFromAccessibility is defined)
+Semantics of the node:
+Node #30 at (l=255.0, t=229.0, r=527.0, b=271.0)px
+Text = '[Synthetic tests only]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Selector used: (Text + InputText + EditableText contains 'Synthetic tests only' (ignoreCase: false))
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:293)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:283)
+	at dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest.aSourceRowOnANarrowPhoneShowsTheWholeTierLabel(SourceVerificationTagSemanticsTest.kt:124)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

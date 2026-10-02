@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.platform.storage.db.VaultMaintenanceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:35.013Z" hostname="MacBook-Pro-5.local" time="0.276">
+  <properties/>
+  <testcase name="work runs and returns its value when no maintenance is active" classname="dev.quietinbox.platform.storage.db.VaultMaintenanceTest" time="0.035"/>
+  <testcase name="work is refused (null, block not run) while an exclusive run is active" classname="dev.quietinbox.platform.storage.db.VaultMaintenanceTest" time="0.008"/>
+  <testcase name="an exclusive run cancels the work in flight and waits for it before running" classname="dev.quietinbox.platform.storage.db.VaultMaintenanceTest" time="0.017"/>
+  <testcase name="a listener sees start and end exactly once even for an instant exclusive run" classname="dev.quietinbox.platform.storage.db.VaultMaintenanceTest" time="0.006"/>
+  <testcase name="exclusive runs are serialised and the pipeline lock is held for the whole run" classname="dev.quietinbox.platform.storage.db.VaultMaintenanceTest" time="0.123"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

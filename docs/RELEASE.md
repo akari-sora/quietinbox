@@ -6,20 +6,39 @@ QuietInbox ships the **same binary** in two places (see ADR-0006):
 
 | Channel | Price | Signing | How |
 | --- | --- | --- | --- |
-| GitHub Releases | free (GPL-3.0-or-later) | project upload key | `release.yml` on a `v*` tag |
-| Google Play (`dev.quietinbox.app`) | paid, one-time | Google Play App Signing (same upload key) | `workflow_dispatch` of `release.yml` with `track=internal` or `production`, or `gplay` from a maintainer machine; a tag alone never touches Play |
+| GitLab Releases | free (GPL-3.0-or-later) | project upload key | by hand: signed APK on the generic package registry, linked from the release |
+| Google Play (`dev.quietinbox.app`) | paid, one-time | Google Play App Signing (same upload key) | `gplay` from a maintainer machine; a tag never touches Play |
 
 The two installs cannot update over each other because Play re-signs the store copy; users pick one.
+
+Development home, issues and merge requests: `https://gitlab.com/aa22396584/quietinbox` (`origin`).
+Mirror: `https://codeberg.org/ImL1s/quietinbox`. `https://github.com/ImL1s/quietinbox`,
+`https://github.com/aa22396584/quietinbox` and `https://github.com/aa22396584` return HTTP 404, so
+`.github/workflows/ci.yml` and `release.yml` cannot run. Leave `.github/` in the tree:
+`tools/tests/test_compatibility_docs.py` reads `.github/ISSUE_TEMPLATE/compatibility_report.yml`
+and `.github/workflows/ci.yml`.
+
+CI is `.gitlab-ci.yml`, on the project's own runners (tags `grok-box`, `ondemand`, `quietinbox`;
+GitLab shared runners are disabled). Jobs: `host-gate` (`python3 tools/check-strings.py`, then
+`python3 -m unittest discover -s tools/tests -p 'test_*.py' -v`), `jvm-tests` (`./gradlew test`),
+`assemble` (also `tools/check-strings.py`; then `:app:assembleDebug`, `:app:assembleRelease`,
+`:app:lintDebug`, and `tools/check-permissions.sh` on `app-release-unsigned.apk`),
+`instrumented-api29` and `instrumented-api35` (runner tag `kvm`;
+`tools/ci-run-emulator.sh --require-kvm`, then `tools/check-instrumented.sh`). No release job.
 
 ## One-time setup (done for this repository)
 
 - Upload keystore generated outside the repo (`~/.android/keystores/quietinbox-upload.jks`, RSA-4096,
   alias `quietinbox-upload`, SHA-256 `A8:2B:DD:BE:0B:E7:87:5E:06:7C:02:90:14:8B:58:46:DA:E6:DE:FB:B0:67:A5:B4:C8:CF:B0:B9:80:BE:DF:29`).
   `keystore.properties` (gitignored) points the Gradle `release` signing config at it.
-- GitHub Actions secrets: `QUIETINBOX_KEYSTORE_BASE64`, `QUIETINBOX_KEYSTORE_PASSWORD`,
-  `QUIETINBOX_KEY_ALIAS`, `QUIETINBOX_KEY_PASSWORD`, `PLAY_SERVICE_ACCOUNT_JSON`.
-- Play Console app created (paid), listing texts and graphics live in `fastlane/metadata/android/` (en-US, zh-TW, zh-CN, ja-JP, ko-KR). The release workflow uploads only the what's-new texts; listing texts and images are synced from those files with `gplay` (step 5), which also creates a new listing language.
-- Privacy policy: <https://iml1s.github.io/quietinbox-privacy.html>.
+- The upload keystore lives with the maintainer; no keystore is in the repo. The `QUIETINBOX_KEYSTORE_*`
+  GitHub Actions secrets are unusable.
+- Play Console app created (paid), listing texts and graphics live in `fastlane/metadata/android/`
+  (en-US, zh-TW, zh-CN, ja-JP, ko-KR). Listing texts and images are synced from those files with
+  `gplay` (step 5), which also creates a new listing language.
+- Privacy policy: <https://iml1s.codeberg.page/quietinbox-privacy.html>. The old URL
+  `https://iml1s.github.io/quietinbox-privacy.html` returns 404. The Play Console privacy-policy
+  field (App content → Privacy policy) has to be changed to the Codeberg URL by hand.
 
 ## Cutting a release
 
@@ -29,23 +48,26 @@ The two installs cannot update over each other because Play re-signs the store c
 2. Run the gate locally: `./gradlew test :app:assembleRelease && tools/check-permissions.sh app/build/outputs/apk/release/app-release.apk`,
    install the release APK on a device and walk every user-facing flow in the changelog.
 3. Independent review (`docs/reviews/README.md` roster); fix; re-review.
-4. `git tag vX.Y.Z && git push --tags`. The workflow builds, gates and publishes the GitHub release
-   with `SHA256SUMS.txt`. It does not touch Google Play.
-5. Google Play (deliberate): *Actions → Release → Run workflow* with the tag and `track=internal`
-   or `track=production` (bundle + what's-new only); or, as done for 0.1.2, one `gplay` edit from a
-   maintainer machine with the CI-built AAB (`gh run download <release run> -n release-<version>`):
+4. The maintainer makes the GitLab release by hand. There is no release job, so a `v*` tag does not
+   publish a release and does not touch Play. Build the signed APK locally with the upload key,
+   upload it to the generic package registry, and create the release with that asset link. `v0.1.4`
+   was created on 2026-09-26; the signed APK link is
+   `https://gitlab.com/api/v4/projects/aa22396584%2Fquietinbox/packages/generic/quietinbox/0.1.4/quietinbox-0.1.4-release.apk`,
+   plus a Google Play link. Latest:
+   `https://gitlab.com/aa22396584/quietinbox/-/releases/permalink/latest`.
+5. Google Play (deliberate, maintainer machine). 0.1.4 went to production on 2026-09-08 via the old
+   GitHub `workflow_dispatch` (historical). From now on, one `gplay` edit, as done for 0.1.2:
    `edits create` → `bundles upload --file dist/quietinbox-<version>.aab` → `sync import-listings --dir fastlane/metadata/android`
    → `images plan --dir fastlane/metadata/android` (and `images delete-all --type phoneScreenshots --confirm` for a locale whose
    screenshots are being replaced: Play keeps at most 8) → `images sync --dir fastlane/metadata/android` →
    `tracks update --track production --releases @releases.json` (`status: completed`, `versionCodes`, `releaseNotes` = `fastlane/release-notes.json`)
    → `deobfuscation upload --apk-version <versionCode> --file dist/quietinbox-<version>-mapping.txt`
    (the flag is `--apk-version`, not `--version-code`; without this step Play Vitals stacks stay obfuscated,
-   as 0.1.2's are, and the mapping for a build cannot be reconstructed later — use the CI artifact's copy,
-   a locally rebuilt one does not match the uploaded bundle) → `edits validate` → `edits commit`.
+   as 0.1.2's are, and the mapping for a build cannot be reconstructed later — use the mapping from the same
+   local build as the uploaded bundle; a later rebuild does not match) → `edits validate` → `edits commit`.
    Delete `--type tenInchScreenshots` as well when the tablet set changed.
-   Uploading the CI artifact keeps the Play copy and the GitHub copy byte-identical; a locally built AAB is
-   signed with the same key but may differ in bytes (no reproducible-build comparison yet). The GitHub
-   release carries `…-mapping.txt.gz`; the plain mapping and the `.aab` stay in the workflow artifact.
+   The AAB uploaded here is the one from that maintainer-machine build. A later rebuild is signed with
+   the same key but may differ in bytes (no reproducible-build comparison yet).
 
 ## Screenshots
 

@@ -50,11 +50,12 @@ internal class BackupStager(
             if (end != null) throw StagingException(BackupResult.Reason.COUNT_MISMATCH, "data after end")
             if (++records > maxRecords) throw StagingException(BackupResult.Reason.TOO_LARGE, "records")
             val r = json.decodeFromString(BackupRecord.serializer(), line)
-            if (r !is BackupRecord.Media) {
-                // Staging holds every record until the counts check out; bound the total, not just each line.
-                stagedTextChars += line.length
-                if (stagedTextChars > maxStagedTextChars) throw StagingException(BackupResult.Reason.TOO_LARGE, "text")
-            }
+            // Only the base64 payload belongs to the separate media budget. Media metadata,
+            // including its JSON envelope, must share the text budget with every other record:
+            // otherwise empty payloads with large mimeType values bypass both aggregate bounds.
+            val payloadChars = (r as? BackupRecord.Media)?.dataBase64?.length ?: 0
+            stagedTextChars += line.length.toLong() - payloadChars
+            if (stagedTextChars > maxStagedTextChars) throw StagingException(BackupResult.Reason.TOO_LARGE, "text")
             when (r) {
                 is BackupRecord.Manifest -> {
                     if (manifest != null) throw StagingException(BackupResult.Reason.BAD_HEADER, "duplicate manifest")
@@ -84,16 +85,23 @@ internal class BackupStager(
         return Staged(m, sources, conversations, messages, revisions, media, e)
     }
 
-    /** Reads one line but refuses to buffer more than [maxChars]; a bomb cannot exhaust the heap first. */
+    /**
+     * Reads an LF- or CRLF-delimited record without buffering more than [maxChars]. A bare CR is
+     * malformed, not ignorable padding: deleting it can change a JSON value and permits an
+     * arbitrarily long CR-only stream to evade the line bound. Escaped JSON \r is unaffected.
+     */
     private fun readBoundedLine(reader: BufferedReader, maxChars: Int): String? {
         val sb = StringBuilder()
         while (true) {
             val c = reader.read()
             if (c < 0) return if (sb.isEmpty()) null else sb.toString()
             if (c == '\n'.code) return sb.toString()
-            if (c == '\r'.code) continue
+            if (c == '\r'.code) {
+                if (reader.read() == '\n'.code) return sb.toString()
+                throw StagingException(BackupResult.Reason.BAD_HEADER, "record line ending")
+            }
+            if (sb.length >= maxChars) throw StagingException(BackupResult.Reason.TOO_LARGE, "line")
             sb.append(c.toChar())
-            if (sb.length > maxChars) throw StagingException(BackupResult.Reason.TOO_LARGE, "line")
         }
     }
 }

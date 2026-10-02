@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.parsers.apps.AppParsersRegistryTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:17.369Z" hostname="MacBook-Pro-5.local" time="0.176">
+  <properties/>
+  <testcase name="every known source routes to its own adapter" classname="dev.quietinbox.parsers.apps.AppParsersRegistryTest" time="0.033"/>
+  <testcase name="an unknown package falls through to the standard parser" classname="dev.quietinbox.parsers.apps.AppParsersRegistryTest" time="0.003"/>
+  <testcase name="all() exposes the five adapters at version 0.1.0 and each declares one package" classname="dev.quietinbox.parsers.apps.AppParsersRegistryTest" time="0.009"/>
+  <testcase name="no adapter ever claims a source message id or a verified chat id" classname="dev.quietinbox.parsers.apps.AppParsersRegistryTest" time="0.015"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

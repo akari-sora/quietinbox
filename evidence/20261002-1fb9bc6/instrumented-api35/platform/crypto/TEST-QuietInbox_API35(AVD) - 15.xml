@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-10-01T19:59:16" hostname="localhost">
+  <testsuite name="dev.quietinbox.platform.crypto.KeystoreWrapperTest" tests="1" failures="0" errors="0" skipped="0" time="1.262" timestamp="2026-10-01T19:59:16" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5560" />
+    </properties>
+    <testcase name="parallelFirstUseOfASharedAliasCreatesOneKekAndEverySecretStaysReadable" classname="dev.quietinbox.platform.crypto.KeystoreWrapperTest" time="1.262" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.platform.crypto.WrappedSecretFileTest" tests="1" failures="0" errors="0" skipped="0" time="0.062" timestamp="2026-10-01T19:59:16" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5560" />
+    </properties>
+    <testcase name="secretIsCreatedOnceInAFreshDirectoryAndReadBackUnchanged" classname="dev.quietinbox.platform.crypto.WrappedSecretFileTest" time="0.062" />
+  </testsuite>
+</testsuites>

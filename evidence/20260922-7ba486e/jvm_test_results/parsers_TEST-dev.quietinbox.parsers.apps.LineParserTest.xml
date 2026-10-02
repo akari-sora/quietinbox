@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.parsers.apps.LineParserTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:17.614Z" hostname="MacBook-Pro-5.local" time="0.02">
+  <properties/>
+  <testcase name="MessagingStyle keeps message order, senders and the shortcut key" classname="dev.quietinbox.parsers.apps.LineParserTest" time="0.005"/>
+  <testcase name="LINE specific hidden preview wording is flagged where the standard parser sees plain text" classname="dev.quietinbox.parsers.apps.LineParserTest" time="0.0"/>
+  <testcase name="a bare summary line becomes a summary observation instead of a message" classname="dev.quietinbox.parsers.apps.LineParserTest" time="0.001"/>
+  <testcase name="call wording produces zero messages and a system notice warning" classname="dev.quietinbox.parsers.apps.LineParserTest" time="0.001"/>
+  <testcase name="ongoing notifications produce zero messages" classname="dev.quietinbox.parsers.apps.LineParserTest" time="0.001"/>
+  <testcase name="spaced colon group form is split even though isGroupConversation is unset" classname="dev.quietinbox.parsers.apps.LineParserTest" time="0.002"/>
+  <testcase name="a declared one-to-one chat is never split and a time is never mistaken for a sender" classname="dev.quietinbox.parsers.apps.LineParserTest" time="0.001"/>
+  <testcase name="an unmodelled template falls back to the standard behaviour with a warning" classname="dev.quietinbox.parsers.apps.LineParserTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

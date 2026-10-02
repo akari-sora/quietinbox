@@ -1,0 +1,1350 @@
+Calculating task graph as no cached configuration is available for tasks: :app:assembleDebug :app:assembleRelease :app:lintDebug
+Directory '/Users/iml1s/.jenv/versions/system' (environment variable 'JAVA_HOME') used for java installations does not exist
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+> Task :feature:conversation:preBuild UP-TO-DATE
+> Task :feature:analytics:preBuild UP-TO-DATE
+> Task :core:identity:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:analytics:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:conversation:preDebugBuild UP-TO-DATE
+> Task :feature:analytics:preDebugBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :parsers:apps:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:designsystem:preBuild UP-TO-DATE
+> Task :core:model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:parser:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:reconcile:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:reconcile:processResources NO-SOURCE
+> Task :parsers:apps:processResources NO-SOURCE
+> Task :core:analytics:processResources NO-SOURCE
+> Task :core:model:processResources NO-SOURCE
+> Task :core:identity:processResources NO-SOURCE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :core:parser:processResources NO-SOURCE
+> Task :feature:settings:preBuild UP-TO-DATE
+> Task :feature:onboarding:preBuild UP-TO-DATE
+> Task :core:designsystem:preDebugBuild UP-TO-DATE
+> Task :feature:inbox:preBuild UP-TO-DATE
+> Task :feature:health:preBuild UP-TO-DATE
+> Task :platform:backup:preBuild UP-TO-DATE
+> Task :feature:search:preBuild UP-TO-DATE
+> Task :platform:capture:preBuild UP-TO-DATE
+> Task :feature:conversation:processDebugNavigationResources UP-TO-DATE
+> Task :feature:analytics:processDebugNavigationResources UP-TO-DATE
+> Task :feature:onboarding:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :feature:settings:preDebugBuild UP-TO-DATE
+> Task :platform:media:preBuild UP-TO-DATE
+> Task :platform:crypto:preBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :platform:storage:preBuild UP-TO-DATE
+> Task :feature:inbox:preDebugBuild UP-TO-DATE
+> Task :core:designsystem:processDebugNavigationResources UP-TO-DATE
+> Task :platform:capture:preDebugBuild UP-TO-DATE
+> Task :feature:health:preDebugBuild UP-TO-DATE
+> Task :feature:onboarding:processDebugNavigationResources UP-TO-DATE
+> Task :feature:search:preDebugBuild UP-TO-DATE
+> Task :feature:inbox:processDebugNavigationResources UP-TO-DATE
+> Task :platform:media:preDebugBuild UP-TO-DATE
+> Task :platform:crypto:preDebugBuild UP-TO-DATE
+> Task :core:model:compileKotlin UP-TO-DATE
+> Task :feature:settings:processDebugNavigationResources UP-TO-DATE
+> Task :platform:storage:preDebugBuild UP-TO-DATE
+> Task :platform:media:processDebugNavigationResources UP-TO-DATE
+> Task :platform:backup:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :feature:analytics:generateDebugResources UP-TO-DATE
+> Task :feature:health:processDebugNavigationResources UP-TO-DATE
+> Task :core:model:compileJava NO-SOURCE
+> Task :feature:search:processDebugNavigationResources UP-TO-DATE
+> Task :core:designsystem:javaPreCompileDebug UP-TO-DATE
+> Task :core:designsystem:generateDebugResources UP-TO-DATE
+> Task :platform:backup:processDebugNavigationResources UP-TO-DATE
+> Task :platform:storage:processDebugNavigationResources UP-TO-DATE
+> Task :platform:capture:processDebugNavigationResources UP-TO-DATE
+> Task :platform:crypto:javaPreCompileDebug UP-TO-DATE
+> Task :platform:crypto:generateDebugResources UP-TO-DATE
+> Task :core:model:classes UP-TO-DATE
+> Task :platform:capture:generateDebugResources UP-TO-DATE
+> Task :platform:crypto:processDebugNavigationResources UP-TO-DATE
+> Task :platform:crypto:preReleaseBuild UP-TO-DATE
+> Task :platform:storage:javaPreCompileDebug UP-TO-DATE
+> Task :platform:storage:generateDebugResources UP-TO-DATE
+> Task :core:designsystem:packageDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :feature:analytics:packageDebugResources UP-TO-DATE
+> Task :platform:media:generateDebugResources UP-TO-DATE
+> Task :platform:media:javaPreCompileDebug UP-TO-DATE
+> Task :platform:capture:packageDebugResources UP-TO-DATE
+> Task :feature:analytics:javaPreCompileDebug UP-TO-DATE
+> Task :core:model:jar UP-TO-DATE
+> Task :platform:capture:javaPreCompileDebug UP-TO-DATE
+> Task :platform:storage:preReleaseBuild UP-TO-DATE
+> Task :platform:storage:packageDebugResources UP-TO-DATE
+> Task :platform:crypto:packageDebugResources UP-TO-DATE
+> Task :platform:crypto:processReleaseNavigationResources FROM-CACHE
+> Task :feature:conversation:javaPreCompileDebug UP-TO-DATE
+> Task :platform:media:packageDebugResources UP-TO-DATE
+> Task :feature:analytics:parseDebugLocalResources UP-TO-DATE
+> Task :feature:conversation:generateDebugResources UP-TO-DATE
+> Task :platform:crypto:javaPreCompileRelease FROM-CACHE
+> Task :platform:crypto:generateReleaseResources FROM-CACHE
+> Task :core:designsystem:parseDebugLocalResources UP-TO-DATE
+> Task :platform:capture:parseDebugLocalResources UP-TO-DATE
+> Task :platform:storage:parseDebugLocalResources UP-TO-DATE
+> Task :platform:crypto:parseDebugLocalResources UP-TO-DATE
+> Task :core:parser:compileKotlin UP-TO-DATE
+> Task :platform:media:parseDebugLocalResources UP-TO-DATE
+> Task :core:reconcile:compileKotlin UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :core:analytics:compileKotlin UP-TO-DATE
+> Task :core:designsystem:generateDebugRFile UP-TO-DATE
+> Task :platform:capture:generateDebugRFile UP-TO-DATE
+> Task :core:parser:compileJava NO-SOURCE
+> Task :core:reconcile:compileJava NO-SOURCE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :core:parser:classes UP-TO-DATE
+> Task :core:reconcile:classes UP-TO-DATE
+> Task :platform:storage:generateDebugRFile UP-TO-DATE
+> Task :platform:storage:processReleaseNavigationResources FROM-CACHE
+> Task :core:analytics:compileJava NO-SOURCE
+> Task :feature:analytics:generateDebugRFile UP-TO-DATE
+> Task :platform:storage:generateReleaseResources FROM-CACHE
+> Task :platform:crypto:generateDebugRFile UP-TO-DATE
+> Task :feature:health:generateDebugResources UP-TO-DATE
+> Task :feature:conversation:packageDebugResources UP-TO-DATE
+> Task :platform:media:generateDebugRFile UP-TO-DATE
+> Task :feature:health:javaPreCompileDebug UP-TO-DATE
+> Task :core:parser:jar UP-TO-DATE
+> Task :core:analytics:classes UP-TO-DATE
+> Task :feature:conversation:parseDebugLocalResources UP-TO-DATE
+> Task :feature:inbox:generateDebugResources UP-TO-DATE
+> Task :core:reconcile:jar UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :core:analytics:jar UP-TO-DATE
+> Task :platform:storage:javaPreCompileRelease FROM-CACHE
+> Task :platform:crypto:kspDebugKotlin UP-TO-DATE
+> Task :feature:conversation:generateDebugRFile UP-TO-DATE
+> Task :core:designsystem:compileDebugKotlin UP-TO-DATE
+> Task :core:identity:compileKotlin UP-TO-DATE
+> Task :parsers:apps:compileKotlin UP-TO-DATE
+> Task :feature:inbox:javaPreCompileDebug UP-TO-DATE
+> Task :feature:onboarding:generateDebugResources UP-TO-DATE
+> Task :core:designsystem:compileDebugJavaWithJavac NO-SOURCE
+> Task :parsers:apps:compileJava NO-SOURCE
+> Task :feature:health:packageDebugResources UP-TO-DATE
+> Task :core:identity:compileJava NO-SOURCE
+> Task :feature:search:generateDebugResources UP-TO-DATE
+> Task :feature:onboarding:javaPreCompileDebug UP-TO-DATE
+> Task :feature:search:javaPreCompileDebug UP-TO-DATE
+> Task :core:designsystem:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:designsystem:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:settings:generateDebugResources UP-TO-DATE
+> Task :parsers:apps:classes UP-TO-DATE
+> Task :core:identity:classes UP-TO-DATE
+> Task :feature:health:parseDebugLocalResources UP-TO-DATE
+> Task :feature:search:packageDebugResources UP-TO-DATE
+> Task :feature:inbox:packageDebugResources UP-TO-DATE
+> Task :platform:crypto:compileDebugKotlin UP-TO-DATE
+> Task :feature:settings:javaPreCompileDebug UP-TO-DATE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :core:designsystem:generateDebugAssets UP-TO-DATE
+> Task :feature:search:parseDebugLocalResources UP-TO-DATE
+> Task :core:identity:jar UP-TO-DATE
+> Task :feature:onboarding:packageDebugResources UP-TO-DATE
+> Task :parsers:apps:jar UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :feature:health:generateDebugRFile UP-TO-DATE
+> Task :platform:backup:javaPreCompileDebug UP-TO-DATE
+> Task :platform:backup:generateDebugResources UP-TO-DATE
+> Task :feature:settings:packageDebugResources UP-TO-DATE
+> Task :platform:crypto:packageReleaseResources
+> Task :platform:storage:packageReleaseResources
+> Task :feature:inbox:parseDebugLocalResources UP-TO-DATE
+> Task :feature:conversation:generateDebugAssets UP-TO-DATE
+> Task :feature:health:generateDebugAssets UP-TO-DATE
+> Task :feature:onboarding:parseDebugLocalResources UP-TO-DATE
+> Task :feature:inbox:generateDebugAssets UP-TO-DATE
+> Task :feature:search:generateDebugRFile UP-TO-DATE
+> Task :platform:crypto:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:settings:parseDebugLocalResources UP-TO-DATE
+> Task :feature:onboarding:generateDebugAssets UP-TO-DATE
+> Task :feature:analytics:generateDebugAssets UP-TO-DATE
+> Task :feature:search:generateDebugAssets UP-TO-DATE
+> Task :feature:onboarding:generateDebugRFile UP-TO-DATE
+> Task :platform:backup:generateDebugAssets UP-TO-DATE
+> Task :feature:settings:generateDebugAssets UP-TO-DATE
+> Task :platform:backup:packageDebugResources UP-TO-DATE
+> Task :platform:capture:generateDebugAssets UP-TO-DATE
+> Task :feature:settings:generateDebugRFile UP-TO-DATE
+> Task :feature:inbox:generateDebugRFile UP-TO-DATE
+> Task :platform:crypto:generateDebugAssets UP-TO-DATE
+> Task :platform:crypto:parseReleaseLocalResources FROM-CACHE
+> Task :platform:media:generateDebugAssets UP-TO-DATE
+> Task :platform:storage:parseReleaseLocalResources FROM-CACHE
+> Task :platform:backup:parseDebugLocalResources UP-TO-DATE
+> Task :platform:backup:generateDebugRFile UP-TO-DATE
+> Task :platform:storage:generateDebugAssets UP-TO-DATE
+> Task :platform:crypto:transformDebugClassesWithAsm UP-TO-DATE
+> Task :platform:crypto:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :platform:crypto:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :platform:storage:generateReleaseRFile FROM-CACHE
+> Task :platform:crypto:generateReleaseRFile FROM-CACHE
+> Task :platform:storage:kspDebugKotlin UP-TO-DATE
+> Task :app:generateDebugGlobalSynthetics FROM-CACHE
+> Task :platform:crypto:kspReleaseKotlin FROM-CACHE
+> Task :platform:storage:compileDebugKotlin UP-TO-DATE
+> Task :core:designsystem:processDebugJavaRes UP-TO-DATE
+> Task :platform:crypto:processDebugJavaRes UP-TO-DATE
+> Task :platform:storage:processDebugJavaRes UP-TO-DATE
+> Task :platform:storage:compileDebugJavaWithJavac UP-TO-DATE
+> Task :platform:storage:transformDebugClassesWithAsm UP-TO-DATE
+> Task :platform:storage:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :platform:media:kspDebugKotlin UP-TO-DATE
+> Task :platform:crypto:mergeDebugAssets
+> Task :platform:storage:mergeDebugAssets
+> Task :platform:capture:mergeDebugAssets
+> Task :feature:analytics:mergeDebugAssets
+> Task :core:designsystem:mergeDebugAssets
+> Task :platform:backup:mergeDebugAssets
+> Task :feature:inbox:mergeDebugAssets
+> Task :feature:conversation:mergeDebugAssets
+> Task :feature:search:mergeDebugAssets
+> Task :platform:storage:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :platform:media:mergeDebugAssets
+> Task :feature:health:mergeDebugAssets
+> Task :feature:onboarding:mergeDebugAssets
+> Task :feature:settings:mergeDebugAssets
+> Task :platform:backup:kspDebugKotlin UP-TO-DATE
+> Task :platform:media:compileDebugKotlin UP-TO-DATE
+> Task :platform:media:processDebugJavaRes UP-TO-DATE
+> Task :app:desugarDebugFileDependencies FROM-CACHE
+> Task :platform:backup:compileDebugKotlin UP-TO-DATE
+> Task :platform:backup:compileDebugJavaWithJavac UP-TO-DATE
+> Task :platform:backup:transformDebugClassesWithAsm UP-TO-DATE
+> Task :platform:backup:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :platform:backup:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :platform:backup:processDebugJavaRes UP-TO-DATE
+> Task :platform:media:compileDebugJavaWithJavac UP-TO-DATE
+> Task :platform:media:transformDebugClassesWithAsm UP-TO-DATE
+> Task :platform:media:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :platform:media:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :platform:capture:kspDebugKotlin UP-TO-DATE
+> Task :core:designsystem:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:analytics:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:conversation:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:onboarding:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:inbox:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:health:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:search:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:settings:writeDebugAarMetadata UP-TO-DATE
+> Task :platform:backup:writeDebugAarMetadata UP-TO-DATE
+> Task :platform:capture:writeDebugAarMetadata UP-TO-DATE
+> Task :platform:crypto:writeDebugAarMetadata UP-TO-DATE
+> Task :platform:media:writeDebugAarMetadata UP-TO-DATE
+> Task :platform:storage:writeDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :platform:capture:compileDebugKotlin UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :platform:capture:processDebugJavaRes UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :platform:capture:compileDebugJavaWithJavac UP-TO-DATE
+> Task :core:designsystem:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:analytics:extractDeepLinksDebug UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:conversation:extractDeepLinksDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :feature:analytics:processDebugManifest UP-TO-DATE
+> Task :feature:health:extractDeepLinksDebug UP-TO-DATE
+> Task :platform:capture:transformDebugClassesWithAsm UP-TO-DATE
+> Task :core:designsystem:processDebugManifest UP-TO-DATE
+> Task :platform:capture:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :platform:capture:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :feature:conversation:processDebugManifest UP-TO-DATE
+> Task :feature:inbox:kspDebugKotlin UP-TO-DATE
+> Task :feature:analytics:kspDebugKotlin UP-TO-DATE
+> Task :feature:conversation:kspDebugKotlin UP-TO-DATE
+> Task :feature:health:kspDebugKotlin UP-TO-DATE
+> Task :feature:onboarding:kspDebugKotlin UP-TO-DATE
+> Task :feature:health:processDebugManifest UP-TO-DATE
+> Task :feature:conversation:compileDebugKotlin UP-TO-DATE
+> Task :feature:analytics:compileDebugKotlin UP-TO-DATE
+> Task :feature:inbox:compileDebugKotlin UP-TO-DATE
+> Task :feature:health:compileDebugKotlin UP-TO-DATE
+> Task :feature:onboarding:compileDebugKotlin UP-TO-DATE
+> Task :feature:analytics:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:conversation:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:search:kspDebugKotlin UP-TO-DATE
+> Task :feature:inbox:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:health:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:onboarding:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:settings:kspDebugKotlin UP-TO-DATE
+> Task :feature:analytics:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:analytics:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:analytics:processDebugJavaRes UP-TO-DATE
+> Task :feature:conversation:processDebugJavaRes UP-TO-DATE
+> Task :feature:search:compileDebugKotlin UP-TO-DATE
+> Task :feature:conversation:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:inbox:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:health:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:onboarding:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:settings:compileDebugKotlin UP-TO-DATE
+> Task :feature:health:processDebugJavaRes UP-TO-DATE
+> Task :feature:conversation:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:onboarding:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:health:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:inbox:processDebugJavaRes UP-TO-DATE
+> Task :feature:inbox:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:onboarding:processDebugJavaRes UP-TO-DATE
+> Task :platform:crypto:bundleLibRuntimeToDirDebug
+> Task :feature:search:processDebugJavaRes UP-TO-DATE
+> Task :feature:search:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:settings:processDebugJavaRes UP-TO-DATE
+> Task :feature:settings:compileDebugJavaWithJavac UP-TO-DATE
+> Task :core:designsystem:bundleLibRuntimeToDirDebug
+> Task :platform:media:bundleLibRuntimeToDirDebug
+> Task :feature:settings:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:search:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:search:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:settings:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :feature:onboarding:bundleLibRuntimeToDirDebug
+> Task :feature:analytics:bundleLibRuntimeToDirDebug
+> Task :platform:backup:bundleLibRuntimeToDirDebug
+> Task :feature:conversation:bundleLibRuntimeToDirDebug
+> Task :feature:search:bundleLibRuntimeToDirDebug
+> Task :feature:inbox:bundleLibRuntimeToDirDebug
+> Task :feature:settings:bundleLibRuntimeToDirDebug
+> Task :platform:capture:bundleLibRuntimeToDirDebug
+> Task :feature:health:bundleLibRuntimeToDirDebug
+> Task :feature:onboarding:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:inbox:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:conversation:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:search:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:health:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:settings:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:analytics:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :app:hiltCollectClassesDebug UP-TO-DATE
+> Task :app:hiltAggregateDepsDebug UP-TO-DATE
+> Task :app:hiltJavaCompileDebug UP-TO-DATE
+> Task :feature:inbox:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:inbox:processDebugManifest UP-TO-DATE
+> Task :feature:onboarding:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:onboarding:processDebugManifest UP-TO-DATE
+> Task :feature:search:extractDeepLinksDebug UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets FROM-CACHE
+> Task :feature:settings:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:search:processDebugManifest UP-TO-DATE
+> Task :feature:settings:processDebugManifest UP-TO-DATE
+> Task :platform:backup:extractDeepLinksDebug UP-TO-DATE
+> Task :platform:capture:extractDeepLinksDebug UP-TO-DATE
+> Task :platform:backup:processDebugManifest UP-TO-DATE
+> Task :platform:crypto:extractDeepLinksDebug UP-TO-DATE
+> Task :platform:capture:processDebugManifest UP-TO-DATE
+> Task :platform:crypto:processDebugManifest UP-TO-DATE
+> Task :platform:media:extractDeepLinksDebug UP-TO-DATE
+> Task :platform:storage:extractDeepLinksDebug UP-TO-DATE
+> Task :platform:media:processDebugManifest UP-TO-DATE
+> Task :platform:storage:processDebugManifest UP-TO-DATE
+> Task :core:designsystem:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:designsystem:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:analytics:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:analytics:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:conversation:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:conversation:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:health:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:health:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:inbox:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:inbox:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:onboarding:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:onboarding:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:search:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:search:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:settings:mapDebugSourceSetPaths UP-TO-DATE
+> Task :feature:settings:compileDebugLibraryResources UP-TO-DATE
+> Task :platform:backup:mapDebugSourceSetPaths UP-TO-DATE
+> Task :platform:backup:compileDebugLibraryResources UP-TO-DATE
+> Task :platform:capture:mapDebugSourceSetPaths UP-TO-DATE
+> Task :platform:capture:compileDebugLibraryResources UP-TO-DATE
+> Task :platform:crypto:mapDebugSourceSetPaths UP-TO-DATE
+> Task :platform:crypto:compileDebugLibraryResources UP-TO-DATE
+> Task :platform:media:mapDebugSourceSetPaths UP-TO-DATE
+> Task :platform:media:compileDebugLibraryResources UP-TO-DATE
+> Task :platform:storage:mapDebugSourceSetPaths UP-TO-DATE
+> Task :platform:storage:compileDebugLibraryResources UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:mergeDebugJniLibFolders
+> Task :core:designsystem:mergeDebugJniLibFolders
+> Task :core:designsystem:mergeDebugNativeLibs NO-SOURCE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:transformDebugClassesWithAsm UP-TO-DATE
+> Task :core:designsystem:copyDebugJniLibsProjectOnly
+> Task :feature:analytics:mergeDebugJniLibFolders
+> Task :feature:analytics:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:analytics:copyDebugJniLibsProjectOnly
+> Task :feature:conversation:mergeDebugJniLibFolders
+> Task :feature:conversation:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:conversation:copyDebugJniLibsProjectOnly
+> Task :feature:health:mergeDebugJniLibFolders
+> Task :feature:health:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:health:copyDebugJniLibsProjectOnly
+> Task :feature:inbox:mergeDebugJniLibFolders
+> Task :feature:inbox:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:inbox:copyDebugJniLibsProjectOnly
+> Task :feature:onboarding:mergeDebugJniLibFolders
+> Task :feature:onboarding:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:onboarding:copyDebugJniLibsProjectOnly
+> Task :feature:search:mergeDebugJniLibFolders
+> Task :feature:search:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:search:copyDebugJniLibsProjectOnly
+> Task :platform:storage:bundleLibRuntimeToDirDebug
+> Task :feature:settings:mergeDebugJniLibFolders
+> Task :feature:settings:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:settings:copyDebugJniLibsProjectOnly
+> Task :app:checkDebugDuplicateClasses
+> Task :platform:backup:mergeDebugJniLibFolders
+> Task :platform:backup:mergeDebugNativeLibs NO-SOURCE
+> Task :app:mergeExtDexDebug FROM-CACHE
+> Task :platform:crypto:compileReleaseKotlin
+> Task :platform:crypto:compileReleaseJavaWithJavac FROM-CACHE
+> Task :platform:crypto:transformReleaseClassesWithAsm FROM-CACHE
+> Task :platform:capture:mergeDebugJniLibFolders
+> Task :platform:capture:mergeDebugNativeLibs NO-SOURCE
+> Task :platform:crypto:bundleLibCompileToJarRelease
+> Task :platform:capture:copyDebugJniLibsProjectOnly
+> Task :app:mergeDebugJavaResource
+> Task :platform:backup:copyDebugJniLibsProjectOnly
+> Task :platform:crypto:mergeDebugJniLibFolders
+> Task :platform:crypto:mergeDebugNativeLibs NO-SOURCE
+> Task :platform:media:mergeDebugJniLibFolders
+> Task :platform:media:mergeDebugNativeLibs NO-SOURCE
+> Task :platform:media:copyDebugJniLibsProjectOnly
+> Task :platform:crypto:copyDebugJniLibsProjectOnly
+> Task :app:writeDebugAppMetadata
+> Task :platform:storage:mergeDebugJniLibFolders
+> Task :platform:storage:mergeDebugNativeLibs NO-SOURCE
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :platform:storage:copyDebugJniLibsProjectOnly
+> Task :app:validateSigningDebug
+> Task :core:designsystem:preReleaseBuild UP-TO-DATE
+> Task :core:designsystem:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseJniLibFolders
+> Task :feature:analytics:preReleaseBuild UP-TO-DATE
+> Task :core:designsystem:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:designsystem:copyReleaseJniLibsProjectOnly
+> Task :feature:analytics:mergeReleaseJniLibFolders
+> Task :feature:conversation:preReleaseBuild UP-TO-DATE
+> Task :feature:analytics:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:analytics:copyReleaseJniLibsProjectOnly
+> Task :feature:health:preReleaseBuild UP-TO-DATE
+> Task :feature:conversation:mergeReleaseJniLibFolders
+> Task :feature:conversation:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:health:mergeReleaseJniLibFolders
+> Task :feature:conversation:copyReleaseJniLibsProjectOnly
+> Task :feature:inbox:preReleaseBuild UP-TO-DATE
+> Task :feature:health:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:health:copyReleaseJniLibsProjectOnly
+> Task :feature:inbox:mergeReleaseJniLibFolders
+> Task :feature:onboarding:preReleaseBuild UP-TO-DATE
+> Task :feature:inbox:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:onboarding:mergeReleaseJniLibFolders
+> Task :feature:onboarding:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:inbox:copyReleaseJniLibsProjectOnly
+> Task :feature:search:preReleaseBuild UP-TO-DATE
+> Task :feature:onboarding:copyReleaseJniLibsProjectOnly
+> Task :feature:search:mergeReleaseJniLibFolders
+> Task :feature:settings:preReleaseBuild UP-TO-DATE
+> Task :feature:search:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:search:copyReleaseJniLibsProjectOnly
+> Task :platform:backup:preReleaseBuild UP-TO-DATE
+> Task :feature:settings:mergeReleaseJniLibFolders
+> Task :feature:settings:mergeReleaseNativeLibs NO-SOURCE
+> Task :platform:backup:mergeReleaseJniLibFolders
+> Task :feature:settings:copyReleaseJniLibsProjectOnly
+> Task :platform:capture:preReleaseBuild UP-TO-DATE
+> Task :platform:backup:mergeReleaseNativeLibs NO-SOURCE
+> Task :platform:capture:mergeReleaseJniLibFolders
+> Task :platform:backup:copyReleaseJniLibsProjectOnly
+> Task :platform:capture:mergeReleaseNativeLibs NO-SOURCE
+> Task :platform:capture:copyReleaseJniLibsProjectOnly
+> Task :platform:media:preReleaseBuild UP-TO-DATE
+> Task :platform:crypto:mergeReleaseJniLibFolders
+> Task :platform:crypto:mergeReleaseNativeLibs NO-SOURCE
+> Task :platform:media:mergeReleaseJniLibFolders
+> Task :platform:media:mergeReleaseNativeLibs NO-SOURCE
+> Task :platform:crypto:copyReleaseJniLibsProjectOnly
+> Task :platform:media:copyReleaseJniLibsProjectOnly
+> Task :platform:storage:mergeReleaseJniLibFolders
+> Task :platform:storage:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:designsystem:generateReleaseResources FROM-CACHE
+> Task :platform:storage:copyReleaseJniLibsProjectOnly
+> Task :app:mergeReleaseNativeLibs
+> Task :app:mergeDebugNativeLibs
+> Task :core:designsystem:packageReleaseResources
+> Task :app:dexBuilderDebug
+> Task :core:designsystem:processReleaseNavigationResources FROM-CACHE
+> Task :core:designsystem:parseReleaseLocalResources FROM-CACHE
+> Task :core:designsystem:generateReleaseRFile FROM-CACHE
+> Task :app:stripReleaseDebugSymbols
+> Task :app:mergeProjectDexDebug
+> Task :core:designsystem:javaPreCompileRelease FROM-CACHE
+> Task :feature:onboarding:generateReleaseResources FROM-CACHE
+> Task :app:stripDebugDebugSymbols
+> Task :feature:onboarding:packageReleaseResources
+> Task :feature:onboarding:processReleaseNavigationResources FROM-CACHE
+> Task :platform:capture:generateReleaseResources FROM-CACHE
+> Task :feature:onboarding:parseReleaseLocalResources FROM-CACHE
+> Task :feature:onboarding:generateReleaseRFile FROM-CACHE
+> Task :app:extractReleaseNativeSymbolTables
+> Task :platform:capture:processReleaseNavigationResources FROM-CACHE
+> Task :platform:media:generateReleaseResources FROM-CACHE
+> Task :app:mergeReleaseNativeDebugMetadata
+> Task :platform:capture:packageReleaseResources
+> Task :platform:media:processReleaseNavigationResources FROM-CACHE
+> Task :platform:capture:parseReleaseLocalResources FROM-CACHE
+> Task :platform:capture:generateReleaseRFile FROM-CACHE
+> Task :platform:crypto:bundleLibRuntimeToJarRelease
+> Task :platform:media:javaPreCompileRelease FROM-CACHE
+> Task :feature:onboarding:javaPreCompileRelease FROM-CACHE
+> Task :platform:capture:javaPreCompileRelease FROM-CACHE
+> Task :platform:media:packageReleaseResources
+> Task :feature:inbox:generateReleaseResources FROM-CACHE
+> Task :platform:media:parseReleaseLocalResources FROM-CACHE
+> Task :feature:inbox:processReleaseNavigationResources FROM-CACHE
+> Task :platform:media:generateReleaseRFile FROM-CACHE
+> Task :feature:inbox:javaPreCompileRelease FROM-CACHE
+> Task :feature:conversation:processReleaseNavigationResources FROM-CACHE
+> Task :feature:search:generateReleaseResources FROM-CACHE
+> Task :feature:inbox:packageReleaseResources
+> Task :feature:inbox:parseReleaseLocalResources FROM-CACHE
+> Task :feature:conversation:javaPreCompileRelease FROM-CACHE
+> Task :feature:search:processReleaseNavigationResources FROM-CACHE
+> Task :feature:inbox:generateReleaseRFile FROM-CACHE
+> Task :feature:search:javaPreCompileRelease FROM-CACHE
+> Task :feature:conversation:generateReleaseResources FROM-CACHE
+> Task :feature:search:packageReleaseResources
+> Task :feature:health:generateReleaseResources FROM-CACHE
+> Task :feature:health:processReleaseNavigationResources FROM-CACHE
+> Task :feature:search:parseReleaseLocalResources FROM-CACHE
+> Task :feature:health:javaPreCompileRelease FROM-CACHE
+> Task :feature:settings:generateReleaseResources FROM-CACHE
+> Task :feature:health:packageReleaseResources
+> Task :feature:search:generateReleaseRFile FROM-CACHE
+> Task :feature:conversation:packageReleaseResources
+> Task :feature:settings:processReleaseNavigationResources FROM-CACHE
+> Task :feature:health:parseReleaseLocalResources FROM-CACHE
+> Task :feature:settings:packageReleaseResources
+> Task :feature:conversation:parseReleaseLocalResources FROM-CACHE
+> Task :platform:backup:generateReleaseResources FROM-CACHE
+> Task :feature:settings:parseReleaseLocalResources FROM-CACHE
+> Task :feature:health:generateReleaseRFile FROM-CACHE
+> Task :platform:backup:processReleaseNavigationResources FROM-CACHE
+> Task :feature:conversation:generateReleaseRFile FROM-CACHE
+> Task :feature:settings:generateReleaseRFile FROM-CACHE
+> Task :platform:backup:javaPreCompileRelease FROM-CACHE
+> Task :feature:settings:javaPreCompileRelease FROM-CACHE
+> Task :feature:analytics:processReleaseNavigationResources FROM-CACHE
+> Task :feature:analytics:generateReleaseResources FROM-CACHE
+> Task :platform:backup:packageReleaseResources
+> Task :platform:crypto:mergeReleaseGeneratedProguardFiles
+> Task :feature:analytics:javaPreCompileRelease FROM-CACHE
+> Task :platform:backup:parseReleaseLocalResources FROM-CACHE
+> Task :platform:backup:generateReleaseRFile FROM-CACHE
+> Task :feature:analytics:packageReleaseResources
+> Task :feature:analytics:parseReleaseLocalResources FROM-CACHE
+> Task :feature:analytics:generateReleaseRFile FROM-CACHE
+> Task :platform:crypto:exportReleaseConsumerProguardFiles
+> Task :core:designsystem:prepareReleaseArtProfile
+> Task :feature:analytics:prepareReleaseArtProfile
+> Task :feature:health:prepareReleaseArtProfile
+> Task :feature:conversation:prepareReleaseArtProfile
+> Task :feature:inbox:prepareReleaseArtProfile
+> Task :feature:search:prepareReleaseArtProfile
+> Task :feature:onboarding:prepareReleaseArtProfile
+> Task :feature:settings:prepareReleaseArtProfile
+> Task :platform:backup:prepareReleaseArtProfile
+> Task :platform:capture:prepareReleaseArtProfile
+> Task :platform:crypto:prepareReleaseArtProfile
+> Task :platform:media:prepareReleaseArtProfile
+> Task :platform:storage:prepareReleaseArtProfile
+> Task :app:generateReleaseResources FROM-CACHE
+> Task :app:generateReleaseBuildConfig
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:packageReleaseResources
+> Task :core:designsystem:writeReleaseAarMetadata
+> Task :feature:analytics:writeReleaseAarMetadata
+> Task :feature:conversation:writeReleaseAarMetadata
+> Task :feature:health:writeReleaseAarMetadata
+> Task :app:processReleaseNavigationResources
+> Task :feature:inbox:writeReleaseAarMetadata
+> Task :feature:onboarding:writeReleaseAarMetadata
+> Task :app:parseReleaseLocalResources FROM-CACHE
+> Task :feature:search:writeReleaseAarMetadata
+> Task :feature:settings:writeReleaseAarMetadata
+> Task :platform:capture:writeReleaseAarMetadata
+> Task :app:generateReleaseRFile FROM-CACHE
+> Task :platform:backup:writeReleaseAarMetadata
+> Task :platform:media:writeReleaseAarMetadata
+> Task :platform:crypto:writeReleaseAarMetadata
+> Task :platform:storage:writeReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:compileReleaseNavigationResources FROM-CACHE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :core:designsystem:extractDeepLinksRelease FROM-CACHE
+> Task :core:designsystem:processReleaseManifest FROM-CACHE
+> Task :feature:analytics:extractDeepLinksRelease FROM-CACHE
+> Task :app:checkReleaseAarMetadata
+> Task :feature:conversation:extractDeepLinksRelease FROM-CACHE
+> Task :feature:conversation:processReleaseManifest FROM-CACHE
+> Task :feature:health:extractDeepLinksRelease FROM-CACHE
+> Task :feature:health:processReleaseManifest FROM-CACHE
+> Task :feature:inbox:extractDeepLinksRelease FROM-CACHE
+> Task :feature:analytics:processReleaseManifest FROM-CACHE
+> Task :feature:onboarding:extractDeepLinksRelease FROM-CACHE
+> Task :feature:inbox:processReleaseManifest FROM-CACHE
+> Task :feature:onboarding:processReleaseManifest FROM-CACHE
+> Task :feature:search:extractDeepLinksRelease FROM-CACHE
+> Task :feature:settings:extractDeepLinksRelease FROM-CACHE
+> Task :feature:search:processReleaseManifest FROM-CACHE
+> Task :platform:backup:extractDeepLinksRelease FROM-CACHE
+> Task :platform:backup:processReleaseManifest FROM-CACHE
+> Task :feature:settings:processReleaseManifest FROM-CACHE
+> Task :platform:capture:extractDeepLinksRelease FROM-CACHE
+> Task :platform:capture:processReleaseManifest FROM-CACHE
+> Task :platform:crypto:extractDeepLinksRelease FROM-CACHE
+> Task :platform:media:extractDeepLinksRelease FROM-CACHE
+> Task :platform:crypto:processReleaseManifest FROM-CACHE
+> Task :platform:storage:extractDeepLinksRelease FROM-CACHE
+> Task :platform:media:processReleaseManifest FROM-CACHE
+> Task :core:designsystem:mapReleaseSourceSetPaths
+> Task :platform:storage:processReleaseManifest FROM-CACHE
+> Task :core:designsystem:compileReleaseLibraryResources
+> Task :feature:analytics:mapReleaseSourceSetPaths
+> Task :app:mergeReleaseArtProfile
+> Task :feature:conversation:mapReleaseSourceSetPaths
+> Task :feature:conversation:compileReleaseLibraryResources
+> Task :feature:analytics:compileReleaseLibraryResources
+> Task :feature:health:mapReleaseSourceSetPaths
+> Task :feature:inbox:mapReleaseSourceSetPaths
+> Task :feature:health:compileReleaseLibraryResources FROM-CACHE
+> Task :feature:inbox:compileReleaseLibraryResources FROM-CACHE
+> Task :feature:onboarding:mapReleaseSourceSetPaths
+> Task :feature:search:mapReleaseSourceSetPaths
+> Task :feature:onboarding:compileReleaseLibraryResources FROM-CACHE
+> Task :feature:search:compileReleaseLibraryResources FROM-CACHE
+> Task :feature:settings:mapReleaseSourceSetPaths
+> Task :platform:backup:mapReleaseSourceSetPaths
+> Task :platform:backup:compileReleaseLibraryResources FROM-CACHE
+> Task :feature:settings:compileReleaseLibraryResources FROM-CACHE
+> Task :platform:capture:mapReleaseSourceSetPaths
+> Task :platform:crypto:mapReleaseSourceSetPaths
+> Task :platform:capture:compileReleaseLibraryResources
+> Task :platform:crypto:compileReleaseLibraryResources FROM-CACHE
+> Task :platform:media:mapReleaseSourceSetPaths
+> Task :platform:storage:mapReleaseSourceSetPaths
+> Task :platform:media:compileReleaseLibraryResources FROM-CACHE
+> Task :platform:storage:compileReleaseLibraryResources FROM-CACHE
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseStartupProfile
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :core:designsystem:generateReleaseAssets UP-TO-DATE
+> Task :platform:crypto:processReleaseJavaRes
+> Task :feature:analytics:generateReleaseAssets UP-TO-DATE
+> Task :core:designsystem:mergeReleaseAssets
+> Task :feature:conversation:generateReleaseAssets UP-TO-DATE
+> Task :feature:analytics:mergeReleaseAssets
+> Task :feature:health:generateReleaseAssets UP-TO-DATE
+> Task :feature:health:mergeReleaseAssets
+> Task :feature:conversation:mergeReleaseAssets
+> Task :feature:inbox:generateReleaseAssets UP-TO-DATE
+> Task :feature:onboarding:generateReleaseAssets UP-TO-DATE
+> Task :feature:inbox:mergeReleaseAssets
+> Task :feature:onboarding:mergeReleaseAssets
+> Task :feature:search:generateReleaseAssets UP-TO-DATE
+> Task :feature:settings:generateReleaseAssets UP-TO-DATE
+> Task :feature:settings:mergeReleaseAssets
+> Task :platform:backup:generateReleaseAssets UP-TO-DATE
+> Task :feature:search:mergeReleaseAssets
+> Task :platform:capture:generateReleaseAssets UP-TO-DATE
+> Task :platform:backup:mergeReleaseAssets
+> Task :platform:crypto:generateReleaseAssets UP-TO-DATE
+> Task :platform:capture:mergeReleaseAssets
+> Task :platform:media:generateReleaseAssets UP-TO-DATE
+> Task :platform:crypto:mergeReleaseAssets
+> Task :platform:storage:generateReleaseAssets UP-TO-DATE
+> Task :platform:media:mergeReleaseAssets
+> Task :platform:storage:mergeReleaseAssets
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :core:designsystem:prepareLintJarForPublish
+> Task :feature:analytics:extractProguardFiles
+> Task :core:designsystem:extractProguardFiles
+> Task :platform:crypto:createFullJarRelease
+> Task :platform:crypto:extractProguardFiles
+> Task :platform:capture:extractProguardFiles
+> Task :platform:crypto:prepareLintJarForPublish
+> Task :platform:media:extractProguardFiles
+> Task :platform:storage:extractProguardFiles
+> Task :platform:storage:prepareLintJarForPublish
+> Task :platform:media:prepareLintJarForPublish
+> Task :platform:capture:prepareLintJarForPublish
+> Task :feature:analytics:prepareLintJarForPublish
+> Task :feature:conversation:extractProguardFiles
+> Task :feature:conversation:prepareLintJarForPublish
+> Task :feature:health:extractProguardFiles
+> Task :feature:health:prepareLintJarForPublish
+> Task :feature:inbox:extractProguardFiles
+> Task :feature:inbox:prepareLintJarForPublish
+> Task :feature:onboarding:extractProguardFiles
+> Task :feature:onboarding:prepareLintJarForPublish
+> Task :feature:search:extractProguardFiles
+> Task :feature:search:prepareLintJarForPublish
+> Task :feature:settings:extractProguardFiles
+> Task :platform:backup:extractProguardFiles
+> Task :app:extractReleaseVersionControlInfo
+
+> Task :app:processReleaseMainManifest
+/Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/app/src/main/AndroidManifest.xml:7:5-87 Warning:
+	uses-permission#android.permission.INTERNET was tagged at AndroidManifest.xml:7 to remove other declarations but no other declaration present
+
+> Task :platform:backup:prepareLintJarForPublish
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :feature:onboarding:checkReleaseAarMetadata
+> Task :feature:onboarding:extractDeepLinksForAarRelease
+> Task :feature:settings:prepareLintJarForPublish
+> Task :feature:inbox:extractDeepLinksForAarRelease FROM-CACHE
+> Task :feature:inbox:checkReleaseAarMetadata
+> Task :feature:conversation:checkReleaseAarMetadata
+> Task :feature:search:extractDeepLinksForAarRelease FROM-CACHE
+> Task :feature:conversation:extractDeepLinksForAarRelease FROM-CACHE
+> Task :feature:search:checkReleaseAarMetadata
+> Task :feature:health:extractDeepLinksForAarRelease FROM-CACHE
+> Task :feature:analytics:checkReleaseAarMetadata
+> Task :feature:analytics:extractDeepLinksForAarRelease FROM-CACHE
+> Task :feature:settings:extractDeepLinksForAarRelease FROM-CACHE
+> Task :core:designsystem:checkReleaseAarMetadata
+> Task :feature:health:checkReleaseAarMetadata
+> Task :platform:capture:checkReleaseAarMetadata
+> Task :platform:capture:extractDeepLinksForAarRelease FROM-CACHE
+> Task :core:designsystem:extractDeepLinksForAarRelease FROM-CACHE
+> Task :platform:media:checkReleaseAarMetadata
+> Task :platform:media:extractDeepLinksForAarRelease FROM-CACHE
+> Task :platform:backup:extractDeepLinksForAarRelease FROM-CACHE
+> Task :platform:backup:checkReleaseAarMetadata
+> Task :platform:storage:extractDeepLinksForAarRelease FROM-CACHE
+> Task :platform:storage:checkReleaseAarMetadata
+> Task :platform:crypto:extractDeepLinksForAarRelease FROM-CACHE
+> Task :platform:crypto:mergeReleaseConsumerProguardFiles
+> Task :platform:crypto:checkReleaseAarMetadata
+> Task :platform:capture:writeReleaseLintModelMetadata
+> Task :core:designsystem:writeReleaseLintModelMetadata
+> Task :platform:crypto:mergeReleaseJavaResource
+> Task :platform:storage:writeReleaseLintModelMetadata
+> Task :platform:media:writeReleaseLintModelMetadata
+> Task :feature:conversation:writeReleaseLintModelMetadata
+> Task :feature:analytics:writeReleaseLintModelMetadata
+> Task :feature:settings:checkReleaseAarMetadata
+> Task :platform:crypto:writeReleaseLintModelMetadata
+> Task :feature:onboarding:writeReleaseLintModelMetadata
+> Task :feature:health:writeReleaseLintModelMetadata
+> Task :platform:backup:writeReleaseLintModelMetadata
+> Task :feature:settings:writeReleaseLintModelMetadata
+> Task :feature:search:writeReleaseLintModelMetadata
+> Task :feature:inbox:writeReleaseLintModelMetadata
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :core:designsystem:extractDeepLinksForAarDebug FROM-CACHE
+> Task :core:designsystem:mergeDebugGeneratedProguardFiles
+> Task :core:designsystem:mergeDebugConsumerProguardFiles
+> Task :core:designsystem:checkDebugAarMetadata
+> Task :platform:storage:checkDebugAarMetadata
+> Task :core:designsystem:mergeDebugJavaResource
+> Task :platform:storage:extractDeepLinksForAarDebug FROM-CACHE
+> Task :platform:storage:mergeDebugGeneratedProguardFiles
+> Task :platform:storage:mergeDebugConsumerProguardFiles
+> Task :platform:storage:prepareDebugArtProfile
+> Task :core:designsystem:prepareDebugArtProfile
+> Task :platform:crypto:checkDebugAarMetadata
+> Task :platform:storage:mergeDebugJavaResource
+> Task :platform:crypto:extractDeepLinksForAarDebug FROM-CACHE
+> Task :platform:crypto:mergeDebugGeneratedProguardFiles
+> Task :platform:crypto:mergeDebugConsumerProguardFiles
+> Task :platform:crypto:prepareDebugArtProfile
+> Task :platform:crypto:mergeDebugJavaResource
+> Task :platform:capture:checkDebugAarMetadata
+> Task :platform:capture:extractDeepLinksForAarDebug FROM-CACHE
+> Task :platform:capture:mergeDebugGeneratedProguardFiles
+> Task :platform:capture:mergeDebugConsumerProguardFiles
+> Task :platform:capture:prepareDebugArtProfile
+> Task :platform:capture:mergeDebugJavaResource
+> Task :platform:media:checkDebugAarMetadata
+> Task :platform:media:extractDeepLinksForAarDebug FROM-CACHE
+> Task :platform:media:mergeDebugGeneratedProguardFiles
+> Task :platform:media:mergeDebugConsumerProguardFiles
+> Task :platform:media:prepareDebugArtProfile
+> Task :platform:media:mergeDebugJavaResource
+> Task :platform:backup:checkDebugAarMetadata
+> Task :platform:crypto:generateReleaseLintModel
+> Task :platform:backup:extractDeepLinksForAarDebug FROM-CACHE
+> Task :platform:backup:mergeDebugGeneratedProguardFiles
+> Task :platform:crypto:generateReleaseLintVitalModel
+> Task :platform:backup:mergeDebugConsumerProguardFiles
+> Task :platform:backup:prepareDebugArtProfile
+> Task :platform:backup:mergeDebugJavaResource
+> Task :feature:onboarding:checkDebugAarMetadata
+> Task :feature:onboarding:extractDeepLinksForAarDebug FROM-CACHE
+> Task :feature:onboarding:mergeDebugGeneratedProguardFiles
+> Task :feature:onboarding:mergeDebugConsumerProguardFiles
+> Task :feature:onboarding:prepareDebugArtProfile
+> Task :feature:onboarding:mergeDebugJavaResource
+> Task :feature:inbox:checkDebugAarMetadata
+> Task :app:collectReleaseDependencies
+
+> Task :core:designsystem:compileReleaseKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/core/designsystem/src/main/kotlin/dev/quietinbox/core/designsystem/components/Labels.kt:38:111 'val Icons.Outlined.HelpOutline: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.HelpOutline.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/core/designsystem/src/main/kotlin/dev/quietinbox/core/designsystem/components/Labels.kt:39:109 'val Icons.Outlined.HelpOutline: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.HelpOutline.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/core/designsystem/src/main/kotlin/dev/quietinbox/core/designsystem/components/Labels.kt:48:108 'val Icons.Outlined.HelpOutline: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.HelpOutline.
+
+> Task :app:sdkReleaseDependencyData
+> Task :feature:inbox:extractDeepLinksForAarDebug FROM-CACHE
+> Task :feature:inbox:mergeDebugGeneratedProguardFiles
+> Task :core:designsystem:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:inbox:mergeDebugConsumerProguardFiles
+> Task :core:designsystem:bundleLibCompileToJarRelease
+> Task :core:designsystem:mergeReleaseGeneratedProguardFiles
+> Task :core:designsystem:exportReleaseConsumerProguardFiles
+> Task :core:designsystem:bundleLibRuntimeToJarRelease
+> Task :core:designsystem:processReleaseJavaRes
+> Task :core:designsystem:createFullJarRelease
+> Task :core:designsystem:mergeReleaseConsumerProguardFiles
+> Task :core:designsystem:mergeReleaseJavaResource
+> Task :app:mergeReleaseResources
+> Task :app:processReleaseResources
+> Task :core:designsystem:generateReleaseLintModel
+> Task :core:designsystem:generateReleaseLintVitalModel
+> Task :feature:inbox:prepareDebugArtProfile
+> Task :feature:conversation:checkDebugAarMetadata
+> Task :feature:inbox:mergeDebugJavaResource
+> Task :feature:conversation:extractDeepLinksForAarDebug FROM-CACHE
+> Task :feature:conversation:mergeDebugGeneratedProguardFiles
+> Task :feature:conversation:mergeDebugConsumerProguardFiles
+> Task :feature:conversation:prepareDebugArtProfile
+> Task :feature:conversation:mergeDebugJavaResource
+> Task :feature:search:checkDebugAarMetadata
+> Task :app:mergeLibDexDebug
+> Task :platform:storage:kspReleaseKotlin
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+
+> Task :platform:storage:compileReleaseKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/storage/src/main/kotlin/dev/quietinbox/platform/storage/repo/IngestRepository.kt:555:29 'when' is exhaustive so 'else' is redundant here.
+
+> Task :platform:storage:compileReleaseJavaWithJavac
+> Task :platform:storage:copyRoomSchemas NO-SOURCE
+> Task :platform:storage:transformReleaseClassesWithAsm
+> Task :platform:storage:bundleLibCompileToJarRelease
+> Task :platform:media:kspReleaseKotlin
+> Task :platform:media:compileReleaseKotlin
+> Task :platform:media:compileReleaseJavaWithJavac
+> Task :platform:storage:bundleLibRuntimeToJarRelease
+> Task :platform:media:transformReleaseClassesWithAsm
+> Task :platform:media:bundleLibCompileToJarRelease
+> Task :platform:capture:kspReleaseKotlin
+> Task :platform:crypto:extractDebugAnnotations
+> Task :core:designsystem:extractDebugAnnotations
+> Task :feature:search:extractDebugAnnotations
+> Task :platform:storage:extractReleaseAnnotations
+> Task :platform:capture:extractDebugAnnotations
+> Task :feature:conversation:extractDebugAnnotations
+> Task :platform:media:bundleLibRuntimeToJarRelease
+> Task :platform:storage:mergeReleaseGeneratedProguardFiles
+> Task :platform:media:mergeReleaseGeneratedProguardFiles
+> Task :platform:storage:exportReleaseConsumerProguardFiles
+> Task :platform:media:exportReleaseConsumerProguardFiles
+> Task :platform:media:processReleaseJavaRes
+> Task :platform:storage:processReleaseJavaRes
+> Task :platform:media:createFullJarRelease
+> Task :platform:capture:extractReleaseAnnotations
+> Task :platform:media:extractReleaseAnnotations
+> Task :platform:media:mergeReleaseConsumerProguardFiles
+> Task :platform:storage:mergeReleaseConsumerProguardFiles
+> Task :platform:storage:createFullJarRelease
+> Task :platform:media:mergeReleaseJavaResource
+> Task :platform:storage:mergeReleaseJavaResource
+> Task :platform:media:syncReleaseLibJars
+> Task :platform:media:bundleReleaseLocalLintAar
+> Task :core:designsystem:syncDebugLibJars
+> Task :core:designsystem:bundleDebugLocalLintAar
+> Task :platform:crypto:syncDebugLibJars
+> Task :platform:crypto:bundleDebugLocalLintAar
+> Task :platform:media:extractDebugAnnotations
+> Task :feature:conversation:syncDebugLibJars
+> Task :platform:crypto:extractReleaseAnnotations FROM-CACHE
+> Task :feature:conversation:bundleDebugLocalLintAar
+> Task :platform:crypto:syncReleaseLibJars
+> Task :platform:media:syncDebugLibJars
+> Task :feature:onboarding:extractDebugAnnotations
+> Task :platform:crypto:bundleReleaseLocalLintAar
+> Task :platform:media:bundleDebugLocalLintAar
+> Task :feature:search:extractDeepLinksForAarDebug FROM-CACHE
+> Task :feature:search:mergeDebugGeneratedProguardFiles
+> Task :feature:search:mergeDebugConsumerProguardFiles
+> Task :feature:search:prepareDebugArtProfile
+> Task :feature:onboarding:syncDebugLibJars
+> Task :feature:onboarding:bundleDebugLocalLintAar
+> Task :platform:capture:syncDebugLibJars
+> Task :platform:storage:syncReleaseLibJars
+> Task :feature:search:mergeDebugJavaResource
+> Task :platform:capture:bundleDebugLocalLintAar
+> Task :platform:storage:bundleReleaseLocalLintAar
+> Task :feature:search:syncDebugLibJars
+> Task :feature:health:checkDebugAarMetadata
+> Task :core:designsystem:extractReleaseAnnotations
+
+> Task :platform:capture:compileReleaseKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/SnapshotFactory.kt:97:34 'fun <T : Parcelable!> getParcelable(p0: String?): T?' is deprecated. Deprecated in Java.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/SnapshotFactory.kt:124:60 'static field EXTRA_LARGE_ICON: String' is deprecated. Deprecated in Java.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/SnapshotFactory.kt:124:102 'fun <T : Parcelable!> getParcelable(p0: String?): T?' is deprecated. Deprecated in Java.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/platform/capture/src/main/kotlin/dev/quietinbox/platform/capture/SnapshotFactory.kt:124:152 'static field EXTRA_LARGE_ICON: String' is deprecated. Deprecated in Java.
+
+> Task :core:designsystem:syncReleaseLibJars
+> Task :platform:capture:processReleaseJavaRes
+> Task :core:designsystem:bundleReleaseLocalLintAar
+> Task :feature:search:bundleDebugLocalLintAar
+> Task :feature:health:extractDeepLinksForAarDebug FROM-CACHE
+> Task :feature:health:mergeDebugGeneratedProguardFiles
+> Task :feature:health:extractDebugAnnotations
+> Task :feature:health:mergeDebugConsumerProguardFiles
+> Task :feature:health:prepareDebugArtProfile
+> Task :feature:settings:checkDebugAarMetadata
+> Task :feature:health:mergeDebugJavaResource
+> Task :platform:capture:mergeReleaseJavaResource
+> Task :platform:storage:generateReleaseLintModel
+> Task :feature:settings:extractDeepLinksForAarDebug FROM-CACHE
+> Task :feature:settings:mergeDebugGeneratedProguardFiles
+> Task :feature:settings:prepareDebugArtProfile
+> Task :feature:settings:extractDebugAnnotations
+> Task :feature:settings:mergeDebugConsumerProguardFiles
+> Task :platform:storage:generateReleaseLintVitalModel
+> Task :feature:analytics:checkDebugAarMetadata
+> Task :feature:analytics:extractDebugAnnotations
+> Task :feature:analytics:extractDeepLinksForAarDebug FROM-CACHE
+> Task :feature:analytics:prepareDebugArtProfile
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :feature:analytics:mergeDebugGeneratedProguardFiles
+> Task :feature:settings:mergeDebugJavaResource
+> Task :platform:media:generateReleaseLintVitalModel
+> Task :core:designsystem:writeDebugLintModelMetadata
+> Task :platform:media:generateReleaseLintModel
+> Task :core:designsystem:createFullJarDebug
+> Task :feature:analytics:writeDebugLintModelMetadata
+> Task :feature:analytics:mergeDebugJavaResource
+> Task :feature:analytics:createFullJarDebug
+> Task :feature:conversation:writeDebugLintModelMetadata
+> Task :feature:health:writeDebugLintModelMetadata
+> Task :platform:storage:extractDebugAnnotations
+> Task :feature:conversation:createFullJarDebug
+> Task :feature:health:createFullJarDebug
+> Task :feature:health:syncDebugLibJars
+> Task :feature:analytics:mergeDebugConsumerProguardFiles
+> Task :feature:inbox:writeDebugLintModelMetadata
+> Task :feature:onboarding:writeDebugLintModelMetadata
+> Task :feature:inbox:createFullJarDebug
+> Task :feature:search:writeDebugLintModelMetadata
+> Task :feature:health:bundleDebugLocalLintAar
+> Task :feature:search:createFullJarDebug
+> Task :feature:onboarding:createFullJarDebug
+> Task :feature:settings:writeDebugLintModelMetadata
+> Task :platform:backup:writeDebugLintModelMetadata
+> Task :platform:capture:writeDebugLintModelMetadata
+> Task :platform:crypto:createFullJarDebug
+> Task :feature:settings:createFullJarDebug
+> Task :platform:crypto:writeDebugLintModelMetadata
+> Task :feature:settings:syncDebugLibJars
+> Task :platform:backup:createFullJarDebug
+> Task :platform:capture:createFullJarDebug
+> Task :platform:media:createFullJarDebug
+> Task :platform:storage:writeDebugLintModelMetadata
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:analytics:syncDebugLibJars
+> Task :platform:media:writeDebugLintModelMetadata
+> Task :feature:settings:bundleDebugLocalLintAar
+> Task :feature:analytics:bundleDebugLocalLintAar
+> Task :platform:crypto:generateDebugLintModel
+> Task :platform:backup:extractDebugAnnotations
+> Task :core:designsystem:preDebugAndroidTestBuild UP-TO-DATE
+> Task :core:designsystem:preDebugUnitTestBuild UP-TO-DATE
+> Task :platform:capture:compileReleaseJavaWithJavac
+> Task :platform:storage:createFullJarDebug
+> Task :platform:storage:generateDebugLintModel
+> Task :feature:inbox:extractDebugAnnotations
+> Task :platform:media:generateDebugLintModel
+> Task :feature:inbox:syncDebugLibJars
+> Task :feature:inbox:bundleDebugLocalLintAar
+> Task :platform:backup:syncDebugLibJars
+> Task :core:designsystem:generateDebugUnitTestLintModel
+> Task :core:designsystem:generateDebugLintModel
+> Task :platform:backup:bundleDebugLocalLintAar
+> Task :platform:capture:generateReleaseLintModel
+> Task :platform:capture:generateReleaseLintVitalModel
+> Task :feature:analytics:preDebugAndroidTestBuild UP-TO-DATE
+> Task :platform:capture:generateDebugLintModel
+> Task :feature:analytics:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:testing:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform:backup:generateDebugLintModel
+> Task :platform:capture:transformReleaseClassesWithAsm
+> Task :platform:storage:syncDebugLibJars
+> Task :platform:capture:bundleLibCompileToJarRelease
+> Task :platform:capture:bundleLibRuntimeToJarRelease
+> Task :feature:analytics:generateDebugLintModel
+> Task :feature:health:generateDebugLintModel
+> Task :feature:onboarding:generateDebugLintModel
+> Task :feature:inbox:generateDebugLintModel
+> Task :feature:conversation:generateDebugLintModel
+> Task :platform:capture:mergeReleaseGeneratedProguardFiles
+> Task :feature:search:generateDebugLintModel
+> Task :platform:capture:exportReleaseConsumerProguardFiles
+> Task :platform:capture:createFullJarRelease
+> Task :platform:capture:mergeReleaseConsumerProguardFiles
+> Task :platform:storage:bundleDebugLocalLintAar
+> Task :platform:capture:syncReleaseLibJars
+> Task :platform:capture:bundleReleaseLocalLintAar
+> Task :feature:settings:generateDebugLintModel
+> Task :core:designsystem:generateDebugAndroidTestLintModel
+> Task :platform:backup:kspReleaseKotlin
+> Task :feature:analytics:generateDebugAndroidTestLintModel
+> Task :platform:backup:extractReleaseAnnotations
+> Task :core:testing:compileKotlin UP-TO-DATE
+> Task :core:testing:compileJava NO-SOURCE
+> Task :core:testing:processResources NO-SOURCE
+> Task :core:testing:classes UP-TO-DATE
+> Task :core:testing:jar UP-TO-DATE
+> Task :app:generateDebugLintReportModel
+> Task :feature:conversation:preDebugAndroidTestBuild UP-TO-DATE
+> Task :app:generateDebugUnitTestLintModel
+> Task :feature:conversation:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:analytics:generateDebugUnitTestLintModel
+> Task :feature:health:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:conversation:generateDebugAndroidTestLintModel
+> Task :feature:health:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:conversation:generateDebugUnitTestLintModel
+> Task :feature:inbox:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:health:generateDebugAndroidTestLintModel
+> Task :feature:inbox:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:inbox:generateDebugAndroidTestLintModel
+> Task :feature:onboarding:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:inbox:generateDebugUnitTestLintModel
+> Task :feature:onboarding:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:health:generateDebugUnitTestLintModel
+> Task :feature:search:preDebugAndroidTestBuild UP-TO-DATE
+> Task :app:generateDebugAndroidTestLintModel
+> Task :feature:search:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:onboarding:generateDebugUnitTestLintModel
+> Task :feature:settings:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:search:generateDebugAndroidTestLintModel
+> Task :feature:settings:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:search:generateDebugUnitTestLintModel
+> Task :platform:backup:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:settings:generateDebugUnitTestLintModel
+> Task :platform:backup:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:onboarding:generateDebugAndroidTestLintModel
+> Task :platform:capture:preDebugAndroidTestBuild UP-TO-DATE
+> Task :platform:backup:generateDebugAndroidTestLintModel
+> Task :platform:capture:preDebugUnitTestBuild UP-TO-DATE
+> Task :platform:backup:generateDebugUnitTestLintModel
+> Task :platform:crypto:preDebugAndroidTestBuild UP-TO-DATE
+> Task :platform:capture:generateDebugAndroidTestLintModel
+> Task :platform:crypto:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:settings:generateDebugAndroidTestLintModel
+> Task :platform:crypto:generateDebugUnitTestLintModel
+> Task :platform:media:preDebugAndroidTestBuild UP-TO-DATE
+> Task :platform:media:preDebugUnitTestBuild UP-TO-DATE
+> Task :platform:media:generateDebugUnitTestLintModel
+> Task :platform:storage:preDebugAndroidTestBuild UP-TO-DATE
+> Task :platform:crypto:generateDebugAndroidTestLintModel
+> Task :platform:capture:generateDebugUnitTestLintModel
+> Task :platform:media:generateDebugAndroidTestLintModel
+> Task :platform:storage:preDebugUnitTestBuild UP-TO-DATE
+> Task :platform:storage:generateDebugUnitTestLintModel
+> Task :platform:storage:generateDebugAndroidTestLintModel
+> Task :feature:analytics:kspReleaseKotlin
+> Task :feature:analytics:extractReleaseAnnotations
+> Task :feature:search:kspReleaseKotlin
+> Task :feature:search:extractReleaseAnnotations
+> Task :feature:health:kspReleaseKotlin
+> Task :feature:health:extractReleaseAnnotations
+> Task :feature:inbox:kspReleaseKotlin
+> Task :feature:inbox:extractReleaseAnnotations
+> Task :feature:onboarding:kspReleaseKotlin
+> Task :feature:onboarding:extractReleaseAnnotations
+> Task :feature:conversation:kspReleaseKotlin
+> Task :feature:conversation:extractReleaseAnnotations
+> Task :platform:backup:compileReleaseKotlin
+> Task :platform:backup:processReleaseJavaRes
+> Task :platform:backup:mergeReleaseJavaResource
+> Task :platform:backup:compileReleaseJavaWithJavac
+> Task :platform:backup:generateReleaseLintModel
+> Task :platform:backup:generateReleaseLintVitalModel
+> Task :platform:backup:transformReleaseClassesWithAsm
+> Task :platform:backup:mergeReleaseGeneratedProguardFiles
+> Task :platform:backup:exportReleaseConsumerProguardFiles
+> Task :platform:backup:syncReleaseLibJars
+> Task :platform:backup:mergeReleaseConsumerProguardFiles
+> Task :platform:backup:bundleLibRuntimeToJarRelease
+> Task :platform:backup:createFullJarRelease
+> Task :platform:backup:bundleReleaseLocalLintAar
+> Task :platform:backup:bundleLibCompileToJarRelease
+
+> Task :feature:search:compileReleaseKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/search/src/main/kotlin/dev/quietinbox/feature/search/SearchScreen.kt:204:5 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+
+> Task :feature:search:processReleaseJavaRes
+> Task :feature:search:mergeReleaseJavaResource
+
+> Task :feature:onboarding:compileReleaseKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/onboarding/src/main/kotlin/dev/quietinbox/feature/onboarding/OnboardingScreen.kt:186:26 'val Icons.Outlined.Label: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Label.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/onboarding/src/main/kotlin/dev/quietinbox/feature/onboarding/OnboardingScreen.kt:197:13 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/onboarding/src/main/kotlin/dev/quietinbox/feature/onboarding/OnboardingScreen.kt:269:79 'val Icons.Outlined.Label: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Label.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/onboarding/src/main/kotlin/dev/quietinbox/feature/onboarding/OnboardingScreen.kt:271:80 'val Icons.Outlined.Label: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Label.
+
+> Task :feature:onboarding:processReleaseJavaRes
+> Task :feature:onboarding:mergeReleaseJavaResource
+> Task :feature:search:compileReleaseJavaWithJavac
+> Task :feature:search:generateReleaseLintModel
+> Task :feature:search:generateReleaseLintVitalModel
+> Task :feature:search:transformReleaseClassesWithAsm
+> Task :feature:search:mergeReleaseGeneratedProguardFiles
+> Task :feature:search:mergeReleaseConsumerProguardFiles
+> Task :feature:search:bundleLibRuntimeToJarRelease
+> Task :feature:search:exportReleaseConsumerProguardFiles
+> Task :feature:search:bundleLibCompileToJarRelease
+> Task :feature:search:createFullJarRelease
+
+> Task :feature:inbox:compileReleaseKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/inbox/src/main/kotlin/dev/quietinbox/feature/inbox/InboxScreen.kt:194:61 'val Icons.Outlined.Send: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Send.
+
+> Task :feature:search:syncReleaseLibJars
+> Task :feature:onboarding:compileReleaseJavaWithJavac
+> Task :feature:search:bundleReleaseLocalLintAar
+> Task :feature:onboarding:generateReleaseLintVitalModel
+> Task :feature:onboarding:generateReleaseLintModel
+> Task :feature:onboarding:transformReleaseClassesWithAsm
+> Task :feature:onboarding:bundleLibCompileToJarRelease
+> Task :feature:onboarding:bundleLibRuntimeToJarRelease
+> Task :feature:settings:kspReleaseKotlin
+> Task :feature:onboarding:mergeReleaseGeneratedProguardFiles
+> Task :feature:onboarding:mergeReleaseConsumerProguardFiles
+> Task :feature:onboarding:createFullJarRelease
+> Task :feature:onboarding:exportReleaseConsumerProguardFiles
+> Task :feature:onboarding:syncReleaseLibJars
+> Task :feature:onboarding:bundleReleaseLocalLintAar
+> Task :feature:settings:extractReleaseAnnotations
+> Task :feature:inbox:processReleaseJavaRes
+> Task :feature:inbox:mergeReleaseJavaResource
+
+> Task :feature:health:compileReleaseKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthScreen.kt:227:45 'val Icons.Outlined.Send: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.Send.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthScreen.kt:275:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthScreen.kt:304:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthScreen.kt:406:5 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/health/src/main/kotlin/dev/quietinbox/feature/health/HealthScreen.kt:462:21 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+
+> Task :feature:conversation:compileReleaseKotlin
+> Task :feature:conversation:processReleaseJavaRes
+> Task :feature:conversation:mergeReleaseJavaResource
+> Task :feature:inbox:compileReleaseJavaWithJavac
+> Task :feature:inbox:generateReleaseLintModel
+> Task :feature:inbox:generateReleaseLintVitalModel
+> Task :feature:analytics:compileReleaseKotlin
+> Task :feature:analytics:processReleaseJavaRes
+> Task :feature:analytics:mergeReleaseJavaResource
+> Task :feature:health:processReleaseJavaRes
+> Task :feature:health:mergeReleaseJavaResource
+> Task :feature:inbox:transformReleaseClassesWithAsm
+> Task :feature:inbox:mergeReleaseGeneratedProguardFiles
+> Task :feature:inbox:exportReleaseConsumerProguardFiles
+> Task :feature:inbox:mergeReleaseConsumerProguardFiles
+> Task :feature:inbox:bundleLibRuntimeToJarRelease
+> Task :feature:inbox:bundleLibCompileToJarRelease
+> Task :feature:inbox:createFullJarRelease
+> Task :feature:inbox:syncReleaseLibJars
+> Task :feature:inbox:bundleReleaseLocalLintAar
+> Task :feature:conversation:compileReleaseJavaWithJavac
+> Task :feature:conversation:generateReleaseLintVitalModel
+> Task :feature:conversation:generateReleaseLintModel
+> Task :feature:conversation:transformReleaseClassesWithAsm
+> Task :feature:conversation:mergeReleaseGeneratedProguardFiles
+> Task :feature:conversation:exportReleaseConsumerProguardFiles
+> Task :feature:conversation:mergeReleaseConsumerProguardFiles
+> Task :feature:conversation:bundleLibCompileToJarRelease
+> Task :feature:conversation:bundleLibRuntimeToJarRelease
+> Task :feature:health:compileReleaseJavaWithJavac
+> Task :feature:analytics:compileReleaseJavaWithJavac
+> Task :feature:conversation:createFullJarRelease
+> Task :feature:health:generateReleaseLintModel
+> Task :feature:health:generateReleaseLintVitalModel
+> Task :feature:analytics:generateReleaseLintVitalModel
+> Task :feature:conversation:syncReleaseLibJars
+> Task :feature:analytics:generateReleaseLintModel
+> Task :feature:conversation:bundleReleaseLocalLintAar
+> Task :feature:analytics:transformReleaseClassesWithAsm
+> Task :feature:analytics:mergeReleaseGeneratedProguardFiles
+> Task :feature:analytics:mergeReleaseConsumerProguardFiles
+> Task :feature:analytics:bundleLibRuntimeToJarRelease
+> Task :feature:analytics:bundleLibCompileToJarRelease
+> Task :feature:analytics:exportReleaseConsumerProguardFiles
+> Task :feature:analytics:createFullJarRelease
+> Task :feature:analytics:syncReleaseLibJars
+> Task :feature:analytics:bundleReleaseLocalLintAar
+> Task :feature:health:transformReleaseClassesWithAsm
+> Task :feature:health:mergeReleaseGeneratedProguardFiles
+> Task :feature:health:mergeReleaseConsumerProguardFiles
+> Task :feature:health:exportReleaseConsumerProguardFiles
+> Task :feature:health:bundleLibRuntimeToJarRelease
+> Task :feature:health:bundleLibCompileToJarRelease
+> Task :feature:health:createFullJarRelease
+> Task :feature:health:syncReleaseLibJars
+> Task :feature:health:bundleReleaseLocalLintAar
+
+> Task :feature:settings:compileReleaseKotlin
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:200:21 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:222:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:256:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:271:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:287:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:298:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:304:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:310:17 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:323:21 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:330:21 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+w: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/feature/settings/src/main/kotlin/dev/quietinbox/feature/settings/SettingsScreen.kt:414:5 'fun ListItem(headlineContent: ComposableFunction0<Unit>, modifier: Modifier = ..., overlineContent: ComposableFunction0<Unit>? = ..., supportingContent: ComposableFunction0<Unit>? = ..., leadingContent: ComposableFunction0<Unit>? = ..., trailingContent: ComposableFunction0<Unit>? = ..., colors: ListItemColors = ..., tonalElevation: Dp = ..., shadowElevation: Dp = ...): Unit' is deprecated. Use the overload where `headlineContent` is now a trailing `content` lambda.
+
+> Task :feature:settings:processReleaseJavaRes
+> Task :feature:settings:mergeReleaseJavaResource
+> Task :feature:settings:compileReleaseJavaWithJavac
+> Task :feature:settings:generateReleaseLintVitalModel
+> Task :feature:settings:generateReleaseLintModel
+> Task :feature:settings:transformReleaseClassesWithAsm
+> Task :feature:settings:mergeReleaseGeneratedProguardFiles
+> Task :feature:settings:bundleLibRuntimeToJarRelease
+> Task :feature:settings:mergeReleaseConsumerProguardFiles
+> Task :feature:settings:exportReleaseConsumerProguardFiles
+> Task :feature:settings:bundleLibCompileToJarRelease
+> Task :feature:settings:createFullJarRelease
+> Task :feature:settings:syncReleaseLibJars
+> Task :feature:settings:bundleReleaseLocalLintAar
+> Task :platform:media:lintVitalAnalyzeRelease
+> Task :platform:crypto:lintVitalAnalyzeRelease
+> Task :app:kspReleaseKotlin
+> Task :app:compileReleaseKotlin
+> Task :app:processReleaseJavaRes
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:hiltCollectClassesRelease
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:hiltAggregateDepsRelease
+> Task :app:mergeReleaseJavaResource
+> Task :core:designsystem:lintVitalAnalyzeRelease
+> Task :feature:analytics:lintVitalAnalyzeRelease
+> Task :feature:conversation:lintVitalAnalyzeRelease
+> Task :app:hiltJavaCompileRelease
+> Task :app:transformReleaseClassesWithAsm
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :platform:storage:lintVitalAnalyzeRelease
+> Task :feature:onboarding:lintVitalAnalyzeRelease
+> Task :app:expandReleaseArtProfileWildcards
+> Task :feature:health:lintVitalAnalyzeRelease
+> Task :feature:inbox:lintVitalAnalyzeRelease
+> Task :feature:search:lintVitalAnalyzeRelease
+> Task :feature:settings:lintVitalAnalyzeRelease
+> Task :app:produceReleaseComposeMapping
+> Task :app:reportReleaseComposeMappingErrors
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :platform:backup:lintVitalAnalyzeRelease
+> Task :core:designsystem:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :platform:capture:lintVitalAnalyzeRelease
+> Task :core:designsystem:lintAnalyzeDebugUnitTest
+> Task :feature:analytics:lintAnalyzeDebugAndroidTest
+> Task :feature:conversation:lintAnalyzeDebugAndroidTest
+> Task :platform:crypto:lintAnalyzeDebug
+> Task :feature:analytics:lintAnalyzeDebugUnitTest
+> Task :feature:conversation:lintAnalyzeDebugUnitTest
+> Task :feature:health:lintAnalyzeDebugAndroidTest
+> Task :feature:inbox:lintAnalyzeDebugAndroidTest
+> Task :feature:inbox:lintAnalyzeDebugUnitTest
+> Task :feature:health:lintAnalyzeDebugUnitTest
+> Task :feature:onboarding:lintAnalyzeDebugAndroidTest
+> Task :feature:search:lintAnalyzeDebugAndroidTest
+> Task :feature:onboarding:lintAnalyzeDebugUnitTest
+> Task :feature:settings:lintAnalyzeDebugAndroidTest
+> Task :feature:settings:lintAnalyzeDebugUnitTest
+> Task :core:designsystem:lintAnalyzeDebug
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :platform:capture:lintAnalyzeDebugAndroidTest
+> Task :platform:backup:lintAnalyzeDebugUnitTest
+> Task :feature:search:lintAnalyzeDebugUnitTest
+> Task :platform:crypto:lintAnalyzeDebugAndroidTest
+> Task :platform:crypto:lintAnalyzeDebugUnitTest
+> Task :platform:media:lintAnalyzeDebugAndroidTest
+> Task :platform:media:lintAnalyzeDebugUnitTest
+> Task :platform:backup:lintAnalyzeDebugAndroidTest
+> Task :platform:storage:lintAnalyzeDebugUnitTest
+> Task :platform:capture:lintAnalyzeDebugUnitTest
+> Task :platform:storage:lintAnalyzeDebugAndroidTest
+> Task :platform:storage:lintAnalyzeDebug
+> Task :platform:media:lintAnalyzeDebug
+> Task :platform:backup:lintAnalyzeDebug
+> Task :platform:capture:lintAnalyzeDebug
+> Task :app:minifyReleaseWithR8
+> Task :feature:search:lintAnalyzeDebug
+> Task :feature:onboarding:lintAnalyzeDebug
+> Task :feature:inbox:lintAnalyzeDebug
+> Task :feature:conversation:lintAnalyzeDebug
+> Task :feature:settings:lintAnalyzeDebug
+> Task :feature:analytics:lintAnalyzeDebug
+> Task :feature:health:lintAnalyzeDebug
+> Task :app:lintAnalyzeDebug
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/app/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/app/build/reports/lint-results-debug.sarif
+
+> Task :app:lintDebug
+> Task :app:convertShrunkResourcesToBinaryRelease
+> Task :app:optimizeReleaseResources
+> Task :app:mergeReleaseComposeMapping
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:assembleRelease
+> Task :app:createReleaseApkListingFileRedirect
+
+[Incubating] Problems report is available at: file:///Users/iml1s/Documents/mine/apps/tools/quietinbox-wt/integration-20260922/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 2m 18s
+1125 actionable tasks: 708 executed, 138 from cache, 279 up-to-date
+Configuration cache entry stored.

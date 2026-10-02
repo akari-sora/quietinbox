@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.core.reconcile.ReconcilerPropertyTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:17.400Z" hostname="MacBook-Pro-5.local" time="0.784">
+  <properties/>
+  <testcase name="sliding windows over distinct messages neither lose nor duplicate" classname="dev.quietinbox.core.reconcile.ReconcilerPropertyTest" time="0.539"/>
+  <testcase name="repeated content never duplicates and replays never shrink the window" classname="dev.quietinbox.core.reconcile.ReconcilerPropertyTest" time="0.242"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

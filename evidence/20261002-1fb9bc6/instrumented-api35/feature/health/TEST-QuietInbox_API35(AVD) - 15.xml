@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="11" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-10-01T20:08:08" hostname="localhost">
+  <testsuite name="dev.quietinbox.feature.health.PolicyFailureDialogTest" tests="6" failures="0" errors="0" skipped="0" time="17.262" timestamp="2026-10-01T20:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5560" />
+    </properties>
+    <testcase name="aCommittedChangeThatCouldNotBeReadBackDoesNotClaimTheWriteRolledBack" classname="dev.quietinbox.feature.health.PolicyFailureDialogTest" time="3.662" />
+    <testcase name="anUnclassifiedFailureDoesNotUseTheRollbackCopy" classname="dev.quietinbox.feature.health.PolicyFailureDialogTest" time="2.592" />
+    <testcase name="okDismissesIt" classname="dev.quietinbox.feature.health.PolicyFailureDialogTest" time="3.134" />
+    <testcase name="aLockedVaultUsesTheLockCopy" classname="dev.quietinbox.feature.health.PolicyFailureDialogTest" time="2.309" />
+    <testcase name="aRollbackThatSettledNothingDoesNotBlameASettlement" classname="dev.quietinbox.feature.health.PolicyFailureDialogTest" time="2.486" />
+    <testcase name="aSettlementRollbackNamesTheAppAndUsesOnlyTheSettlementCopy" classname="dev.quietinbox.feature.health.PolicyFailureDialogTest" time="3.079" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" tests="5" failures="0" errors="0" skipped="0" time="14.498" timestamp="2026-10-01T20:08:08" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5560" />
+    </properties>
+    <testcase name="aSourceRowOnANarrowPhoneShowsTheWholeTierLabel" classname="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" time="2.187" />
+    <testcase name="untestedTierRendersUntestedText" classname="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" time="1.726" />
+    <testcase name="syntheticOnlyTierRendersSyntheticOnlyTextAndNotVerifiedOrSupportedSource" classname="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" time="3.333" />
+    <testcase name="realDevicePassedTierRendersVerifiedText" classname="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" time="3.201" />
+    <testcase name="addSourceSheetRendersHonestTierForSyntheticAndVerifiedSources" classname="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" time="4.051" />
+  </testsuite>
+</testsuites>

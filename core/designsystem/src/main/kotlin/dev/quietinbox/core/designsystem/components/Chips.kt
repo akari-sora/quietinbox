@@ -18,6 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
@@ -44,6 +46,25 @@ fun QualityTag(
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(13.dp))
         Text(text, style = MaterialTheme.typography.labelSmall, color = tint, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
+}
+
+/**
+ * Status label displaying the source's verification tier according to COMPATIBILITY.md (RS-04).
+ * Ensures adapters with only synthetic fixtures are honest about SYNTHETIC_ONLY rather than
+ * claiming real-device verified status.
+ */
+@Composable
+fun SourceVerificationTag(
+    tier: dev.quietinbox.core.model.SourceVerificationTier,
+    modifier: Modifier = Modifier,
+) {
+    val label = sourceTierLabel(tier)
+    QualityTag(
+        text = label.text,
+        icon = label.icon,
+        tint = label.tint,
+        modifier = modifier,
+    )
 }
 
 /** Section title used across screens. */
@@ -83,7 +104,13 @@ fun StatTile(
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (icon != null) Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
             Text(value, style = MaterialTheme.typography.headlineMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            // Three tiles to a row leave one word per line at large font sizes; break inside a word
+            // at a hyphen, not at whatever letter runs out of room.
+            Text(
+                label,
+                style = MaterialTheme.typography.labelLarge.copy(hyphens = Hyphens.Auto, lineBreak = LineBreak.Paragraph),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             if (caption != null) Text(caption, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }

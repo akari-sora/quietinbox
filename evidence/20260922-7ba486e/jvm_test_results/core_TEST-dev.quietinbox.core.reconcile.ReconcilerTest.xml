@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.core.reconcile.ReconcilerTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:18.196Z" hostname="MacBook-Pro-5.local" time="0.022">
+  <properties/>
+  <testcase name="[A] -&gt; [A,B] -&gt; [A,B,C] yields exactly A B C" classname="dev.quietinbox.core.reconcile.ReconcilerTest" time="0.001"/>
+  <testcase name="only [A,B,C] received stores all three, not just C" classname="dev.quietinbox.core.reconcile.ReconcilerTest" time="0.001"/>
+  <testcase name="[A,B,C] -&gt; [B,C,D] keeps A B C D" classname="dev.quietinbox.core.reconcile.ReconcilerTest" time="0.001"/>
+  <testcase name="[好(id=1), 好(id=2)] are two messages" classname="dev.quietinbox.core.reconcile.ReconcilerTest" time="0.001"/>
+  <testcase name="[好(?)] -&gt; [好(?)] from a new post is an ambiguous observation, not a second message and not dropped" classname="dev.quietinbox.core.reconcile.ReconcilerTest" time="0.001"/>
+  <testcase name="identical single item re-posted under the same open notification is a repost, not ambiguous" classname="dev.quietinbox.core.reconcile.ReconcilerTest" time="0.001"/>
+  <testcase name="identical bodies with distinct source timestamps are distinct messages" classname="dev.quietinbox.core.reconcile.ReconcilerTest" time="0.001"/>
+  <testcase name="[A,B,C] then old [A] does not delete B C and does not duplicate A" classname="dev.quietinbox.core.reconcile.ReconcilerTest" time="0.001"/>
+  <testcase name="multiplicity inside one window is preserved" classname="dev.quietinbox.core.reconcile.ReconcilerTest" time="0.0"/>
+  <testcase name="same id with changed body is a revision" classname="dev.quietinbox.core.reconcile.ReconcilerTest" time="0.001"/>
+  <testcase name="oversized windows degrade instead of blocking" classname="dev.quietinbox.core.reconcile.ReconcilerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

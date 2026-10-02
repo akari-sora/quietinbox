@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.platform.storage.repo.VaultRepositoryTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:37.416Z" hostname="MacBook-Pro-5.local" time="0.235">
+  <properties/>
+  <testcase name="a database file that survives deletion is reported as the failed step and the vault is reopened" classname="dev.quietinbox.platform.storage.repo.VaultRepositoryTest" time="0.193"/>
+  <testcase name="a surviving media file is the failed step; keys are kept" classname="dev.quietinbox.platform.storage.repo.VaultRepositoryTest" time="0.018"/>
+  <testcase name="the happy path destroys keys, clears settings and reports done" classname="dev.quietinbox.platform.storage.repo.VaultRepositoryTest" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

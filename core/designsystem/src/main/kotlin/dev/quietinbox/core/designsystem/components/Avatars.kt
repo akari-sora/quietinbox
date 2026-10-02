@@ -122,19 +122,24 @@ fun rememberAppLabel(packageName: String): String {
     return label
 }
 
-/** Small source badge: the app icon clipped to a circle, or a fallback monogram. */
+/**
+ * Small source badge: the app icon clipped to a circle, or a fallback monogram. Pass [label] when
+ * the caller knows the source's name: an app that is not installed has no label to look up, and
+ * its package's last segment ("android", "orca") makes a misleading monogram.
+ */
 @Composable
-fun SourceBadge(packageName: String, modifier: Modifier = Modifier, size: Dp = 20.dp) {
+fun SourceBadge(packageName: String, modifier: Modifier = Modifier, size: Dp = 20.dp, label: String? = null) {
     val icon = rememberAppIcon(packageName)
-    val label = rememberAppLabel(packageName)
+    val installedLabel = rememberAppLabel(packageName)
+    val name = label ?: installedLabel
     if (icon != null) {
         Image(
             bitmap = icon,
-            contentDescription = label,
+            contentDescription = name,
             modifier = modifier.size(size).clip(CircleShape),
         )
     } else {
-        MonogramAvatar(label = label, key = packageName, modifier = modifier, size = size)
+        MonogramAvatar(label = name, key = packageName, modifier = modifier, size = size)
     }
 }
 

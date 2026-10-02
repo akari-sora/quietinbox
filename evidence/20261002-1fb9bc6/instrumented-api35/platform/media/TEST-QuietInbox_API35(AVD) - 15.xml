@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-10-01T19:59:30" hostname="localhost">
+  <testsuite name="dev.quietinbox.platform.media.MediaDeletionRaceTest" tests="2" failures="0" errors="0" skipped="0" time="4.406" timestamp="2026-10-01T19:59:30" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5560" />
+    </properties>
+    <testcase name="aMessageDeletedWhileItsCopyIsInFlightLeavesNoBlobRowAndNoFile" classname="dev.quietinbox.platform.media.MediaDeletionRaceTest" time="2.553" />
+    <testcase name="aCopyWhoseMessageIsStillThereLinksTheBlobAndKeepsItsFile" classname="dev.quietinbox.platform.media.MediaDeletionRaceTest" time="1.853" />
+  </testsuite>
+</testsuites>

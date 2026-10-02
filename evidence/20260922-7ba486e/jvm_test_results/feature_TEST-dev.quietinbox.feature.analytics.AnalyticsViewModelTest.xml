@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.feature.analytics.AnalyticsViewModelTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:47.093Z" hostname="MacBook-Pro-5.local" time="4.234">
+  <properties/>
+  <testcase name="first report arrives, carries no stale label, and is computed off the main thread" classname="dev.quietinbox.feature.analytics.AnalyticsViewModelTest" time="2.19"/>
+  <testcase name="a period switch shows a clean loading placeholder: no report and no capped label from the previous period" classname="dev.quietinbox.feature.analytics.AnalyticsViewModelTest" time="0.581"/>
+  <testcase name="a vault change recomputes quietly, without a loading state" classname="dev.quietinbox.feature.analytics.AnalyticsViewModelTest" time="0.458"/>
+  <testcase name="a locked vault is shown as locked, never as an endless spinner, and recovers once unlocked" classname="dev.quietinbox.feature.analytics.AnalyticsViewModelTest" time="0.018"/>
+  <testcase name="a vault that locks while the page is open recovers when unlocked, even without a count change" classname="dev.quietinbox.feature.analytics.AnalyticsViewModelTest" time="0.038"/>
+  <testcase name="an opening vault keeps the loading state and computes once ready" classname="dev.quietinbox.feature.analytics.AnalyticsViewModelTest" time="0.741"/>
+  <testcase name="a failing count query does not leave the page loading" classname="dev.quietinbox.feature.analytics.AnalyticsViewModelTest" time="0.026"/>
+  <testcase name="a failing query marks the report as degraded instead of passing it off as complete" classname="dev.quietinbox.feature.analytics.AnalyticsViewModelTest" time="0.02"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

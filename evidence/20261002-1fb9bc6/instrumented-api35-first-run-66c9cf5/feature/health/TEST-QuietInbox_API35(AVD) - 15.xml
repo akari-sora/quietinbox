@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="11" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-10-01T19:48:04" hostname="localhost">
+  <testsuite name="dev.quietinbox.feature.health.PolicyFailureDialogTest" tests="6" failures="0" errors="0" skipped="0" time="18.571" timestamp="2026-10-01T19:48:04" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5560" />
+    </properties>
+    <testcase name="aCommittedChangeThatCouldNotBeReadBackDoesNotClaimTheWriteRolledBack" classname="dev.quietinbox.feature.health.PolicyFailureDialogTest" time="4.222" />
+    <testcase name="anUnclassifiedFailureDoesNotUseTheRollbackCopy" classname="dev.quietinbox.feature.health.PolicyFailureDialogTest" time="3.312" />
+    <testcase name="okDismissesIt" classname="dev.quietinbox.feature.health.PolicyFailureDialogTest" time="3.977" />
+    <testcase name="aLockedVaultUsesTheLockCopy" classname="dev.quietinbox.feature.health.PolicyFailureDialogTest" time="2.377" />
+    <testcase name="aRollbackThatSettledNothingDoesNotBlameASettlement" classname="dev.quietinbox.feature.health.PolicyFailureDialogTest" time="2.753" />
+    <testcase name="aSettlementRollbackNamesTheAppAndUsesOnlyTheSettlementCopy" classname="dev.quietinbox.feature.health.PolicyFailureDialogTest" time="1.930" />
+  </testsuite>
+  <testsuite name="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" tests="5" failures="1" errors="0" skipped="0" time="11.628" timestamp="2026-10-01T19:48:04" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5560" />
+    </properties>
+    <testcase name="aSourceRowOnANarrowPhoneShowsTheWholeTierLabel" classname="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" time="2.342">
+      <failure>java.lang.AssertionError: the tier label is cut short
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest.aSourceRowOnANarrowPhoneShowsTheWholeTierLabel(SourceVerificationTagSemanticsTest.kt:112)
+</failure>
+    </testcase>
+    <testcase name="untestedTierRendersUntestedText" classname="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" time="1.560" />
+    <testcase name="syntheticOnlyTierRendersSyntheticOnlyTextAndNotVerifiedOrSupportedSource" classname="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" time="2.490" />
+    <testcase name="realDevicePassedTierRendersVerifiedText" classname="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" time="1.863" />
+    <testcase name="addSourceSheetRendersHonestTierForSyntheticAndVerifiedSources" classname="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" time="3.373" />
+  </testsuite>
+</testsuites>

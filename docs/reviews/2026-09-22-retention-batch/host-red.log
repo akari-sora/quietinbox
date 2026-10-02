@@ -1,0 +1,30 @@
+source_sha256=e67e670d0253b25a2335a1286df32793e22f33e902431cb7bc181f8f4e97a233
+source_git_blob=72f8b73ab7c36d71ae0bf3ae666cbdac9b6596c9
+PASS	empty batch exits and reports zero
+FAIL	expired batch selection is inside transaction	IllegalStateException: select transaction expected=[true, true] actual=[false, false]
+PASS	expired body and associated files removed after commit
+PASS	live null expiry and exact cutoff are retained
+FAIL	retime committed before transaction preserves row and media	IllegalStateException: count expected=0 actual=1
+FAIL	copy made indefinite before transaction is retained	IllegalStateException: count expected=0 actual=1
+FAIL	a preceding deletion is not counted a second time	IllegalStateException: duplicate count expected=0 actual=1
+PASS	select failure preserves complete batch
+PASS	media failure preserves complete batch
+PASS	delete failure preserves complete batch
+PASS	projection failure preserves complete batch
+PASS	cancel:projection failure preserves complete batch
+PASS	1001 expired rows drain bounded 500-row batches
+PASS	repeat sweep does not count already removed rows
+PASS	maintenance refusal reads no expired rows
+RESULT total=15 failed=4
+Exception in thread "main" java.lang.IllegalStateException: 4/15 retention contract cases failed
+	at RetentionProbeKt$main$1.invokeSuspend(RetentionProbe.kt:82)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:106)
+	at kotlinx.coroutines.EventLoopImplBase.processNextEvent(EventLoop.common.kt:274)
+	at kotlinx.coroutines.BlockingCoroutine.joinBlocking(Builders.kt:85)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking(Builders.kt:59)
+	at kotlinx.coroutines.BuildersKt.runBlocking(Unknown Source)
+	at kotlinx.coroutines.BuildersKt__BuildersKt.runBlocking$default(Builders.kt:38)
+	at kotlinx.coroutines.BuildersKt.runBlocking$default(Unknown Source)
+	at RetentionProbeKt.main(RetentionProbe.kt:29)
+	at RetentionProbeKt.main(RetentionProbe.kt)

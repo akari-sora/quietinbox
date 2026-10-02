@@ -18,6 +18,7 @@ import dev.quietinbox.platform.storage.settings.SettingsRepository
 import dev.quietinbox.platform.storage.settings.ThemeMode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -32,13 +33,19 @@ data class SettingsUiState(
     val versionName: String = "",
     val recoveryKey: String? = null,
     val busy: Boolean = false,
+    /** Set only while an export or import is running; abort must not cancel delete-everything. */
+    val backupOperation: BackupOperation? = null,
     /** Set when "delete everything" did not complete; names the step that failed. */
     val resetFailedStep: String? = null,
     val lastBackup: BackupResult? = null,
     /** Gates the Developer section; false in every release build. */
     val developerTools: Boolean = false,
     val lastDemo: DemoResult? = null,
-)
+) {
+    val backupInProgress: Boolean get() = backupOperation != null
+}
+
+enum class BackupOperation { EXPORT, IMPORT }
 
 /** Outcome of a developer demo action, mapped to a localised string by the screen. */
 sealed interface DemoResult {
@@ -63,6 +70,7 @@ class SettingsViewModel @Inject constructor(
     buildInfo: BuildInfo,
 ) : ViewModel() {
     private val local = MutableStateFlow(SettingsUiState(versionName = versionName(), developerTools = buildInfo.debug))
+    private var backupJob: Job? = null
 
     val state: StateFlow<SettingsUiState> = combine(settings.settings, local) { s, l -> l.copy(settings = s) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), local.value)
@@ -97,16 +105,38 @@ class SettingsViewModel @Inject constructor(
 
     fun acknowledgeRecoveryKey() = viewModelScope.launch { settings.setRecoveryKeyAcknowledged(true) }
 
-    fun export(target: Uri) = viewModelScope.launch {
-        local.update { it.copy(busy = true, lastBackup = null) }
-        val result = backup.export(target, state.value.versionName)
-        local.update { it.copy(busy = false, lastBackup = result) }
+    fun export(target: Uri) {
+        backupJob = viewModelScope.launch {
+            local.update { it.copy(busy = true, backupOperation = BackupOperation.EXPORT, lastBackup = null) }
+            val result = try {
+                backup.export(target, state.value.versionName)
+            } catch (cancellation: CancellationException) {
+                val settled = backup.settledExport() ?: BackupResult.Failed(BackupResult.Reason.EXPORT_ABORTED)
+                local.update { it.copy(busy = false, backupOperation = null, lastBackup = settled) }
+                throw cancellation
+            }
+            local.update { it.copy(busy = false, backupOperation = null, lastBackup = result) }
+        }
     }
 
-    fun import(source: Uri, key: String) = viewModelScope.launch {
-        local.update { it.copy(busy = true, lastBackup = null) }
-        val result = backup.import(source, key)
-        local.update { it.copy(busy = false, lastBackup = result) }
+    fun import(source: Uri, key: String) {
+        backupJob = viewModelScope.launch {
+            local.update { it.copy(busy = true, backupOperation = BackupOperation.IMPORT, lastBackup = null) }
+            val result = try {
+                backup.import(source, key)
+            } catch (cancellation: CancellationException) {
+                val settled = backup.settledImport() ?: BackupResult.Failed(BackupResult.Reason.ABORTED)
+                local.update { it.copy(busy = false, backupOperation = null, lastBackup = settled) }
+                throw cancellation
+            }
+            local.update { it.copy(busy = false, backupOperation = null, lastBackup = result) }
+        }
+    }
+
+    /** Stops an in-progress export or import only; does not cancel "Delete everything". */
+    fun abortBackup() {
+        backup.abort()
+        backupJob?.cancel()
     }
 
     fun clearBackupResult() = local.update { it.copy(lastBackup = null) }

@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="1" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-10-01T20:14:28" hostname="localhost">
+  <testsuite name="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" tests="1" failures="1" errors="0" skipped="0" time="5.959" timestamp="2026-10-01T20:14:28" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5560" />
+    </properties>
+    <testcase name="aSourceRowOnANarrowPhoneShowsTheWholeTierLabel" classname="dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest" time="5.959">
+      <failure>java.lang.AssertionError: Failed to assert the following: (the row announces the tier)
+Semantics of the node:
+Node #4 at (l=0.0, t=0.0, r=945.0, b=168.0)px
+ContentDescription = '[WhatsApp]'
+IsContainer = 'true'
+Shape = 'RectangleShape'
+Text = '[WH, WhatsApp]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+Has 4 children, 1 sibling
+Selector used: (Text + InputText + EditableText contains 'WhatsApp' (ignoreCase: false))
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:293)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:283)
+	at dev.quietinbox.feature.health.SourceVerificationTagSemanticsTest.aSourceRowOnANarrowPhoneShowsTheWholeTierLabel(SourceVerificationTagSemanticsTest.kt:118)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

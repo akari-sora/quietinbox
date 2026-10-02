@@ -131,6 +131,10 @@ object BackupLimits {
     const val MAX_MEDIA_BYTES = 8L * 1024 * 1024
     const val MAX_STAGED_MEDIA_BYTES = 256L * 1024 * 1024
 
-    /** Total characters of non-media records held in memory while staging a restore (≈ 32 MB of UTF-16 plus record overhead). */
+    /**
+     * Serialized characters held against the text budget, including media metadata and JSON
+     * envelopes but excluding the base64 payload covered by [MAX_STAGED_MEDIA_BYTES]. This is
+     * a text bound, not an exact heap-byte cap; decoded objects have additional overhead.
+     */
     const val MAX_STAGED_TEXT_CHARS = 16L * 1024 * 1024
 }

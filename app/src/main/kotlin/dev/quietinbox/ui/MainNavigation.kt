@@ -31,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -165,7 +166,7 @@ fun MainNavigation() {
                         selected = currentTop == item.route,
                         onClick = { goTop(item.route) },
                         icon = { Icon(if (currentTop == item.route) item.selectedIcon else item.icon, contentDescription = null) },
-                        label = { Text(stringResource(item.label)) },
+                        label = { Text(stringResource(item.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     )
                 }
             }
@@ -181,7 +182,7 @@ fun MainNavigation() {
                             selected = currentTop == item.route,
                             onClick = { goTop(item.route) },
                             icon = { Icon(if (currentTop == item.route) item.selectedIcon else item.icon, contentDescription = null) },
-                            label = { Text(stringResource(item.label)) },
+                            label = { Text(stringResource(item.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         )
                     }
                 }

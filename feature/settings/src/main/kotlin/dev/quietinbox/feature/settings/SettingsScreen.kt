@@ -52,6 +52,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -258,7 +259,11 @@ fun SettingsScreen(
                     headlineContent = { Text(stringResource(R.string.backup_export)) },
                     supportingContent = { Text(stringResource(R.string.backup_export_desc)) },
                     trailingContent = {
-                        if (state.busy) LoadingIndicator() else TextButton(onClick = { exportLauncher.launch(fileName) }, enabled = s.recoveryKeyAcknowledged) { Text(stringResource(R.string.backup_export)) }
+                        when {
+                            state.backupOperation == BackupOperation.EXPORT -> BackupRunning(onStop = viewModel::abortBackup)
+                            state.busy && !state.backupInProgress -> LoadingIndicator()
+                            else -> TextButton(onClick = { exportLauncher.launch(fileName) }, enabled = s.recoveryKeyAcknowledged && !state.busy) { Text(stringResource(R.string.action_export)) }
+                        }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 )
@@ -268,7 +273,12 @@ fun SettingsScreen(
                     leadingContent = { Icon(Icons.Outlined.Restore, null) },
                     headlineContent = { Text(stringResource(R.string.backup_import)) },
                     supportingContent = { Text(stringResource(R.string.backup_import_desc)) },
-                    trailingContent = { TextButton(onClick = { importLauncher.launch(arrayOf("*/*")) }, enabled = !state.busy) { Text(stringResource(R.string.backup_import)) } },
+                    trailingContent = {
+                        when (state.backupOperation) {
+                            BackupOperation.IMPORT -> BackupRunning(onStop = viewModel::abortBackup)
+                            else -> TextButton(onClick = { importLauncher.launch(arrayOf("*/*")) }, enabled = !state.busy) { Text(stringResource(R.string.action_restore)) }
+                        }
+                    },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 )
             }
@@ -369,7 +379,7 @@ fun SettingsScreen(
                     OutlinedTextField(value = key, onValueChange = { key = it }, minLines = 3, textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace))
                 }
             },
-            confirmButton = { TextButton(onClick = { viewModel.import(uri, key); importDialog = null }, enabled = key.isNotBlank()) { Text(stringResource(R.string.backup_import)) } },
+            confirmButton = { TextButton(onClick = { viewModel.import(uri, key); importDialog = null }, enabled = key.isNotBlank()) { Text(stringResource(R.string.action_restore)) } },
             dismissButton = { TextButton(onClick = { importDialog = null }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
@@ -401,6 +411,14 @@ fun SettingsScreen(
 }
 
 @Composable
+private fun BackupRunning(onStop: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        LoadingIndicator()
+        TextButton(onClick = onStop) { Text(stringResource(R.string.backup_abort)) }
+    }
+}
+
+@Composable
 private fun ToggleRow(title: String, description: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     ListItem(
         headlineContent = { Text(title) },
@@ -428,6 +446,8 @@ private fun backupResultText(result: BackupResult?): String? = when (result) {
         BackupResult.Reason.VAULT_UNAVAILABLE -> stringResource(R.string.backup_failed_vault)
         BackupResult.Reason.MAINTENANCE -> stringResource(R.string.backup_failed_maintenance)
         BackupResult.Reason.LOW_SPACE -> stringResource(R.string.backup_failed_low_space)
+        BackupResult.Reason.ABORTED -> stringResource(R.string.backup_stopped)
+        BackupResult.Reason.EXPORT_ABORTED -> stringResource(R.string.backup_export_stopped)
     }
 }
 

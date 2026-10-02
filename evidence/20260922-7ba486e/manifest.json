@@ -1,0 +1,866 @@
+{
+  "manifest_version": "1.1",
+  "source_sha": "7ba486ec3bd3d2685e4f63afa196a885b64f10c8",
+  "generated_at_utc": "2026-09-22T02:12:00Z",
+  "target_platform": {
+    "type": "android_emulator",
+    "serial": "emulator-5554",
+    "model": "sdk_gphone64_arm64",
+    "api_level": 36,
+    "abi": "arm64-v8a",
+    "build_fingerprint": "google/sdk_gphone64_arm64/emu64a:VanillaIceCream/UPB1.230309.014/10041238:userdebug/dev-keys"
+  },
+  "summary": {
+    "host_tests_7ba486e": {
+      "executed": 43,
+      "passed": 43,
+      "failed": 0,
+      "skipped": 0
+    },
+    "host_tests_current": {
+      "executed": 54,
+      "passed": 54,
+      "failed": 0,
+      "skipped": 0
+    },
+    "jvm_unit_tests": {
+      "testsuites": 36,
+      "executed": 338,
+      "passed": 338,
+      "failed": 0,
+      "skipped": 0
+    },
+    "android_instrumented_tests": {
+      "modules": 7,
+      "unique_tests": 156,
+      "status": "PASS_WITH_RETEST",
+      "attempt_1_full_suite": {
+        "executed": 156,
+        "passed": 155,
+        "failed": 1,
+        "failure_target": "dev.quietinbox.platform.backup.BackupCancellationTest > testJobCancellationOnUserAction",
+        "failure_reason": "kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 20000 ms"
+      },
+      "attempt_2_isolated_retest": {
+        "target_class": "dev.quietinbox.platform.backup.BackupCancellationTest",
+        "executed": 3,
+        "passed": 3,
+        "failed": 0,
+        "status": "PASS",
+        "log_path": "android_instrumentation/06_platform_backup_retest_cancellation.log"
+      },
+      "qualification_note": "Initial full run encountered 20s coroutine timeout in BackupCancellationTest; isolated retest of the 3 tests in that class passed immediately. Root cause of the initial timeout remains pending investigation (suspected emulator CPU/IO contention during 43-test batch); not claimed as single-run zero failure."
+    },
+    "build_and_lint": {
+      "assembleDebug": "PASS",
+      "assembleRelease": "PASS",
+      "lintDebug_errors": 0,
+      "permissions_gate": "PASS (0 network permissions)"
+    },
+    "remote_ci_status": {
+      "pipeline_reference": "https://gitlab.com/aa22396584/quietinbox/-/pipelines",
+      "host_gate_job_16635444946": {
+        "status": "PASS",
+        "tests_executed": 54,
+        "tests_passed": 54,
+        "executor": "docker",
+        "verification_note": "Verified via GitLab job trace: 54 tests pass on remote host runner."
+      },
+      "jvm_test_job_16635444947": {
+        "status": "FAILED",
+        "failure_reason": "stuck_pending_no_matching_runners",
+        "tests_executed": 0,
+        "verification_note": "Remote JVM job remained pending and timed out due to no matching runner tags; local 338 tests pass remains unconfirmed on remote GitLab CI."
+      },
+      "downstream_stages": {
+        "status": "SKIPPED",
+        "reason": "Blocked by JVM job runner unavailability."
+      }
+    }
+  },
+  "apks": [
+    {
+      "filename": "app-debug.apk",
+      "size_bytes": 32847343,
+      "sha256": "4e4646b64bae01fc7f6b28069f07f438efea7768f27ccd35bb6d7c99d10c2e7f"
+    },
+    {
+      "filename": "app-release-unsigned.apk",
+      "size_bytes": 10822982,
+      "sha256": "0abbbb995bed54e86658412b6a0471566defad0a6504348a744fb6bc97ec1575"
+    },
+    {
+      "filename": "backup-debug-androidTest.apk",
+      "size_bytes": 35409901,
+      "sha256": "427b74e5458af77737ff82498347e822cb9241091b0c1ae9a9ac8beef2523af0"
+    },
+    {
+      "filename": "conversation-debug-androidTest.apk",
+      "size_bytes": 34756552,
+      "sha256": "ddeb1f5f0150e6c5332f2bf14cdb5f24d000bc58f63ee034e9fbf3ca2f2c6e1e"
+    },
+    {
+      "filename": "crypto-debug-androidTest.apk",
+      "size_bytes": 6847780,
+      "sha256": "3f6811653b4fb9d7a9358cc5aca425ff8f9c91e05f05de069513a09eb6b30fd6"
+    },
+    {
+      "filename": "health-debug-androidTest.apk",
+      "size_bytes": 34772940,
+      "sha256": "82a64d741391a91663afba86f2d3bf02662574016582b266c724de57d4e9197b"
+    },
+    {
+      "filename": "media-debug-androidTest.apk",
+      "size_bytes": 16674430,
+      "sha256": "978a27778fcf03061457a1006937ec505cca9615eb1e4ff4e06598ebee94deb1"
+    },
+    {
+      "filename": "onboarding-debug-androidTest.apk",
+      "size_bytes": 34723788,
+      "sha256": "d3c09ff49317b78fd580df481c38976eaddd7324c556ad72561621869f034757"
+    },
+    {
+      "filename": "storage-debug-androidTest.apk",
+      "size_bytes": 17175978,
+      "sha256": "89a00a950649c8f82fc66f72ea45faa02df23b99eb28fd4d2b2e31c8353ce362"
+    }
+  ],
+  "evidence_files": [
+    {
+      "path": "android_instrumentation/01_feature_health_instrumentation.log",
+      "format": "text/plain",
+      "stored_bytes": {
+        "size": 7099,
+        "sha256": "2f0c3bef2591eb87e24307eb443026c48645c9599ef3ba27b8f28498acfeaf97",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 7249,
+        "sha256": "140c8303d3dc044fa356ec5df08e61aa2fcef0fc8f4314a1e438a3745cbeab4b",
+        "eol": "CRLF"
+      },
+      "size_bytes": 7099,
+      "sha256": "2f0c3bef2591eb87e24307eb443026c48645c9599ef3ba27b8f28498acfeaf97"
+    },
+    {
+      "path": "android_instrumentation/02_feature_onboarding_instrumentation.log",
+      "format": "text/plain",
+      "stored_bytes": {
+        "size": 850,
+        "sha256": "576aac0b8024921ec006020f006f36293260b99ee5c916a3b6bf5f50c58b5bb8",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 875,
+        "sha256": "d8b91f09910249a2a57c6dead914519475089c843bd7e4a4d40ad62a4cf77f24",
+        "eol": "CRLF"
+      },
+      "size_bytes": 850,
+      "sha256": "576aac0b8024921ec006020f006f36293260b99ee5c916a3b6bf5f50c58b5bb8"
+    },
+    {
+      "path": "android_instrumentation/03_platform_storage_instrumentation.log",
+      "format": "text/plain",
+      "stored_bytes": {
+        "size": 65633,
+        "sha256": "32c83434f10a5cc92217cdd56c7fb93e89d1d450f84d74e110dba17cd39c4184",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 66953,
+        "sha256": "68f25e70448ccc709db8a71544818b219bb4a2e1e0d3e88ca7b5fa8aa6df4b80",
+        "eol": "CRLF"
+      },
+      "size_bytes": 65633,
+      "sha256": "32c83434f10a5cc92217cdd56c7fb93e89d1d450f84d74e110dba17cd39c4184"
+    },
+    {
+      "path": "android_instrumentation/04_platform_crypto_instrumentation.log",
+      "format": "text/plain",
+      "stored_bytes": {
+        "size": 1642,
+        "sha256": "940b89a7f404baae13603ce252efb39329de3c33c102a366b6b6f9ac23f72917",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1682,
+        "sha256": "b54c57e3eddff081e8d3c9a9932eb9f074b73c9cc7bee941d57b5ef53d2a3285",
+        "eol": "CRLF"
+      },
+      "size_bytes": 1642,
+      "sha256": "940b89a7f404baae13603ce252efb39329de3c33c102a366b6b6f9ac23f72917"
+    },
+    {
+      "path": "android_instrumentation/05_platform_backup_full_instrumentation.log",
+      "format": "text/plain",
+      "stored_bytes": {
+        "size": 31941,
+        "sha256": "54ddf62b4a8d6317ce8e9304ac590b243a1604d4f6291a1fd730c09c24806860",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 32586,
+        "sha256": "bedbaddb4036b1c77c1e3529e6a0fb70276ccd8585abdce8387b33a75dd34efb",
+        "eol": "CRLF"
+      },
+      "size_bytes": 31941,
+      "sha256": "54ddf62b4a8d6317ce8e9304ac590b243a1604d4f6291a1fd730c09c24806860"
+    },
+    {
+      "path": "android_instrumentation/06_platform_backup_retest_cancellation.log",
+      "format": "text/plain",
+      "stored_bytes": {
+        "size": 2345,
+        "sha256": "a3a91d8d89fd4ba3f105dfb5aae8672670c21d5e88053b76d25a013b14da4b04",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 2396,
+        "sha256": "1029ec4059e55a16cc1ad564547a5f3a38638bae9a52dbf13f1f9aea853013dc",
+        "eol": "CRLF"
+      },
+      "size_bytes": 2345,
+      "sha256": "a3a91d8d89fd4ba3f105dfb5aae8672670c21d5e88053b76d25a013b14da4b04"
+    },
+    {
+      "path": "android_instrumentation/07_platform_media_instrumentation.log",
+      "format": "text/plain",
+      "stored_bytes": {
+        "size": 1535,
+        "sha256": "25230a5c4d80c92b20d509cbbf173febbb607ace0245a859595a824b4caa2fc5",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1572,
+        "sha256": "627b7aad88707843d8872f373b2614135e651cd68944d68c2a0e5d5bc8ae725e",
+        "eol": "CRLF"
+      },
+      "size_bytes": 1535,
+      "sha256": "25230a5c4d80c92b20d509cbbf173febbb607ace0245a859595a824b4caa2fc5"
+    },
+    {
+      "path": "android_instrumentation/08_feature_conversation_instrumentation.log",
+      "format": "text/plain",
+      "stored_bytes": {
+        "size": 3608,
+        "sha256": "5d2664ae47edb2bd4d23200c28894b44c888583cb46cdeb951efb5525de02f08",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 3689,
+        "sha256": "c39304fddccd926b344a8d81087c517e24b52f8720fdd2d260a48bb075d0478e",
+        "eol": "CRLF"
+      },
+      "size_bytes": 3608,
+      "sha256": "5d2664ae47edb2bd4d23200c28894b44c888583cb46cdeb951efb5525de02f08"
+    },
+    {
+      "path": "build_and_lint/gradle_assemble_lint.log",
+      "format": "text/plain",
+      "stored_bytes": {
+        "size": 83408,
+        "sha256": "182060cea0ccd0178ddf3cd626ad4c34a3d5475911b1d3d9a8f2b0008e50fe6f",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 84758,
+        "sha256": "7efa451388487988d4838759d17de20c40f830645eb2421c09652e3f8061fee5",
+        "eol": "CRLF"
+      },
+      "size_bytes": 83408,
+      "sha256": "182060cea0ccd0178ddf3cd626ad4c34a3d5475911b1d3d9a8f2b0008e50fe6f"
+    },
+    {
+      "path": "jvm_test_results/app_TEST-dev.quietinbox.reminders.ReminderSchedulerTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 965,
+        "sha256": "5132edbb5315952086b896bb30ab85feecc3e5b203e5b57d5b0aea7c6f05c257",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 965,
+        "sha256": "5132edbb5315952086b896bb30ab85feecc3e5b203e5b57d5b0aea7c6f05c257",
+        "eol": "LF"
+      },
+      "size_bytes": 965,
+      "sha256": "5132edbb5315952086b896bb30ab85feecc3e5b203e5b57d5b0aea7c6f05c257"
+    },
+    {
+      "path": "jvm_test_results/core_TEST-dev.quietinbox.core.analytics.ActivityAnalyticsTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1294,
+        "sha256": "15a010d7a978f3e1dbb2ed4feb3db460e4b602ca2002fa14d4d2e5ead8c8a092",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1294,
+        "sha256": "15a010d7a978f3e1dbb2ed4feb3db460e4b602ca2002fa14d4d2e5ead8c8a092",
+        "eol": "LF"
+      },
+      "size_bytes": 1294,
+      "sha256": "15a010d7a978f3e1dbb2ed4feb3db460e4b602ca2002fa14d4d2e5ead8c8a092"
+    },
+    {
+      "path": "jvm_test_results/core_TEST-dev.quietinbox.core.analytics.InsightsTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 4443,
+        "sha256": "6c8e82184257535ded67c9219573f9ead84e3744a73e4436c74159db3f775507",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 4443,
+        "sha256": "6c8e82184257535ded67c9219573f9ead84e3744a73e4436c74159db3f775507",
+        "eol": "LF"
+      },
+      "size_bytes": 4443,
+      "sha256": "6c8e82184257535ded67c9219573f9ead84e3744a73e4436c74159db3f775507"
+    },
+    {
+      "path": "jvm_test_results/core_TEST-dev.quietinbox.core.designsystem.components.MonogramTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1148,
+        "sha256": "79bb2b46faebbda12daf23aabe580a118a2c6abeff4156778a91309ef646a6bd",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1148,
+        "sha256": "79bb2b46faebbda12daf23aabe580a118a2c6abeff4156778a91309ef646a6bd",
+        "eol": "LF"
+      },
+      "size_bytes": 1148,
+      "sha256": "79bb2b46faebbda12daf23aabe580a118a2c6abeff4156778a91309ef646a6bd"
+    },
+    {
+      "path": "jvm_test_results/core_TEST-dev.quietinbox.core.designsystem.components.TimeFormatTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 651,
+        "sha256": "2d77273a34e68e42a4a1247eccdbf41e1768135ec484efca431aa9f24e2aeb39",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 651,
+        "sha256": "2d77273a34e68e42a4a1247eccdbf41e1768135ec484efca431aa9f24e2aeb39",
+        "eol": "LF"
+      },
+      "size_bytes": 651,
+      "sha256": "2d77273a34e68e42a4a1247eccdbf41e1768135ec484efca431aa9f24e2aeb39"
+    },
+    {
+      "path": "jvm_test_results/core_TEST-dev.quietinbox.core.identity.IdentityResolverTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1035,
+        "sha256": "249ee8418552a05f4ffcd19bbf2a7348ec4154b0300e2737fa2f927dcc2b9926",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1035,
+        "sha256": "249ee8418552a05f4ffcd19bbf2a7348ec4154b0300e2737fa2f927dcc2b9926",
+        "eol": "LF"
+      },
+      "size_bytes": 1035,
+      "sha256": "249ee8418552a05f4ffcd19bbf2a7348ec4154b0300e2737fa2f927dcc2b9926"
+    },
+    {
+      "path": "jvm_test_results/core_TEST-dev.quietinbox.core.model.SearchNormalizerTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1230,
+        "sha256": "5f82421949bc9d0057a83ff159d7680f003652641b5db7927111039b0b2b2041",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1230,
+        "sha256": "5f82421949bc9d0057a83ff159d7680f003652641b5db7927111039b0b2b2041",
+        "eol": "LF"
+      },
+      "size_bytes": 1230,
+      "sha256": "5f82421949bc9d0057a83ff159d7680f003652641b5db7927111039b0b2b2041"
+    },
+    {
+      "path": "jvm_test_results/core_TEST-dev.quietinbox.core.model.SourceEvidenceTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 3910,
+        "sha256": "6c864c2e343bc97bbc29fbedf56fd240384b37b21695819e17afeead701d2592",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 3910,
+        "sha256": "6c864c2e343bc97bbc29fbedf56fd240384b37b21695819e17afeead701d2592",
+        "eol": "LF"
+      },
+      "size_bytes": 3910,
+      "sha256": "6c864c2e343bc97bbc29fbedf56fd240384b37b21695819e17afeead701d2592"
+    },
+    {
+      "path": "jvm_test_results/core_TEST-dev.quietinbox.core.parser.StandardParserTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 2191,
+        "sha256": "d0c39a25acd7ed9063ac09b95de3fa69ec8d963670afbe2feeeccd7477e14a2f",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 2191,
+        "sha256": "d0c39a25acd7ed9063ac09b95de3fa69ec8d963670afbe2feeeccd7477e14a2f",
+        "eol": "LF"
+      },
+      "size_bytes": 2191,
+      "sha256": "d0c39a25acd7ed9063ac09b95de3fa69ec8d963670afbe2feeeccd7477e14a2f"
+    },
+    {
+      "path": "jvm_test_results/core_TEST-dev.quietinbox.core.reconcile.ReconcilerAmbiguousKeepTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 737,
+        "sha256": "afa85dce6cf5f43c2acedcfc4e5de8d227d68a87f3c79ed2bb8917926a886b52",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 737,
+        "sha256": "afa85dce6cf5f43c2acedcfc4e5de8d227d68a87f3c79ed2bb8917926a886b52",
+        "eol": "LF"
+      },
+      "size_bytes": 737,
+      "sha256": "afa85dce6cf5f43c2acedcfc4e5de8d227d68a87f3c79ed2bb8917926a886b52"
+    },
+    {
+      "path": "jvm_test_results/core_TEST-dev.quietinbox.core.reconcile.ReconcilerIdAlignmentTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 735,
+        "sha256": "9987edcfb7cfdc7d6e5996b633a511d86a113f6d2b9f3e328119dcda82d7e95b",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 735,
+        "sha256": "9987edcfb7cfdc7d6e5996b633a511d86a113f6d2b9f3e328119dcda82d7e95b",
+        "eol": "LF"
+      },
+      "size_bytes": 735,
+      "sha256": "9987edcfb7cfdc7d6e5996b633a511d86a113f6d2b9f3e328119dcda82d7e95b"
+    },
+    {
+      "path": "jvm_test_results/core_TEST-dev.quietinbox.core.reconcile.ReconcilerPropertyTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 681,
+        "sha256": "6503e5bed0347c72aca5bae8193057d798628e8bfad69c80dd7f9f6af30d419d",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 681,
+        "sha256": "6503e5bed0347c72aca5bae8193057d798628e8bfad69c80dd7f9f6af30d419d",
+        "eol": "LF"
+      },
+      "size_bytes": 681,
+      "sha256": "6503e5bed0347c72aca5bae8193057d798628e8bfad69c80dd7f9f6af30d419d"
+    },
+    {
+      "path": "jvm_test_results/core_TEST-dev.quietinbox.core.reconcile.ReconcilerResyncTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 531,
+        "sha256": "7fafaf3338cfa47650ac9b534b881e8ad716ecbd24c7bfe8ed16b4366bf9aa2c",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 531,
+        "sha256": "7fafaf3338cfa47650ac9b534b881e8ad716ecbd24c7bfe8ed16b4366bf9aa2c",
+        "eol": "LF"
+      },
+      "size_bytes": 531,
+      "sha256": "7fafaf3338cfa47650ac9b534b881e8ad716ecbd24c7bfe8ed16b4366bf9aa2c"
+    },
+    {
+      "path": "jvm_test_results/core_TEST-dev.quietinbox.core.reconcile.ReconcilerReviewFixesTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 872,
+        "sha256": "e2f54a6ffadad2b53084dd091b8459330b6cae2e568249430a0d19cc8f6da6ef",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 872,
+        "sha256": "e2f54a6ffadad2b53084dd091b8459330b6cae2e568249430a0d19cc8f6da6ef",
+        "eol": "LF"
+      },
+      "size_bytes": 872,
+      "sha256": "e2f54a6ffadad2b53084dd091b8459330b6cae2e568249430a0d19cc8f6da6ef"
+    },
+    {
+      "path": "jvm_test_results/core_TEST-dev.quietinbox.core.reconcile.ReconcilerTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1982,
+        "sha256": "0c80968b1de575debd18f401ee26459389d21bed5f9a4f1ff13847a1fb714a6b",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1982,
+        "sha256": "0c80968b1de575debd18f401ee26459389d21bed5f9a4f1ff13847a1fb714a6b",
+        "eol": "LF"
+      },
+      "size_bytes": 1982,
+      "sha256": "0c80968b1de575debd18f401ee26459389d21bed5f9a4f1ff13847a1fb714a6b"
+    },
+    {
+      "path": "jvm_test_results/core_TEST-dev.quietinbox.core.reconcile.ReconcilerWindowKeptTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 519,
+        "sha256": "fead98c9ad911f028ea49e5adff4137aa39fa491cacd40760a258aaec375167e",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 519,
+        "sha256": "fead98c9ad911f028ea49e5adff4137aa39fa491cacd40760a258aaec375167e",
+        "eol": "LF"
+      },
+      "size_bytes": 519,
+      "sha256": "fead98c9ad911f028ea49e5adff4137aa39fa491cacd40760a258aaec375167e"
+    },
+    {
+      "path": "jvm_test_results/feature_TEST-dev.quietinbox.feature.analytics.AnalyticsViewModelTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1798,
+        "sha256": "72807851f64346ed6a8d4b91687af796de53ff2904a1875c56ee4853fd21604b",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1798,
+        "sha256": "72807851f64346ed6a8d4b91687af796de53ff2904a1875c56ee4853fd21604b",
+        "eol": "LF"
+      },
+      "size_bytes": 1798,
+      "sha256": "72807851f64346ed6a8d4b91687af796de53ff2904a1875c56ee4853fd21604b"
+    },
+    {
+      "path": "jvm_test_results/feature_TEST-dev.quietinbox.feature.conversation.ConversationViewModelTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 535,
+        "sha256": "d41c8a1eeffdc168440d0adc08315f45cc122e42e48eccb8e94b295d32a8d466",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 535,
+        "sha256": "d41c8a1eeffdc168440d0adc08315f45cc122e42e48eccb8e94b295d32a8d466",
+        "eol": "LF"
+      },
+      "size_bytes": 535,
+      "sha256": "d41c8a1eeffdc168440d0adc08315f45cc122e42e48eccb8e94b295d32a8d466"
+    },
+    {
+      "path": "jvm_test_results/feature_TEST-dev.quietinbox.feature.health.HealthViewModelTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1813,
+        "sha256": "db6f58d7c5c84623fa5a3c2bf03826db20e2315d7f52001cb7b2bae922cc01cb",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1813,
+        "sha256": "db6f58d7c5c84623fa5a3c2bf03826db20e2315d7f52001cb7b2bae922cc01cb",
+        "eol": "LF"
+      },
+      "size_bytes": 1813,
+      "sha256": "db6f58d7c5c84623fa5a3c2bf03826db20e2315d7f52001cb7b2bae922cc01cb"
+    },
+    {
+      "path": "jvm_test_results/feature_TEST-dev.quietinbox.feature.onboarding.OnboardingViewModelTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1566,
+        "sha256": "ffc79c39c664d21eaa9c1a18bbbeb87ebbbdd6dddad0f90c6d4a51cde8d60e54",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1566,
+        "sha256": "ffc79c39c664d21eaa9c1a18bbbeb87ebbbdd6dddad0f90c6d4a51cde8d60e54",
+        "eol": "LF"
+      },
+      "size_bytes": 1566,
+      "sha256": "ffc79c39c664d21eaa9c1a18bbbeb87ebbbdd6dddad0f90c6d4a51cde8d60e54"
+    },
+    {
+      "path": "jvm_test_results/feature_TEST-dev.quietinbox.feature.search.SearchViewModelTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 2525,
+        "sha256": "b4ce9bd2a76de6486ff8231849af8e7080e1da6fd95e749c66b83c67ff66dedc",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 2525,
+        "sha256": "b4ce9bd2a76de6486ff8231849af8e7080e1da6fd95e749c66b83c67ff66dedc",
+        "eol": "LF"
+      },
+      "size_bytes": 2525,
+      "sha256": "b4ce9bd2a76de6486ff8231849af8e7080e1da6fd95e749c66b83c67ff66dedc"
+    },
+    {
+      "path": "jvm_test_results/gradle_test_stdout.log",
+      "format": "text/plain",
+      "stored_bytes": {
+        "size": 45910,
+        "sha256": "6bdca26d03030b2c6e1a0e8b3e1679371aae1cdab975f5c4ff05e80ef6456118",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 46532,
+        "sha256": "42315a3b27878d022cd41c1b22931d2413c5724ad7ea12f0ff3a2b2abf5faa74",
+        "eol": "CRLF"
+      },
+      "size_bytes": 45910,
+      "sha256": "6bdca26d03030b2c6e1a0e8b3e1679371aae1cdab975f5c4ff05e80ef6456118"
+    },
+    {
+      "path": "jvm_test_results/parsers_TEST-dev.quietinbox.parsers.apps.AppParsersRegistryTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 978,
+        "sha256": "193920c1e17c4cce70207515ad6ec6775b8e3eaaf0a6a32ea0159a7e9d55e05a",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 978,
+        "sha256": "193920c1e17c4cce70207515ad6ec6775b8e3eaaf0a6a32ea0159a7e9d55e05a",
+        "eol": "LF"
+      },
+      "size_bytes": 978,
+      "sha256": "193920c1e17c4cce70207515ad6ec6775b8e3eaaf0a6a32ea0159a7e9d55e05a"
+    },
+    {
+      "path": "jvm_test_results/parsers_TEST-dev.quietinbox.parsers.apps.InstagramParserTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1578,
+        "sha256": "c8008a36a9b478ea3cba155820ec8a9ac2da399ddfcaa3695b2b3c4a2a1413dd",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1578,
+        "sha256": "c8008a36a9b478ea3cba155820ec8a9ac2da399ddfcaa3695b2b3c4a2a1413dd",
+        "eol": "LF"
+      },
+      "size_bytes": 1578,
+      "sha256": "c8008a36a9b478ea3cba155820ec8a9ac2da399ddfcaa3695b2b3c4a2a1413dd"
+    },
+    {
+      "path": "jvm_test_results/parsers_TEST-dev.quietinbox.parsers.apps.LineParserTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1613,
+        "sha256": "39bed0763a9eb9c9a96f9285ecb774d9717ef09d7f0de87bcc41a7255289925a",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1613,
+        "sha256": "39bed0763a9eb9c9a96f9285ecb774d9717ef09d7f0de87bcc41a7255289925a",
+        "eol": "LF"
+      },
+      "size_bytes": 1613,
+      "sha256": "39bed0763a9eb9c9a96f9285ecb774d9717ef09d7f0de87bcc41a7255289925a"
+    },
+    {
+      "path": "jvm_test_results/parsers_TEST-dev.quietinbox.parsers.apps.MessengerParserTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1554,
+        "sha256": "167ec9a90015df598c517b31fcc2bc6cf21024d25ee64d5c619776233186c03a",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1554,
+        "sha256": "167ec9a90015df598c517b31fcc2bc6cf21024d25ee64d5c619776233186c03a",
+        "eol": "LF"
+      },
+      "size_bytes": 1554,
+      "sha256": "167ec9a90015df598c517b31fcc2bc6cf21024d25ee64d5c619776233186c03a"
+    },
+    {
+      "path": "jvm_test_results/parsers_TEST-dev.quietinbox.parsers.apps.TelegramParserTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1406,
+        "sha256": "5a6b27079612640347529392eb2baf85ece50e5d9cfe70ff8a0be45b6cd056d5",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1406,
+        "sha256": "5a6b27079612640347529392eb2baf85ece50e5d9cfe70ff8a0be45b6cd056d5",
+        "eol": "LF"
+      },
+      "size_bytes": 1406,
+      "sha256": "5a6b27079612640347529392eb2baf85ece50e5d9cfe70ff8a0be45b6cd056d5"
+    },
+    {
+      "path": "jvm_test_results/parsers_TEST-dev.quietinbox.parsers.apps.WhatsAppParserTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 2167,
+        "sha256": "c0a230a185a18337fb0f64a706bc211e15d17cd58a10a404cd36d40c9eea6b73",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 2167,
+        "sha256": "c0a230a185a18337fb0f64a706bc211e15d17cd58a10a404cd36d40c9eea6b73",
+        "eol": "LF"
+      },
+      "size_bytes": 2167,
+      "sha256": "c0a230a185a18337fb0f64a706bc211e15d17cd58a10a404cd36d40c9eea6b73"
+    },
+    {
+      "path": "jvm_test_results/platform_TEST-dev.quietinbox.platform.backup.BackupStagerTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 3440,
+        "sha256": "1311b5d3592f14b8a5ded6383ca25b8552d90adc9354b870a690bb9528b24976",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 3440,
+        "sha256": "1311b5d3592f14b8a5ded6383ca25b8552d90adc9354b870a690bb9528b24976",
+        "eol": "LF"
+      },
+      "size_bytes": 3440,
+      "sha256": "1311b5d3592f14b8a5ded6383ca25b8552d90adc9354b870a690bb9528b24976"
+    },
+    {
+      "path": "jvm_test_results/platform_TEST-dev.quietinbox.platform.backup.HkdfTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 677,
+        "sha256": "8581ade4ad876ba98450cde2a72d63f7513302fd0d203c97f3a1dea6d3c22981",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 677,
+        "sha256": "8581ade4ad876ba98450cde2a72d63f7513302fd0d203c97f3a1dea6d3c22981",
+        "eol": "LF"
+      },
+      "size_bytes": 677,
+      "sha256": "8581ade4ad876ba98450cde2a72d63f7513302fd0d203c97f3a1dea6d3c22981"
+    },
+    {
+      "path": "jvm_test_results/platform_TEST-dev.quietinbox.platform.capture.CaptureCoordinatorTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 15790,
+        "sha256": "2080ee133eabf5689c88cf8224dc75d1f56d09f4072688842b7eb28c4dcc174c",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 15790,
+        "sha256": "2080ee133eabf5689c88cf8224dc75d1f56d09f4072688842b7eb28c4dcc174c",
+        "eol": "LF"
+      },
+      "size_bytes": 15790,
+      "sha256": "2080ee133eabf5689c88cf8224dc75d1f56d09f4072688842b7eb28c4dcc174c"
+    },
+    {
+      "path": "jvm_test_results/platform_TEST-dev.quietinbox.platform.crypto.RecoveryKeyCodecTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 702,
+        "sha256": "f206905e332d216719f34a06c14167f35c1e3e49859f7e1f0e05cd41701a1d4c",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 702,
+        "sha256": "f206905e332d216719f34a06c14167f35c1e3e49859f7e1f0e05cd41701a1d4c",
+        "eol": "LF"
+      },
+      "size_bytes": 702,
+      "sha256": "f206905e332d216719f34a06c14167f35c1e3e49859f7e1f0e05cd41701a1d4c"
+    },
+    {
+      "path": "jvm_test_results/platform_TEST-dev.quietinbox.platform.media.MediaReadTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1861,
+        "sha256": "830c9df4ba53f00bd83e75b6f658060074c4cd27ad9e82ee29ba31613b61da41",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1861,
+        "sha256": "830c9df4ba53f00bd83e75b6f658060074c4cd27ad9e82ee29ba31613b61da41",
+        "eol": "LF"
+      },
+      "size_bytes": 1861,
+      "sha256": "830c9df4ba53f00bd83e75b6f658060074c4cd27ad9e82ee29ba31613b61da41"
+    },
+    {
+      "path": "jvm_test_results/platform_TEST-dev.quietinbox.platform.storage.db.VaultMaintenanceTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1224,
+        "sha256": "50312ca724d39ae94f0641f7b096d35e98abdd6413749cd609fb1e8131474694",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1224,
+        "sha256": "50312ca724d39ae94f0641f7b096d35e98abdd6413749cd609fb1e8131474694",
+        "eol": "LF"
+      },
+      "size_bytes": 1224,
+      "sha256": "50312ca724d39ae94f0641f7b096d35e98abdd6413749cd609fb1e8131474694"
+    },
+    {
+      "path": "jvm_test_results/platform_TEST-dev.quietinbox.platform.storage.repo.InboxVisibilityTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1048,
+        "sha256": "2cab4231a97608cfe39da7e97ba73f9c24cd768cff0053544d7190cd9490f488",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1048,
+        "sha256": "2cab4231a97608cfe39da7e97ba73f9c24cd768cff0053544d7190cd9490f488",
+        "eol": "LF"
+      },
+      "size_bytes": 1048,
+      "sha256": "2cab4231a97608cfe39da7e97ba73f9c24cd768cff0053544d7190cd9490f488"
+    },
+    {
+      "path": "jvm_test_results/platform_TEST-dev.quietinbox.platform.storage.repo.SuppressionRuleTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 1111,
+        "sha256": "dbd45c0baf7d9bffeed2f2d58c47e82af37729b672c4ceff20316ab03353143b",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 1111,
+        "sha256": "dbd45c0baf7d9bffeed2f2d58c47e82af37729b672c4ceff20316ab03353143b",
+        "eol": "LF"
+      },
+      "size_bytes": 1111,
+      "sha256": "dbd45c0baf7d9bffeed2f2d58c47e82af37729b672c4ceff20316ab03353143b"
+    },
+    {
+      "path": "jvm_test_results/platform_TEST-dev.quietinbox.platform.storage.repo.VaultRepositoryTest.xml",
+      "format": "text/xml",
+      "stored_bytes": {
+        "size": 876,
+        "sha256": "67d026d9571cf30f95491e482a1104404a97d4ad07a6c05f39091b1a868fd2c2",
+        "eol": "LF"
+      },
+      "capture_bytes": {
+        "size": 876,
+        "sha256": "67d026d9571cf30f95491e482a1104404a97d4ad07a6c05f39091b1a868fd2c2",
+        "eol": "LF"
+      },
+      "size_bytes": 876,
+      "sha256": "67d026d9571cf30f95491e482a1104404a97d4ad07a6c05f39091b1a868fd2c2"
+    }
+  ]
+}

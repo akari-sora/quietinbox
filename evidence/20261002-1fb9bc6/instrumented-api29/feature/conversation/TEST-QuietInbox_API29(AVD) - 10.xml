@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="5" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-10-01T19:56:37" hostname="localhost">
+  <testsuite name="dev.quietinbox.feature.conversation.MessageBubbleSemanticsTest" tests="5" failures="0" errors="0" skipped="0" time="1.349" timestamp="2026-10-01T19:56:37" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5562" />
+    </properties>
+    <testcase name="theSenderIsReadOnceAndNotTwice" classname="dev.quietinbox.feature.conversation.MessageBubbleSemanticsTest" time="0.399" />
+    <testcase name="aShortenedBodyIsLabelledAsShortenedInANotification" classname="dev.quietinbox.feature.conversation.MessageBubbleSemanticsTest" time="0.216" />
+    <testcase name="theyAreStillDrawnAsSeparateTextsUnderneath" classname="dev.quietinbox.feature.conversation.MessageBubbleSemanticsTest" time="0.230" />
+    <testcase name="theSenderAndTheBodyAreOneNodeInTheMergedTree" classname="dev.quietinbox.feature.conversation.MessageBubbleSemanticsTest" time="0.223" />
+    <testcase name="aCompleteBodyCarriesNoTruncationLabel" classname="dev.quietinbox.feature.conversation.MessageBubbleSemanticsTest" time="0.281" />
+  </testsuite>
+</testsuites>

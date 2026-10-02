@@ -27,6 +27,9 @@ import dev.quietinbox.platform.storage.db.LOSS_SETTLED
 import dev.quietinbox.platform.storage.db.LOSS_UNSETTLED
 import dev.quietinbox.platform.storage.db.MessageEntity
 import dev.quietinbox.platform.storage.db.MessageRevisionEntity
+import dev.quietinbox.core.model.GapPrecision
+import dev.quietinbox.core.model.GapReason
+import dev.quietinbox.platform.storage.db.GapIntervalEntity
 import dev.quietinbox.platform.storage.db.ObservationLinkEntity
 import dev.quietinbox.platform.storage.db.SearchTokenEntity
 import dev.quietinbox.platform.storage.db.SummaryObservationEntity
@@ -65,7 +68,7 @@ private data class WindowItemJson(val fp: String, val sid: String? = null, val m
  * lookups and the single-transaction projection commit (plan section 5).
  */
 @Singleton
-class IngestRepository @Inject constructor(
+open class IngestRepository @Inject constructor(
     private val holder: DatabaseHolder,
 ) {
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
@@ -230,20 +233,115 @@ class IngestRepository @Inject constructor(
 
     suspend fun isJournalPending(eventId: String): Boolean = holder.db().journalDao().state(eventId) == "PENDING"
 
-    suspend fun pendingJournal(limit: Int = 200, excludingPackages: Collection<String> = emptyList()): List<Pair<String, NotificationSnapshot>> {
+    open suspend fun pendingJournal(
+        limit: Int = 200,
+        excludingPackages: Collection<String> = emptyList(),
+    ): PendingJournalBatch {
         val db = holder.db()
-        val rows = if (excludingPackages.isEmpty()) db.journalDao().pending(limit) else db.journalDao().pendingExcluding(limit, excludingPackages.toList())
-        return rows.mapNotNull { row ->
-            runCatching { row.generation to json.decodeFromString(NotificationSnapshot.serializer(), row.payload) }
-                .getOrElse {
-                    db.journalDao().setState(row.eventId, "FAILED", "DECODE")
-                    null
-                }
+        val rows = if (excludingPackages.isEmpty()) {
+            db.journalDao().pending(limit)
+        } else {
+            db.journalDao().pendingExcluding(limit, excludingPackages.toList())
         }
+        if (rows.isEmpty()) {
+            return PendingJournalBatch.EMPTY
+        }
+        var rawAdvanced = false
+        var newlyDeferred = 0
+        val snapshots = rows.mapNotNull { row ->
+            val decoded = try {
+                row.generation to json.decodeFromString(NotificationSnapshot.serializer(), row.payload)
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                null
+            }
+            if (decoded != null) {
+                decoded
+            } else {
+                val terminalRetry = markJournalTerminal(
+                    eventId = row.eventId,
+                    failure = "DECODE",
+                    lossOnTerminal = {
+                        db.healthDao().insertGap(
+                            GapIntervalEntity(
+                                startEpochMs = row.receivedAtEpochMs,
+                                endEpochMs = row.receivedAtEpochMs,
+                                reason = GapReason.PAYLOAD_UNREADABLE.name,
+                                precision = GapPrecision.BOUNDED.name,
+                                createdAtEpochMs = row.receivedAtEpochMs,
+                                packageName = row.packageName,
+                            ),
+                        )
+                    },
+                )
+                when (terminalRetry) {
+                    JournalRetry.FAILED_RECORDED, JournalRetry.NOT_PENDING -> {
+                        rawAdvanced = true
+                    }
+                    JournalRetry.FAILED_DEFERRED -> {
+                        rawAdvanced = true
+                        newlyDeferred++
+                    }
+                    JournalRetry.RETRYABLE -> {
+                        // Deferral also failed: row retains payload and attempts, holds place on page.
+                    }
+                }
+                null
+            }
+        }
+        return PendingJournalBatch(
+            snapshots = snapshots,
+            rawCount = rows.size,
+            rawAdvanced = rawAdvanced || snapshots.isNotEmpty(),
+            deferredCount = newlyDeferred,
+        )
     }
 
     suspend fun markJournal(eventId: String, state: String, failure: String? = null) {
         holder.db().journalDao().setState(eventId, state, failure)
+    }
+
+    /**
+     * Files an accepted event FAILED with an atomic bounded gap, exactly once (issue #33).
+     *
+     * Used when an accepted event reaches a terminal failure before commit — specifically when its
+     * JSON payload cannot be deserialized (DECODE) or when its parser throws an unexpected exception
+     * (PARSE_).
+     *
+     * In both cases, the event was previously accepted into the journal. Before leaving PENDING,
+     * [lossOnTerminal] writes the bounded gap representing the loss of this accepted event in the
+     * same Room transaction. If the transaction rolls back (e.g. gap write fails), the row's
+     * PENDING state, attempts, and payload remain untouched. The row is then deferred (parked) via
+     * [JournalDao.deferLoss] so it does not starve subsequent pending journal rows from being processed.
+     *
+     * A row that is no longer PENDING (for instance, already filed or discarded by a concurrent
+     * source-policy transaction) is never overwritten.
+     */
+    suspend fun markJournalTerminal(
+        eventId: String,
+        failure: String,
+        lossOnTerminal: suspend () -> Unit,
+    ): JournalRetry {
+        val db = holder.db()
+        var filing = false
+        try {
+            return db.withTransaction {
+                if (db.journalDao().state(eventId) != "PENDING") return@withTransaction JournalRetry.NOT_PENDING
+                filing = true
+                lossOnTerminal()
+                check(db.journalDao().fileFailed(eventId, failure) == 1) {
+                    "journal row $eventId left PENDING under terminal transaction"
+                }
+                JournalRetry.FAILED_RECORDED
+            }
+        } catch (e: Exception) {
+            if (e is CancellationException) throw e
+            if (!filing) throw e
+            val parked = runCatching { db.journalDao().deferLoss(eventId) }
+                .onFailure { if (it is CancellationException) throw it }
+                .getOrDefault(0)
+            return if (parked == 1) JournalRetry.FAILED_DEFERRED else JournalRetry.RETRYABLE
+        }
     }
 
     /**
@@ -655,3 +753,31 @@ data class JournalCursor(val receivedAtEpochMs: Long, val eventId: String) {
  * so. Null is the confirmed end (round 36 Codex M3).
  */
 data class JournalPage(val snapshots: List<NotificationSnapshot>, val next: JournalCursor?)
+
+/**
+ * Result of reading a page of pending journal entries for replay.
+ *
+ * Decoded snapshots are available via [snapshots] and the [List] delegation.
+ * [rawCount] is the total number of candidate rows read by the query; 0 indicates true EOF.
+ * [rawAdvanced] is true if any raw row made progress (decoded, filed FAILED, or deferred).
+ * [deferredCount] is the number of rows newly parked as deferred during this page.
+ */
+data class PendingJournalBatch(
+    val snapshots: List<Pair<String, NotificationSnapshot>>,
+    val rawCount: Int,
+    val rawAdvanced: Boolean,
+    val deferredCount: Int = 0,
+) : List<Pair<String, NotificationSnapshot>> by snapshots {
+    val isEof: Boolean get() = rawCount == 0
+
+    companion object {
+        val EMPTY = PendingJournalBatch(emptyList(), 0, false, 0)
+        fun of(
+            snapshots: List<Pair<String, NotificationSnapshot>>,
+            rawCount: Int = snapshots.size,
+            rawAdvanced: Boolean = snapshots.isNotEmpty(),
+            deferredCount: Int = 0,
+        ) = PendingJournalBatch(snapshots, rawCount, rawAdvanced, deferredCount)
+    }
+}
+

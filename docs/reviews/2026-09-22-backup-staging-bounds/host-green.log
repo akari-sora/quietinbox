@@ -1,0 +1,34 @@
+source_sha256=c55fd1a6f6044baa598093ae5a08ea924f0fdc0f8e25004facb7fbd828a31584
+source_git_blob=1c831cd02b3e0a4237bfee34b94d7e45b87ca645
+PASS	valid LF stream stages source unchanged
+PASS	CRLF separators preserve all records
+PASS	mixed LF and CRLF separators preserve records
+PASS	valid final end without trailing newline
+PASS	LF accepts exact character bound
+PASS	CRLF accepts exact character bound
+PASS	line limit rejects before unbounded reads
+PASS	non-media exact aggregate text bound
+PASS	non-media one above aggregate text bound
+PASS	base64 payload excluded but metadata counted at exact bound
+PASS	one metadata character beyond text budget is rejected
+PASS	empty base64 cannot exempt large media metadata
+PASS	several small media metadata records share one budget
+PASS	empty media payload accepts exact metadata budget
+PASS	media byte bound still rejects oversized payload
+PASS	media byte bound accepts equality
+PASS	raw CR embedded in a record is rejected not removed
+PASS	bare CR separator is rejected not concatenated
+PASS	standalone CR after end is not silently accepted as EOF
+PASS	CR-only input is rejected within two reads
+PASS	reader IOException propagates with same identity
+PASS	empty input remains truncated
+PASS	missing end remains truncated
+PASS	record after end remains rejected
+PASS	record count limit remains enforced
+PASS	first record must still be manifest
+PASS	duplicate manifest remains rejected
+PASS	unknown format rejected
+PASS	older schema still accepted
+PASS	end counts still checked
+PASS	manifest counts still checked
+RESULT total=31 failed=0

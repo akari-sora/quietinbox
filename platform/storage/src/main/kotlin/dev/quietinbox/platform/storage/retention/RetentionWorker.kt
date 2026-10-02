@@ -60,19 +60,22 @@ class RetentionService @Inject constructor(
         val s = settings.current()
         var deletedMessages = 0
         while (true) {
-            val ids = db.messageDao().expiredIds(now, 500)
-            if (ids.isEmpty()) break
-            // Media rows and the projection go with the messages in one transaction; files after it.
-            val files = db.withTransaction {
+            // Select and delete the same snapshot. A scan outside the transaction can go stale:
+            // another writer may extend expiry or delete a selected row before this batch starts.
+            // Keep each transaction bounded; file I/O still happens only after its commit.
+            val (count, files) = db.withTransaction {
+                val ids = db.messageDao().expiredIds(now, 500)
+                if (ids.isEmpty()) return@withTransaction 0 to emptyList<String>()
                 val conversations = db.messageDao().conversationIdsOf(ids)
                 val blobs = db.mediaDao().forMessages(ids)
                 if (blobs.isNotEmpty()) db.mediaDao().delete(blobs.map { it.id })
                 db.messageDao().delete(ids)
                 db.conversationDao().rebuildProjection(conversations, now)
-                blobs.flatMap { listOfNotNull(it.fileName, it.thumbFileName) }
+                ids.size to blobs.flatMap { listOfNotNull(it.fileName, it.thumbFileName) }
             }
+            if (count == 0) break
             for (f in files) mediaDir.delete(f)
-            deletedMessages += ids.size
+            deletedMessages += count
         }
         val orphans = db.mediaDao().orphans()
         for (blob in orphans) {
@@ -112,9 +115,8 @@ class RetentionService @Inject constructor(
         db.healthDao().deleteSessionsBefore(gapCutoff)
         db.healthDao().deleteSummariesBefore(gapCutoff)
         db.checkpointDao().deleteStale(now - 14L * DAY_MS)
-        val emptyConversations = db.conversationDao().emptyOlderThan(now - 7L * DAY_MS)
-        for (id in emptyConversations) db.conversationDao().delete(id)
-        return RetentionReport(deletedMessages, orphans.size, journal, suppression, diagnostics, emptyConversations.size, stray.size, stalePending)
+        val deletedEmpty = db.conversationDao().deleteEmptyOlderThan(now - 7L * DAY_MS)
+        return RetentionReport(deletedMessages, orphans.size, journal, suppression, diagnostics, deletedEmpty, stray.size, stalePending)
     }
 
     companion object {

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.platform.media.MediaReadTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:35.959Z" hostname="MacBook-Pro-5.local" time="0.618">
+  <properties/>
+  <testcase name="a provider that is gone returns no stream and that is an expired link, not an over-size one" classname="dev.quietinbox.platform.media.MediaReadTest" time="0.05"/>
+  <testcase name="a stream longer than the cap is the only thing that may be called too large" classname="dev.quietinbox.platform.media.MediaReadTest" time="0.002"/>
+  <testcase name="a revoked grant is a denial" classname="dev.quietinbox.platform.media.MediaReadTest" time="0.001"/>
+  <testcase name="a missing file is an expired link" classname="dev.quietinbox.platform.media.MediaReadTest" time="0.002"/>
+  <testcase name="a stream that dies mid-read is a failure, not a partial copy" classname="dev.quietinbox.platform.media.MediaReadTest" time="0.001"/>
+  <testcase name="an empty payload is an expired link, never an empty local copy" classname="dev.quietinbox.platform.media.MediaReadTest" time="0.001"/>
+  <testcase name="bytes that arrive are returned whole" classname="dev.quietinbox.platform.media.MediaReadTest" time="0.002"/>
+  <testcase name="a provider that never answers is abandoned instead of parking the caller for ever" classname="dev.quietinbox.platform.media.MediaReadTest" time="0.238"/>
+  <testcase name="the caller is released while the read is still stuck, so a joiner is not blocked" classname="dev.quietinbox.platform.media.MediaReadTest" time="0.217"/>
+  <testcase name="a cancelled caller stays cancelled and does not become a failed copy" classname="dev.quietinbox.platform.media.MediaReadTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

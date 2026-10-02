@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.quietinbox.core.parser.StandardParserTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-09-21T17:31:16.049Z" hostname="MacBook-Pro-5.local" time="0.34">
+  <properties/>
+  <testcase name="only the message that was actually cut is marked as shortened" classname="dev.quietinbox.core.parser.StandardParserTest" time="0.068"/>
+  <testcase name="a batch whose messages all survived intact marks none of them" classname="dev.quietinbox.core.parser.StandardParserTest" time="0.002"/>
+  <testcase name="a v0.1.3 payload's ambiguous MESSAGES flag decides nothing" classname="dev.quietinbox.core.parser.StandardParserTest" time="0.067"/>
+  <testcase name="MessagingStyle with three messages yields three candidates in order" classname="dev.quietinbox.core.parser.StandardParserTest" time="0.006"/>
+  <testcase name="group summary yields a summary observation and zero messages" classname="dev.quietinbox.core.parser.StandardParserTest" time="0.007"/>
+  <testcase name="Chinese summary line is recognised" classname="dev.quietinbox.core.parser.StandardParserTest" time="0.006"/>
+  <testcase name="inbox lines split sender prefix conservatively" classname="dev.quietinbox.core.parser.StandardParserTest" time="0.009"/>
+  <testcase name="preview placeholder is flagged, not stored as real content" classname="dev.quietinbox.core.parser.StandardParserTest" time="0.001"/>
+  <testcase name="empty notification yields EMPTY status and no messages" classname="dev.quietinbox.core.parser.StandardParserTest" time="0.0"/>
+  <testcase name="system notice is flagged" classname="dev.quietinbox.core.parser.StandardParserTest" time="0.0"/>
+  <testcase name="media message without text is kept as MEDIA kind" classname="dev.quietinbox.core.parser.StandardParserTest" time="0.002"/>
+  <testcase name="historic messages are included and flagged" classname="dev.quietinbox.core.parser.StandardParserTest" time="0.001"/>
+  <testcase name="truncated input carries a warning" classname="dev.quietinbox.core.parser.StandardParserTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
