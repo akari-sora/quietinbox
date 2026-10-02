@@ -194,10 +194,14 @@ class Supervisor:
         return min(self.command_timeout, remaining)
 
     def property(self, key: str, deadline: float) -> str:
-        rc, text = self.call([self.adb, "-s", self.serial, "shell", "getprop", key], self.remaining(deadline))
-        if rc:
+        value = self.try_property(key, deadline)
+        if value is None:
             raise LifecycleError("getprop failed: " + key)
-        return text.strip()
+        return value
+
+    def try_property(self, key: str, deadline: float) -> str | None:
+        rc, text = self.call([self.adb, "-s", self.serial, "shell", "getprop", key], self.remaining(deadline))
+        return None if rc else text.strip()
 
     def avd_identity(self, deadline: float) -> str:
         rc, text = self.call([self.adb, "-s", self.serial, "emu", "avd", "name"], self.remaining(deadline))
@@ -235,13 +239,16 @@ class Supervisor:
         print(f"[ci-run-emulator] serial={self.serial} AVD={self.avd_name}", flush=True)
         deadline = time.monotonic() + self.wait_timeout
         while True:
-            if self.serial in self.devices(self.remaining(deadline)):
+            # A booting emulator is listed as offline before it is a device.
+            if self.devices(self.remaining(deadline)).get(self.serial) == "device":
                 break
             if time.monotonic() >= deadline:
                 raise LifecycleError("Timeout waiting for device")
             time.sleep(min(self.poll_interval, max(0, deadline - time.monotonic())))
         deadline = time.monotonic() + self.boot_timeout
-        while self.property("sys.boot_completed", deadline) != "1":
+        # adbd restarts while the guest boots, so getprop can fail for a moment; only the deadline,
+        # or the emulator process exiting, ends the wait.
+        while self.try_property("sys.boot_completed", deadline) != "1":
             if time.monotonic() >= deadline:
                 raise LifecycleError("Timeout waiting for sys.boot_completed=1")
             time.sleep(min(self.poll_interval, max(0, deadline - time.monotonic())))

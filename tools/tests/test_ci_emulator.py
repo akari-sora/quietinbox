@@ -38,6 +38,13 @@ def hang():
 def spawn():
  try: return json.loads((state/'spawn').read_text())
  except (FileNotFoundError,json.JSONDecodeError): return None
+def bump(counter):
+ p=state/('count_'+counter); n=int(p.read_text()) if p.exists() else 0
+ p.write_text(str(n+1)); return n+1
+def still_offline():
+ # A real emulator registers with adb as offline and becomes a device seconds later.
+ if case=='offline_forever': return True
+ return case=='offline_then_device' and int((state/'count_devices').read_text() if (state/'count_devices').exists() else '0')<=3
 if name=='avdmanager':
  if case=='avd_hang': hang()
  if case in ('avd_fail','foreign_avd_fail'): sys.exit(7)
@@ -59,7 +66,9 @@ if name=='adb':
    for port in range(5560,5585,2): print('emulator-%d\tdevice'%port)
   if case in ('foreign_avd_fail','foreign_process_exit','explicit_foreign'): print('emulator-5560\tdevice')
   if case in ('two','foreign_other'): print('emulator-5554\tdevice')
-  if data and case not in ('no_device','foreign_other','exhausted'): print(data['serial']+'\tdevice')
+  if data and case not in ('no_device','foreign_other','exhausted'):
+   if case in ('offline_then_device','offline_forever'): bump('devices')
+   print(data['serial']+('\toffline' if still_offline() else '\tdevice'))
   sys.exit(0)
  if len(args)<3 or args[0]!='-s': sys.exit(91)
  serial=args[1]; command=args[2:]
@@ -76,6 +85,10 @@ if name=='adb':
  if command[:2]==['shell','getprop']:
   key=command[2]
   if case=='getprop_hang' and key=='sys.boot_completed': hang()
+  if still_offline():
+   print('adb: device offline', file=sys.stderr); sys.exit(1)
+  if case=='boot_flaps' and key=='sys.boot_completed' and bump('bootprop')<=2:
+   print('adb: device offline', file=sys.stderr); sys.exit(1)
   values={'sys.boot_completed':'0' if case=='no_boot' else '1',
           'ro.build.version.sdk':'35' if case=='api_mismatch' else '29',
           'ro.product.cpu.abi':'arm64-v8a' if case=='abi_mismatch' else 'x86_64',
@@ -334,6 +347,16 @@ class TestCiEmulatorLifecycle(unittest.TestCase):
 
     def test_34_identity_output_from_failed_command_is_rejected(self):
         self.reject("identity_error")
+
+    def test_35_device_reported_offline_first_is_awaited(self):
+        self.assertEqual(self.run_case("offline_then_device"), 0, self.last_output)
+        self.assertEqual((self.state / "payload").read_text(), "emulator-5560")
+
+    def test_36_getprop_failing_while_adbd_restarts_is_retried(self):
+        self.assertEqual(self.run_case("boot_flaps"), 0, self.last_output)
+
+    def test_37_a_device_that_stays_offline_still_times_out(self):
+        self.reject("offline_forever")
 
     def test_32_payload_arguments_are_not_shell_interpolated(self):
         value="spaces 'quotes' $(not-a-command) ; literal"
