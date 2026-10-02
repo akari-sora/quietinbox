@@ -43,6 +43,7 @@ tools/check-instrumented.sh platform/storage platform/crypto platform/backup pla
 | API 35 first run (`instrumented-api35-first-run-66c9cf5/`) | `66c9cf5` | 98/1 | 2/0 | 43/0 | 2/0 | 5/0 | 11/1 | 1/0 | 162 run, 2 failed | exit 1, fails closed on storage and health (`check-instrumented-api35-first-run-66c9cf5.txt`) |
 | health only (`health-after-a11y-fix/`) | `04f6e5a` | — | — | — | — | — | 11/0 | — | 11 run, 0 failed | — |
 | health only (`health-after-round52-fix/`) | `e09fccd` | — | — | — | — | — | 11/0 | — | 11 run, 0 failed | — |
+| health only, API 29 (`health-api29-after-round52-fix/`) | `e09fccd` | — | — | — | — | — | 11/0 | — | 11 run, 0 failed | — |
 
 The two failures of the first API 35 run:
 
