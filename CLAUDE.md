@@ -121,8 +121,10 @@ plus a link to Google Play. Google Play uploads are deliberate and never a side 
 on, one `gplay` edit from a maintainer machine (recipe in `docs/RELEASE.md`). The upload keystore
 lives with the maintainer; no keystore is in the repo, and the old `QUIETINBOX_KEYSTORE_*` GitHub
 Actions secrets are unusable. The privacy policy is
-<https://iml1s.codeberg.page/quietinbox-privacy.html>; the Play Console field (App content →
-Privacy policy) has to be changed to that URL by hand. After touching dependencies, regenerate
+<https://pages.stickerstudio.xyz/quietinbox-privacy.html>, which is what the Play listing links
+(checked 2026-10-13); it is published from the `aa22396584/ImL1s.github.io` repo by a Vercel CLI
+deploy. The Codeberg copy at `iml1s.codeberg.page` is stale (its source links go to GitHub, which
+returns 404). After touching dependencies, regenerate
 `gradle/verification-metadata.xml` from a cold `GRADLE_USER_HOME` (recipe in `docs/RELEASE.md`);
 CI fails on any unlisted artifact. Play edition is paid, the free edition is the same binary
 (ADR-0006). Never add Play Billing / Play Services / any SDK that merges `INTERNET`.

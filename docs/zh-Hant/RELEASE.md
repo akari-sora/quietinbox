@@ -36,9 +36,10 @@ CI 是 `.gitlab-ci.yml`，跑在專案自己的 runner（標籤 `grok-box`、`on
 - Play Console 已建立付費 App；商店文案與圖片放在 `fastlane/metadata/android/`
   （en-US、zh-TW、zh-CN、ja-JP、ko-KR）。商店文案與圖片用 `gplay` 從這些檔案同步（步驟 5），
   新的商店語言也是這樣建立。
-- 隱私權政策：<https://iml1s.codeberg.page/quietinbox-privacy.html>。舊網址
-  `https://iml1s.github.io/quietinbox-privacy.html` 回 404。Play Console 的隱私權政策欄位
-  （App content → Privacy policy）必須由維護者手動改成這個 Codeberg 網址。
+- 隱私權政策：<https://pages.stickerstudio.xyz/quietinbox-privacy.html>。Play 商店頁連的就是這個網址
+  （2026-10-13 確認）。它由 `aa22396584/ImL1s.github.io` repo 用 Vercel CLI 部署，要改內容請改那邊的
+  `quietinbox-privacy.html`。舊網址 `https://iml1s.github.io/quietinbox-privacy.html` 回 404；
+  Codeberg 副本 `https://iml1s.codeberg.page/quietinbox-privacy.html` 已過時（原始碼連結指向 GitHub）。
 
 ## 發布一個版本
 

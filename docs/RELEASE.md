@@ -36,9 +36,11 @@ GitLab shared runners are disabled). Jobs: `host-gate` (`python3 tools/check-str
 - Play Console app created (paid), listing texts and graphics live in `fastlane/metadata/android/`
   (en-US, zh-TW, zh-CN, ja-JP, ko-KR). Listing texts and images are synced from those files with
   `gplay` (step 5), which also creates a new listing language.
-- Privacy policy: <https://iml1s.codeberg.page/quietinbox-privacy.html>. The old URL
-  `https://iml1s.github.io/quietinbox-privacy.html` returns 404. The Play Console privacy-policy
-  field (App content → Privacy policy) has to be changed to the Codeberg URL by hand.
+- Privacy policy: <https://pages.stickerstudio.xyz/quietinbox-privacy.html>. The Play listing links
+  this URL (checked 2026-10-13). It is published from the `aa22396584/ImL1s.github.io` repo by a
+  Vercel CLI deploy; edit `quietinbox-privacy.html` there. The old URL
+  `https://iml1s.github.io/quietinbox-privacy.html` returns 404, and the Codeberg copy
+  `https://iml1s.codeberg.page/quietinbox-privacy.html` is stale (its source links go to GitHub).
 
 ## Cutting a release
 
