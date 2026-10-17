@@ -1,6 +1,6 @@
 # QuietInbox／靜讀
 
-> Canonical repository and issues: https://gitlab.com/aa22396584/quietinbox. The GitHub copy at https://github.com/hoshitabi/quietinbox is a read-only mirror.
+> Canonical repository and issues: https://gitlab.com/aa22396584/quietinbox.
 
 **Development, issues & merge requests:** https://gitlab.com/aa22396584/quietinbox  
 **Mirror:** [Codeberg](https://codeberg.org/ImL1s/quietinbox)
