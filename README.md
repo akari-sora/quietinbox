@@ -11,6 +11,7 @@
 [English](#english) · [繁體中文](#繁體中文) · [Docs／文件](docs/) · [Privacy／隱私](PRIVACY.md) · [Security／安全](SECURITY.md)
 
 [![pipeline](https://gitlab.com/aa22396584/quietinbox/badges/main/pipeline.svg)](https://gitlab.com/aa22396584/quietinbox/-/pipelines)
+[![Google Play](https://img.shields.io/badge/Google_Play-View_listing-414141?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=dev.quietinbox.app)
 [![Licence: GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue.svg)](LICENSE)
 
 ---
