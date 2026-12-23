@@ -160,7 +160,7 @@
     <string name="analytics_tile_captured">Nachrichten</string>
     <string name="analytics_tile_conversations">Unterhaltungen</string>
     <string name="analytics_tile_sources">Apps</string>
-    <string name="analytics_tile_median">mittlerer Abstand (Median)</string>
+    <string name="analytics_tile_median">Median-Abstand</string>
     <string name="analytics_hourly_title">Nach Uhrzeit</string>
     <string name="analytics_daily_title">Pro Tag</string>
     <string name="analytics_top_conversations">Aktivste Unterhaltungen</string>
@@ -274,13 +274,13 @@
     <string name="background_state_optimized">Akku: Android kann QuietInbox einschränken</string>
     <string name="background_state_restricted">Die Hintergrundnutzung ist aus. Benachrichtigungen gehen verloren.</string>
     <string name="background_steps_title">Auf %1$s-Geräten</string>
-    <string name="background_steps_samsung">1. Öffne in den Einstellungen Akku und dann Nutzung im Hintergrund einschränken.\n2. Füge QuietInbox zu den Apps hinzu, die nie in den Standby gehen.\n3. Stelle in der App-Info den Akku auf Nicht eingeschränkt.</string>
+    <string name="background_steps_samsung">1. Öffne in den Einstellungen Akku und dann Nutzung im Hintergrund einschränken.\n2. Füge QuietInbox zu den Apps hinzu, die nie in den Standby gehen.\n3. Stelle in der App-Info den Akku auf Uneingeschränkt.</string>
     <string name="background_steps_xiaomi">1. Schalte in der App-Info Autostart ein.\n2. Wähle unter Energiesparmodus Keine Beschränkungen.\n3. Sperre QuietInbox in der Liste der letzten Apps.</string>
     <string name="background_steps_oppo">1. Öffne in der App-Info Akkuverbrauch.\n2. Erlaube Hintergrundaktivität und automatischen Start.\n3. Sperre QuietInbox in der Liste der letzten Apps.</string>
     <string name="background_steps_vivo">1. Öffne in den Einstellungen Akku und erlaube QuietInbox, im Hintergrund Energie zu verbrauchen.\n2. Schalte in den App-Berechtigungen Autostart ein.</string>
     <string name="background_steps_huawei">1. Öffne in den Einstellungen Akku und dann App-Start.\n2. Stelle QuietInbox auf manuelle Verwaltung um.\n3. Schalte alle drei Schalter ein: Autostart, sekundärer Start und Ausführung im Hintergrund.</string>
-    <string name="background_steps_transsion">1. Öffne Phone Master und suche die Autostart-Verwaltung.\n2. Erlaube QuietInbox, von selbst zu starten.\n3. Stelle in der App-Info den Akku auf Nicht eingeschränkt.</string>
-    <string name="background_steps_other">Öffne in der App-Info Akku und wähle Nicht eingeschränkt, falls dein Gerät das anbietet.</string>
+    <string name="background_steps_transsion">1. Öffne Phone Master und suche die Autostart-Verwaltung.\n2. Erlaube QuietInbox, von selbst zu starten.\n3. Stelle in der App-Info den Akku auf Uneingeschränkt.</string>
+    <string name="background_steps_other">Öffne in der App-Info Akku und wähle Uneingeschränkt, falls dein Gerät das anbietet.</string>
     <string name="background_names_vary">Die Menüs können auf deinem Gerät etwas anders heißen.</string>
     <string name="background_open_battery">Akkueinstellungen</string>
 

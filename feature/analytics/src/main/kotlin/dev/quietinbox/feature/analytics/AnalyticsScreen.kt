@@ -69,6 +69,7 @@ import dev.quietinbox.core.designsystem.components.SectionHeader
 import dev.quietinbox.core.designsystem.components.ShareBar
 import dev.quietinbox.core.designsystem.components.SourceBadge
 import dev.quietinbox.core.designsystem.components.StatTile
+import dev.quietinbox.core.designsystem.components.TileRow
 import dev.quietinbox.core.designsystem.components.TimeFormat
 import dev.quietinbox.core.designsystem.components.currentLocale
 import dev.quietinbox.core.designsystem.components.numberText
@@ -642,7 +643,7 @@ private fun RangeLine(state: AnalyticsUiState, report: ActivityReport) {
 @Composable
 private fun Tiles(report: ActivityReport) {
     Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        TileRow {
             StatTile(
                 numberText(report.sampleSize - report.ambiguousCount),
                 stringResource(R.string.analytics_tile_captured),
@@ -658,7 +659,7 @@ private fun Tiles(report: ActivityReport) {
                 icon = Icons.Outlined.Forum,
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        TileRow {
             StatTile(
                 numberText(report.sources.size),
                 stringResource(R.string.analytics_tile_sources),

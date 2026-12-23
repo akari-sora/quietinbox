@@ -90,6 +90,7 @@ import dev.quietinbox.core.designsystem.components.SourceBadge
 import dev.quietinbox.core.designsystem.components.SourceVerificationTag
 import dev.quietinbox.core.designsystem.components.StatTile
 import dev.quietinbox.core.designsystem.components.StatusHero
+import dev.quietinbox.core.designsystem.components.TileRow
 import dev.quietinbox.core.designsystem.components.TimeFormat
 import dev.quietinbox.core.designsystem.components.currentLocale
 import dev.quietinbox.core.designsystem.components.diagnosticLabel
@@ -204,13 +205,13 @@ fun HealthScreen(
             }
             item(key = "pipeline") {
                 SectionHeader(stringResource(R.string.health_pipeline_title))
-                Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TileRow(Modifier.padding(horizontal = 16.dp)) {
                     StatTile(numberText(state.capture.acceptedCount), stringResource(R.string.health_accepted), Modifier.weight(1f))
                     StatTile(numberText(state.capture.queueDepth), stringResource(R.string.health_queue), Modifier.weight(1f))
                     StatTile(numberText(state.pendingJournal), stringResource(R.string.health_pending_journal), Modifier.weight(1f))
                 }
                 Spacer(Modifier.height(8.dp))
-                Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TileRow(Modifier.padding(horizontal = 16.dp)) {
                     StatTile(
                         numberText(state.capture.overflowCount),
                         stringResource(R.string.health_overflow),

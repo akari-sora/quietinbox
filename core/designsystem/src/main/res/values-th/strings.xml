@@ -244,10 +244,10 @@
     <string name="health_diagnostics_copied">คัดลอกสรุปแล้ว มีเพียงรหัสและตัวเลข</string>
     <string name="health_send_test">ส่งการแจ้งเตือนทดสอบ</string>
     <string name="health_test_sent">ส่งการแจ้งเตือนทดสอบแล้ว จะแสดงในกล่องข้อความในไม่กี่วินาที</string>
-    <string name="health_restricted_hint">ใน Android 13 ขึ้นไป ระบบอาจขึ้นว่า “การตั้งค่าที่ถูกจำกัด” สำหรับแอปที่ติดตั้งจากไฟล์ ให้เปิดข้อมูลแอป แตะเมนู เลือก “อนุญาตการตั้งค่าที่ถูกจำกัด” แล้วกลับมาที่นี่</string>
+    <string name="health_restricted_hint">ใน Android 13 ขึ้นไป ระบบอาจขึ้นว่า “การตั้งค่าที่จำกัด” สำหรับแอปที่ติดตั้งจากไฟล์ ให้เปิดข้อมูลแอป แตะเมนู เลือก “อนุญาตการตั้งค่าที่จำกัด” แล้วกลับมาที่นี่</string>
     <string name="health_app_info">ข้อมูลแอป</string>
     <string name="inbox_work_profile">โปรไฟล์งาน</string>
-    <string name="listener_settings_manual">QuietInbox เปิดหน้าการเข้าถึงการแจ้งเตือนในอุปกรณ์นี้ไม่ได้ ในการตั้งค่าระบบ ให้เปิดการแจ้งเตือน → การเข้าถึงการแจ้งเตือน (ในบางอุปกรณ์: แอป → การเข้าถึงพิเศษของแอป → การแจ้งเตือนของอุปกรณ์และแอป) แล้วเปิดใช้ QuietInbox</string>
+    <string name="listener_settings_manual">QuietInbox เปิดหน้าการเข้าถึงการแจ้งเตือนในอุปกรณ์นี้ไม่ได้ ในการตั้งค่าระบบ ให้เปิดการแจ้งเตือน → การเข้าถึงการแจ้งเตือน (ในบางอุปกรณ์: แอป → สิทธิ์เข้าถึงพิเศษของแอป → การแจ้งเตือนของอุปกรณ์และแอป) แล้วเปิดใช้ QuietInbox</string>
     <string name="health_add_source_title">เลือกแอป</string>
     <string name="health_add_source_search">ค้นหาแอปที่ติดตั้งไว้</string>
     <string name="health_add_by_package">เพิ่มด้วยชื่อแพ็กเกจที่ตรงทุกตัว</string>

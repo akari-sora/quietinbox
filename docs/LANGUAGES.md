@@ -43,7 +43,7 @@ One idea, one word, in every screen and in the store text.
 | id | Pencatatan | Kotak masuk | salinan | brankas | kunci pemulihan | celah | mungkin ganda | akses notifikasi |
 | vi | Ghi lại | Hộp thư | bản lưu | kho | khóa khôi phục | gián đoạn | có thể trùng | quyền truy cập thông báo |
 | th | การบันทึก | กล่องข้อความ | สำเนา | คลังนิรภัย | กุญแจกู้คืน | ช่วงที่ขาดหาย | อาจซ้ำ | การเข้าถึงการแจ้งเตือน |
-| es | Registro | Bandeja | copia | almacén cifrado | clave de recuperación | hueco | posible repetición | acceso a las notificaciones |
+| es | Registro | Bandeja de entrada; in the bar "Bandeja" | copia | almacén cifrado | clave de recuperación | hueco | posible repetición | acceso a las notificaciones |
 | pt-BR | Registro | Caixa de entrada; in the bar "Entrada" | cópia | cofre | chave de recuperação | lacuna | possível repetição | acesso às notificações |
 | de | Erfassung | Eingang | Kopie | Tresor | Wiederherstellungsschlüssel | Lücke | mögliche Wiederholung | Benachrichtigungszugriff |
 | fr | Capture | Boîte de réception; in the bar "Réception" | copie | coffre | clé de récupération | interruption | doublon possible | accès aux notifications |

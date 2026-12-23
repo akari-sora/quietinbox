@@ -269,10 +269,10 @@
     <string name="health_diagnostics_copied">نُسخ الملخّص. يحتوي على رموز وأرقام فقط.</string>
     <string name="health_send_test">إرسال إشعار تجريبي</string>
     <string name="health_test_sent">أُرسل الإشعار التجريبي. سيظهر في الوارد خلال ثانية.</string>
-    <string name="health_restricted_hint">بدءًا من Android 13 قد يعرض Android “إعداد محظور” للتطبيقات المثبّتة من ملف. افتح معلومات التطبيق، وانقر على القائمة، واختر “السماح بالإعدادات المحظورة”، ثم عُد إلى هنا.</string>
+    <string name="health_restricted_hint">بدءًا من Android 13 قد يعرض Android “الإعداد محظور” للتطبيقات المثبّتة من ملف. افتح معلومات التطبيق، وانقر على القائمة، واختر “السماح بالإعدادات المحظورة”، ثم عُد إلى هنا.</string>
     <string name="health_app_info">معلومات التطبيق</string>
     <string name="inbox_work_profile">ملف العمل</string>
-    <string name="listener_settings_manual">تعذّر على QuietInbox فتح صفحة الوصول إلى الإشعارات على هذا الجهاز. في إعدادات النظام افتح الإشعارات ← الوصول إلى الإشعارات (على بعض الأجهزة: التطبيقات ← أذونات الوصول الخاصة للتطبيقات ← إشعارات الجهاز والتطبيقات) ثم فعّل QuietInbox.</string>
+    <string name="listener_settings_manual">تعذّر على QuietInbox فتح صفحة الوصول إلى الإشعارات على هذا الجهاز. في إعدادات النظام افتح الإشعارات ← الوصول إلى الإشعارات (على بعض الأجهزة: التطبيقات ← أذونات خاصة للتطبيقات ← إشعارات الجهاز والتطبيقات) ثم فعّل QuietInbox.</string>
     <string name="health_add_source_title">اختر تطبيقًا</string>
     <string name="health_add_source_search">البحث في التطبيقات المثبّتة</string>
     <string name="health_add_by_package">الإضافة باسم الحزمة الكامل</string>

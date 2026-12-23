@@ -244,7 +244,7 @@
     <string name="health_diagnostics_copied">Đã sao chép tóm tắt. Trong đó chỉ có mã và số.</string>
     <string name="health_send_test">Gửi thông báo thử</string>
     <string name="health_test_sent">Đã gửi thông báo thử. Khoảng một giây nữa sẽ hiện trong hộp thư.</string>
-    <string name="health_restricted_hint">Từ Android 13, Android có thể hiện “Chế độ cài đặt bị hạn chế” với ứng dụng cài từ tệp. Hãy mở Thông tin ứng dụng, nhấn vào trình đơn, chọn “Cho phép chế độ cài đặt bị hạn chế” rồi quay lại đây.</string>
+    <string name="health_restricted_hint">Từ Android 13, Android có thể hiện “Chế độ cài đặt bị hạn chế” với ứng dụng cài từ tệp. Hãy mở Thông tin ứng dụng, nhấn vào trình đơn, chọn “Cho phép các chế độ cài đặt bị hạn chế” rồi quay lại đây.</string>
     <string name="health_app_info">Thông tin ứng dụng</string>
     <string name="inbox_work_profile">Hồ sơ công việc</string>
     <string name="listener_settings_manual">QuietInbox không mở được trang truy cập thông báo trên thiết bị này. Trong cài đặt hệ thống, hãy mở Thông báo → Quyền truy cập thông báo (trên một số thiết bị: Ứng dụng → Quyền truy cập đặc biệt → Thông báo trên thiết bị và ứng dụng) rồi bật QuietInbox.</string>

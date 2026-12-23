@@ -197,7 +197,7 @@ fun MainNavigation() {
             Box(Modifier.weight(1f)) { display(Modifier.fillMaxSize()) }
             if (showChrome) {
                 BoxWithConstraints {
-                    val labelSize = navigationLabelSize((maxWidth - BAR_ITEM_SPACING * (topLevel.size - 1)) / topLevel.size - 2.dp)
+                    val labelSize = navigationLabelSize((maxWidth - BAR_ITEM_SPACING * (topLevel.size - 1)) / topLevel.size - 8.dp)
                     NavigationBar(Modifier.fillMaxWidth(), containerColor = MaterialTheme.colorScheme.surfaceContainer) {
                         for (item in topLevel) {
                             NavigationBarItem(

@@ -247,7 +247,7 @@
     <string name="health_restricted_hint">Android 13 이상에서는 파일로 설치한 앱에 ‘제한된 설정’이 표시될 수 있습니다. 앱 정보를 열고 메뉴에서 ‘제한된 설정 허용’을 선택한 후 여기로 돌아오세요.</string>
     <string name="health_app_info">앱 정보</string>
     <string name="inbox_work_profile">직장 프로필</string>
-    <string name="listener_settings_manual">이 기기에서는 QuietInbox가 알림 액세스 화면을 열 수 없습니다. 시스템 설정에서 알림 → 알림 액세스(일부 기기: 앱 → 특별한 앱 액세스 → 기기 및 앱 알림)를 열고 QuietInbox를 켜세요.</string>
+    <string name="listener_settings_manual">이 기기에서는 QuietInbox가 알림 액세스 화면을 열 수 없습니다. 시스템 설정에서 알림 → 알림 액세스(일부 기기: 앱 → 특수 앱 액세스 → 기기 및 앱 알림)를 열고 QuietInbox를 켜세요.</string>
     <string name="health_add_source_title">앱 선택</string>
     <string name="health_add_source_search">설치된 앱 검색</string>
     <string name="health_add_by_package">정확한 패키지 이름으로 추가</string>

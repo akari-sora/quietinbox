@@ -257,7 +257,7 @@
     <string name="health_restricted_hint">À partir d’Android 13, Android peut afficher « Paramètre restreint » pour les applis installées depuis un fichier. Ouvrez Infos sur l’appli, touchez le menu, choisissez « Autoriser les paramètres restreints », puis revenez ici.</string>
     <string name="health_app_info">Infos sur l’appli</string>
     <string name="inbox_work_profile">Profil professionnel</string>
-    <string name="listener_settings_manual">QuietInbox n’a pas pu ouvrir la page d’accès aux notifications sur cet appareil. Dans les paramètres du système, ouvrez Notifications → Accès aux notifications (sur certains appareils : Applications → Accès spécial des applications → Notifications de l’appareil et des applis), puis activez QuietInbox.</string>
+    <string name="listener_settings_manual">QuietInbox n’a pas pu ouvrir la page d’accès aux notifications sur cet appareil. Dans les paramètres du système, ouvrez Notifications → Accès aux notifications (sur certains appareils : Applications → Accès spéciaux des applis → Notifications de l’appareil et des applis), puis activez QuietInbox.</string>
     <string name="health_add_source_title">Choisir une appli</string>
     <string name="health_add_source_search">Rechercher parmi les applis installées</string>
     <string name="health_add_by_package">Ajouter par nom de package exact</string>
@@ -284,8 +284,8 @@
     <string name="background_steps_oppo">1. Dans Infos sur l’appli, ouvrez Utilisation de la batterie.\n2. Autorisez l’activité en arrière-plan et le lancement automatique.\n3. Dans la liste des applis récentes, verrouillez QuietInbox.</string>
     <string name="background_steps_vivo">1. Dans Paramètres, ouvrez Batterie et autorisez QuietInbox à consommer en arrière-plan.\n2. Dans les autorisations de l’appli, activez Démarrage automatique.</string>
     <string name="background_steps_huawei">1. Dans Paramètres, ouvrez Batterie, puis Lancement d’applications.\n2. Passez QuietInbox en gestion manuelle.\n3. Activez les trois options : lancement automatique, lancement secondaire et exécution en arrière-plan.</string>
-    <string name="background_steps_transsion">1. Ouvrez Phone Master et cherchez la gestion du démarrage automatique.\n2. Autorisez QuietInbox à démarrer seul.\n3. Dans Infos sur l’appli, réglez Batterie sur Non restreinte.</string>
-    <string name="background_steps_other">Dans Infos sur l’appli, ouvrez Batterie et choisissez Non restreinte, si votre appareil le propose.</string>
+    <string name="background_steps_transsion">1. Ouvrez Phone Master et cherchez la gestion du démarrage automatique.\n2. Autorisez QuietInbox à démarrer seul.\n3. Dans Infos sur l’appli, réglez Batterie sur Sans restriction.</string>
+    <string name="background_steps_other">Dans Infos sur l’appli, ouvrez Batterie et choisissez Sans restriction, si votre appareil le propose.</string>
     <string name="background_names_vary">Les noms des menus peuvent être un peu différents sur votre appareil.</string>
     <string name="background_open_battery">Paramètres de batterie</string>
 

@@ -257,7 +257,7 @@
     <string name="health_restricted_hint">A partir do Android 13, o Android pode mostrar “Configuração restrita” para apps instalados de um arquivo. Abra Informações do app, toque no menu, escolha “Permitir configurações restritas” e volte aqui.</string>
     <string name="health_app_info">Informações do app</string>
     <string name="inbox_work_profile">Perfil de trabalho</string>
-    <string name="listener_settings_manual">O QuietInbox não conseguiu abrir a página de acesso às notificações neste dispositivo. Nas configurações do sistema, abra Notificações → Acesso às notificações (em alguns dispositivos: Apps → Acesso especial a apps → Notificações do dispositivo e de apps) e ative o QuietInbox.</string>
+    <string name="listener_settings_manual">O QuietInbox não conseguiu abrir a página de acesso às notificações neste dispositivo. Nas configurações do sistema, abra Notificações → Acesso às notificações (em alguns dispositivos: Apps → Acesso especial para apps → Notificações do dispositivo e de apps) e ative o QuietInbox.</string>
     <string name="health_add_source_title">Escolha um app</string>
     <string name="health_add_source_search">Buscar nos apps instalados</string>
     <string name="health_add_by_package">Adicionar pelo nome exato do pacote</string>

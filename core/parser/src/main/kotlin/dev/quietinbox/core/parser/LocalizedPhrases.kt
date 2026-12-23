@@ -53,7 +53,7 @@ object LocalizedPhrases {
         "새 메시지", "새로운 메시지가 있습니다", "새 메시지가 있습니다",
         // Indonesian
         "pesan baru", "anda memiliki pesan baru", "anda punya pesan baru", "kamu punya pesan baru",
-        "anda mungkin memiliki pesan baru", "anda mungkin punya pesan baru",
+        "anda mungkin memiliki pesan baru", "anda mungkin punya pesan baru", "anda mendapat pesan baru",
         // Vietnamese
         "tin nhắn mới", "bạn có tin nhắn mới", "bạn có một tin nhắn mới", "bạn có thể có tin nhắn mới",
         // Thai

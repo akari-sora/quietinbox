@@ -244,7 +244,7 @@
     <string name="health_diagnostics_copied">已複製摘要，裡面只有代碼和數字。</string>
     <string name="health_send_test">發送測試通知</string>
     <string name="health_test_sent">測試通知已送出，一秒內就會出現在收件匣。</string>
-    <string name="health_restricted_hint">在 Android 13 以上，從檔案安裝的 App 可能會顯示「受限制的設定」。請開啟「應用程式資訊」，點選單，選「允許受限制的設定」，再回到這裡。</string>
+    <string name="health_restricted_hint">在 Android 13 以上，從檔案安裝的 App 可能會顯示「受限制的設定」。請開啟「應用程式資訊」，點選單，選「解除受限制的設定」（或「允許受限制的設定」），再回到這裡。</string>
     <string name="health_app_info">應用程式資訊</string>
     <string name="inbox_work_profile">工作設定檔</string>
     <string name="listener_settings_manual">QuietInbox 無法在這台裝置上開啟通知存取權頁面。請在系統設定中開啟「通知」→「通知存取權」（部分裝置為「應用程式」→「特殊應用程式存取權」→「裝置和應用程式通知」），然後開啟 QuietInbox。</string>
@@ -274,8 +274,8 @@
     <string name="background_steps_oppo">1. 在「應用程式資訊」開啟「耗電管理」。\n2. 允許背景活動與自動啟動。\n3. 在最近使用的 App 清單中鎖定 QuietInbox。</string>
     <string name="background_steps_vivo">1. 在「設定」開啟「電池」，允許 QuietInbox 在背景耗電。\n2. 在 App 權限中開啟「自動啟動」。</string>
     <string name="background_steps_huawei">1. 在「設定」開啟「電池」，再點「應用程式啟動」。\n2. 把 QuietInbox 改成手動管理。\n3. 打開三個開關：自動啟動、關聯啟動、背景執行。</string>
-    <string name="background_steps_transsion">1. 開啟「手機管家」，找到「自動啟動管理」。\n2. 允許 QuietInbox 自動啟動。\n3. 在「應用程式資訊」把「電池」設為「不受限制」。</string>
-    <string name="background_steps_other">在「應用程式資訊」開啟「電池」，如果有「不受限制」就選它。</string>
+    <string name="background_steps_transsion">1. 開啟「手機管家」，找到「自動啟動管理」。\n2. 允許 QuietInbox 自動啟動。\n3. 在「應用程式資訊」把「電池」設為「無限制」。</string>
+    <string name="background_steps_other">在「應用程式資訊」開啟「電池」，如果有「無限制」就選它。</string>
     <string name="background_names_vary">你裝置上的名稱可能稍有不同。</string>
     <string name="background_open_battery">電池設定</string>
 

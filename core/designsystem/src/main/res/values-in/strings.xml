@@ -39,7 +39,7 @@
 
     <!-- Identity / quality -->
     <string name="identity_verified">Identitas pasti</string>
-    <string name="identity_inferred">Identitas kemungkinan besar benar</string>
+    <string name="identity_inferred">Identitas cukup pasti</string>
     <string name="identity_unresolved">Identitas belum pasti</string>
 
     <!-- Inbox -->
@@ -94,7 +94,7 @@
     <string name="conv_empty">Belum ada pesan di percakapan ini.</string>
     <string name="conv_open_source">Buka aplikasinya</string>
     <string name="conv_open_source_title">Buka aplikasi pesan?</string>
-    <string name="conv_open_source_body">QuietInbox akan membuka %1$s. Membuka percakapan di sana dapat menandai pesan sebagai sudah dibaca. Membaca salinan di sini tidak pernah begitu.</string>
+    <string name="conv_open_source_body">QuietInbox akan membuka %1$s. Membuka percakapan di sana dapat menandai pesan sebagai sudah dibaca. Membaca salinan di sini tidak menandai apa pun.</string>
     <string name="conv_open_source_fallback">Aplikasi terbuka di halaman awalnya, bukan di percakapan ini, karena QuietInbox tidak pernah menyimpan tautan di dalam notifikasi.</string>
     <string name="conv_open_source_failed">QuietInbox tidak dapat membuka %1$s. Aplikasi itu mungkin sudah dinonaktifkan atau dihapus.</string>
     <string name="conv_open_source_unavailable">Aplikasi ini tidak terpasang.</string>
@@ -155,7 +155,7 @@
     <string name="analytics_tile_captured">pesan</string>
     <string name="analytics_tile_conversations">percakapan</string>
     <string name="analytics_tile_sources">aplikasi</string>
-    <string name="analytics_tile_median">jarak median</string>
+    <string name="analytics_tile_median">selang median</string>
     <string name="analytics_hourly_title">Per jam dalam sehari</string>
     <string name="analytics_daily_title">Per hari</string>
     <string name="analytics_top_conversations">Percakapan paling aktif</string>

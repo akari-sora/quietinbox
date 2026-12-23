@@ -43,7 +43,7 @@
     <string name="identity_unresolved">Identidad dudosa</string>
 
     <!-- Inbox -->
-    <string name="inbox_title">Bandeja</string>
+    <string name="inbox_title">Bandeja de entrada</string>
     <string name="inbox_filter_all">Todo</string>
     <string name="inbox_filter_archived">Archivado</string>
     <plurals name="inbox_summary_saved">
@@ -254,8 +254,8 @@
     <string name="health_diagnostics_copied">Resumen copiado. Solo contiene códigos y números.</string>
     <string name="health_send_test">Enviar notificación de prueba</string>
     <string name="health_test_sent">Notificación de prueba enviada. Aparecerá en la bandeja en un segundo.</string>
-    <string name="health_restricted_hint">Desde Android 13, Android puede mostrar «Ajuste restringido» en apps instaladas desde un archivo. Abre Información de la aplicación, toca el menú, elige «Permitir ajustes restringidos» y vuelve aquí.</string>
-    <string name="health_app_info">Información de la aplicación</string>
+    <string name="health_restricted_hint">Desde Android 13, Android puede mostrar «Ajuste restringido» en apps instaladas desde un archivo. Abre Información de aplicación, toca el menú, elige «Permitir ajustes restringidos» y vuelve aquí.</string>
+    <string name="health_app_info">Información de aplicación</string>
     <string name="inbox_work_profile">Perfil de trabajo</string>
     <string name="listener_settings_manual">QuietInbox no pudo abrir la página de acceso a notificaciones en este dispositivo. En los ajustes del sistema, abre Notificaciones → Acceso a notificaciones (en algunos dispositivos: Aplicaciones → Acceso especial de aplicaciones → Notificaciones de dispositivos y aplicaciones) y activa QuietInbox.</string>
     <string name="health_add_source_title">Elige una app</string>
@@ -279,13 +279,13 @@
     <string name="background_state_optimized">Batería: Android puede limitar QuietInbox</string>
     <string name="background_state_restricted">El uso en segundo plano está desactivado. Se perderán notificaciones.</string>
     <string name="background_steps_title">En dispositivos %1$s</string>
-    <string name="background_steps_samsung">1. En Ajustes, abre Batería y luego Límites de uso en segundo plano.\n2. Añade QuietInbox a las aplicaciones que nunca se suspenden.\n3. En Información de la aplicación, pon Batería en Sin restricciones.</string>
-    <string name="background_steps_xiaomi">1. En Información de la aplicación, activa Inicio automático.\n2. En Ahorro de batería, elige Sin restricciones.\n3. En la lista de apps recientes, bloquea QuietInbox.</string>
-    <string name="background_steps_oppo">1. En Información de la aplicación, abre Uso de batería.\n2. Permite la actividad en segundo plano y el inicio automático.\n3. En la lista de apps recientes, bloquea QuietInbox.</string>
+    <string name="background_steps_samsung">1. En Ajustes, abre Batería y luego Límites de uso en segundo plano.\n2. Añade QuietInbox a las aplicaciones que nunca se suspenden.\n3. En Información de aplicación, pon Batería en Sin restricciones.</string>
+    <string name="background_steps_xiaomi">1. En Información de aplicación, activa Inicio automático.\n2. En Ahorro de batería, elige Sin restricciones.\n3. En la lista de apps recientes, bloquea QuietInbox.</string>
+    <string name="background_steps_oppo">1. En Información de aplicación, abre Uso de batería.\n2. Permite la actividad en segundo plano y el inicio automático.\n3. En la lista de apps recientes, bloquea QuietInbox.</string>
     <string name="background_steps_vivo">1. En Ajustes, abre Batería y permite que QuietInbox consuma energía en segundo plano.\n2. En los permisos de la app, activa Inicio automático.</string>
     <string name="background_steps_huawei">1. En Ajustes, abre Batería y luego Inicio de aplicaciones.\n2. Cambia QuietInbox a gestión manual.\n3. Activa los tres interruptores: inicio automático, inicio secundario y ejecución en segundo plano.</string>
-    <string name="background_steps_transsion">1. Abre Phone Master y busca la gestión del inicio automático.\n2. Permite que QuietInbox se inicie solo.\n3. En Información de la aplicación, pon Batería en Sin restricciones.</string>
-    <string name="background_steps_other">En Información de la aplicación, abre Batería y elige Sin restricciones, si tu dispositivo lo ofrece.</string>
+    <string name="background_steps_transsion">1. Abre Phone Master y busca la gestión del inicio automático.\n2. Permite que QuietInbox se inicie solo.\n3. En Información de aplicación, pon Batería en Sin restricciones.</string>
+    <string name="background_steps_other">En Información de aplicación, abre Batería y elige Sin restricciones, si tu dispositivo lo ofrece.</string>
     <string name="background_names_vary">Los nombres de los menús pueden ser algo distintos en tu dispositivo.</string>
     <string name="background_open_battery">Ajustes de batería</string>
 

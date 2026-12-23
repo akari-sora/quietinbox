@@ -19,12 +19,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.graphics.drawable.toBitmap
 import dev.quietinbox.core.designsystem.theme.AvatarPalette
 import dev.quietinbox.core.designsystem.theme.AvatarPaletteDark
@@ -43,6 +43,8 @@ fun MonogramAvatar(
     val palette = if (LocalQuietDark.current) AvatarPaletteDark else AvatarPalette
     val (bg, fg) = palette[(key.hashCode() and 0x7fffffff) % palette.size]
     val initials = monogram(label)
+    // The circle does not grow with the font setting, so its letters must not either.
+    val letters = with(LocalDensity.current) { (size * 0.38f).toSp() }
     Box(
         modifier = modifier
             .size(size)
@@ -54,7 +56,9 @@ fun MonogramAvatar(
         Text(
             text = initials,
             color = fg,
-            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, fontSize = (size.value * 0.38f).sp),
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, fontSize = letters, lineHeight = letters),
+            maxLines = 1,
+            softWrap = false,
         )
     }
 }

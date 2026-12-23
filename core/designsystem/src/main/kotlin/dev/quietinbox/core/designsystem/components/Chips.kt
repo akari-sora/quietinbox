@@ -3,6 +3,9 @@ package dev.quietinbox.core.designsystem.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -18,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
@@ -37,14 +41,14 @@ fun QualityTag(
 ) {
     Row(
         modifier = modifier
-            .clip(RoundedCornerShape(999.dp))
+            .clip(RoundedCornerShape(12.dp))
             .background(container)
             .padding(horizontal = 8.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(13.dp))
-        Text(text, style = MaterialTheme.typography.labelSmall, color = tint, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text, style = MaterialTheme.typography.labelSmall, color = tint, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -82,6 +86,28 @@ fun SectionHeader(text: String, modifier: Modifier = Modifier, trailing: (@Compo
         )
         trailing?.invoke()
     }
+}
+
+/**
+ * Tiles side by side while their labels fit: three to a row, two with larger text, one with the
+ * largest. German and Russian labels were broken in the middle of a word before. Each tile takes
+ * `Modifier.weight(1f)`.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun TileRow(modifier: Modifier = Modifier, content: @Composable FlowRowScope.() -> Unit) {
+    val fontScale = LocalDensity.current.fontScale
+    FlowRow(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        maxItemsInEachRow = when {
+            fontScale >= 1.6f -> 1
+            fontScale >= 1.2f -> 2
+            else -> 3
+        },
+        content = content,
+    )
 }
 
 /** A stat tile for analytics/health: big number, small label, optional caption. */

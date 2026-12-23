@@ -39,7 +39,7 @@
 
     <!-- Identity / quality -->
     <string name="identity_verified">Собеседник определён точно</string>
-    <string name="identity_inferred">Собеседник, скорее всего, верен</string>
+    <string name="identity_inferred">Собеседник определён предположительно</string>
     <string name="identity_unresolved">Собеседник не определён</string>
 
     <!-- Inbox -->
@@ -103,7 +103,7 @@
     <string name="conv_empty">В этом чате пока нет сообщений.</string>
     <string name="conv_open_source">Открыть приложение</string>
     <string name="conv_open_source_title">Открыть приложение для общения?</string>
-    <string name="conv_open_source_body">QuietInbox откроет %1$s. Если открыть там чат, сообщения могут стать прочитанными. Чтение копий здесь этого никогда не делает.</string>
+    <string name="conv_open_source_body">QuietInbox откроет %1$s. Если открыть там чат, сообщения могут стать прочитанными. Чтение копий здесь ничего не отмечает.</string>
     <string name="conv_open_source_fallback">Приложение откроется на главном экране, а не в этом чате, потому что QuietInbox никогда не хранит ссылки из уведомлений.</string>
     <string name="conv_open_source_failed">QuietInbox не удалось открыть %1$s. Возможно, приложение отключено или удалено.</string>
     <string name="conv_open_source_unavailable">Это приложение не установлено.</string>
@@ -170,7 +170,7 @@
     <string name="analytics_tile_captured">сообщения</string>
     <string name="analytics_tile_conversations">чаты</string>
     <string name="analytics_tile_sources">приложения</string>
-    <string name="analytics_tile_median">средний промежуток (медиана)</string>
+    <string name="analytics_tile_median">медианный промежуток</string>
     <string name="analytics_hourly_title">По часам</string>
     <string name="analytics_daily_title">По дням</string>
     <string name="analytics_top_conversations">Самые активные чаты</string>
@@ -259,7 +259,7 @@
     <string name="health_diagnostics_copied">Сводка скопирована. В ней только коды и числа.</string>
     <string name="health_send_test">Отправить тестовое уведомление</string>
     <string name="health_test_sent">Тестовое уведомление отправлено. Через секунду оно появится во входящих.</string>
-    <string name="health_restricted_hint">Начиная с Android 13 для приложений, установленных из файла, может появиться сообщение «Настройка с ограниченным доступом». Откройте сведения о приложении, нажмите на меню, выберите «Разрешить ограниченные настройки» и вернитесь сюда.</string>
+    <string name="health_restricted_hint">Начиная с Android 13 для приложений, установленных из файла, может появиться сообщение «Настройки с ограниченным доступом». Откройте сведения о приложении, нажмите на меню, выберите «Разрешить доступ к настройкам» и вернитесь сюда.</string>
     <string name="health_app_info">О приложении</string>
     <string name="inbox_work_profile">Рабочий профиль</string>
     <string name="listener_settings_manual">QuietInbox не смог открыть страницу доступа к уведомлениям на этом устройстве. В системных настройках откройте «Уведомления» → «Доступ к уведомлениям» (на некоторых устройствах: «Приложения» → «Специальный доступ» → «Уведомления устройства и приложений») и включите QuietInbox.</string>
@@ -289,8 +289,8 @@
     <string name="background_steps_oppo">1. В сведениях о приложении откройте «Расход заряда батареи».\n2. Разрешите работу в фоне и автозапуск.\n3. В списке недавних приложений закрепите QuietInbox замком.</string>
     <string name="background_steps_vivo">1. В настройках откройте «Батарея» и разрешите QuietInbox расход энергии в фоне.\n2. В разрешениях приложения включите «Автозапуск».</string>
     <string name="background_steps_huawei">1. В настройках откройте «Батарея», затем «Запуск приложений».\n2. Переключите QuietInbox на ручное управление.\n3. Включите все три переключателя: автозапуск, косвенный запуск и работу в фоне.</string>
-    <string name="background_steps_transsion">1. Откройте Phone Master и найдите управление автозапуском.\n2. Разрешите QuietInbox запускаться самостоятельно.\n3. В сведениях о приложении выберите для батареи «Не ограничено».</string>
-    <string name="background_steps_other">В сведениях о приложении откройте «Батарея» и выберите «Не ограничено», если такой пункт есть.</string>
+    <string name="background_steps_transsion">1. Откройте Phone Master и найдите управление автозапуском.\n2. Разрешите QuietInbox запускаться самостоятельно.\n3. В сведениях о приложении выберите для батареи «Без ограничений».</string>
+    <string name="background_steps_other">В сведениях о приложении откройте «Батарея» и выберите «Без ограничений», если такой пункт есть.</string>
     <string name="background_names_vary">На вашем устройстве пункты меню могут называться немного иначе.</string>
     <string name="background_open_battery">Настройки батареи</string>
 
