@@ -24,6 +24,11 @@ streams are never merged automatically.
 - proven `sourceMessageId` decides identity; same id + different body ⇒ revision;
 - otherwise the new window is aligned to the previous one by the largest suffix/prefix overlap;
   items after the overlap are new; a window fully contained in the previous one is a stale replay;
+- a message deleted, edited or replaced inside a notification that is still showing leaves no
+  overlap (`[A,B,C]` → `[A,B,X]`, `[A,X,C]`, `[A,C]`). Then an item that carries the app's own
+  message time (`SOURCE_MESSAGE`) and has the fingerprint of a previous item is that message; every
+  previous item is used once. Without such a time equal text proves nothing and the item is new
+  (0.2.0; before, A and B were stored a second time);
 - a single id-less, timestamp-less item identical to the last known one, posted under a closed or
   different notification, is `AMBIGUOUS_REPEAT`: stored as its own row, linked to the original,
   counted separately in the UI, never silently dropped;

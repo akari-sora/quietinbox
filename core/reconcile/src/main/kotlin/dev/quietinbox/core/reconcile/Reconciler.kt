@@ -92,6 +92,10 @@ data class ReconcileResult(
  *   their source ids when both carry one and by fingerprint otherwise, so a never-seen id at an
  *   overlapping position is a new message, while content stored before a parser learned ids
  *   still aligns with its id-bearing repost (QI-DEDUP-009);
+ * - a message deleted, edited or replaced in the middle of a notification leaves no overlap at all.
+ *   An item that carries the app's own time for it and equals an item of the previous window is then
+ *   still that message, wherever it stands ([messagesThatStayed]); without such a time equal text
+ *   proves nothing and the item is new;
  * - a fixture-proven `sourceMessageId` then overrides the positional decision for that item:
  *   same id + same body = known, same id + new body = revision;
  * - a single, id-less, timestamp-less item identical to the last known item of a *closed or
@@ -140,6 +144,7 @@ class Reconciler(
             }
         }
         if (fps.isNotEmpty() && overlap == fps.size) notes += ReconcileNote.FULL_OVERLAP
+        val stayed = if (overlap == 0) messagesThatStayed(prevItems, working, match) else emptyMap()
 
         // The same post re-observed (active-notification resync after a reconnect keeps the key
         // and the post time) is a repost even though the window was closed on disconnect.
@@ -159,7 +164,8 @@ class Reconciler(
                     Decision.Known(c, fp, existing, if (stale) KnownKind.STALE_WINDOW else KnownKind.REPOST)
                 }
             } else {
-                Decision.New(c, fp, confirmedById = false)
+                val before = stayed[i]
+                if (before != null) Decision.Known(c, fp, prevItems[before].messageId, KnownKind.REPOST) else Decision.New(c, fp, confirmedById = false)
             }
 
             // 2. A proven source id overrides the positional decision.
@@ -198,6 +204,23 @@ class Reconciler(
             MessageWindow(notificationKey, items.takeLast(maxWindow), closed = false, postedAtEpochMs = postedAtEpochMs)
         }
         return ReconcileResult(decisions, window, notes)
+    }
+
+    /**
+     * New position to previous position, for windows that share messages but not their order at the
+     * seam: `[A,B,C]` after which B was deleted, or C was replaced by "message deleted". Every item
+     * of the previous window is used once, so equal messages keep their number.
+     */
+    private fun messagesThatStayed(previous: List<WindowItem>, next: List<MessageCandidate>, match: (Int, Int) -> Boolean): Map<Int, Int> {
+        val used = BooleanArray(previous.size)
+        val stayed = HashMap<Int, Int>()
+        for ((i, c) in next.withIndex()) {
+            if (c.sourceTimestampEpochMs == null || c.timestampQuality != TimestampQuality.SOURCE_MESSAGE) continue
+            val at = previous.indices.firstOrNull { !used[it] && match(it, i) } ?: continue
+            used[at] = true
+            stayed[i] = at
+        }
+        return stayed
     }
 
     /** Two positions are the same message when both sides have a proven id and the ids agree, else when the fingerprints agree. */

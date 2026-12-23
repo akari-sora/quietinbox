@@ -50,6 +50,41 @@ class ReconcilerTest : FunSpec({
         s.notes shouldContain ReconcileNote.NO_PREVIOUS_WINDOW
     }
 
+    /** The window after [bodies] arrived with the app's own times, one second apart, as stored rows 1, 2, 3 … */
+    fun timed(vararg bodies: String): MessageWindow {
+        val first = r.reconcile("k1", bodies.mapIndexed { i, b -> msg(b, i, ts = 1_000L + b.hashCode()) }, null, noIds)
+        return first.newWindow.copy(items = first.newWindow.items.mapIndexed { i, it -> it.copy(messageId = 1L + i) })
+    }
+    fun next(previous: MessageWindow, vararg bodies: String) =
+        r.reconcile("k1", bodies.mapIndexed { i, b -> msg(b, i, ts = 1_000L + b.hashCode()) }, previous, noIds)
+    fun ReconcileResult.new() = decisions.filterIsInstance<Decision.New>().map { it.candidate.body }
+
+    test("[A,B,C] -> [A,B,X]: a message replaced at the end does not store the others again") {
+        val s = next(timed("A", "B", "C"), "A", "B", "X")
+        s.new() shouldBe listOf("X")
+        s.decisions.filterIsInstance<Decision.Known>().map { it.existingMessageId } shouldBe listOf(1L, 2L)
+    }
+
+    test("[A,B,C] -> [A,X,C] and [A,B,C] -> [A,C]: a message replaced or deleted in the middle") {
+        next(timed("A", "B", "C"), "A", "X", "C").new() shouldBe listOf("X")
+        val deleted = next(timed("A", "B", "C"), "A", "C")
+        deleted.new() shouldBe emptyList()
+        // The window keeps B, and what comes next is still aligned.
+        next(deleted.newWindow, "A", "C", "D").new() shouldBe listOf("D")
+    }
+
+    test("equal messages keep their number when the window moves") {
+        val previous = timed("A", "B", "C")
+        val s = r.reconcile("k1", listOf(msg("A", 0, ts = 1_000L + "A".hashCode()), msg("A", 1, ts = 1_000L + "A".hashCode()), msg("X", 2, ts = 5_000)), previous, noIds)
+        s.new() shouldBe listOf("A", "X")
+    }
+
+    test("without the app's own time equal text in another place proves nothing") {
+        r.reconcile("k1", listOf(msg("A", 0), msg("B", 1), msg("X", 2)), window("A", "B", "C"), noIds).new() shouldBe listOf("A", "B", "X")
+        // The same words at another time are another message.
+        r.reconcile("k1", listOf(msg("A", 0, ts = 9_000), msg("X", 1, ts = 9_500)), timed("A", "B", "C"), noIds).new() shouldBe listOf("A", "X")
+    }
+
     test("[A,B,C] -> [B,C,D] keeps A B C D") {
         val s = r.reconcile("k1", listOf(msg("B", 0), msg("C", 1), msg("D", 2)), window("A", "B", "C"), noIds)
         s.decisions.map { it::class.simpleName } shouldBe listOf("Known", "Known", "New")
