@@ -189,7 +189,7 @@
     <string name="state_paused">En pausa</string>
     <string name="state_reconnecting">Reconectando</string>
     <string name="state_degraded">Problema</string>
-    <string name="health_connected_body_since">Conectado desde %1$s. Las apps de mensajería no siempre envían una notificación por cada mensaje.</string>
+    <string name="health_connected_body_since">Última conexión: %1$s. Las apps de mensajería no siempre envían una notificación por cada mensaje.</string>
     <string name="health_connected_body">Las apps de mensajería no siempre envían una notificación por cada mensaje.</string>
     <string name="health_not_granted_body">Activa el acceso a las notificaciones en los ajustes del sistema. QuietInbox solo las lee; nunca las abre, responde ni descarta.</string>
     <string name="health_grant">Activar el acceso</string>
