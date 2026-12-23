@@ -1,5 +1,6 @@
 package dev.quietinbox.core.model
 
+import io.kotest.assertions.withClue
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldContainAll
@@ -32,6 +33,52 @@ class SearchNormalizerTest : FunSpec({
             val qt = SearchNormalizer.queryTokens(SearchNormalizer.normalize(q))
             (qt - index).isEmpty() shouldBe true
         }
+    }
+
+    /** The old tokeniser broke a word at every vowel sign, so a query never met the index. */
+    test("a word written with vowel signs is found by a part of it") {
+        val bodies = listOf(
+            "วันนี้ประชุมกี่โมง" to listOf("ประชุม", "วันนี้", "กี่โมง"),
+            "आज मीटिंग कितने बजे है" to listOf("मीटिंग", "कितने", "मीटि"),
+            "الاجتماع غدًا في المكتب" to listOf("الاجتماع", "غدا", "المكتب"),
+            "Встреча ещё в силе" to listOf("встреча", "еще", "стреч"),
+            "Rapat besok jam sembilan" to listOf("rapat", "besok", "bilan"),
+        )
+        for ((body, queries) in bodies) {
+            val normalized = SearchNormalizer.normalize(body)
+            val index = SearchNormalizer.tokens(normalized)
+            for (q in queries) {
+                val query = SearchNormalizer.normalize(q)
+                val tokens = SearchNormalizer.queryTokens(query)
+                withClue("$q in $body") {
+                    tokens.isEmpty() shouldBe false
+                    (tokens - index) shouldBe emptySet()
+                    normalized.contains(query) shouldBe true
+                }
+            }
+        }
+    }
+
+    test("accents, Arabic vowel signs and digit shapes make no difference") {
+        SearchNormalizer.normalize("Xin chào, hẹn gặp ở Đà Nẵng") shouldBe "xin chao, hen gap o da nang"
+        SearchNormalizer.normalize("mañana à Noël über Größe") shouldBe "manana a noel uber grosse"
+        SearchNormalizer.normalize("مُحَمَّد") shouldBe SearchNormalizer.normalize("محمد")
+        SearchNormalizer.normalize("أحمد إلى آخر") shouldBe SearchNormalizer.normalize("احمد الي اخر")
+        SearchNormalizer.normalize("الساعة ٩") shouldBe SearchNormalizer.normalize("الساعه 9")
+        // Kana and Hangul are composed again: the voiced sound mark is not an accent.
+        SearchNormalizer.normalize("がんばって 회의") shouldBe "がんばって 회의"
+    }
+
+    test("a match is located in the raw text even when normalising changes its length") {
+        fun found(body: String, query: String) =
+            SearchNormalizer.findRange(body, SearchNormalizer.normalize(query))?.let { body.substring(it) }
+        found("Hẹn gặp ở Đà Nẵng nhé", "da nang") shouldBe "Đà Nẵng"
+        found("Die Größe passt", "grosse") shouldBe "Größe"
+        found("นำเอกสารมาด้วย", "เอกสาร") shouldBe "เอกสาร"
+        found("นำเอกสารมาด้วย", "นำ") shouldBe "นำ"
+        found("Ｈello   World", "hello world") shouldBe "Ｈello   World"
+        found("no match here", "xyz") shouldBe null
+        found("anything", "") shouldBe null
     }
 
     test("BoundedText truncates and flags") {

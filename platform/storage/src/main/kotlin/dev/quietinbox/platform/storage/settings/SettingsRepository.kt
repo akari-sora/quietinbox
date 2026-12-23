@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -68,6 +69,8 @@ class SettingsRepository @Inject constructor(
         val activeOnConnect = booleanPreferencesKey("active_on_connect")
         val recoveryAck = booleanPreferencesKey("recovery_ack")
         val reduceMotion = booleanPreferencesKey("reduce_motion")
+        val searchIndexVersion = intPreferencesKey("search_index_version")
+        val searchIndexCursor = longPreferencesKey("search_index_cursor")
     }
 
     val settings: Flow<AppSettings> = context.settingsStore.data.map { p ->
@@ -113,6 +116,17 @@ class SettingsRepository @Inject constructor(
     suspend fun setCaptureActiveOnConnect(value: Boolean) = edit { it[Keys.activeOnConnect] = value }
     suspend fun setRecoveryKeyAcknowledged(value: Boolean) = edit { it[Keys.recoveryAck] = value }
     suspend fun setReduceMotion(value: Boolean) = edit { it[Keys.reduceMotion] = value }
+
+    /** The `SearchNormalizer.INDEX_VERSION` the stored tokens were written with; 1 before it was counted. */
+    suspend fun searchIndexVersion(): Int = context.settingsStore.data.first()[Keys.searchIndexVersion] ?: 1
+
+    /** The last message whose tokens were written again, so an interrupted run goes on from there. */
+    suspend fun searchIndexCursor(): Long = context.settingsStore.data.first()[Keys.searchIndexCursor] ?: 0L
+    suspend fun setSearchIndexCursor(messageId: Long) = edit { it[Keys.searchIndexCursor] = messageId }
+    suspend fun setSearchIndexVersion(version: Int) = edit {
+        it[Keys.searchIndexVersion] = version
+        it.remove(Keys.searchIndexCursor)
+    }
 
     suspend fun clearAll() = edit { it.clear() }
 

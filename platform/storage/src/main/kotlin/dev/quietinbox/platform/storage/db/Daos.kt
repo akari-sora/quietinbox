@@ -262,6 +262,10 @@ interface ConversationDao {
     @Query("SELECT * FROM conversation WHERE id = :id")
     fun observe(id: Long): Flow<ConversationEntity?>
 
+    /** Every conversation, archived ones included, newest activity first. */
+    @Query("SELECT id FROM conversation ORDER BY lastActivityEpochMs DESC, id DESC")
+    suspend fun idsByActivity(): List<Long>
+
     @Query("SELECT * FROM conversation WHERE id = :id")
     suspend fun get(id: Long): ConversationEntity?
 
@@ -495,6 +499,22 @@ interface MessageDao {
     )
     fun observeForConversation(conversationId: Long, now: Long): Flow<List<MessageEntity>>
 
+    /** One conversation in reading order, a keyset page at a time: the readable export. */
+    @Query(
+        """
+        SELECT * FROM message WHERE conversationId = :conversationId
+          AND (expiresAtEpochMs IS NULL OR expiresAtEpochMs > :now)
+          AND (sortKey > :afterSortKey OR (sortKey = :afterSortKey AND id > :afterId))
+        ORDER BY sortKey ASC, id ASC
+        LIMIT :limit
+        """,
+    )
+    suspend fun readingPage(conversationId: Long, afterSortKey: Long, afterId: Long, limit: Int, now: Long): List<MessageEntity>
+
+    /** Ids and bodies only, for writing the search tokens again. */
+    @Query("SELECT id, body FROM message WHERE id > :afterId ORDER BY id LIMIT :limit")
+    suspend fun bodiesAfter(afterId: Long, limit: Int): List<MessageBodyRow>
+
     @Query("SELECT DISTINCT conversationId FROM message WHERE id IN (:ids)")
     suspend fun conversationIdsOf(ids: List<Long>): List<Long>
 
@@ -578,6 +598,10 @@ interface MessageDao {
 
     @Query("SELECT COUNT(*) FROM message WHERE expiresAtEpochMs IS NULL OR expiresAtEpochMs > :now")
     fun observeCount(now: Long): Flow<Int>
+
+    /** When the newest copy was saved; the inbox shows it as the proof that saving works. */
+    @Query("SELECT MAX(observedAtEpochMs) FROM message")
+    fun observeLastSavedAt(): Flow<Long?>
 
     @Query("SELECT COUNT(*) FROM message WHERE dedupState = 'AMBIGUOUS_REPEAT' AND (expiresAtEpochMs IS NULL OR expiresAtEpochMs > :now)")
     fun observeAmbiguousCount(now: Long): Flow<Int>
@@ -738,6 +762,7 @@ interface SearchDao {
             GROUP BY messageId HAVING COUNT(DISTINCT token) = :tokenCount
         )
         AND (:allPackages = 1 OR m.conversationId IN (SELECT id FROM conversation WHERE packageName IN (:packages)))
+        AND (:conversationId IS NULL OR m.conversationId = :conversationId)
         AND (:fromMs IS NULL OR m.sortKey >= :fromMs)
         AND (:toMs IS NULL OR m.sortKey <= :toMs)
         AND (m.expiresAtEpochMs IS NULL OR m.expiresAtEpochMs > :now)
@@ -751,6 +776,7 @@ interface SearchDao {
         tokenCount: Int,
         allPackages: Boolean,
         packages: List<String>,
+        conversationId: Long?,
         fromMs: Long?,
         toMs: Long?,
         beforeSortKey: Long,
@@ -782,6 +808,9 @@ interface HealthDao {
 
     @Query("SELECT * FROM gap_interval ORDER BY createdAtEpochMs DESC LIMIT :limit")
     fun observeGaps(limit: Int): Flow<List<GapIntervalEntity>>
+
+    @Query("SELECT * FROM gap_interval ORDER BY createdAtEpochMs, id")
+    suspend fun allGaps(): List<GapIntervalEntity>
 
     @Query("SELECT * FROM gap_interval WHERE endEpochMs IS NULL AND reason IN (:reasons)")
     suspend fun openGaps(reasons: List<String>): List<GapIntervalEntity>

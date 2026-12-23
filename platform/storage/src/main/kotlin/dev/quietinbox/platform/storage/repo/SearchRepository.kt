@@ -13,8 +13,7 @@ data class SearchHit(val message: Message, val conversationTitle: String?, val p
 data class SearchCursor(val sortKey: Long, val id: Long)
 
 /**
- * One page of verified hits; [next] is null when the index has no more candidates. The search
- * screen currently shows the first page only (100 hits) and does not continue with the cursor.
+ * One page of verified hits; [next] is null when the index has no more candidates.
  */
 data class SearchPage(val hits: List<SearchHit>, val next: SearchCursor?)
 
@@ -47,6 +46,8 @@ class SearchRepository @Inject constructor(
         toMs: Long? = null,
         limit: Int = 50,
         cursor: SearchCursor? = null,
+        /** Search one conversation only; null searches all of them. */
+        conversationId: Long? = null,
         now: Long = System.currentTimeMillis(),
     ): SearchPage {
         val normalized = SearchNormalizer.normalize(query)
@@ -60,7 +61,7 @@ class SearchRepository @Inject constructor(
         var exhausted = false
         var pages = 0
         while (verified.size < limit && !exhausted && pages++ < MAX_CANDIDATE_PAGES) {
-            val rows = db.searchDao().searchCandidates(tokens, tokens.size, packages.isEmpty(), packages.toList(), fromMs, toMs, position.sortKey, position.id, pageSize, now)
+            val rows = db.searchDao().searchCandidates(tokens, tokens.size, packages.isEmpty(), packages.toList(), conversationId, fromMs, toMs, position.sortKey, position.id, pageSize, now)
             if (rows.isEmpty()) {
                 exhausted = true
                 break

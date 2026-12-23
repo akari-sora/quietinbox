@@ -315,6 +315,9 @@ data class DiagnosticEventEntity(
     val atEpochMs: Long,
 )
 
+/** A message as the search index sees it. */
+data class MessageBodyRow(val id: Long, val body: String)
+
 /** Row shape for analytics: no ids are needed beyond conversation grouping. */
 data class MessageStatRow(
     val conversationId: Long,

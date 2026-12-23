@@ -98,6 +98,9 @@ class InboxRepository @Inject constructor(
     fun observeRevisions(messageId: Long): Flow<List<MessageRevision>> =
         holder.flowWithDb { db -> db.revisionDao().observeForMessage(messageId) }.map { rows -> rows.map { it.toDomain() } }
 
+    /** When the newest copy was saved, or null for an empty vault. Survives a restart, unlike the capture status. */
+    fun observeLastSavedAt(): Flow<Long?> = holder.flowWithDb { db -> db.messageDao().observeLastSavedAt() }
+
     fun observePackagesWithData(): Flow<List<String>> = holder.flowWithDb { db -> db.conversationDao().observePackages() }
 
     fun observeCounts(now: Long? = null): Flow<InboxCounts> = holder.flowWithDb { db ->

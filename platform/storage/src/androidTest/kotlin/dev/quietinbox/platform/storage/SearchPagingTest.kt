@@ -10,12 +10,16 @@ import dev.quietinbox.core.reconcile.Reconciler
 import dev.quietinbox.core.testing.Fixtures
 import dev.quietinbox.platform.crypto.KeyMaterial
 import dev.quietinbox.platform.storage.db.DatabaseHolder
+import dev.quietinbox.platform.storage.db.SearchTokenEntity
+import dev.quietinbox.platform.storage.db.VaultMaintenance
 import dev.quietinbox.platform.storage.db.VaultState
 import dev.quietinbox.platform.storage.repo.CommitOutcome
 import dev.quietinbox.platform.storage.repo.InboxRepository
 import dev.quietinbox.platform.storage.repo.IngestRepository
+import dev.quietinbox.platform.storage.repo.SearchIndexUpgrade
 import dev.quietinbox.platform.storage.repo.SearchRepository
 import dev.quietinbox.platform.storage.retention.MediaDirectory
+import dev.quietinbox.platform.storage.settings.SettingsRepository
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
@@ -101,6 +105,46 @@ class SearchPagingTest {
         third.next.shouldBeNull()
         (first.hits + second.hits + third.hits).map { it.message.id }.toSet() shouldHaveSize 250
         // JUnit 4 needs a void method: runBlocking must not return the last matcher's value.
+        Unit
+    }
+
+    /**
+     * Messages stored by an older version carry the tokens of the old tokeniser, which broke Thai
+     * and Hindi words at every vowel sign. The upgrade writes them again, once, and leaves the rest.
+     */
+    @Test
+    fun messagesIndexedByAnOlderVersionBecomeSearchableAfterTheUpgrade() = runBlocking {
+        val db = ready().db
+        commit(Fixtures.snapshot(Fixtures.bigText("Mali", "วันนี้ประชุมกี่โมง", tag = "th"), packageName = KnownSources.TELEGRAM, eventId = "th", observedAt = 1_700_000_000_000L))
+        commit(Fixtures.snapshot(Fixtures.bigText("Zed", "plain text", tag = "en"), packageName = KnownSources.TELEGRAM, eventId = "en", observedAt = 1_700_000_001_000L))
+        val thai = search.search("ประชุม").single().message.id
+        // What 0.1.5 stored: the letter runs between the vowel signs.
+        db.searchDao().deleteForMessage(thai)
+        db.searchDao().insertTokens(listOf("ว", "นน", "ประช", "ประ", "ระช", "มก", "โมง").map { SearchTokenEntity(it, thai) })
+        search.search("ประชุม") shouldHaveSize 0
+
+        val settings = SettingsRepository(context)
+        settings.clearAll()
+        val upgrade = SearchIndexUpgrade(holder, settings, VaultMaintenance())
+        upgrade.runIfNeeded() shouldBe 1
+        search.search("ประชุม").map { it.message.id } shouldBe listOf(thai)
+        search.search("plain") shouldHaveSize 1
+        upgrade.runIfNeeded() shouldBe 0
+        settings.clearAll()
+    }
+
+    @Test
+    fun aSearchCanBeLimitedToOneConversationAndToDates() = runBlocking {
+        ready()
+        for ((i, name) in listOf("Ana", "Ben", "Ana").withIndex()) {
+            commit(Fixtures.snapshot(Fixtures.bigText(name, "dinner plan $i", tag = "$name-$i"), packageName = KnownSources.TELEGRAM, eventId = "e$i", observedAt = 1_700_000_000_000L + i * 86_400_000L))
+        }
+        val all = search.searchPage("dinner").hits
+        all shouldHaveSize 3
+        val ana = all.first { it.conversationTitle == "Ana" }.message.conversationId
+        search.searchPage("dinner", conversationId = ana).hits.map { it.conversationTitle }.toSet() shouldBe setOf("Ana")
+        val middle = all[1].message.sortKey
+        search.searchPage("dinner", fromMs = middle, toMs = middle).hits.map { it.message.body } shouldBe listOf("dinner plan 1")
         Unit
     }
 
