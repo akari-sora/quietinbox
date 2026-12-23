@@ -49,6 +49,13 @@ All notable changes to this project are documented here. The format follows Keep
 - **A screen reader said only "on" or "not checked" for a switch**, without the name of what it switches:
   the settings, the apps on the Capture page and the apps at first start. The whole row is the control
   now, so it is also easier to hit. The letters and the icon next to a written name are not read out.
+- **A long word no longer breaks a page on a 360dp phone.** Found on the release build in Indonesian, French
+  and German: "Hide" beside the recovery key stood as one syllable per line; after a failed test at first
+  start "Next" was not on the screen at all at font size 1.3, in English too; "Restore" left its own title
+  48dp. Buttons that do not fit go underneath, the theme becomes chips, a long app name keeps its row.
+- With large text a dialog scrolls, and a line shows when there is more. "Type DELETE" could be cut off.
+  Long words get a hyphen where the language puts one; the text of a copy never does.
+- Before Android 13 text was laid out for the language of the device, not the one chosen in the app.
 - The search field keeps its own text. It used to wait for the page's state to come back, and the
   screenshot tool had once seen fast typing arrive in the wrong order ("metinge").
 - The steps for a restricted setting name the buttons as Android names them. Compared with the strings of

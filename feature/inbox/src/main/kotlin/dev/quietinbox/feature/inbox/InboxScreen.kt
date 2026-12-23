@@ -77,13 +77,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.quietinbox.core.designsystem.R
+import dev.quietinbox.core.designsystem.components.DialogBody
 import dev.quietinbox.core.designsystem.components.EmptyState
 import dev.quietinbox.core.designsystem.components.LoadingScreen
 import dev.quietinbox.core.designsystem.components.MonogramAvatar
@@ -96,6 +97,7 @@ import dev.quietinbox.core.designsystem.components.identityLabel
 import dev.quietinbox.core.designsystem.components.rememberAppLabel
 import dev.quietinbox.core.designsystem.components.relativeTime
 import dev.quietinbox.core.designsystem.theme.QualityColors
+import dev.quietinbox.core.designsystem.theme.asWritten
 import dev.quietinbox.core.model.Conversation
 import dev.quietinbox.core.model.IdentityConfidence
 import dev.quietinbox.core.model.ListenerState
@@ -256,7 +258,7 @@ fun InboxScreen(
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
             title = { Text(stringResource(R.string.inbox_delete_title)) },
-            text = { Text(stringResource(R.string.inbox_delete_body)) },
+            text = { DialogBody { Text(stringResource(R.string.inbox_delete_body)) } },
             confirmButton = {
                 TextButton(onClick = { viewModel.deleteConversation(c.id); pendingDelete = null }) {
                     Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
@@ -469,7 +471,7 @@ private fun ConversationRow(
                     }
                     Text(
                         title,
-                        style = MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Content),
+                        style = MaterialTheme.typography.titleMedium.asWritten(),
                         fontWeight = if (conversation.hasUnviewed) FontWeight.Bold else FontWeight.Medium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -481,7 +483,7 @@ private fun ConversationRow(
                 }
                 Text(
                     previewLine(conversation.title, conversation.lastSenderName, conversation.lastMessagePreview),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyMedium.copy(hyphens = Hyphens.None),
                     color = if (conversation.hasUnviewed) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,

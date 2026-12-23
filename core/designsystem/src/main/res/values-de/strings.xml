@@ -332,12 +332,12 @@
     <string name="backup_recovery_key">Wiederherstellungsschlüssel</string>
     <string name="backup_recovery_key_desc">Nur damit lassen sich deine Sicherungen auf einem anderen Gerät öffnen. Schreib ihn auf und bewahre ihn offline auf. Geht er verloren, kann niemand vorhandene Sicherungen öffnen. „Alle Daten löschen“ vernichtet auch den Schlüssel auf diesem Gerät.</string>
     <string name="backup_key_screenshot_warning">Screenshots sind nicht blockiert. Eine andere App könnte einen Screenshot dieses Schlüssels in ein Cloud-Album hochladen.</string>
-    <string name="backup_show_key">Wiederherstellungsschlüssel anzeigen</string>
+    <string name="backup_show_key">Schlüssel anzeigen</string>
     <string name="backup_key_warning">Wer diesen Schlüssel und eine Sicherungsdatei hat, kann deine Kopien lesen. QuietInbox kann den Schlüssel nicht für dich wiederherstellen.</string>
     <string name="backup_key_ack">Ich habe den Schlüssel aufbewahrt</string>
     <string name="backup_export">Verschlüsselte Sicherung exportieren</string>
     <string name="backup_export_desc">Schreibt eine verschlüsselte Datei an den Ort, den du auswählst. Ist das ein Cloud-Ordner, verlässt die verschlüsselte Datei dieses Gerät.</string>
-    <string name="backup_export_needs_key">Zeig zuerst oben den Wiederherstellungsschlüssel an und bestätige, dass du ihn aufgeschrieben hast.</string>
+    <string name="backup_export_needs_key">Zeig zuerst oben den Schlüssel an und bestätige, dass du ihn aufgeschrieben hast.</string>
     <string name="backup_import">Aus Sicherung wiederherstellen</string>
     <string name="backup_import_desc">Prüft die ganze Sicherung und fügt sie dann den Kopien auf diesem Gerät hinzu. Dabei können Kopien zurückkommen, die du gelöscht hast. Wiederhergestellte Apps sind zunächst ausgeschaltet; schalte sie unter „Erfassung“ ein.</string>
     <string name="backup_abort">Stopp</string>

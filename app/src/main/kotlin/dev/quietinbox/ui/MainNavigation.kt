@@ -39,6 +39,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -223,7 +224,7 @@ fun MainNavigation() {
 @Composable
 private fun navigationLabelSize(itemWidth: Dp): TextUnit {
     val labels = topLevel.map { stringResource(it.label) }
-    val style = MaterialTheme.typography.labelMedium
+    val style = MaterialTheme.typography.labelMedium.copy(letterSpacing = LABEL_SPACING)
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     return remember(labels, itemWidth, style, density) {
@@ -237,11 +238,14 @@ private fun navigationLabelSize(itemWidth: Dp): TextUnit {
 
 @Composable
 private fun NavigationLabel(label: Int, size: TextUnit) {
-    Text(stringResource(label), fontSize = size, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+    Text(stringResource(label), fontSize = size, letterSpacing = LABEL_SPACING, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
 }
 
 private val LARGEST_LABEL = 16.dp
 private val SMALLEST_LABEL = 9.dp
+
+/** Relative to the letters. The theme's is in sp: it grew with the font setting while the letters shrank. */
+private val LABEL_SPACING = 0.02.em
 
 /** Material's rail, less a little air on both sides. */
 private val RAIL_LABEL_WIDTH = 72.dp

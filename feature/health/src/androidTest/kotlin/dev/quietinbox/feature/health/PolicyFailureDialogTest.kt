@@ -1,6 +1,8 @@
 package dev.quietinbox.feature.health
 
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -14,7 +16,7 @@ import org.junit.Test
 
 /**
  * The dialog that says a source change did not go through (round 36 subagent I2; round 39 Codex I1).
- * Read from resources, not hardcoded: every string is in all five catalogues, and a test that
+ * Read from resources, not hardcoded: every string is in every catalogue, and a test that
  * repeated the English would pass with the dialog showing the wrong one.
  *
  * Each known outcome shows only its own body. The unclassified body is not the rollback copy —
@@ -103,6 +105,18 @@ class PolicyFailureDialogTest {
         rule.onAllNodes(hasText(lockedBody)).assertCountEquals(1)
         rule.onAllNodes(hasText(plainBody)).assertCountEquals(0)
         rule.onAllNodes(hasText(settleBody)).assertCountEquals(0)
+    }
+
+    /** A dialog cuts off what is taller than the screen; with the largest text this body is. */
+    @Test
+    fun theBodyScrolls() {
+        rule.setContent {
+            QuietInboxTheme {
+                PolicyFailureDialog(PolicyFailure("com.example.chat", "Chat", PolicyFailure.Kind.SETTLEMENT), onDismiss = {})
+            }
+        }
+
+        rule.onNode(hasScrollAction() and hasAnyDescendant(hasText(settleBody))).assertExists()
     }
 
     @Test

@@ -6,6 +6,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import dev.quietinbox.core.designsystem.R
+import dev.quietinbox.core.designsystem.components.DialogBody
 
 /**
  * A source-policy change that did not go through. [displayName] is the app as the list shows it;
@@ -48,17 +49,19 @@ fun PolicyFailureDialog(failure: PolicyFailure, onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.health_policy_failed_title, failure.displayName)) },
         text = {
-            Text(
-                stringResource(
-                    when (failure.kind) {
-                        PolicyFailure.Kind.REFUSED -> R.string.health_policy_failed_body
-                        PolicyFailure.Kind.SETTLEMENT -> R.string.health_policy_failed_body_settle
-                        PolicyFailure.Kind.LOCKED -> R.string.health_policy_failed_body_locked
-                        PolicyFailure.Kind.COMMITTED_NOT_RELOADED -> R.string.health_policy_failed_body_reload
-                        PolicyFailure.Kind.UNKNOWN -> R.string.health_policy_failed_body_unknown
-                    },
-                ),
-            )
+            DialogBody {
+                Text(
+                    stringResource(
+                        when (failure.kind) {
+                            PolicyFailure.Kind.REFUSED -> R.string.health_policy_failed_body
+                            PolicyFailure.Kind.SETTLEMENT -> R.string.health_policy_failed_body_settle
+                            PolicyFailure.Kind.LOCKED -> R.string.health_policy_failed_body_locked
+                            PolicyFailure.Kind.COMMITTED_NOT_RELOADED -> R.string.health_policy_failed_body_reload
+                            PolicyFailure.Kind.UNKNOWN -> R.string.health_policy_failed_body_unknown
+                        },
+                    ),
+                )
+            }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) } },
     )

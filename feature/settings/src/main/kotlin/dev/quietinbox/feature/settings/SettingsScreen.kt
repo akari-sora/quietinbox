@@ -6,12 +6,16 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.toggleable
@@ -36,6 +40,7 @@ import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -61,6 +66,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
@@ -71,12 +77,14 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.quietinbox.core.designsystem.R
+import dev.quietinbox.core.designsystem.components.DialogBody
 import dev.quietinbox.core.designsystem.components.SectionHeader
 import dev.quietinbox.core.designsystem.components.TimeFormat
 import dev.quietinbox.core.designsystem.components.currentLocale
 import dev.quietinbox.core.designsystem.components.numberText
 import dev.quietinbox.core.designsystem.components.readableExportText
 import dev.quietinbox.core.designsystem.components.rememberReadableExport
+import dev.quietinbox.core.designsystem.components.textWidth
 import dev.quietinbox.platform.backup.BackupResult
 import dev.quietinbox.platform.backup.ReadableExportResult
 import dev.quietinbox.platform.storage.settings.AppLanguage
@@ -189,17 +197,7 @@ fun SettingsScreen(
             item {
                 Column(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
                     Text(stringResource(R.string.theme_mode), style = MaterialTheme.typography.bodyLarge)
-                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                        val modes = ThemeMode.entries
-                        modes.forEachIndexed { i, m ->
-                            SegmentedButton(
-                                selected = s.themeMode == m,
-                                onClick = { viewModel.setThemeMode(m) },
-                                shape = SegmentedButtonDefaults.itemShape(i, modes.size),
-                                label = { Text(stringResource(when (m) { ThemeMode.SYSTEM -> R.string.theme_system; ThemeMode.LIGHT -> R.string.theme_light; ThemeMode.DARK -> R.string.theme_dark })) },
-                            )
-                        }
-                    }
+                    ThemeChoice(s.themeMode, viewModel::setThemeMode)
                 }
             }
             if (Build.VERSION.SDK_INT >= 31) {
@@ -292,7 +290,8 @@ fun SettingsScreen(
                                 if (!s.screenshotProtection) {
                                     Text(stringResource(R.string.backup_key_screenshot_warning), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                                 }
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                // Not a Row: it squeezed the second label into one syllable per line.
+                                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     TextButton(onClick = { viewModel.acknowledgeRecoveryKey(); viewModel.hideRecoveryKey() }) { Text(stringResource(R.string.backup_key_ack)) }
                                     TextButton(onClick = viewModel::hideRecoveryKey) { Text(stringResource(R.string.action_hide)) }
                                 }
@@ -305,63 +304,55 @@ fun SettingsScreen(
                 )
             }
             item {
-                ListItem(
-                    leadingContent = { Icon(Icons.Outlined.Backup, null) },
-                    headlineContent = { Text(stringResource(R.string.backup_export)) },
-                    supportingContent = {
-                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(stringResource(R.string.backup_export_desc))
-                            if (!s.recoveryKeyAcknowledged) {
-                                Text(stringResource(R.string.backup_export_needs_key))
-                            }
-                        }
+                ActionItem(
+                    icon = Icons.Outlined.Backup,
+                    title = stringResource(R.string.backup_export),
+                    action = stringResource(R.string.action_export),
+                    onAction = { exportLauncher.launch(fileName) },
+                    enabled = s.recoveryKeyAcknowledged && !state.busy,
+                    running = when {
+                        state.backupOperation == BackupOperation.EXPORT -> ({ BackupRunning(onStop = viewModel::abortBackup) })
+                        state.busy && !state.backupInProgress && !state.readableRunning -> ({ LoadingIndicator() })
+                        else -> null
                     },
-                    trailingContent = {
-                        when {
-                            state.backupOperation == BackupOperation.EXPORT -> BackupRunning(onStop = viewModel::abortBackup)
-                            state.busy && !state.backupInProgress && !state.readableRunning -> LoadingIndicator()
-                            else -> TextButton(onClick = { exportLauncher.launch(fileName) }, enabled = s.recoveryKeyAcknowledged && !state.busy) { Text(stringResource(R.string.action_export)) }
-                        }
-                    },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                )
+                ) {
+                    Text(stringResource(R.string.backup_export_desc))
+                    if (!s.recoveryKeyAcknowledged) {
+                        Text(stringResource(R.string.backup_export_needs_key))
+                    }
+                }
             }
             item {
-                ListItem(
-                    leadingContent = { Icon(Icons.Outlined.Restore, null) },
-                    headlineContent = { Text(stringResource(R.string.backup_import)) },
-                    supportingContent = { Text(stringResource(R.string.backup_import_desc)) },
-                    trailingContent = {
-                        when (state.backupOperation) {
-                            BackupOperation.IMPORT -> BackupRunning(onStop = viewModel::abortBackup)
-                            else -> TextButton(onClick = { importLauncher.launch(arrayOf("*/*")) }, enabled = !state.busy) { Text(stringResource(R.string.action_restore)) }
-                        }
-                    },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                )
+                ActionItem(
+                    icon = Icons.Outlined.Restore,
+                    title = stringResource(R.string.backup_import),
+                    action = stringResource(R.string.action_restore),
+                    onAction = { importLauncher.launch(arrayOf("*/*")) },
+                    enabled = !state.busy,
+                    running = if (state.backupOperation == BackupOperation.IMPORT) ({ BackupRunning(onStop = viewModel::abortBackup) }) else null,
+                ) { Text(stringResource(R.string.backup_import_desc)) }
             }
 
             item {
-                ListItem(
-                    leadingContent = { Icon(Icons.Outlined.Description, null) },
-                    headlineContent = { Text(stringResource(R.string.readable_export)) },
-                    supportingContent = { Text(stringResource(if (state.readableRunning) R.string.readable_export_running else R.string.readable_export_desc)) },
-                    trailingContent = {
-                        if (state.readableRunning) LoadingIndicator() else TextButton(onClick = openReadable, enabled = !state.busy) { Text(stringResource(R.string.action_export)) }
-                    },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                )
+                ActionItem(
+                    icon = Icons.Outlined.Description,
+                    title = stringResource(R.string.readable_export),
+                    action = stringResource(R.string.action_export),
+                    onAction = openReadable,
+                    enabled = !state.busy,
+                    running = if (state.readableRunning) ({ LoadingIndicator() }) else null,
+                ) { Text(stringResource(if (state.readableRunning) R.string.readable_export_running else R.string.readable_export_desc)) }
             }
 
             item { SectionHeader(stringResource(R.string.section_data)) }
             item {
-                ListItem(
-                    leadingContent = { Icon(Icons.Outlined.DeleteForever, null, tint = MaterialTheme.colorScheme.error) },
-                    headlineContent = { Text(stringResource(R.string.delete_everything), color = MaterialTheme.colorScheme.error) },
-                    supportingContent = { Text(stringResource(R.string.delete_everything_desc)) },
-                    trailingContent = { TextButton(onClick = { deleteDialog = true }) { Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error) } },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                )
+                ActionItem(
+                    icon = Icons.Outlined.DeleteForever,
+                    title = stringResource(R.string.delete_everything),
+                    action = stringResource(R.string.action_delete),
+                    onAction = { deleteDialog = true },
+                    danger = true,
+                ) { Text(stringResource(R.string.delete_everything_desc)) }
             }
 
             item { SectionHeader(stringResource(R.string.section_about)) }
@@ -372,18 +363,8 @@ fun SettingsScreen(
                     supportingContent = { Text(stringResource(R.string.about_offline)) },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 )
-                ListItem(
-                    leadingContent = { Icon(Icons.Outlined.Info, null) },
-                    headlineContent = { Text(stringResource(R.string.about_limitations)) },
-                    trailingContent = { TextButton(onClick = { limitations = true }) { Text(stringResource(R.string.action_show)) } },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                )
-                ListItem(
-                    leadingContent = { Icon(Icons.Outlined.Info, null) },
-                    headlineContent = { Text(stringResource(R.string.about_licenses)) },
-                    trailingContent = { TextButton(onClick = { licenses = true }) { Text(stringResource(R.string.action_show)) } },
-                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                )
+                ActionItem(Icons.Outlined.Info, stringResource(R.string.about_limitations), stringResource(R.string.action_show), onAction = { limitations = true })
+                ActionItem(Icons.Outlined.Info, stringResource(R.string.about_licenses), stringResource(R.string.action_show), onAction = { licenses = true })
                 Text(stringResource(R.string.about_source), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
             }
 
@@ -414,7 +395,7 @@ fun SettingsScreen(
         AlertDialog(
             onDismissRequest = { mediaDisclosure = false },
             title = { Text(stringResource(R.string.media_disclosure_title)) },
-            text = { Text(stringResource(R.string.media_disclosure_body)) },
+            text = { DialogBody { Text(stringResource(R.string.media_disclosure_body)) } },
             confirmButton = { TextButton(onClick = { viewModel.acceptMediaDisclosure(); viewModel.setMediaCopy(true); mediaDisclosure = false }) { Text(stringResource(R.string.action_ok)) } },
             dismissButton = { TextButton(onClick = { mediaDisclosure = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
@@ -425,7 +406,7 @@ fun SettingsScreen(
             onDismissRequest = { deleteDialog = false },
             title = { Text(stringResource(R.string.delete_everything_confirm_title)) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DialogBody {
                     Text(stringResource(R.string.delete_everything_confirm_body))
                     OutlinedTextField(value = typed, onValueChange = { typed = it }, singleLine = true)
                 }
@@ -444,7 +425,7 @@ fun SettingsScreen(
             onDismissRequest = { importDialog = null },
             title = { Text(stringResource(R.string.backup_import)) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DialogBody {
                     Text(stringResource(R.string.backup_import_key_prompt))
                     OutlinedTextField(value = key, onValueChange = { key = it }, minLines = 3, textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace))
                 }
@@ -466,7 +447,7 @@ fun SettingsScreen(
         AlertDialog(
             onDismissRequest = { limitations = false },
             title = { Text(stringResource(R.string.about_limitations)) },
-            text = { Text(stringResource(R.string.about_limitations_body)) },
+            text = { DialogBody { Text(stringResource(R.string.about_limitations_body)) } },
             confirmButton = { TextButton(onClick = { limitations = false }) { Text(stringResource(R.string.action_close)) } },
         )
     }
@@ -474,7 +455,7 @@ fun SettingsScreen(
         AlertDialog(
             onDismissRequest = { licenses = false },
             title = { Text(stringResource(R.string.about_licenses)) },
-            text = { Text(stringResource(R.string.about_licenses_body)) },
+            text = { DialogBody { Text(stringResource(R.string.about_licenses_body)) } },
             confirmButton = { TextButton(onClick = { licenses = false }) { Text(stringResource(R.string.action_close)) } },
         )
     }
@@ -487,6 +468,69 @@ private fun BackupRunning(onStop: () -> Unit) {
         TextButton(onClick = onStop) { Text(stringResource(R.string.backup_abort)) }
     }
 }
+
+@Composable
+private fun ThemeChoice(current: ThemeMode, onChoose: (ThemeMode) -> Unit) {
+    val modes = ThemeMode.entries
+    val names = modes.map { stringResource(when (it) { ThemeMode.SYSTEM -> R.string.theme_system; ThemeMode.LIGHT -> R.string.theme_light; ThemeMode.DARK -> R.string.theme_dark }) }
+    val widest = names.maxOf { textWidth(it, MaterialTheme.typography.labelLarge) }
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+        if (widest + SEGMENT_REST <= maxWidth / modes.size) {
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                modes.forEachIndexed { i, m ->
+                    SegmentedButton(selected = current == m, onClick = { onChoose(m) }, shape = SegmentedButtonDefaults.itemShape(i, modes.size), label = { Text(names[i]) })
+                }
+            }
+        } else {
+            // Three equal parts would break a word; chips take the width they need.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                modes.forEachIndexed { i, m -> FilterChip(selected = current == m, onClick = { onChoose(m) }, label = { Text(names[i]) }) }
+            }
+        }
+    }
+}
+
+/** What a segment needs beside its label: the padding on both sides, the check mark and the space after it. */
+private val SEGMENT_REST = 50.dp
+
+/**
+ * A row with one button. A short label stands at the end of the row. A long one would leave the text
+ * a column one word wide, so it goes underneath. [running] takes the place of the button.
+ */
+@Composable
+private fun ActionItem(
+    icon: ImageVector,
+    title: String,
+    action: String,
+    onAction: () -> Unit,
+    enabled: Boolean = true,
+    danger: Boolean = false,
+    running: (@Composable () -> Unit)? = null,
+    description: (@Composable ColumnScope.() -> Unit)? = null,
+) {
+    val color = if (danger) MaterialTheme.colorScheme.error else Color.Unspecified
+    val below = textWidth(action, MaterialTheme.typography.labelLarge) > LONGEST_ACTION_BESIDE
+    val button: @Composable () -> Unit = running ?: { TextButton(onClick = onAction, enabled = enabled) { Text(action, color = color) } }
+    ListItem(
+        leadingContent = { Icon(icon, null, tint = if (danger) MaterialTheme.colorScheme.error else LocalContentColor.current) },
+        headlineContent = { Text(title, color = color) },
+        supportingContent = if (below || description != null) {
+            {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    description?.invoke(this)
+                    // The padding of a text button is inside it; the offset puts its label under the text.
+                    if (below) Box(Modifier.offset(x = (-12).dp)) { button() }
+                }
+            }
+        } else {
+            null
+        },
+        trailingContent = button.takeUnless { below },
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+    )
+}
+
+private val LONGEST_ACTION_BESIDE = 72.dp
 
 @Composable
 private fun ToggleRow(title: String, description: String, checked: Boolean, onChange: (Boolean) -> Unit) {

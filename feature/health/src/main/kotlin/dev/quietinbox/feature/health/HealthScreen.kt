@@ -12,7 +12,9 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -74,6 +76,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
@@ -85,6 +88,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.quietinbox.core.designsystem.R
 import dev.quietinbox.core.designsystem.components.BackgroundCard
+import dev.quietinbox.core.designsystem.components.DialogBody
 import dev.quietinbox.core.designsystem.components.QualityTag
 import dev.quietinbox.core.designsystem.components.SectionHeader
 import dev.quietinbox.core.designsystem.components.SourceBadge
@@ -100,6 +104,7 @@ import dev.quietinbox.core.designsystem.components.listenerStateLabel
 import dev.quietinbox.core.designsystem.components.numberText
 import dev.quietinbox.core.designsystem.components.relativeTime
 import dev.quietinbox.core.designsystem.components.sourceTierLabel
+import dev.quietinbox.core.designsystem.components.textWidth
 import dev.quietinbox.core.designsystem.theme.QualityColors
 import dev.quietinbox.core.model.ListenerState
 import dev.quietinbox.core.model.SourceConfiguration
@@ -183,7 +188,7 @@ fun HealthScreen(
                                 Text(stringResource(R.string.vault_locked_title), style = MaterialTheme.typography.titleMedium)
                             }
                             Text(stringResource(R.string.vault_locked_body, failureText(state.vaultFailure)))
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 FilledTonalButton(onClick = viewModel::retryVault) { Text(stringResource(R.string.vault_locked_retry)) }
                                 TextButton(onClick = { resetDialog = true }) { Text(stringResource(R.string.vault_locked_reset)) }
                             }
@@ -345,7 +350,7 @@ fun HealthScreen(
         AlertDialog(
             onDismissRequest = { removeTarget = null },
             title = { Text(stringResource(R.string.health_remove_title, s.displayName)) },
-            text = { Text(stringResource(R.string.health_remove_body)) },
+            text = { DialogBody { Text(stringResource(R.string.health_remove_body)) } },
             confirmButton = {
                 Column(horizontalAlignment = Alignment.End) {
                     TextButton(onClick = { viewModel.removeSource(s.packageName, s.displayName, deleteData = false); removeTarget = null }) { Text(stringResource(R.string.health_remove_keep_data)) }
@@ -360,7 +365,7 @@ fun HealthScreen(
         AlertDialog(
             onDismissRequest = { resetDialog = false },
             title = { Text(stringResource(R.string.vault_reset_confirm_title)) },
-            text = { Text(stringResource(R.string.vault_reset_confirm_body)) },
+            text = { DialogBody { Text(stringResource(R.string.vault_reset_confirm_body)) } },
             confirmButton = { TextButton(onClick = { resetDialog = false; viewModel.resetVault() }) { Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error) } },
             dismissButton = { TextButton(onClick = { resetDialog = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
@@ -434,53 +439,77 @@ internal fun SourceRow(source: SourceConfiguration, onEnabled: (Boolean) -> Unit
     val adapterText = stringResource(R.string.health_adapter, source.adapterId ?: stringResource(R.string.health_adapter_standard))
     val tierText = sourceTierLabel(source.verificationTier).text
     val pausedText = stringResource(R.string.health_source_paused)
-    Column(Modifier.background(MaterialTheme.colorScheme.surface)) {
-        ListItem(
-            // ListItem merges its content into one node read before the trailing controls; the
-            // labels below are outside it, so it carries them here to keep name and tier together.
-            modifier = Modifier.semantics {
-                stateDescription = listOfNotNull(adapterText, tierText, pausedText.takeIf { source.paused }).joinToString(", ")
-            },
-            leadingContent = { SourceBadge(source.packageName, size = 40.dp, label = source.displayName, named = true) },
-            headlineContent = { Text(source.displayName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-            trailingContent = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    // Opens the system's notification settings for the source app — a Settings screen,
-                    // never the source's own UI and never a notification. It is the only place the user
-                    // can turn message previews back on, and the app had no way of saying so (H9).
-                    IconButton(onClick = { openSourceNotificationSettings(context, source.packageName) }) {
-                        Icon(Icons.Outlined.Tune, stringResource(R.string.health_source_notification_settings), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    IconButton(onClick = { onPaused(!source.paused) }) {
-                        Icon(Icons.Outlined.PauseCircle, stringResource(if (source.paused) R.string.health_resume else R.string.health_pause), tint = if (source.paused) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Switch(
-                        checked = source.enabled,
-                        onCheckedChange = onEnabled,
-                        // Without it a screen reader says only "on", not for which app.
-                        modifier = Modifier.semantics { contentDescription = source.displayName },
-                    )
-                    IconButton(onClick = onRemove) { Icon(Icons.Outlined.RemoveCircleOutline, stringResource(R.string.health_remove_source), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
-                }
-            },
-            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
+    val icons: @Composable () -> Unit = {
+        // Opens the system's notification settings for the source app — a Settings screen,
+        // never the source's own UI and never a notification. It is the only place the user
+        // can turn message previews back on, and the app had no way of saying so (H9).
+        IconButton(onClick = { openSourceNotificationSettings(context, source.packageName) }) {
+            Icon(Icons.Outlined.Tune, stringResource(R.string.health_source_notification_settings), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        IconButton(onClick = { onPaused(!source.paused) }) {
+            Icon(Icons.Outlined.PauseCircle, stringResource(if (source.paused) R.string.health_resume else R.string.health_pause), tint = if (source.paused) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+    val switch: @Composable () -> Unit = {
+        Switch(
+            checked = source.enabled,
+            onCheckedChange = onEnabled,
+            // Without it a screen reader says only "on", not for which app.
+            modifier = Modifier.semantics { contentDescription = source.displayName },
         )
-        // The four controls leave the supporting slot about 110dp on a phone, too narrow for the
-        // tier label, so the labels go under the row at full width, aligned with the name.
-        FlowRow(
-            modifier = Modifier
-                .padding(start = 72.dp, end = 16.dp, bottom = 8.dp)
-                .semantics(mergeDescendants = true) { hideFromAccessibility() },
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-            itemVerticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(adapterText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            SourceVerificationTag(source.verificationTier)
-            if (source.paused) QualityTag(pausedText, Icons.Outlined.PauseCircle, QualityColors.uncertain)
+    }
+    val remove: @Composable () -> Unit = {
+        IconButton(onClick = onRemove) { Icon(Icons.Outlined.RemoveCircleOutline, stringResource(R.string.health_remove_source), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+    }
+    val nameWidth = textWidth(source.displayName, MaterialTheme.typography.bodyLarge)
+    BoxWithConstraints(Modifier.background(MaterialTheme.colorScheme.surface)) {
+        // Four controls beside it leave a name 76dp on a 360dp phone. One that does not fit keeps
+        // the switch, and the icons go underneath: "Messeng…" does not say which app this is.
+        val besideName = nameWidth <= maxWidth - SOURCE_ROW_REST
+        Column {
+            ListItem(
+                // ListItem merges its content into one node read before the trailing controls; the
+                // labels below are outside it, so it carries them here to keep name and tier together.
+                modifier = Modifier.semantics {
+                    stateDescription = listOfNotNull(adapterText, tierText, pausedText.takeIf { source.paused }).joinToString(", ")
+                },
+                leadingContent = { SourceBadge(source.packageName, size = 40.dp, label = source.displayName, named = true) },
+                headlineContent = { Text(source.displayName, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                trailingContent = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (besideName) icons()
+                        switch()
+                        if (besideName) remove()
+                    }
+                },
+                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
+            )
+            // The controls leave the supporting slot too narrow for the tier label, so the labels
+            // go under the row at full width, aligned with the name.
+            FlowRow(
+                modifier = Modifier
+                    .padding(start = 72.dp, end = 16.dp, bottom = 8.dp)
+                    .semantics(mergeDescendants = true) { hideFromAccessibility() },
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(adapterText, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                SourceVerificationTag(source.verificationTier)
+                if (source.paused) QualityTag(pausedText, Icons.Outlined.PauseCircle, QualityColors.uncertain)
+            }
+            if (!besideName) {
+                Row(Modifier.align(Alignment.End).padding(end = 12.dp)) {
+                    icons()
+                    remove()
+                }
+            }
         }
     }
 }
+
+/** Everything in a source row except the name: padding and gaps, the badge, three icon buttons and the switch. */
+private val SOURCE_ROW_REST = 284.dp
 
 @androidx.annotation.VisibleForTesting(otherwise = androidx.annotation.VisibleForTesting.PRIVATE)
 @Composable
@@ -505,6 +534,7 @@ internal fun AddSourceSheet(onDismiss: () -> Unit, search: suspend (String) -> L
             LazyColumn(contentPadding = PaddingValues(bottom = 32.dp)) {
                 items(apps, key = { it.packageName }) { app ->
                     ListItem(
+                        modifier = Modifier.clickable(onClickLabel = stringResource(R.string.action_add), role = Role.Button) { onAdd(app) },
                         leadingContent = { SourceBadge(app.packageName, size = 36.dp, label = app.label, named = true) },
                         headlineContent = { Text(app.label) },
                         supportingContent = {
@@ -514,7 +544,7 @@ internal fun AddSourceSheet(onDismiss: () -> Unit, search: suspend (String) -> L
                                 else -> Text(app.packageName, style = MaterialTheme.typography.bodySmall)
                             }
                         },
-                        trailingContent = { TextButton(onClick = { onAdd(app) }) { Text(stringResource(R.string.action_add)) } },
+                        trailingContent = { Icon(Icons.Outlined.Add, null, tint = MaterialTheme.colorScheme.primary) },
                         colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
                     )
                 }

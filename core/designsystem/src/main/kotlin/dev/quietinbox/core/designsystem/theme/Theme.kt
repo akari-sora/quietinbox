@@ -13,9 +13,16 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -49,6 +56,44 @@ val QuietTypography = Typography(
     labelLarge = base.labelLarge.copy(fontWeight = FontWeight.Medium),
 )
 
+/**
+ * [QuietTypography] for the language the app is shown in, which is not always the device's: before
+ * Android 13 the in-app choice reaches the resources but not the default locale that text is laid out
+ * with, and that decides how a word is divided and which shape a character shared by Chinese and
+ * Japanese gets. With [hyphens] a word longer than the line is divided where the language divides it.
+ */
+private fun typographyFor(locales: LocaleList, hyphens: Boolean): Typography {
+    fun TextStyle.fitted() = copy(localeList = locales, hyphens = if (hyphens) Hyphens.Auto else Hyphens.None)
+    return with(QuietTypography) {
+        copy(
+            displayLarge = displayLarge.fitted(),
+            displayMedium = displayMedium.fitted(),
+            displaySmall = displaySmall.fitted(),
+            headlineLarge = headlineLarge.fitted(),
+            headlineMedium = headlineMedium.fitted(),
+            headlineSmall = headlineSmall.fitted(),
+            titleLarge = titleLarge.fitted(),
+            titleMedium = titleMedium.fitted(),
+            titleSmall = titleSmall.fitted(),
+            bodyLarge = bodyLarge.fitted(),
+            bodyMedium = bodyMedium.fitted(),
+            bodySmall = bodySmall.fitted(),
+            labelLarge = labelLarge.fitted(),
+            labelMedium = labelMedium.fitted(),
+            labelSmall = labelSmall.fitted(),
+        )
+    }
+}
+
+/**
+ * For the text of a copy and the name of its sender: the direction of its own words, and never a
+ * hyphen that its writer did not write.
+ */
+fun TextStyle.asWritten(): TextStyle = copy(textDirection = TextDirection.Content, hyphens = Hyphens.None)
+
+/** From this font size on, words of a long language stop fitting a line. */
+private const val HYPHENS_FROM_FONT_SCALE = 1.3f
+
 @Composable
 fun QuietInboxTheme(
     mode: QuietThemeMode = QuietThemeMode.SYSTEM,
@@ -68,12 +113,15 @@ fun QuietInboxTheme(
         dark -> QuietDarkColors
         else -> QuietLightColors
     }
+    val locales = LocalConfiguration.current.locales.toLanguageTags()
+    val large = LocalDensity.current.fontScale >= HYPHENS_FROM_FONT_SCALE
+    val typography = remember(locales, large) { typographyFor(LocaleList(locales), hyphens = large) }
     CompositionLocalProvider(LocalQuietDark provides dark) {
         MaterialExpressiveTheme(
             colorScheme = colors,
             motionScheme = if (reduceMotion) MotionScheme.standard() else MotionScheme.expressive(),
             shapes = QuietShapes,
-            typography = QuietTypography,
+            typography = typography,
             content = content,
         )
     }

@@ -93,13 +93,13 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.quietinbox.core.designsystem.R
+import dev.quietinbox.core.designsystem.components.DialogBody
 import dev.quietinbox.core.designsystem.components.EmptyState
 import dev.quietinbox.core.designsystem.components.LoadingScreen
 import dev.quietinbox.core.designsystem.components.MonogramAvatar
@@ -115,6 +115,7 @@ import dev.quietinbox.core.designsystem.components.readableExportText
 import dev.quietinbox.core.designsystem.components.rememberReadableExport
 import dev.quietinbox.core.designsystem.components.truncationLabel
 import dev.quietinbox.core.designsystem.theme.QualityColors
+import dev.quietinbox.core.designsystem.theme.asWritten
 import dev.quietinbox.core.model.ContentStatus
 import dev.quietinbox.core.model.Conversation
 import dev.quietinbox.core.model.DedupState
@@ -362,7 +363,7 @@ fun ConversationScreen(
             onDismissRequest = { openDialog = null },
             title = { Text(stringResource(R.string.conv_open_source_title)) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                DialogBody {
                     Text(stringResource(R.string.conv_open_source_body, state.sourceLabel))
                     Text(stringResource(R.string.conv_open_source_fallback), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -385,12 +386,12 @@ fun ConversationScreen(
         )
         OpenSourceResult.NotInstalled -> AlertDialog(
             onDismissRequest = { openDialog = null },
-            text = { Text(stringResource(R.string.conv_open_source_unavailable)) },
+            text = { DialogBody { Text(stringResource(R.string.conv_open_source_unavailable)) } },
             confirmButton = { TextButton(onClick = { openDialog = null }) { Text(stringResource(R.string.action_ok)) } },
         )
         OpenSourceResult.LaunchFailed -> AlertDialog(
             onDismissRequest = { openDialog = null },
-            text = { Text(stringResource(R.string.conv_open_source_failed, state.sourceLabel)) },
+            text = { DialogBody { Text(stringResource(R.string.conv_open_source_failed, state.sourceLabel)) } },
             confirmButton = { TextButton(onClick = { openDialog = null }) { Text(stringResource(R.string.action_ok)) } },
         )
         null -> Unit
@@ -399,7 +400,7 @@ fun ConversationScreen(
         AlertDialog(
             onDismissRequest = { deleteDialog = false },
             title = { Text(pluralStringResource(R.plurals.conv_delete_messages_title, state.selection.size, state.selection.size)) },
-            text = { Text(stringResource(R.string.conv_delete_messages_body)) },
+            text = { DialogBody { Text(stringResource(R.string.conv_delete_messages_body)) } },
             confirmButton = { TextButton(onClick = { deleteDialog = false; viewModel.deleteSelected() }) { Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error) } },
             dismissButton = { TextButton(onClick = { deleteDialog = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
@@ -408,7 +409,7 @@ fun ConversationScreen(
         AlertDialog(
             onDismissRequest = { deleteConversationDialog = false },
             title = { Text(stringResource(R.string.inbox_delete_title)) },
-            text = { Text(stringResource(R.string.inbox_delete_body)) },
+            text = { DialogBody { Text(stringResource(R.string.inbox_delete_body)) } },
             confirmButton = { TextButton(onClick = { deleteConversationDialog = false; viewModel.deleteConversation(onBack) }) { Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error) } },
             dismissButton = { TextButton(onClick = { deleteConversationDialog = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
@@ -517,7 +518,7 @@ internal fun MessageBubble(
             if (showSender && !self) {
                 Text(
                     message.senderName ?: stringResource(R.string.conv_unknown_sender),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = MaterialTheme.typography.labelMedium.asWritten(),
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -529,7 +530,7 @@ internal fun MessageBubble(
                 SelectionContainer {
                     Text(
                         message.body,
-                        style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content),
+                        style = MaterialTheme.typography.bodyLarge.asWritten(),
                         color = content,
                         fontWeight = if (message.contentStatus == ContentStatus.PREVIEW_RESTRICTED_SUSPECTED) FontWeight.Light else FontWeight.Normal,
                     )

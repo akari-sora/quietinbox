@@ -15,6 +15,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -142,25 +144,37 @@ fun OnboardingScreen(
                     }
                 }
             }
-            Row(Modifier.fillMaxWidth().padding(24.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                if (state.step > 0) TextButton(onClick = viewModel::back) { Text(stringResource(R.string.ob_back)) } else Spacer(Modifier.width(1.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    // Offered before the test, and again once the wait has run out — with a label that says what
-                    // continuing means. Next is deliberately never gated on a successful capture: a device
-                    // policy that blocks the listener would otherwise trap the user in onboarding for ever.
-                    if (state.step == 3 && (!state.testSent || state.testFailed)) {
-                        TextButton(onClick = viewModel::next) { Text(stringResource(if (state.testFailed) R.string.ob_skip_unverified else R.string.ob_skip)) }
-                    }
-                    val last = state.step == state.stepCount - 1
-                    Button(
-                        onClick = { if (last) viewModel.finish(onFinished) else viewModel.next() },
-                        enabled = when (state.step) {
-                            2 -> state.granted
-                            else -> true
-                        },
-                    ) { Text(stringResource(if (last) R.string.ob_finish else R.string.ob_next)) }
-                }
-            }
+            StepButtons(
+                state = state,
+                onBack = viewModel::back,
+                onNext = { if (state.step == state.stepCount - 1) viewModel.finish(onFinished) else viewModel.next() },
+                onSkip = viewModel::next,
+            )
+        }
+    }
+}
+
+/** Back at the start, the way on at the end; what does not fit goes to the next line instead of being squeezed. */
+@androidx.annotation.VisibleForTesting(otherwise = androidx.annotation.VisibleForTesting.PRIVATE)
+@Composable
+internal fun StepButtons(state: OnboardingUiState, onBack: () -> Unit, onNext: () -> Unit, onSkip: () -> Unit) {
+    FlowRow(
+        Modifier.fillMaxWidth().padding(24.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.weight(1f)) {
+            // The line is broken by the smallest width of a weighted item, which for Chinese is one character.
+            if (state.step > 0) TextButton(onClick = onBack, modifier = Modifier.width(IntrinsicSize.Max)) { Text(stringResource(R.string.ob_back)) }
+        }
+        // Offered before the test, and again once the wait has run out — with a label that says what
+        // continuing means. Next is deliberately never gated on a successful capture: a device
+        // policy that blocks the listener would otherwise trap the user in onboarding for ever.
+        if (state.step == 3 && (!state.testSent || state.testFailed)) {
+            TextButton(onClick = onSkip) { Text(stringResource(if (state.testFailed) R.string.ob_skip_unverified else R.string.ob_skip)) }
+        }
+        Button(onClick = onNext, enabled = state.step != 2 || state.granted) {
+            Text(stringResource(if (state.step == state.stepCount - 1) R.string.ob_finish else R.string.ob_next))
         }
     }
 }

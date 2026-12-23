@@ -53,7 +53,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -69,6 +68,7 @@ import dev.quietinbox.core.designsystem.components.currentLocale
 import dev.quietinbox.core.designsystem.components.mediaLabel
 import dev.quietinbox.core.designsystem.components.relativeTime
 import dev.quietinbox.core.designsystem.components.rememberAppLabel
+import dev.quietinbox.core.designsystem.theme.asWritten
 import dev.quietinbox.core.model.SearchNormalizer
 import dev.quietinbox.platform.storage.repo.SearchHit
 
@@ -299,14 +299,14 @@ private fun HitRow(hit: SearchHit, query: String, showConversation: Boolean, onC
                 annotated,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
-                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
+                style = MaterialTheme.typography.bodyMedium.asWritten(),
             )
         },
         supportingContent = {
             // A hit on a photo's caption used to render as plain text, with no sign that the
             // message carries an image at all (S9).
             FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                hit.message.senderName?.let { Text(it, style = MaterialTheme.typography.labelSmall) }
+                hit.message.senderName?.let { Text(it, style = MaterialTheme.typography.labelSmall.asWritten()) }
                 mediaLabel(hit.message.mediaState)?.let { QualityTag(it.text, it.icon, it.tint) }
             }
         },
