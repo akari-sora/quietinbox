@@ -47,10 +47,11 @@ object LocalizedPhrases {
         "message", "sent you a message", "you may have new messages",
         // Traditional / Simplified Chinese
         "新訊息", "您有一則新訊息", "你有一則新訊息", "有新訊息", "您有新訊息", "新消息", "您有一条新消息", "你有一条新消息",
-        "傳送了一則訊息", "傳送了訊息", "發送了一則訊息", "發送了訊息",
+        "傳送了一則訊息", "傳送了訊息", "發送了一則訊息", "發送了訊息", "您可能有新消息", "你可能有新消息",
         // Japanese / Korean
         "新着メッセージがあります", "メッセージがあります", "新しいメッセージ", "新しいメッセージがあります",
-        "새 메시지", "새로운 메시지가 있습니다", "새 메시지가 있습니다",
+        "新着メッセージがある可能性があります",
+        "새 메시지", "새로운 메시지가 있습니다", "새 메시지가 있습니다", "새 메시지가 있을 수 있습니다", "새로운 메시지가 있을 수 있습니다",
         // Indonesian
         "pesan baru", "anda memiliki pesan baru", "anda punya pesan baru", "kamu punya pesan baru",
         "anda mungkin memiliki pesan baru", "anda mungkin punya pesan baru", "anda mendapat pesan baru",
@@ -128,6 +129,7 @@ object LocalizedPhrases {
     /**
      * For the new languages a count alone ("3 pesan") is not enough: somebody may have written just
      * that. It has to say that the messages are new or unread, or how many chats they are from.
+     * French is the exception: "3 messages" is spelled as in English, whose rule takes it.
      */
     internal val counts: List<CountPattern> = listOf(
         // English

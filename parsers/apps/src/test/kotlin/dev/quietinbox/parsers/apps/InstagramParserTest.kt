@@ -97,4 +97,27 @@ class InstagramParserTest : FunSpec({
         parser.parse(Fixtures.snapshot(Fixtures.bigText("rani_k", "te envió un mensaje mi hermana?"), packageName = KnownSources.INSTAGRAM))
             .messages.single().contentStatus shouldBe ContentStatus.NOTIFICATION_TEXT
     }
+
+    test("somebody who writes that they sent a message is not a hidden preview") {
+        val typed = listOf("我刚刚给你发了一条消息", "Mình đã gửi tin nhắn cho bạn", "ฉันส่งข้อความถึงคุณ", "Mi hermana te envió un mensaje", "I just sent you a message")
+        val batch = parser.parse(
+            igSnapshot(Fixtures.messaging(conversationTitle = "Rani") { typed.forEachIndexed { i, body -> message("Rani", body, 1_000L + i) } }),
+        )
+        batch.messages.map { it.body } shouldBe typed
+        batch.messages.map { it.contentStatus }.distinct() shouldBe listOf(ContentStatus.FULL_STRUCTURED)
+        batch.warnings shouldNotContain ParseWarning.PREVIEW_PLACEHOLDER
+    }
+
+    test("the app's own sentence stays a hidden preview in a structured notification") {
+        val batch = parser.parse(
+            igSnapshot(
+                Fixtures.messaging(conversationTitle = "Family") {
+                    message("Rani", "Rani sent you a message", 1_000)
+                    message("Rani", "sent you a message", 2_000)
+                    message("Rani", "Family te envió un mensaje", 3_000)
+                },
+            ),
+        )
+        batch.messages.map { it.contentStatus }.distinct() shouldBe listOf(ContentStatus.PREVIEW_RESTRICTED_SUSPECTED)
+    }
 })

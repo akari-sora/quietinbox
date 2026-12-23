@@ -44,10 +44,12 @@ The wording that hides a message is shared by all adapters and lives in
   (`redacted_notification_message`). This one is not a guess: it is quoted from AOSP `main`,
   `core/res/res/values-<lang>/strings.xml`, read on 2026-12-24 (19 forms with the regional ones).
 * "New message", "You may have new messages", "Checking for new messages" and
-  "Ana sent you a message" — guesses, `SYNTHETIC_ONLY`.
+  "Ana sent you a message" — guesses, `SYNTHETIC_ONLY`. The Traditional Chinese "You may have
+  new messages" is known to the WhatsApp adapter only.
 * **Counts** ("5 pesan baru dari 2 chat"), in the digits of any script. Outside English and
   Chinese a count alone ("3 pesan") stays a message: it has to say *new* or *unread*, or name the
-  number of chats, because a person may write the short form.
+  number of chats, because a person may write the short form. French is the exception: "3 messages"
+  is spelled as in English, whose rule takes it.
 
 All of it is compared through `TextHeuristics.fold`: composed letters, plain spaces and
 apostrophes, no direction marks, no closing full stop, lower case.
@@ -86,16 +88,19 @@ Applied in this order, before any app-specific behaviour:
    in a notification with no `messages`, `historicMessages` or `textLines`, becomes
    a populated `SummaryObservation` with `ContentStatus.SUMMARY_ONLY` and zero
    messages. `MULTIPLE_CONVERSATIONS_SUSPECTED` is added when the parsed
-   conversation count is greater than one. (`StandardParser` returns
-   `UNKNOWN_FORMAT` with `SUMMARY_WITHOUT_ITEMS` and no observation here.)
+   conversation count is greater than one. This rule is `StandardParser`'s own, so an app
+   without an adapter gets the same (0.2.0; before, such a notification left no trace in the inbox).
 4. **Unmodelled templates** — anything outside `MESSAGING`, `BIG_TEXT`, `INBOX`,
    `BIG_PICTURE` and `BASE` is delegated to `StandardParser` and the result carries
    `ParseWarning.ADAPTER_FALLBACK_TO_STANDARD`.
 5. Otherwise the standard pipeline runs, with the adapter hooks below.
 
 `AppParser` also adds per-app preview placeholders. Matching folds the body with
-`TextHeuristics.fold`, then compares against whole phrases or suffixes. A match sets `ContentStatus.PREVIEW_RESTRICTED_SUSPECTED` and
-raises `PREVIEW_PLACEHOLDER`; the body itself is kept unchanged.
+`TextHeuristics.fold`, then compares against whole phrases or suffixes. An item of a structured
+notification (`MessagingStyle`, inbox lines) is what a person typed, so there a suffix counts only
+alone or right after the name of the sender or the chat. A match sets
+`ContentStatus.PREVIEW_RESTRICTED_SUSPECTED` and raises `PREVIEW_PLACEHOLDER`; the body itself is
+kept unchanged.
 
 `singleCandidate`, `inboxCandidates` and `messagingCandidates` are `final` here so
 that app rules run exactly once. Adapters extend `appSingleCandidates` (plain-text
@@ -190,9 +195,11 @@ path) and `postProcess` (all paths) instead.
   `未接來電` body with no `category` yields zero messages from all five adapters,
   where `StandardParser` keeps one message. `MessageKind.CALL` exists in the model
   and may be the better home for these; that decision is still open.
-* **Placeholder suffixes.** A genuine message ending in `sent you a message`
-  (someone quoting the phrase) is marked `PREVIEW_RESTRICTED_SUSPECTED`. The body
-  is still stored unchanged, so the cost is a soft-quality flag, not data loss.
+* **Placeholder suffixes.** A genuine message ending in `sent you a message`, or in
+  the same words in any of the other languages ("我刚刚给你发了一条消息"), is marked
+  `PREVIEW_RESTRICTED_SUSPECTED` when the app posts it as plain text. Items of
+  `MessagingStyle` and inbox lines are not affected. The body is still stored
+  unchanged, so the cost is a soft-quality flag, not data loss.
 * **Telegram `sending`.** A one-word message body `Sending` in a notification with
   no structured items would be classified as a transfer notice and dropped.
 

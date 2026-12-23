@@ -38,6 +38,11 @@ open class StandardParser : NotificationParser {
         if (shape.truncated.isNotEmpty()) warnings += ParseWarning.TRUNCATED_INPUT
 
         if (shape.isGroupSummary) return summaryBatch(snapshot, warnings)
+        if (shape.messages.isEmpty() && shape.historicMessages.isEmpty() && shape.textLines.isEmpty()) {
+            val body = pickBody(shape)
+            // Only a number of messages: stored as that, so that the inbox can say what is missing.
+            TextHeuristics.parseSummary(body)?.let { return countBatch(snapshot, body.orEmpty(), it, warnings) }
+        }
 
         val evidence = identityEvidence(shape)
         val conversation = conversationCandidate(shape)
@@ -89,6 +94,27 @@ open class StandardParser : NotificationParser {
             summary = SummaryObservation(text = text ?: "", messageCount = counts?.first, conversationCount = counts?.second),
             contentStatus = ContentStatus.SUMMARY_ONLY,
             identityEvidence = shape.groupKey?.let { listOf(IdentityEvidence(IdentityEvidenceKind.GROUP_KEY, it, Confidence.LOW)) }.orEmpty(),
+            warnings = warnings,
+            parserId = id,
+            parserVersion = version,
+        )
+    }
+
+    /** A notification that is not a group summary and holds nothing but a count ("3 new messages"). */
+    protected fun countBatch(
+        snapshot: NotificationSnapshot,
+        body: String,
+        counts: Pair<Int?, Int?>,
+        warnings: MutableSet<ParseWarning>,
+    ): ParsedBatch {
+        val conversations = counts.second
+        if (conversations != null && conversations > 1) warnings += ParseWarning.MULTIPLE_CONVERSATIONS_SUSPECTED
+        return ParsedBatch(
+            conversation = null,
+            messages = emptyList(),
+            summary = SummaryObservation(text = body, messageCount = counts.first, conversationCount = conversations),
+            contentStatus = ContentStatus.SUMMARY_ONLY,
+            identityEvidence = snapshot.shape.groupKey?.let { listOf(IdentityEvidence(IdentityEvidenceKind.GROUP_KEY, it, Confidence.LOW)) }.orEmpty(),
             warnings = warnings,
             parserId = id,
             parserVersion = version,
@@ -207,11 +233,6 @@ open class StandardParser : NotificationParser {
         val body = bounded.value
         if (TextHeuristics.looksLikeSystemNotice(body) || TextHeuristics.looksLikeSystemNotice(shape.title?.value) || shape.isOngoing) {
             warnings += ParseWarning.POSSIBLE_SYSTEM_NOTICE
-        }
-        val summary = TextHeuristics.parseSummary(body)
-        if (summary != null) {
-            warnings += ParseWarning.SUMMARY_WITHOUT_ITEMS
-            return emptyList()
         }
         val (ts, quality) = timestamp(null, snapshot)
         val placeholder = TextHeuristics.isPreviewPlaceholder(body)

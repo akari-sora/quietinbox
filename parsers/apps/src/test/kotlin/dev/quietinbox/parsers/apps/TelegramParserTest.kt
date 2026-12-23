@@ -42,7 +42,9 @@ class TelegramParserTest : FunSpec({
         batch.summary.shouldNotBeNull().messageCount shouldBe 4
         batch.summary!!.conversationCount shouldBe 3
         batch.warnings shouldContain ParseWarning.MULTIPLE_CONVERSATIONS_SUSPECTED
-        standard.parse(tgSnapshot(shape)).contentStatus shouldBe ContentStatus.UNKNOWN_FORMAT
+        val generic = standard.parse(tgSnapshot(shape))
+        generic.contentStatus shouldBe ContentStatus.SUMMARY_ONLY
+        generic.warnings shouldContain ParseWarning.MULTIPLE_CONVERSATIONS_SUSPECTED
     }
 
     test("sending progress yields zero messages") {

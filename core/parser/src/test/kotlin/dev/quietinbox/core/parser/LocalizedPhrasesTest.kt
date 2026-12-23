@@ -69,6 +69,30 @@ class LocalizedPhrasesTest : FunSpec({
         }
     }
 
+    test("a number of messages and nothing else is stored as that, not dropped") {
+        listOf("3 neue Nachrichten" to 3, "2 mensajes nuevos" to 2, "5件の未読メッセージ" to 5, "읽지 않은 메시지 5개" to 5, "3 new messages" to 3).forEach { (line, count) ->
+            withClue(line) {
+                val batch = parser.parse(Fixtures.snapshot(Fixtures.bigText("Anna", line)))
+                batch.messages.shouldBeEmpty()
+                batch.contentStatus shouldBe ContentStatus.SUMMARY_ONLY
+                batch.summary?.text shouldBe line
+                batch.summary?.messageCount shouldBe count
+            }
+        }
+    }
+
+    test("a count alone is a summary in French, which spells it as English does") {
+        TextHeuristics.parseSummary("3 messages") shouldBe Pair(3, null)
+    }
+
+    test("you may have new messages is a hidden text in Simplified Chinese, Japanese and Korean too") {
+        listOf("您可能有新消息", "你可能有新消息", "新着メッセージがある可能性があります", "새 메시지가 있을 수 있습니다", "새로운 메시지가 있을 수 있습니다.").forEach { line ->
+            withClue(line) {
+                parser.parse(Fixtures.snapshot(Fixtures.bigText("Anna", line))).messages.single().contentStatus shouldBe ContentStatus.PREVIEW_RESTRICTED_SUSPECTED
+            }
+        }
+    }
+
     test("a number too large to count is an ordinary text, not a parse error") {
         val line = "99999999999 new messages"
         parser.parse(Fixtures.snapshot(Fixtures.bigText("Rani", line))).messages.map { it.body } shouldBe listOf(line)

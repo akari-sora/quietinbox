@@ -1,9 +1,6 @@
 package dev.quietinbox.parsers.apps
 
-import dev.quietinbox.core.model.Confidence
 import dev.quietinbox.core.model.ContentStatus
-import dev.quietinbox.core.model.IdentityEvidence
-import dev.quietinbox.core.model.IdentityEvidenceKind
 import dev.quietinbox.core.model.MessageCandidate
 import dev.quietinbox.core.model.NotificationShape
 import dev.quietinbox.core.model.NotificationSnapshot
@@ -11,7 +8,6 @@ import dev.quietinbox.core.model.NotificationTemplate
 import dev.quietinbox.core.model.ParseWarning
 import dev.quietinbox.core.model.ParsedBatch
 import dev.quietinbox.core.model.SenderCandidate
-import dev.quietinbox.core.model.SummaryObservation
 import dev.quietinbox.core.parser.StandardParser
 import dev.quietinbox.core.parser.TextHeuristics
 
@@ -70,11 +66,8 @@ abstract class AppParser : StandardParser() {
             return base.copy(warnings = base.warnings + ParseWarning.POSSIBLE_SYSTEM_NOTICE)
         }
 
-        if (!structured) {
-            val body = pickBody(shape)
-            val counts = TextHeuristics.parseSummary(body)
-            if (body != null && counts != null) return summaryOnlyBatch(snapshot, body, counts)
-        }
+        // A bare count means the same in every template, so it is not a fallback.
+        if (!structured && TextHeuristics.parseSummary(pickBody(shape)) != null) return super.parse(snapshot)
 
         if (shape.template !in supportedTemplates) {
             val base = super.parse(snapshot)
@@ -101,12 +94,19 @@ abstract class AppParser : StandardParser() {
         return t in noticePhrases || noticePrefixes.any { t.startsWith(it) }
     }
 
-    /** True when the body is one of *this app's* preview placeholders. */
-    protected fun isAppPlaceholder(body: String?): Boolean {
-        if (body == null) return false
-        val t = foldForMatch(body)
+    /**
+     * True when the body is one of *this app's* preview placeholders. An item of a structured
+     * notification holds what the person typed, and "I just sent you a message" is something people
+     * type: there the sentence counts only alone or right after the [names] it would be about.
+     */
+    protected fun isAppPlaceholder(candidate: MessageCandidate, names: List<String?>): Boolean {
+        val t = foldForMatch(candidate.body)
         if (t.isEmpty()) return false
-        return t in placeholderPhrases || placeholderSuffixes.any { t.endsWith(it) }
+        if (t in placeholderPhrases) return true
+        val suffix = placeholderSuffixes.filter { t.endsWith(it) }.maxByOrNull { it.length } ?: return false
+        if (candidate.contentStatus == ContentStatus.NOTIFICATION_TEXT) return true
+        val before = t.removeSuffix(suffix).trim()
+        return before.isEmpty() || names.any { it != null && foldForMatch(it) == before }
     }
 
     /** The one way wording is compared, shared with `TextHeuristics`. */
@@ -139,7 +139,8 @@ abstract class AppParser : StandardParser() {
         shape: NotificationShape,
         warnings: MutableSet<ParseWarning>,
     ): List<MessageCandidate> = candidates.map { candidate ->
-        if (candidate.contentStatus != ContentStatus.PREVIEW_RESTRICTED_SUSPECTED && isAppPlaceholder(candidate.body)) {
+        val names = listOf(candidate.sender?.displayName, shape.title?.value, shape.conversationTitle?.value)
+        if (candidate.contentStatus != ContentStatus.PREVIEW_RESTRICTED_SUSPECTED && isAppPlaceholder(candidate, names)) {
             warnings += ParseWarning.PREVIEW_PLACEHOLDER
             candidate.copy(contentStatus = ContentStatus.PREVIEW_RESTRICTED_SUSPECTED)
         } else {
@@ -176,37 +177,6 @@ abstract class AppParser : StandardParser() {
             summary = null,
             contentStatus = if (hasText) ContentStatus.NOTIFICATION_TEXT else ContentStatus.EMPTY,
             identityEvidence = emptyList(),
-            warnings = warnings,
-            parserId = id,
-            parserVersion = version,
-        )
-    }
-
-    private fun summaryOnlyBatch(
-        snapshot: NotificationSnapshot,
-        body: String,
-        counts: Pair<Int?, Int?>,
-    ): ParsedBatch {
-        val shape = snapshot.shape
-        val warnings = LinkedHashSet<ParseWarning>()
-        if (shape.truncated.isNotEmpty()) warnings += ParseWarning.TRUNCATED_INPUT
-        val conversationCount = counts.second
-        if (conversationCount != null && conversationCount > 1) {
-            warnings += ParseWarning.MULTIPLE_CONVERSATIONS_SUSPECTED
-        }
-        val evidence = shape.groupKey
-            ?.let { listOf(IdentityEvidence(IdentityEvidenceKind.GROUP_KEY, it, Confidence.LOW)) }
-            .orEmpty()
-        return ParsedBatch(
-            conversation = null,
-            messages = emptyList(),
-            summary = SummaryObservation(
-                text = body,
-                messageCount = counts.first,
-                conversationCount = conversationCount,
-            ),
-            contentStatus = ContentStatus.SUMMARY_ONLY,
-            identityEvidence = evidence,
             warnings = warnings,
             parserId = id,
             parserVersion = version,

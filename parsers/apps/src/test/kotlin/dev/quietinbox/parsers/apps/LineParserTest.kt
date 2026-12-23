@@ -57,7 +57,11 @@ class LineParserTest : FunSpec({
         batch.summary!!.conversationCount shouldBe null
         batch.warnings shouldNotContain ParseWarning.SUMMARY_WITHOUT_ITEMS
         batch.warnings shouldNotContain ParseWarning.MULTIPLE_CONVERSATIONS_SUSPECTED
-        standard.parse(lineSnapshot(shape)).summary shouldBe null
+        // An app without a parser of its own gets the same: a count, not a message and not "unknown format".
+        val generic = standard.parse(lineSnapshot(shape))
+        generic.messages.shouldBeEmpty()
+        generic.contentStatus shouldBe ContentStatus.SUMMARY_ONLY
+        generic.summary shouldBe batch.summary
     }
 
     test("call wording produces zero messages and a system notice warning") {
