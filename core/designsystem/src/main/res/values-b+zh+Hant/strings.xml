@@ -179,7 +179,7 @@
     <string name="state_paused">已暫停</string>
     <string name="state_reconnecting">重新連線中</string>
     <string name="state_degraded">發生問題</string>
-    <string name="health_connected_body_since">自 %1$s 起已連線。通訊 App 不一定會為每則訊息發通知。</string>
+    <string name="health_connected_body_since">%1$s 起已連線。通訊 App 不一定會為每則訊息發通知。</string>
     <string name="health_connected_body">通訊 App 不一定會為每則訊息發通知。</string>
     <string name="health_not_granted_body">請到系統設定開啟通知存取權。QuietInbox 只讀取通知，絕不會開啟、回覆或清除通知。</string>
     <string name="health_grant">開啟存取權</string>
