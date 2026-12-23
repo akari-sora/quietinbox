@@ -39,7 +39,7 @@
 | 儲存層邏輯（JVM） | 維護閘門順序、重設失敗分支、抑制規則 | `VaultMaintenanceTest`（5 個：work 正常執行並回傳；exclusive 進行中被拒絕；exclusive 會取消並等待進行中的 work；listener 即使在瞬間完成的 exclusive 也恰好各看到一次開始／結束；exclusive 之間與 pipeline 鎖持有者互相序列化）、`VaultRepositoryTest`（3 個：資料庫／媒體刪不掉時指出步驟、保留金鑰並重開金庫；正常路徑）、`SuppressionRuleTest`（4 個） | `./gradlew :platform:storage:testDebugUnitTest` |
 | 收件匣到期時鐘（JVM） | 沒有資料庫寫入時，時鐘跨過到期會重新綁定查詢 | `InboxVisibilityTest`（4 個：閒置的時鐘取樣不會重新綁定收件匣查詢；時鐘向前跳會收掉已過的到期邊界、向後修正會重新打開可見性，且剛好等於到期時間算已到期；新插入的更早到期不用等到舊邊界；明確 tick 重設排程，收集端回來時取當下時間） | `./gradlew :platform:storage:testDebugUnitTest` |
 | 搜尋／對話 ViewModel | 以 mock repository 驗證鎖定與開啟中的金庫 | `SearchViewModelTest`（16 個：兩個日期不論先選哪個都完整搜尋頭尾兩天；從對話開啟的搜尋每一頁都留在該對話；長文深處的命中從它前面不遠的單字開始顯示；鎖定時顯示鎖定且不執行查詢；開啟中輸入的查詢在就緒後執行、重試解鎖後再執行一次；整頁塞滿時保留 cursor，所以標頭永遠不會把它講成總數；一頁一個都驗不出來時仍保留 cursor，因為空頁代表候選掃描預算用盡、不是索引已到底；查詢變更時仍在飛行中的那一頁會被丟棄，不會貼到別人的結果後面；新查詢絕不會帶上一次搜尋的 cursor（mixed-cursor 表）；過期的 load-more 不得解開較新頁的 in-flight 旗標（stale-unlock 表）；A→B→A 只套用後面那次 A 的頁；debounce 期間切來源會作廢 cursor；第一頁與下一頁亂序完成時仍是同一 session 的前綴；repository 丟出例外是失敗搜尋可重試，不是空成功；load-more 失敗保留已顯示的命中與 cursor；CancellationException 不會變成空成功）、`ConversationViewModelTest`（3 個：開啟中維持載入、鎖定顯示鎖定、就緒顯示列；匯出只含這個對話，按第二次不會再開始一次；存檔時間只有和訊息時間不同時才顯示） | `./gradlew :feature:search:testDebugUnitTest :feature:conversation:testDebugUnitTest` |
-| Onboarding 判定 | 擷取測試可以被稱為成功的條件，使用 mock 的 repository | `OnboardingViewModelTest`（7 項：金庫裡本來就有訊息不會讓測試通過；三則中擷取到一則不算成功；三則全到才算成功且絕不同時被判為失敗；副本一直沒到會被回報為失敗而不是一直轉；副本晚到算成功，不是逾時失敗；重試會取消先前的等待，因此第一個計時器不會把第二次送出判成失敗；已知 adapter 是 `SYNTHETIC_ONLY`，絕不是 `REAL_DEVICE_PASSED`） | `./gradlew :feature:onboarding:testDebugUnitTest` |
+| Onboarding 判定 | 擷取測試可以被稱為成功的條件，使用 mock 的 repository | `OnboardingViewModelTest`（8 項：完成後下一次初次設定從第一步開始，完成前旋轉螢幕則留在原步驟；金庫裡本來就有訊息不會讓測試通過；三則中擷取到一則不算成功；三則全到才算成功且絕不同時被判為失敗；副本一直沒到會被回報為失敗而不是一直轉；副本晚到算成功，不是逾時失敗；重試會取消先前的等待，因此第一個計時器不會把第二次送出判成失敗；已知 adapter 是 `SYNTHETIC_ONLY`，絕不是 `REAL_DEVICE_PASSED`） | `./gradlew :feature:onboarding:testDebugUnitTest` |
 | 分析 ViewModel | 以 mock repository 驗證活動頁的狀態規則 | `AnalyticsViewModelTest`（8 個測試：首份報表不在收集端的執行緒計算、切換期間顯示乾淨的載入佔位（不帶上一期間的截斷標籤）、資料庫變動時安靜重算不顯示載入、金庫鎖定時顯示鎖定並在解鎖後恢復、頁面開著時鎖定再解鎖且計數不變也會恢復、開啟中維持載入直到就緒、計數查詢失敗不會卡在載入、查詢失敗會把報表標示為可能不完整） | JVM |
 
 ## 真實來源相容性流程（Issue #22，RS-02）
@@ -111,7 +111,7 @@
 
 ## 尚未涵蓋
 
-- `feature/*` 中有 JVM 測試的 ViewModel 是 Analytics（8）、Health（9）、Search（16）、Onboarding（7）、
+- `feature/*` 中有 JVM 測試的 ViewModel 是 Analytics（8）、Health（9）、Search（16）、Onboarding（8）、
   Conversation（3）與 Inbox（3），其餘沒有。活動頁的「金庫已鎖定」狀態與「報表可能不完整」標籤有
   `AnalyticsViewModelTest` 涵蓋，但尚未在裝置上實際走過。測試 harness 不會取消
   `viewModelScope`（每個測試各自擁有 ViewModel）。

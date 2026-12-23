@@ -82,7 +82,7 @@ class OnboardingViewModel @Inject constructor(
     val background: BackgroundAccess,
 ) : ViewModel() {
     private val registry = ParserRegistry(AppParsers.all())
-    private val local = MutableStateFlow(OnboardingUiState(choices = buildChoices(), selected = defaultSelection()))
+    private val local = MutableStateFlow(firstStep())
 
     /**
      * Counts only what this test produced. Watching the vault's total message count meant a re-run
@@ -106,6 +106,8 @@ class OnboardingViewModel @Inject constructor(
             backgroundUse = background.use(),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), local.value)
+
+    private fun firstStep() = OnboardingUiState(choices = buildChoices(), selected = defaultSelection())
 
     private fun buildChoices(): List<SourceChoice> {
         val pm = context.packageManager
@@ -174,8 +176,22 @@ class OnboardingViewModel @Inject constructor(
 
     fun finish(onDone: () -> Unit) = viewModelScope.launch {
         persistSources().join()
+        finished = true
         settings.setOnboardingCompleted(true)
         onDone()
     }
 
+    private var finished = false
+
+    /**
+     * The screen is gone. This ViewModel is not: it lives as long as the activity, so after "delete
+     * everything" the next first start opened at the last step, past the choice of apps. A rotation
+     * also takes the screen away, and then nothing is finished and the step stays.
+     */
+    fun left() {
+        if (!finished) return
+        finished = false
+        testTimeout?.cancel()
+        local.value = firstStep()
+    }
 }

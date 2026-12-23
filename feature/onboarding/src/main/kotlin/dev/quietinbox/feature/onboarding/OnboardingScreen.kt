@@ -54,6 +54,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -91,6 +92,7 @@ fun OnboardingScreen(
         viewModel.refreshPermission()
         onPauseOrDispose { }
     }
+    DisposableEffect(Unit) { onDispose { viewModel.left() } }
     BackHandler(enabled = state.step > 0) { viewModel.back() }
 
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) viewModel.sendTest() }

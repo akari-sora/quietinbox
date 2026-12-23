@@ -56,6 +56,7 @@ All notable changes to this project are documented here. The format follows Keep
 - With large text a dialog scrolls, and a line shows when there is more. "Type DELETE" could be cut off.
   Long words get a hyphen where the language puts one; the text of a copy never does.
 - Before Android 13 text was laid out for the language of the device, not the one chosen in the app.
+- After "Delete all data" the first start opened at its last step, past the choice of apps.
 - The search field keeps its own text. It used to wait for the page's state to come back, and the
   screenshot tool had once seen fast typing arrive in the wrong order ("metinge").
 - The steps for a restricted setting name the buttons as Android names them. Compared with the strings of

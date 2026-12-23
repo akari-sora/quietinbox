@@ -27,6 +27,7 @@ import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.yield
 
 /**
  * The onboarding capture test's verdict. Before this, the step watched the vault's *total* message
@@ -74,6 +75,24 @@ class OnboardingViewModelTest : FunSpec({
 
     beforeTest { Dispatchers.setMain(UnconfinedTestDispatcher()) }
     afterTest { Dispatchers.resetMain() }
+
+    test("after it is finished the next first start begins at the first step; before that, leaving keeps the step") {
+        val vm = viewModel()
+        val job = launch { vm.state.collect { } }
+        yield() // the collector must run before `value` follows the ViewModel
+        repeat(4) { vm.next() }
+        vm.sendTest()
+
+        vm.left() // a rotation
+        vm.state.value.step shouldBe 4
+
+        vm.finish(onDone = {}).join()
+        vm.left()
+        vm.state.value.step shouldBe 0
+        vm.state.value.testSent shouldBe false
+
+        job.cancel()
+    }
 
     test("a vault that already holds messages does not make the test pass") {
         val vm = viewModel()
