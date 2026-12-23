@@ -87,7 +87,7 @@ class ReadableExportServiceTest {
     }
 
     @Test
-    fun aWebPageHoldsEveryLivingCopyWithItsTextEscapedAndTheGaps() = runBlocking {
+    fun aWebPageHoldsEveryLivingCopyWithItsTextEscapedAndTheGaps(): Unit = runBlocking {
         fill()
         service.export(Uri.fromFile(target), html = true) shouldBe ReadableExportResult.Done(2)
         val page = target.readText()
@@ -98,7 +98,7 @@ class ReadableExportServiceTest {
     }
 
     @Test
-    fun oneConversationLeavesTheOthersAndTheirGapsOut() = runBlocking {
+    fun oneConversationLeavesTheOthersAndTheirGapsOut(): Unit = runBlocking {
         val rani = fill()
         service.export(Uri.fromFile(target), html = false, conversationId = rani) shouldBe ReadableExportResult.Done(1)
         val table = target.readText()
@@ -109,7 +109,7 @@ class ReadableExportServiceTest {
     }
 
     @Test
-    fun aResetThatRunsAndADestinationThatBreaksAreFailuresAndNeverAnEmptyFileCalledDone() = runBlocking {
+    fun aResetThatRunsAndADestinationThatBreaksAreFailuresAndNeverAnEmptyFileCalledDone(): Unit = runBlocking {
         fill()
         maintenance.exclusive { service.export(Uri.fromFile(target), html = true) } shouldBe ReadableExportResult.Failed
         service.openOutput = { throw IOException("card removed") }
