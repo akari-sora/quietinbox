@@ -2,5 +2,5 @@
 • Hộp thư cho biết thông báo có đang được lưu hay không
 • Các bước để điện thoại không đóng QuietInbox
 • Tìm trong một cuộc trò chuyện hoặc khoảng ngày; không cần gõ dấu
-• Xuất bản đọc được thành trang web hoặc bảng
+• Xuất thành trang web hoặc bảng dễ đọc
 • Lời lẽ dễ hiểu hơn

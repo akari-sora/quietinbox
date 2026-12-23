@@ -39,7 +39,7 @@
 
     <!-- Identity / quality -->
     <string name="identity_verified">Identitas pasti</string>
-    <string name="identity_inferred">Identitas cukup pasti</string>
+    <string name="identity_inferred">Identitas kemungkinan benar</string>
     <string name="identity_unresolved">Identitas belum pasti</string>
 
     <!-- Inbox -->
@@ -82,7 +82,7 @@
     <string name="a11y_selected">Dipilih</string>
     <string name="a11y_not_selected">Tidak dipilih</string>
     <string name="inbox_delete_title">Hapus percakapan ini?</string>
-    <string name="inbox_delete_body">Semua salinan percakapan ini dihapus dari perangkat ini. Aplikasi pesannya tidak terpengaruh. Salinan tidak akan muncul lagi selama notifikasinya masih tampil.</string>
+    <string name="inbox_delete_body">Semua salinan percakapan ini dihapus dari perangkat ini. Aplikasi pesannya tidak terpengaruh. Salinan tidak akan muncul lagi, meskipun notifikasinya masih tampil.</string>
     <string name="inbox_group">Grup</string>
 
     <string name="detail_placeholder_title">Pilih percakapan</string>
@@ -121,7 +121,7 @@
     <plurals name="conv_delete_messages_title">
         <item quantity="other">Hapus %1$d pesan?</item>
     </plurals>
-    <string name="conv_delete_messages_body">Hanya dihapus dari perangkat ini. Salinan tidak akan muncul lagi selama notifikasinya masih tampil.</string>
+    <string name="conv_delete_messages_body">Hanya dihapus dari perangkat ini. Salinan tidak akan muncul lagi, meskipun notifikasinya masih tampil.</string>
     <string name="conv_unknown_sender">Pengirim tidak dikenal</string>
     <string name="conv_observed_times">terlihat %1$d×</string>
     <string name="conv_image_desc">Salinan gambar</string>
@@ -199,13 +199,13 @@
     <string name="health_source_paused">Dijeda</string>
     <string name="health_source_notification_settings">Setelan notifikasi aplikasi ini</string>
     <string name="health_preview_hint">Jika yang tersimpan hanya “Anda mendapat pesan baru”, bukan isi pesannya, berarti pratinjau disembunyikan oleh aplikasi pesan atau oleh Android. QuietInbox tidak dapat mengetahui yang mana. Periksa dulu setelan notifikasi aplikasi itu, lalu setelan notifikasi sensitif di Android.</string>
-    <string name="health_remove_source">Hapus aplikasi</string>
-    <string name="health_remove_title">Hapus %1$s?</string>
+    <string name="health_remove_source">Keluarkan aplikasi dari daftar</string>
+    <string name="health_remove_title">Keluarkan %1$s dari daftar?</string>
     <string name="health_remove_body">Anda dapat menghentikan pencatatan dan tetap menyimpan salinan yang sudah ada.</string>
     <string name="health_remove_keep_data">Hentikan, simpan salinan</string>
     <string name="health_remove_delete_data">Hentikan dan hapus salinan</string>
     <string name="health_policy_failed_title">%1$s tidak dapat diubah</string>
-    <string name="health_policy_failed_body_settle">Tidak ada yang diubah. Sebelum aplikasi ini dinonaktifkan atau dihapus, QuietInbox harus mencatat apa yang hilang dari notifikasi yang masih menunggu, dan catatan itu gagal ditulis. Coba lagi; jika terus gagal, periksa ruang kosong di perangkat ini.</string>
+    <string name="health_policy_failed_body_settle">Tidak ada yang diubah. Sebelum aplikasi ini dinonaktifkan atau dikeluarkan dari daftar, QuietInbox harus mencatat apa yang hilang dari notifikasi yang masih menunggu, dan catatan itu gagal ditulis. Coba lagi; jika terus gagal, periksa ruang kosong di perangkat ini.</string>
     <string name="health_policy_failed_body">Tidak ada yang diubah. Coba lagi; jika terus gagal, periksa ruang kosong di perangkat ini.</string>
     <string name="health_policy_failed_body_locked">Brankas terkunci, jadi tidak ada yang diubah. Buka kuncinya, lalu coba lagi.</string>
     <string name="health_policy_failed_body_reload">Perubahan sudah disimpan, tetapi QuietInbox tidak dapat membaca ulang daftar aplikasinya. Setelan lama mungkin masih berlaku sampai QuietInbox dimulai ulang.</string>
@@ -322,7 +322,7 @@
     </plurals>
     <string name="section_backup">Cadangkan &amp; pulihkan</string>
     <string name="backup_recovery_key">Kunci pemulihan</string>
-    <string name="backup_recovery_key_desc">Satu-satunya cara membuka cadangan Anda di perangkat lain. Tulis dan simpan di tempat yang tidak terhubung ke internet. Jika hilang, cadangan yang sudah dibuat tidak bisa dibuka oleh siapa pun. “Hapus semua data” juga memusnahkan kunci di perangkat ini.</string>
+    <string name="backup_recovery_key_desc">Satu-satunya cara membuka cadangan Anda di perangkat lain. Tulis di kertas dan jangan simpan di internet. Jika hilang, cadangan yang sudah dibuat tidak bisa dibuka oleh siapa pun. “Hapus semua data” juga memusnahkan kunci di perangkat ini.</string>
     <string name="backup_key_screenshot_warning">Blokir screenshot nonaktif. Aplikasi lain bisa mengunggah screenshot kunci ini ke album foto cloud.</string>
     <string name="backup_show_key">Tampilkan kunci pemulihan</string>
     <string name="backup_key_warning">Siapa pun yang punya kunci ini dan file cadangan dapat membaca salinan Anda. QuietInbox tidak dapat memulihkan kunci ini untuk Anda.</string>
@@ -413,7 +413,7 @@
     <string name="ob_test_failed_body">Notifikasi uji coba terkirim, tetapi salinannya tidak tersimpan. Akses notifikasi mungkin dinonaktifkan, atau diblokir oleh profil kerja. Anda bisa melanjutkan dan memeriksa halaman Pencatatan nanti.</string>
     <string name="ob_test_retry">Kirim lagi</string>
     <string name="ob_skip_unverified">Lanjutkan tanpa uji coba</string>
-    <string name="ob_extras">Salinan gambar, pengingat, dan cadangan terenkripsi nonaktif sampai Anda mengaktifkannya di Setelan.</string>
+    <string name="ob_extras">Salinan gambar dan pengingat nonaktif sampai Anda mengaktifkannya di Setelan. Tidak ada pencadangan otomatis: Anda sendiri yang mengekspor cadangan terenkripsi di Setelan.</string>
     <string name="ob_preview_title">Yang akan Anda lihat</string>
     <string name="ob_preview_body">Setiap salinan menampilkan aplikasi dan waktunya. Label memberi tahu jika pemilik percakapan belum pasti, pratinjau disembunyikan, atau pesan mungkin ganda.</string>
     <string name="ob_next">Berikutnya</string>

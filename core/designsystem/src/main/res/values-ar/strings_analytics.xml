@@ -8,7 +8,7 @@
 <resources>
     <string name="analytics_tab_overview">نظرة عامة</string>
     <string name="analytics_tab_rankings">الترتيب</string>
-    <string name="analytics_tab_best_time">أفضل وقت</string>
+    <string name="analytics_tab_best_time">أوقات النشاط</string>
     <string name="analytics_tab_chattiness">في اليوم</string>
     <string name="analytics_tab_quiet">الأيام الهادئة</string>
 

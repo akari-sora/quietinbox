@@ -8,7 +8,7 @@
 <resources>
     <string name="analytics_tab_overview">Overview</string>
     <string name="analytics_tab_rankings">Rankings</string>
-    <string name="analytics_tab_best_time">Best time</string>
+    <string name="analytics_tab_best_time">Busy hours</string>
     <string name="analytics_tab_chattiness">Per day</string>
     <string name="analytics_tab_quiet">Quiet days</string>
 

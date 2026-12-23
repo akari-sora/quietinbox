@@ -9,7 +9,7 @@ BẠN CÓ THỂ LÀM GÌ
 • Dùng bằng 15 ngôn ngữ, giao diện sáng hoặc tối, trên điện thoại và máy tính bảng.
 
 BỐN LỜI HỨA
-1. Không có gì rời khỏi thiết bị của bạn. Ứng dụng không có quyền internet, bạn có thể tự kiểm tra. Không quảng cáo, không phân tích, không thu phí định kỳ.
+1. Không có gì rời khỏi thiết bị của bạn. Ứng dụng không có quyền internet, bạn có thể tự kiểm tra. Không quảng cáo, không thu thập dữ liệu sử dụng, không thu phí định kỳ.
 2. Đọc bản lưu không bao giờ đánh dấu tin nhắn là đã đọc và không bao giờ gửi trả lời.
 3. Những lúc gián đoạn được hiện rõ, không bị giấu. Hộp thư cho biết thông báo có đang được lưu hay không.
 4. Mọi thứ đều được mã hóa (SQLCipher, AES-256). Khóa được tạo trên thiết bị của bạn và được Android Keystore bảo vệ.

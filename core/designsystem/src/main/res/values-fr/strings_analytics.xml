@@ -8,7 +8,7 @@
 <resources>
     <string name="analytics_tab_overview">Vue d’ensemble</string>
     <string name="analytics_tab_rankings">Classement</string>
-    <string name="analytics_tab_best_time">Meilleur moment</string>
+    <string name="analytics_tab_best_time">Heures actives</string>
     <string name="analytics_tab_chattiness">Par jour</string>
     <string name="analytics_tab_quiet">Jours calmes</string>
 

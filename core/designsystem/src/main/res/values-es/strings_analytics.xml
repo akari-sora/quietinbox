@@ -8,7 +8,7 @@
 <resources>
     <string name="analytics_tab_overview">Resumen</string>
     <string name="analytics_tab_rankings">Clasificación</string>
-    <string name="analytics_tab_best_time">Mejor hora</string>
+    <string name="analytics_tab_best_time">Horas activas</string>
     <string name="analytics_tab_chattiness">Por día</string>
     <string name="analytics_tab_quiet">Días tranquilos</string>
 
@@ -42,7 +42,7 @@
     <string name="analytics_band_morning">Mañana %1$d–%2$d</string>
     <string name="analytics_band_leisure">Mediodía %1$d–%2$d</string>
     <string name="analytics_band_afternoon">Tarde %1$d–%2$d</string>
-    <string name="analytics_band_evening">Final de la tarde %1$d–%2$d</string>
+    <string name="analytics_band_evening">Tarde-noche %1$d–%2$d</string>
     <string name="analytics_band_night">Noche %1$d–%2$d</string>
     <string name="analytics_band_distribution_title">Cuándo aparecieron los mensajes</string>
     <string name="analytics_band_desc">Mensajes por momento del día: %1$s</string>

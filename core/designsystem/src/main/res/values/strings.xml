@@ -85,7 +85,7 @@
     <string name="a11y_selected">Selected</string>
     <string name="a11y_not_selected">Not selected</string>
     <string name="inbox_delete_title">Delete this conversation?</string>
-    <string name="inbox_delete_body">All saved copies of this conversation are deleted from this device. The messaging app is not affected. The copies do not come back while their notification is still showing.</string>
+    <string name="inbox_delete_body">All saved copies of this conversation are deleted from this device. The messaging app is not affected. The copies do not come back, even while their notification is still showing.</string>
     <string name="inbox_group">Group</string>
 
     <string name="detail_placeholder_title">Pick a conversation</string>
@@ -125,7 +125,7 @@
         <item quantity="one">Delete %1$d message?</item>
         <item quantity="other">Delete %1$d messages?</item>
     </plurals>
-    <string name="conv_delete_messages_body">Deleted from this device only. Copies do not come back while their notification is still showing.</string>
+    <string name="conv_delete_messages_body">Deleted from this device only. Copies do not come back, even while their notification is still showing.</string>
     <string name="conv_unknown_sender">Unknown sender</string>
     <string name="conv_observed_times">seen %1$d×</string>
     <string name="conv_image_desc">Image copy</string>
@@ -435,7 +435,7 @@
     <string name="ob_test_failed_body">The test notification was sent, but no copy was saved. Notification access may have been turned off, or a work profile may block it. You can go on and look at the Capture page later.</string>
     <string name="ob_test_retry">Send it again</string>
     <string name="ob_skip_unverified">Continue without the test</string>
-    <string name="ob_extras">Image copies, reminders and the encrypted backup are off until you turn them on in Settings.</string>
+    <string name="ob_extras">Image copies and reminders are off until you turn them on in Settings. Nothing is backed up automatically: you export an encrypted backup yourself in Settings.</string>
     <string name="ob_preview_title">What you will see</string>
     <string name="ob_preview_body">Each copy shows its app and its time. Labels tell you when it is uncertain who a chat belongs to, when a preview was hidden, or when a message may be a repeat.</string>
     <string name="ob_next">Next</string>

@@ -27,7 +27,7 @@
     <string name="nav_inbox">Hộp thư</string>
     <string name="nav_search">Tìm kiếm</string>
     <string name="nav_analytics">Hoạt động</string>
-    <string name="nav_health">Ghi lại</string>
+    <string name="nav_health">Trạng thái ghi</string>
     <string name="nav_settings">Cài đặt</string>
 
     <!-- Time -->
@@ -38,9 +38,9 @@
     <string name="date_yesterday">Hôm qua</string>
 
     <!-- Identity / quality -->
-    <string name="identity_verified">Đã xác định người gửi</string>
-    <string name="identity_inferred">Người gửi gần như chắc chắn</string>
-    <string name="identity_unresolved">Chưa rõ người gửi</string>
+    <string name="identity_verified">Danh tính đã xác nhận</string>
+    <string name="identity_inferred">Danh tính có lẽ đúng</string>
+    <string name="identity_unresolved">Danh tính chưa chắc chắn</string>
 
     <!-- Inbox -->
     <string name="inbox_title">Hộp thư</string>
@@ -72,7 +72,7 @@
     <plurals name="inbox_banner_summaries">
         <item quantity="other">%1$d thông báo chỉ có phần tóm tắt. Tin nhắn trong đó không được lưu.</item>
     </plurals>
-    <string name="inbox_banner_locked">Không mở được kho. Hãy mở trang Ghi lại để xem bạn có thể làm gì.</string>
+    <string name="inbox_banner_locked">Không mở được kho. Hãy mở trang Trạng thái ghi để xem bạn có thể làm gì.</string>
     <string name="inbox_status_on">Đang lưu thông báo</string>
     <string name="inbox_status_last_copy">bản lưu gần nhất: %1$s</string>
     <string name="inbox_status_no_copy">chưa có bản lưu nào</string>
@@ -82,7 +82,7 @@
     <string name="a11y_selected">Đã chọn</string>
     <string name="a11y_not_selected">Chưa chọn</string>
     <string name="inbox_delete_title">Xóa cuộc trò chuyện này?</string>
-    <string name="inbox_delete_body">Mọi bản lưu của cuộc trò chuyện này sẽ bị xóa khỏi thiết bị. Ứng dụng nhắn tin không bị ảnh hưởng. Các bản lưu sẽ không quay lại khi thông báo của chúng vẫn còn hiện.</string>
+    <string name="inbox_delete_body">Mọi bản lưu của cuộc trò chuyện này sẽ bị xóa khỏi thiết bị. Ứng dụng nhắn tin không bị ảnh hưởng. Các bản lưu sẽ không quay lại, ngay cả khi thông báo của chúng vẫn còn hiện.</string>
     <string name="inbox_group">Nhóm</string>
 
     <string name="detail_placeholder_title">Chọn một cuộc trò chuyện</string>
@@ -121,7 +121,7 @@
     <plurals name="conv_delete_messages_title">
         <item quantity="other">Xóa %1$d tin nhắn?</item>
     </plurals>
-    <string name="conv_delete_messages_body">Chỉ xóa khỏi thiết bị này. Các bản lưu sẽ không quay lại khi thông báo của chúng vẫn còn hiện.</string>
+    <string name="conv_delete_messages_body">Chỉ xóa khỏi thiết bị này. Các bản lưu sẽ không quay lại, ngay cả khi thông báo của chúng vẫn còn hiện.</string>
     <string name="conv_unknown_sender">Không rõ người gửi</string>
     <string name="conv_observed_times">đã thấy %1$d×</string>
     <string name="conv_image_desc">Bản sao ảnh</string>
@@ -172,7 +172,7 @@
     <string name="analytics_seconds">%1$d giây</string>
 
     <!-- Health -->
-    <string name="health_title">Ghi lại</string>
+    <string name="health_title">Trạng thái ghi</string>
     <string name="state_not_granted">Quyền truy cập đang tắt</string>
     <string name="state_granted_disconnected">Đã bật quyền, chưa kết nối</string>
     <string name="state_connected">Đã kết nối</string>
@@ -186,7 +186,7 @@
     <string name="health_pause">Tạm dừng ghi lại</string>
     <string name="health_resume">Tiếp tục ghi lại</string>
     <string name="health_pipeline_title">Xử lý</string>
-    <string name="health_queue">đang chờ</string>
+    <string name="health_queue">trong hàng đợi</string>
     <string name="health_accepted">đã nhận</string>
     <string name="health_overflow">bị mất vì hàng đợi đầy</string>
     <string name="health_dropped">bỏ qua sau khi mất quyền</string>
@@ -200,12 +200,12 @@
     <string name="health_source_notification_settings">Cài đặt thông báo của ứng dụng này</string>
     <string name="health_preview_hint">Nếu bản lưu chỉ ghi “Bạn có tin nhắn mới” thay vì nội dung, thì ứng dụng nhắn tin hoặc Android đang ẩn nội dung xem trước. QuietInbox không biết được là bên nào. Hãy xem cài đặt thông báo của ứng dụng đó trước, rồi đến cài đặt thông báo nhạy cảm của Android.</string>
     <string name="health_remove_source">Gỡ ứng dụng khỏi danh sách</string>
-    <string name="health_remove_title">Gỡ %1$s?</string>
+    <string name="health_remove_title">Gỡ %1$s khỏi danh sách?</string>
     <string name="health_remove_body">Bạn có thể ngừng ghi lại mà vẫn giữ những bản đã lưu.</string>
     <string name="health_remove_keep_data">Ngừng, giữ bản lưu</string>
     <string name="health_remove_delete_data">Ngừng và xóa bản lưu</string>
     <string name="health_policy_failed_title">Không thay đổi được %1$s</string>
-    <string name="health_policy_failed_body_settle">Chưa có gì thay đổi. Trước khi tắt hoặc gỡ ứng dụng này, QuietInbox phải ghi lại những gì đã mất trong các thông báo đang chờ, nhưng không ghi được. Hãy thử lại; nếu vẫn lỗi, hãy kiểm tra dung lượng trống của thiết bị.</string>
+    <string name="health_policy_failed_body_settle">Chưa có gì thay đổi. Trước khi tắt ứng dụng này hoặc gỡ khỏi danh sách, QuietInbox phải ghi lại những gì đã mất trong các thông báo đang chờ, nhưng không ghi được. Hãy thử lại; nếu vẫn lỗi, hãy kiểm tra dung lượng trống của thiết bị.</string>
     <string name="health_policy_failed_body">Chưa có gì thay đổi. Hãy thử lại; nếu vẫn lỗi, hãy kiểm tra dung lượng trống của thiết bị.</string>
     <string name="health_policy_failed_body_locked">Kho đang khóa nên chưa có gì thay đổi. Hãy mở khóa rồi thử lại.</string>
     <string name="health_policy_failed_body_reload">Thay đổi đã được lưu nhưng QuietInbox không đọc lại được danh sách ứng dụng. Cài đặt cũ có thể vẫn áp dụng cho đến khi QuietInbox khởi động lại.</string>
@@ -322,16 +322,16 @@
     </plurals>
     <string name="section_backup">Sao lưu và khôi phục</string>
     <string name="backup_recovery_key">Khóa khôi phục</string>
-    <string name="backup_recovery_key_desc">Cách duy nhất để mở bản sao lưu trên thiết bị khác. Hãy viết ra và cất ở nơi không kết nối mạng. Nếu mất khóa, không ai mở được các bản sao lưu đã tạo. “Xóa mọi dữ liệu” cũng hủy khóa trên thiết bị này.</string>
+    <string name="backup_recovery_key_desc">Cách duy nhất để mở bản sao lưu trên thiết bị khác. Hãy viết ra giấy và đừng lưu trên mạng. Nếu mất khóa, không ai mở được các bản sao lưu đã tạo. “Xóa mọi dữ liệu” cũng hủy khóa trên thiết bị này.</string>
     <string name="backup_key_screenshot_warning">Tính năng chặn chụp màn hình đang tắt. Ứng dụng khác có thể tải ảnh chụp khóa này lên album đám mây.</string>
     <string name="backup_show_key">Hiện khóa khôi phục</string>
     <string name="backup_key_warning">Bất kỳ ai có khóa này và một tệp sao lưu đều đọc được các bản lưu của bạn. QuietInbox không thể lấy lại khóa giúp bạn.</string>
     <string name="backup_key_ack">Tôi đã cất khóa khôi phục</string>
     <string name="backup_export">Xuất bản sao lưu mã hóa</string>
     <string name="backup_export_desc">Ghi một tệp mã hóa vào nơi bạn chọn. Nếu đó là thư mục đám mây, tệp mã hóa sẽ rời khỏi thiết bị này.</string>
-    <string name="backup_export_needs_key">Trước tiên hãy hiện khóa khôi phục ở trên và xác nhận bạn đã viết lại.</string>
+    <string name="backup_export_needs_key">Trước tiên hãy hiện khóa khôi phục ở trên và xác nhận bạn đã cất khóa.</string>
     <string name="backup_import">Khôi phục từ bản sao lưu</string>
-    <string name="backup_import_desc">Kiểm tra toàn bộ bản sao lưu rồi thêm vào các bản lưu trên thiết bị này. Những bản lưu bạn đã xóa có thể xuất hiện lại. Các ứng dụng được khôi phục lúc đầu sẽ tắt; hãy bật chúng ở trang Ghi lại.</string>
+    <string name="backup_import_desc">Kiểm tra toàn bộ bản sao lưu rồi thêm vào các bản lưu trên thiết bị này. Những bản lưu bạn đã xóa có thể xuất hiện lại. Các ứng dụng được khôi phục lúc đầu sẽ tắt; hãy bật chúng ở trang Trạng thái ghi.</string>
     <string name="backup_abort">Dừng</string>
     <string name="backup_stopped">Đã dừng. Không có gì thay đổi.</string>
     <string name="backup_export_stopped">Đã dừng. Tệp có thể chưa đầy đủ.</string>
@@ -356,7 +356,7 @@
     <string name="hours_short">%1$d giờ</string>
     <string name="backup_failed_corrupt">Tệp sao lưu bị hỏng: có dữ liệu không đọc được.</string>
     <string name="backup_file_name">quietinbox-backup-%1$s.qibk</string>
-    <string name="readable_export">Xuất bản đọc được</string>
+    <string name="readable_export">Xuất ra tệp dễ đọc</string>
     <string name="readable_export_desc">Lưu các bản lưu của bạn thành trang web hoặc bảng mà ứng dụng khác mở được. Không kèm ảnh. Tệp không được mã hóa và không dùng để khôi phục được.</string>
     <string name="readable_export_warn_title">Tệp này không được mã hóa</string>
     <string name="readable_export_warn_body">Bất kỳ ai có tệp này đều đọc được tin nhắn của bạn. Các ứng dụng khác trên thiết bị cũng có thể mở được. Nếu bạn chọn thư mục đám mây, tệp không mã hóa này sẽ rời khỏi thiết bị. Hãy cất ở nơi an toàn và xóa khi không cần nữa.</string>
@@ -382,7 +382,7 @@
     <string name="delete_everything_failed">Chưa xóa được hết (bước: %1$s). Hãy thử lại hoặc xóa bộ nhớ của QuietInbox trong cài đặt hệ thống.</string>
     <string name="section_about">Giới thiệu</string>
     <string name="about_version">Phiên bản %1$s</string>
-    <string name="about_offline">Không có quyền internet · không phân tích · không báo cáo sự cố</string>
+    <string name="about_offline">Không có quyền internet · không thu thập dữ liệu sử dụng · không báo cáo sự cố</string>
     <string name="about_limitations">Các giới hạn</string>
     <string name="about_limitations_body">• QuietInbox chỉ thấy những gì ứng dụng gửi dưới dạng thông báo. Cuộc trò chuyện đang mở trên màn hình có thể không gửi gì, và không ai biết đã lỡ bao nhiêu.\n• Nếu nội dung xem trước bị ẩn, chỉ có dòng thay thế được lưu.\n• Các liên hệ trùng tên được tách riêng khi ứng dụng không cho mã định danh cố định.\n• Những tin nhắn giống hệt nhau mà không có mã hoặc thời gian được đánh dấu là có thể trùng.\n• Việc hỗ trợ LINE, WhatsApp, Telegram, Instagram và Messenger mới chỉ được thử bằng tin nhắn giả lập.</string>
     <string name="about_licenses">Giấy phép nguồn mở</string>
@@ -393,12 +393,12 @@
     <string name="ob_step_of">Bước %1$d/%2$d</string>
     <string name="ob_scope_title">Bản lưu thông báo của bạn, giữ ngay trên thiết bị này</string>
     <string name="ob_scope_body">Ứng dụng nhắn tin đưa tin nhắn mới vào thông báo. QuietInbox lưu lại một bản để bạn đọc sau mà không cần mở cuộc trò chuyện.</string>
-    <string name="ob_scope_point_1">Không có gì rời khỏi thiết bị: không quyền internet, không phân tích.</string>
+    <string name="ob_scope_point_1">Không có gì rời khỏi thiết bị: không quyền internet, không thu thập dữ liệu sử dụng.</string>
     <string name="ob_scope_point_2">Đọc bản lưu không bao giờ đánh dấu tin nhắn là đã đọc và không bao giờ gửi trả lời.</string>
     <string name="ob_scope_point_3">Chỉ lưu được những gì ứng dụng đưa vào thông báo. Những lúc gián đoạn được hiện rõ, không bị giấu.</string>
     <string name="ob_scope_point_4">Mọi thứ nằm trong một kho mã hóa. Khóa của kho được tạo trên thiết bị này.</string>
     <string name="ob_sources_title">Chọn ứng dụng</string>
-    <string name="ob_sources_body">Chọn những ứng dụng mà bạn muốn giữ thông báo. Bạn có thể đổi bất cứ lúc nào ở trang Ghi lại.</string>
+    <string name="ob_sources_body">Chọn những ứng dụng mà bạn muốn giữ thông báo. Bạn có thể đổi bất cứ lúc nào ở trang Trạng thái ghi.</string>
     <string name="ob_sources_not_installed">Chưa cài đặt</string>
     <string name="ob_access_title">Cho phép truy cập thông báo</string>
     <string name="ob_access_body">Android yêu cầu bạn xác nhận trong cài đặt hệ thống. QuietInbox chỉ đọc thông báo; không bao giờ mở, trả lời hay xóa thông báo.</string>
@@ -410,12 +410,12 @@
     <string name="ob_test_waiting">Đang chờ các bản lưu…</string>
     <string name="ob_test_captured_of">Đã lưu %1$d/%2$d tin nhắn</string>
     <string name="ob_test_failed_title">Không thấy bản lưu nào</string>
-    <string name="ob_test_failed_body">Thông báo thử đã được gửi nhưng bản lưu không xuất hiện. Có thể quyền truy cập thông báo đã bị tắt hoặc bị hồ sơ công việc chặn. Bạn có thể tiếp tục và xem lại ở trang Ghi lại sau.</string>
+    <string name="ob_test_failed_body">Thông báo thử đã được gửi nhưng bản lưu không xuất hiện. Có thể quyền truy cập thông báo đã bị tắt hoặc bị hồ sơ công việc chặn. Bạn có thể tiếp tục và xem lại ở trang Trạng thái ghi sau.</string>
     <string name="ob_test_retry">Gửi lại</string>
     <string name="ob_skip_unverified">Tiếp tục mà không thử</string>
-    <string name="ob_extras">Sao chép ảnh, lời nhắc và bản sao lưu mã hóa đều tắt cho đến khi bạn bật trong Cài đặt.</string>
+    <string name="ob_extras">Sao chép ảnh và lời nhắc đều tắt cho đến khi bạn bật trong Cài đặt. Không có sao lưu tự động: bạn tự xuất bản sao lưu mã hóa trong Cài đặt.</string>
     <string name="ob_preview_title">Những gì bạn sẽ thấy</string>
-    <string name="ob_preview_body">Mỗi bản lưu cho biết ứng dụng và thời gian. Nhãn cho biết khi nào chưa rõ người gửi, nội dung xem trước bị ẩn hoặc tin nhắn có thể trùng.</string>
+    <string name="ob_preview_body">Mỗi bản lưu cho biết ứng dụng và thời gian. Nhãn cho biết khi nào chưa chắc cuộc trò chuyện là của ai, nội dung xem trước bị ẩn hoặc tin nhắn có thể trùng.</string>
     <string name="ob_next">Tiếp</string>
     <string name="ob_back">Quay lại</string>
     <string name="ob_finish">Bắt đầu</string>

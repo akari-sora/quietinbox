@@ -72,8 +72,8 @@
     <string name="inbox_banner_paused">Die Erfassung ist pausiert. Neue Benachrichtigungen werden nicht gespeichert.</string>
     <string name="inbox_banner_degraded">Die Erfassung wurde nach einem Fehler angehalten. Neue Benachrichtigungen werden möglicherweise nicht gespeichert.</string>
     <plurals name="inbox_banner_summaries">
-        <item quantity="one">%1$d Benachrichtigung enthielt nur eine Zusammenfassung. Ihre Nachrichten wurden nicht gespeichert.</item>
-        <item quantity="other">%1$d Benachrichtigungen enthielten nur eine Zusammenfassung. Ihre Nachrichten wurden nicht gespeichert.</item>
+        <item quantity="one">%1$d Benachrichtigung enthielt nur eine Zusammenfassung. Die Nachrichten dazu wurden nicht gespeichert.</item>
+        <item quantity="other">%1$d Benachrichtigungen enthielten nur eine Zusammenfassung. Die Nachrichten dazu wurden nicht gespeichert.</item>
     </plurals>
     <string name="inbox_banner_locked">Der Tresor konnte nicht geöffnet werden. Unter „Erfassung“ siehst du, was du tun kannst.</string>
     <string name="inbox_status_on">Benachrichtigungen werden gespeichert</string>
@@ -85,7 +85,7 @@
     <string name="a11y_selected">Ausgewählt</string>
     <string name="a11y_not_selected">Nicht ausgewählt</string>
     <string name="inbox_delete_title">Diese Unterhaltung löschen?</string>
-    <string name="inbox_delete_body">Alle Kopien dieser Unterhaltung werden von diesem Gerät gelöscht. Die Messenger-App bleibt unverändert. Die Kopien kommen nicht zurück, solange ihre Benachrichtigungen noch angezeigt werden.</string>
+    <string name="inbox_delete_body">Alle Kopien dieser Unterhaltung werden von diesem Gerät gelöscht. Die Messenger-App bleibt unverändert. Die Kopien kommen nicht zurück, auch wenn ihre Benachrichtigungen noch angezeigt werden.</string>
     <string name="inbox_group">Gruppe</string>
 
     <string name="detail_placeholder_title">Wähle eine Unterhaltung</string>
@@ -125,7 +125,7 @@
         <item quantity="one">%1$d Nachricht löschen?</item>
         <item quantity="other">%1$d Nachrichten löschen?</item>
     </plurals>
-    <string name="conv_delete_messages_body">Das Löschen gilt nur für dieses Gerät. Die Kopien kommen nicht zurück, solange ihre Benachrichtigungen noch angezeigt werden.</string>
+    <string name="conv_delete_messages_body">Das Löschen gilt nur für dieses Gerät. Die Kopien kommen nicht zurück, auch wenn ihre Benachrichtigungen noch angezeigt werden.</string>
     <string name="conv_unknown_sender">Unbekannter Absender</string>
     <string name="conv_observed_times">%1$d× gesehen</string>
     <string name="conv_image_desc">Kopie eines Bildes</string>
@@ -192,7 +192,7 @@
     <string name="health_resume">Erfassung fortsetzen</string>
     <string name="health_pipeline_title">Verarbeitung</string>
     <string name="health_queue">in der Warteschlange</string>
-    <string name="health_accepted">angenommen</string>
+    <string name="health_accepted">empfangen</string>
     <string name="health_overflow">verloren, Warteschlange voll</string>
     <string name="health_dropped">nach Ende des Zugriffs ignoriert</string>
     <string name="health_pending_journal">noch zu speichern</string>
@@ -241,8 +241,8 @@
     <string name="diag_parse_warnings">In einer Benachrichtigung musste etwas gekürzt werden</string>
     <string name="diag_parse_exception">Eine Benachrichtigung war nicht verständlich</string>
     <string name="diag_reconcile_degraded">Wiederholungen wurden mit einer einfacheren, sichereren Regel verglichen</string>
-    <string name="diag_journal_failed">Eine angenommene Benachrichtigung konnte nicht festgehalten werden</string>
-    <string name="diag_lockdown_removal">Android hat Benachrichtigungen wegen der Vollsperrung entfernt</string>
+    <string name="diag_journal_failed">Eine empfangene Benachrichtigung konnte nicht festgehalten werden</string>
+    <string name="diag_lockdown_removal">Android hat beim Sperren über das Ein-/Aus-Menü Benachrichtigungen entfernt</string>
     <string name="diag_media_queue_overflow">Zu viele Bilder auf einmal; einige wurden nicht kopiert</string>
     <string name="diag_skipped">Eine Benachrichtigung enthielt nichts zum Speichern</string>
     <string name="health_copy_diagnostics">Zusammenfassung kopieren</string>
@@ -263,8 +263,8 @@
     <string name="source_tier_partial">Teilweise geprüft</string>
     <string name="source_tier_regressed">Problem nach einem Update gefunden</string>
     <string name="source_tier_blocked">App verhindert die Erfassung</string>
-    <string name="health_last_event">letzte Benachrichtigung angenommen: %1$s</string>
-    <string name="health_last_event_never">noch keine Benachrichtigung angenommen</string>
+    <string name="health_last_event">letzte Benachrichtigung empfangen: %1$s</string>
+    <string name="health_last_event_never">noch keine Benachrichtigung empfangen</string>
     <string name="health_last_saved">letzte Kopie gespeichert: %1$s</string>
     <string name="health_last_saved_never">seit dem letzten Start keine Kopie gespeichert</string>
     <string name="health_gaps_caveat">Eine Lücke ist eine Zeit, in der QuietInbox keine Benachrichtigungen sehen konnte. Sie sagt nicht, wie viele Nachrichten fehlen; diese Zahl ist unbekannt.</string>
@@ -334,7 +334,7 @@
     <string name="backup_key_screenshot_warning">Screenshots sind nicht blockiert. Eine andere App könnte einen Screenshot dieses Schlüssels in ein Cloud-Album hochladen.</string>
     <string name="backup_show_key">Schlüssel anzeigen</string>
     <string name="backup_key_warning">Wer diesen Schlüssel und eine Sicherungsdatei hat, kann deine Kopien lesen. QuietInbox kann den Schlüssel nicht für dich wiederherstellen.</string>
-    <string name="backup_key_ack">Ich habe den Schlüssel aufbewahrt</string>
+    <string name="backup_key_ack">Ich habe den Schlüssel aufgeschrieben</string>
     <string name="backup_export">Verschlüsselte Sicherung exportieren</string>
     <string name="backup_export_desc">Schreibt eine verschlüsselte Datei an den Ort, den du auswählst. Ist das ein Cloud-Ordner, verlässt die verschlüsselte Datei dieses Gerät.</string>
     <string name="backup_export_needs_key">Zeig zuerst oben den Schlüssel an und bestätige, dass du ihn aufgeschrieben hast.</string>
@@ -393,7 +393,7 @@
     <string name="delete_everything_failed">Es konnte nicht alles gelöscht werden (Schritt: %1$s). Versuche es noch einmal oder lösche den Speicherinhalt von QuietInbox in den Systemeinstellungen.</string>
     <string name="section_about">Über die App</string>
     <string name="about_version">Version %1$s</string>
-    <string name="about_offline">Keine Internetberechtigung · keine Analyse · keine Absturzberichte</string>
+    <string name="about_offline">Keine Internetberechtigung · keine Nutzungsanalyse · keine Absturzberichte</string>
     <string name="about_limitations">Bekannte Grenzen</string>
     <string name="about_limitations_body">• QuietInbox sieht nur, was eine App als Benachrichtigung anzeigt. Ein Chat, der gerade geöffnet ist, meldet vielleicht nichts, und niemand kann sagen, wie viel fehlt.\n• Ist eine Vorschau ausgeblendet, wird nur der Platzhalter gespeichert.\n• Kontakte mit demselben Namen bleiben getrennt, wenn die App keine feste Kennung liefert.\n• Gleiche Nachrichten ohne Kennung oder Zeit werden als mögliche Wiederholung markiert.\n• Die Unterstützung für LINE, WhatsApp, Telegram, Instagram und Messenger ist nur mit erfundenen Nachrichten getestet.</string>
     <string name="about_licenses">Open-Source-Lizenzen</string>
@@ -404,7 +404,7 @@
     <string name="ob_step_of">Schritt %1$d von %2$d</string>
     <string name="ob_scope_title">Kopien deiner Benachrichtigungen, nur auf diesem Gerät</string>
     <string name="ob_scope_body">Messenger-Apps zeigen neue Nachrichten in Benachrichtigungen. QuietInbox speichert eine Kopie, damit du sie später lesen kannst, ohne den Chat zu öffnen.</string>
-    <string name="ob_scope_point_1">Nichts verlässt dieses Gerät: keine Internetberechtigung, keine Analyse.</string>
+    <string name="ob_scope_point_1">Nichts verlässt dieses Gerät: keine Internetberechtigung, keine Nutzungsanalyse.</string>
     <string name="ob_scope_point_2">Eine Kopie zu lesen markiert nie eine Nachricht als gelesen und sendet nie eine Antwort.</string>
     <string name="ob_scope_point_3">Es lässt sich nur speichern, was eine App in eine Benachrichtigung schreibt. Lücken werden gezeigt, nicht versteckt.</string>
     <string name="ob_scope_point_4">Alles liegt in einem verschlüsselten Tresor. Sein Schlüssel entsteht auf diesem Gerät.</string>
@@ -424,7 +424,7 @@
     <string name="ob_test_failed_body">Die Testbenachrichtigung wurde gesendet, aber ihre Kopie ist nicht erschienen. Vielleicht wurde der Benachrichtigungszugriff ausgeschaltet oder ein Arbeitsprofil blockiert ihn. Du kannst fortfahren und später die Seite „Erfassung“ ansehen.</string>
     <string name="ob_test_retry">Noch einmal senden</string>
     <string name="ob_skip_unverified">Ohne Test fortfahren</string>
-    <string name="ob_extras">Bildkopien, Erinnerungen und verschlüsselte Sicherungen sind aus, bis du sie in den Einstellungen einschaltest.</string>
+    <string name="ob_extras">Bildkopien und Erinnerungen sind aus, bis du sie in den Einstellungen einschaltest. Es gibt keine automatische Sicherung: Eine verschlüsselte Sicherung exportierst du dort selbst.</string>
     <string name="ob_preview_title">Das wirst du sehen</string>
     <string name="ob_preview_body">Jede Kopie zeigt ihre App und ihre Zeit. Hinweise sagen dir, wenn unklar ist, zu wem ein Chat gehört, eine Vorschau ausgeblendet ist oder eine Nachricht doppelt sein könnte.</string>
     <string name="ob_next">Weiter</string>

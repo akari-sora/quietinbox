@@ -40,7 +40,7 @@
     <!-- Identity / quality -->
     <string name="identity_verified">Identidad confirmada</string>
     <string name="identity_inferred">Identidad probable</string>
-    <string name="identity_unresolved">Identidad dudosa</string>
+    <string name="identity_unresolved">Identidad incierta</string>
 
     <!-- Inbox -->
     <string name="inbox_title">Bandeja de entrada</string>
@@ -88,7 +88,7 @@
     <string name="a11y_selected">Seleccionado</string>
     <string name="a11y_not_selected">No seleccionado</string>
     <string name="inbox_delete_title">¿Eliminar esta conversación?</string>
-    <string name="inbox_delete_body">Se eliminarán de este dispositivo todas las copias de esta conversación. La app de mensajería no cambia. Las copias no volverán mientras sus notificaciones sigan visibles.</string>
+    <string name="inbox_delete_body">Se eliminarán de este dispositivo todas las copias de esta conversación. La app de mensajería no cambia. Las copias no volverán, aunque sus notificaciones sigan visibles.</string>
     <string name="inbox_group">Grupo</string>
 
     <string name="detail_placeholder_title">Elige una conversación</string>
@@ -129,7 +129,7 @@
         <item quantity="many">¿Eliminar %1$d mensajes?</item>
         <item quantity="other">¿Eliminar %1$d mensajes?</item>
     </plurals>
-    <string name="conv_delete_messages_body">Solo se eliminan de este dispositivo. Las copias no volverán mientras sus notificaciones sigan visibles.</string>
+    <string name="conv_delete_messages_body">Solo se eliminan de este dispositivo. Las copias no volverán, aunque sus notificaciones sigan visibles.</string>
     <string name="conv_unknown_sender">Remitente desconocido</string>
     <string name="conv_observed_times">visto %1$d×</string>
     <string name="conv_image_desc">Copia de una imagen</string>
@@ -189,7 +189,7 @@
     <string name="state_paused">En pausa</string>
     <string name="state_reconnecting">Reconectando</string>
     <string name="state_degraded">Problema</string>
-    <string name="health_connected_body_since">Última conexión: %1$s. Las apps de mensajería no siempre envían una notificación por cada mensaje.</string>
+    <string name="health_connected_body_since">Inicio de la conexión: %1$s. Las apps de mensajería no siempre envían una notificación por cada mensaje.</string>
     <string name="health_connected_body">Las apps de mensajería no siempre envían una notificación por cada mensaje.</string>
     <string name="health_not_granted_body">Activa el acceso a las notificaciones en los ajustes del sistema. QuietInbox solo las lee; nunca las abre, responde ni descarta.</string>
     <string name="health_grant">Activar el acceso</string>
@@ -254,7 +254,7 @@
     <string name="health_diagnostics_copied">Resumen copiado. Solo contiene códigos y números.</string>
     <string name="health_send_test">Enviar notificación de prueba</string>
     <string name="health_test_sent">Notificación de prueba enviada. Aparecerá en la bandeja en un segundo.</string>
-    <string name="health_restricted_hint">Desde Android 13, Android puede mostrar «Ajuste restringido» en apps instaladas desde un archivo. Abre Información de aplicación, toca el menú, elige «Permitir ajustes restringidos» y vuelve aquí.</string>
+    <string name="health_restricted_hint">Desde Android 13, Android puede mostrar «Ajuste restringido» o «Configuración restringida» en apps instaladas desde un archivo. Abre Información de aplicación, toca el menú, elige «Permitir ajustes restringidos» o «Permitir configuración restringida» y vuelve aquí.</string>
     <string name="health_app_info">Información de aplicación</string>
     <string name="inbox_work_profile">Perfil de trabajo</string>
     <string name="listener_settings_manual">QuietInbox no pudo abrir la página de acceso a notificaciones en este dispositivo. En los ajustes del sistema, abre Notificaciones → Acceso a notificaciones (en algunos dispositivos: Aplicaciones → Acceso especial de aplicaciones → Notificaciones de dispositivos y aplicaciones) y activa QuietInbox.</string>
@@ -338,7 +338,7 @@
     </plurals>
     <string name="section_backup">Copia de seguridad</string>
     <string name="backup_recovery_key">Clave de recuperación</string>
-    <string name="backup_recovery_key_desc">La única forma de abrir tus copias de seguridad en otro dispositivo. Escríbela y guárdala en un lugar sin conexión. Si la pierdes, nadie podrá abrir las copias de seguridad que ya existan. «Eliminar todos los datos» también destruye la clave de este dispositivo.</string>
+    <string name="backup_recovery_key_desc">La única forma de abrir tus copias de seguridad en otro dispositivo. Escríbela en papel y no la guardes en internet. Si la pierdes, nadie podrá abrir las copias de seguridad que ya existan. «Eliminar todos los datos» también destruye la clave de este dispositivo.</string>
     <string name="backup_key_screenshot_warning">El bloqueo de capturas está desactivado. Otra app podría subir una captura de esta clave a un álbum en la nube.</string>
     <string name="backup_show_key">Mostrar la clave de recuperación</string>
     <string name="backup_key_warning">Quien tenga esta clave y un archivo de copia de seguridad puede leer tus copias. QuietInbox no puede recuperar la clave por ti.</string>
@@ -435,7 +435,7 @@
     <string name="ob_test_failed_body">La notificación de prueba se envió, pero su copia no apareció. Puede que el acceso a las notificaciones se haya desactivado o que un perfil de trabajo lo bloquee. Puedes continuar y mirar la página Registro más tarde.</string>
     <string name="ob_test_retry">Enviar de nuevo</string>
     <string name="ob_skip_unverified">Continuar sin la prueba</string>
-    <string name="ob_extras">La copia de imágenes, los recordatorios y las copias de seguridad cifradas están desactivados hasta que los actives en Ajustes.</string>
+    <string name="ob_extras">La copia de imágenes y los recordatorios están desactivados hasta que los actives en Ajustes. No hay copias de seguridad automáticas: las cifradas las exportas tú desde Ajustes.</string>
     <string name="ob_preview_title">Lo que verás</string>
     <string name="ob_preview_body">Cada copia muestra su app y su hora. Las etiquetas avisan cuando no está claro de quién es un chat, la vista previa está oculta o un mensaje podría estar repetido.</string>
     <string name="ob_next">Siguiente</string>

@@ -40,7 +40,7 @@
     <string name="analytics_band_morning">เช้า %1$d–%2$d</string>
     <string name="analytics_band_leisure">เที่ยง %1$d–%2$d</string>
     <string name="analytics_band_afternoon">บ่าย %1$d–%2$d</string>
-    <string name="analytics_band_evening">เย็น %1$d–%2$d</string>
+    <string name="analytics_band_evening">ค่ำ %1$d–%2$d</string>
     <string name="analytics_band_night">กลางคืน %1$d–%2$d</string>
     <string name="analytics_band_distribution_title">ข้อความมาเมื่อใด</string>
     <string name="analytics_band_desc">ข้อความตามช่วงของวัน: %1$s</string>

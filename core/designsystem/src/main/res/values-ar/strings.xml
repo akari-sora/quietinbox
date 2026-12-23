@@ -97,7 +97,7 @@
     <string name="a11y_selected">محدد</string>
     <string name="a11y_not_selected">غير محدد</string>
     <string name="inbox_delete_title">هل تريد حذف هذه المحادثة؟</string>
-    <string name="inbox_delete_body">ستُحذف كل نُسخ هذه المحادثة من هذا الجهاز. لن يتأثر تطبيق المراسلة. لن تعود النُسخ ما دامت إشعاراتها لا تزال ظاهرة.</string>
+    <string name="inbox_delete_body">ستُحذف كل نُسخ هذه المحادثة من هذا الجهاز. لن يتأثر تطبيق المراسلة. لن تعود النُسخ حتى لو كانت إشعاراتها لا تزال ظاهرة.</string>
     <string name="inbox_group">مجموعة</string>
 
     <string name="detail_placeholder_title">اختر محادثة</string>
@@ -141,7 +141,7 @@
         <item quantity="many">هل تريد حذف %1$d رسالة؟</item>
         <item quantity="other">هل تريد حذف %1$d رسالة؟</item>
     </plurals>
-    <string name="conv_delete_messages_body">يكون الحذف من هذا الجهاز فقط. لن تعود النُسخ ما دامت إشعاراتها لا تزال ظاهرة.</string>
+    <string name="conv_delete_messages_body">يكون الحذف من هذا الجهاز فقط. لن تعود النُسخ حتى لو كانت إشعاراتها لا تزال ظاهرة.</string>
     <string name="conv_unknown_sender">مرسل غير معروف</string>
     <string name="conv_observed_times">شوهدت %1$d×</string>
     <string name="conv_image_desc">نسخة من صورة</string>
@@ -212,7 +212,7 @@
     <string name="health_resume">استئناف الالتقاط</string>
     <string name="health_pipeline_title">المعالجة</string>
     <string name="health_queue">في الانتظار</string>
-    <string name="health_accepted">مقبولة</string>
+    <string name="health_accepted">مستلمة</string>
     <string name="health_overflow">ضاعت لامتلاء قائمة الانتظار</string>
     <string name="health_dropped">أُهملت بعد إلغاء الوصول</string>
     <string name="health_pending_journal">بانتظار الحفظ</string>
@@ -224,13 +224,13 @@
     <string name="health_source_paused">متوقف مؤقتًا</string>
     <string name="health_source_notification_settings">إعدادات إشعارات هذا التطبيق</string>
     <string name="health_preview_hint">إذا ظهر في النُسخ “لديك رسالة جديدة” بدلًا من النص، فهذا يعني أن تطبيق المراسلة أو Android يخفي المعاينة. لا يستطيع QuietInbox معرفة أيهما. راجع أولًا إعدادات إشعارات التطبيق، ثم إعداد الإشعارات الحساسة في Android.</string>
-    <string name="health_remove_source">إزالة التطبيق</string>
-    <string name="health_remove_title">هل تريد إزالة %1$s؟</string>
+    <string name="health_remove_source">إزالة التطبيق من القائمة</string>
+    <string name="health_remove_title">هل تريد إزالة %1$s من القائمة؟</string>
     <string name="health_remove_body">يمكنك إيقاف الالتقاط والاحتفاظ بالنُسخ الموجودة.</string>
     <string name="health_remove_keep_data">إيقاف مع إبقاء النُسخ</string>
     <string name="health_remove_delete_data">إيقاف وحذف النُسخ</string>
     <string name="health_policy_failed_title">تعذّر تغيير %1$s</string>
-    <string name="health_policy_failed_body_settle">لم يتغير شيء. قبل إيقاف هذا التطبيق أو إزالته، يجب أن يسجّل QuietInbox ما ضاع في الإشعارات التي لا تزال تنتظر، وقد تعذّر ذلك. حاول مجددًا؛ وإذا تكرر الخطأ فتحقق من المساحة الخالية في الجهاز.</string>
+    <string name="health_policy_failed_body_settle">لم يتغير شيء. قبل إيقاف هذا التطبيق أو إزالته من القائمة، يجب أن يسجّل QuietInbox ما ضاع في الإشعارات التي لا تزال تنتظر، وقد تعذّر ذلك. حاول مجددًا؛ وإذا تكرر الخطأ فتحقق من المساحة الخالية في الجهاز.</string>
     <string name="health_policy_failed_body">لم يتغير شيء. حاول مجددًا؛ وإذا تكرر الخطأ فتحقق من المساحة الخالية في الجهاز.</string>
     <string name="health_policy_failed_body_locked">الخزنة مقفلة، لذلك لم يتغير شيء. افتح قفلها ثم حاول مجددًا.</string>
     <string name="health_policy_failed_body_reload">حُفظ التغيير، لكن تعذّر على QuietInbox إعادة قراءة قائمة التطبيقات. قد يبقى الإعداد القديم ساريًا حتى يُعاد تشغيل QuietInbox.</string>
@@ -261,7 +261,7 @@
     <string name="diag_parse_warnings">لزم اختصار جزء من إشعار</string>
     <string name="diag_parse_exception">تعذّر فهم إشعار</string>
     <string name="diag_reconcile_degraded">قورنت التكرارات بقاعدة أبسط وأكثر أمانًا</string>
-    <string name="diag_journal_failed">تعذّر تدوين إشعار مقبول</string>
+    <string name="diag_journal_failed">تعذّر تدوين إشعار مستلم</string>
     <string name="diag_lockdown_removal">أزال Android إشعارات بسبب وضع القفل التام</string>
     <string name="diag_media_queue_overflow">صور كثيرة دفعة واحدة؛ لم يُنسخ بعضها</string>
     <string name="diag_skipped">لم يكن في الإشعار ما يُحفظ</string>
@@ -283,8 +283,8 @@
     <string name="source_tier_partial">جرى التحقق جزئيًا</string>
     <string name="source_tier_regressed">ظهرت مشكلة بعد تحديث</string>
     <string name="source_tier_blocked">التطبيق يمنع الالتقاط</string>
-    <string name="health_last_event">آخر إشعار مقبول: %1$s</string>
-    <string name="health_last_event_never">لم يُقبل أي إشعار بعد</string>
+    <string name="health_last_event">آخر إشعار مستلم: %1$s</string>
+    <string name="health_last_event_never">لم يُستلم أي إشعار بعد</string>
     <string name="health_last_saved">آخر نسخة محفوظة: %1$s</string>
     <string name="health_last_saved_never">لم تُحفظ أي نسخة منذ آخر تشغيل</string>
     <string name="health_gaps_caveat">الفجوة وقتٌ لم يستطع فيه QuietInbox رؤية الإشعارات. وهي لا تبيّن عدد الرسائل التي فاتت؛ فهذا العدد غير معروف.</string>
@@ -294,13 +294,13 @@
     <string name="background_state_optimized">البطارية: قد يقيّد Android تطبيق QuietInbox</string>
     <string name="background_state_restricted">الاستخدام في الخلفية متوقف. ستفوتك إشعارات.</string>
     <string name="background_steps_title">على أجهزة %1$s</string>
-    <string name="background_steps_samsung">1. في الإعدادات افتح البطارية، ثم حدود الاستخدام في الخلفية.\n2. أضف QuietInbox إلى التطبيقات التي لا تدخل وضع السكون أبدًا.\n3. في معلومات التطبيق اضبط البطارية على غير مقيّد.</string>
-    <string name="background_steps_xiaomi">1. في معلومات التطبيق فعّل التشغيل التلقائي.\n2. في توفير البطارية اختر بلا قيود.\n3. في قائمة التطبيقات الأخيرة اقفل QuietInbox.</string>
-    <string name="background_steps_oppo">1. في معلومات التطبيق افتح استخدام البطارية.\n2. اسمح بالنشاط في الخلفية وبالتشغيل التلقائي.\n3. في قائمة التطبيقات الأخيرة اقفل QuietInbox.</string>
-    <string name="background_steps_vivo">1. في الإعدادات افتح البطارية واسمح لتطبيق QuietInbox باستهلاك الطاقة في الخلفية.\n2. في أذونات التطبيق فعّل التشغيل التلقائي.</string>
-    <string name="background_steps_huawei">1. في الإعدادات افتح البطارية، ثم تشغيل التطبيقات.\n2. حوّل QuietInbox إلى الإدارة اليدوية.\n3. فعّل المفاتيح الثلاثة: التشغيل التلقائي، والتشغيل الثانوي، والعمل في الخلفية.</string>
-    <string name="background_steps_transsion">1. افتح Phone Master وابحث عن إدارة التشغيل التلقائي.\n2. اسمح لتطبيق QuietInbox بالبدء تلقائيًا.\n3. في معلومات التطبيق اضبط البطارية على غير مقيّد.</string>
-    <string name="background_steps_other">في معلومات التطبيق افتح البطارية واختر غير مقيّد إذا كان متاحًا على جهازك.</string>
+    <string name="background_steps_samsung">1. في الإعدادات افتح “البطارية”، ثم “حدود الاستخدام في الخلفية”.\n2. أضف QuietInbox إلى التطبيقات التي لا تدخل وضع السكون أبدًا.\n3. في معلومات التطبيق اضبط البطارية على “غير مقيّد”.</string>
+    <string name="background_steps_xiaomi">1. في معلومات التطبيق فعّل “التشغيل التلقائي”.\n2. في “توفير البطارية” اختر “بلا قيود”.\n3. في قائمة التطبيقات الأخيرة اقفل QuietInbox.</string>
+    <string name="background_steps_oppo">1. في معلومات التطبيق افتح “استخدام البطارية”.\n2. اسمح بالنشاط في الخلفية وبالتشغيل التلقائي.\n3. في قائمة التطبيقات الأخيرة اقفل QuietInbox.</string>
+    <string name="background_steps_vivo">1. في الإعدادات افتح البطارية واسمح لتطبيق QuietInbox باستهلاك الطاقة في الخلفية.\n2. في أذونات التطبيق فعّل “التشغيل التلقائي”.</string>
+    <string name="background_steps_huawei">1. في الإعدادات افتح “البطارية”، ثم “تشغيل التطبيقات”.\n2. حوّل QuietInbox إلى الإدارة اليدوية.\n3. فعّل المفاتيح الثلاثة: التشغيل التلقائي، والتشغيل الثانوي، والعمل في الخلفية.</string>
+    <string name="background_steps_transsion">1. افتح Phone Master وابحث عن إدارة التشغيل التلقائي.\n2. اسمح لتطبيق QuietInbox بالبدء تلقائيًا.\n3. في معلومات التطبيق اضبط البطارية على “غير مقيّد”.</string>
+    <string name="background_steps_other">في معلومات التطبيق افتح البطارية واختر “غير مقيّد” إذا كان متاحًا على جهازك.</string>
     <string name="background_names_vary">قد تختلف أسماء القوائم قليلًا على جهازك.</string>
     <string name="background_open_battery">إعدادات البطارية</string>
 
@@ -362,11 +362,11 @@
     </plurals>
     <string name="section_backup">النسخ الاحتياطي والاستعادة</string>
     <string name="backup_recovery_key">مفتاح الاسترداد</string>
-    <string name="backup_recovery_key_desc">الطريقة الوحيدة لفتح نُسخك الاحتياطية على جهاز آخر. اكتبه واحفظه في مكان غير متصل بالإنترنت. إذا ضاع فلن يستطيع أحد فتح النُسخ الاحتياطية الموجودة. “حذف كل البيانات” يتلف أيضًا المفتاح الموجود على هذا الجهاز.</string>
+    <string name="backup_recovery_key_desc">الطريقة الوحيدة لفتح نُسخك الاحتياطية على جهاز آخر. اكتبه على ورقة ولا تحفظه على الإنترنت. إذا ضاع فلن يستطيع أحد فتح النُسخ الاحتياطية الموجودة. “حذف كل البيانات” يتلف أيضًا المفتاح الموجود على هذا الجهاز.</string>
     <string name="backup_key_screenshot_warning">حظر لقطات الشاشة متوقف. قد يرفع تطبيق آخر لقطة لهذا المفتاح إلى ألبوم سحابي.</string>
     <string name="backup_show_key">إظهار مفتاح الاسترداد</string>
     <string name="backup_key_warning">من يملك هذا المفتاح وملف نسخة احتياطية يستطيع قراءة نُسخك. لا يستطيع QuietInbox استرجاع المفتاح لك.</string>
-    <string name="backup_key_ack">حفظت مفتاح الاسترداد</string>
+    <string name="backup_key_ack">كتبتُ مفتاح الاسترداد</string>
     <string name="backup_export">تصدير نسخة احتياطية مشفّرة</string>
     <string name="backup_export_desc">يكتب ملفًا مشفّرًا في المكان الذي تختاره. إذا كان مجلدًا سحابيًا فسيغادر الملف المشفّر هذا الجهاز.</string>
     <string name="backup_export_needs_key">أظهر أولًا مفتاح الاسترداد أعلاه وأكّد أنك كتبته.</string>
@@ -468,7 +468,7 @@
     <string name="ob_test_failed_body">أُرسل الإشعار التجريبي لكن نسخته لم تظهر. ربما أُوقف الوصول إلى الإشعارات أو حظره ملف العمل. يمكنك المتابعة ومراجعة صفحة الالتقاط لاحقًا.</string>
     <string name="ob_test_retry">الإرسال مجددًا</string>
     <string name="ob_skip_unverified">المتابعة بلا تجربة</string>
-    <string name="ob_extras">نسخ الصور والتذكيرات والنُسخ الاحتياطية المشفّرة متوقفة إلى أن تفعّلها من الإعدادات.</string>
+    <string name="ob_extras">نسخ الصور والتذكيرات متوقفة إلى أن تفعّلها من الإعدادات. لا يوجد نسخ احتياطي تلقائي: صدّر نسخة احتياطية مشفّرة بنفسك من الإعدادات.</string>
     <string name="ob_preview_title">ما الذي ستراه</string>
     <string name="ob_preview_body">تعرض كل نسخة تطبيقها ووقتها. تنبّهك العلامات عندما لا يتضح صاحب المحادثة، أو تكون المعاينة مخفية، أو قد تكون الرسالة مكررة.</string>
     <string name="ob_next">التالي</string>

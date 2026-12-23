@@ -12,8 +12,8 @@
     <string name="export_sender_self">Tôi</string>
     <string name="export_sender_unknown">Không rõ người gửi</string>
     <string name="export_untitled">Cuộc trò chuyện không tên</string>
-    <string name="export_identity_inferred">Người gửi gần như chắc chắn</string>
-    <string name="export_identity_unresolved">Chưa rõ người gửi</string>
+    <string name="export_identity_inferred">Danh tính có lẽ đúng</string>
+    <string name="export_identity_unresolved">Danh tính chưa chắc chắn</string>
     <string name="export_repeat">có thể trùng</string>
     <string name="export_preview_hidden">nội dung xem trước bị ẩn</string>
     <string name="export_shortened">bị rút ngắn trong thông báo</string>

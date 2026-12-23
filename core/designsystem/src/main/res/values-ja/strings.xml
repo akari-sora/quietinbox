@@ -39,7 +39,7 @@
 
     <!-- Identity / quality -->
     <string name="identity_verified">相手を確認済み</string>
-    <string name="identity_inferred">相手はほぼ確実</string>
+    <string name="identity_inferred">相手は推定</string>
     <string name="identity_unresolved">相手が不確か</string>
 
     <!-- Inbox -->
@@ -215,7 +215,7 @@
     <string name="health_gaps_title">抜けの可能性</string>
     <string name="health_no_gaps">抜けの記録はありません。</string>
     <string name="health_gap_unknown_time">時刻不明</string>
-    <string name="health_gap_open">継続中</string>
+    <string name="health_gap_open">現在</string>
     <string name="gap_reason_disconnected">Android が QuietInbox を切断</string>
     <string name="gap_reason_restart">QuietInbox が再起動</string>
     <string name="gap_reason_not_granted">通知へのアクセスがオフ</string>
@@ -326,7 +326,7 @@
     <string name="backup_key_screenshot_warning">スクリーンショットのブロックがオフです。このキーのスクリーンショットを、ほかのアプリがクラウドのアルバムにアップロードするおそれがあります。</string>
     <string name="backup_show_key">復旧キーを表示</string>
     <string name="backup_key_warning">このキーとバックアップファイルがあれば、誰でもコピーを読めます。キーをなくしても、QuietInbox では元に戻せません。</string>
-    <string name="backup_key_ack">復旧キーを保存しました</string>
+    <string name="backup_key_ack">復旧キーを書き写しました</string>
     <string name="backup_export">暗号化バックアップを書き出す</string>
     <string name="backup_export_desc">選んだ場所に暗号化ファイルを書き込みます。クラウドのフォルダを選ぶと、暗号化ファイルはこの端末の外に出ます。</string>
     <string name="backup_export_needs_key">先に上の復旧キーを表示し、書き写したことを確認してください。</string>
@@ -382,7 +382,7 @@
     <string name="delete_everything_failed">すべては削除できませんでした（段階: %1$s）。もう一度試すか、システム設定で QuietInbox のストレージを消去してください。</string>
     <string name="section_about">このアプリについて</string>
     <string name="about_version">バージョン %1$s</string>
-    <string name="about_offline">インターネット権限なし · 分析なし · クラッシュ報告なし</string>
+    <string name="about_offline">インターネット権限なし · 利用状況の収集なし · クラッシュ報告なし</string>
     <string name="about_limitations">既知の制限</string>
     <string name="about_limitations_body">• QuietInbox が見られるのは、アプリが通知として出した内容だけです。画面で開いているチャットは通知を出さないことがあり、何件抜けたかは誰にも分かりません。\n• プレビューが隠されている場合は、代わりの文だけを保存します。\n• アプリが固定の識別子を渡さない場合、同じ名前の連絡先は別々に扱います。\n• 識別子も時刻もない同じ内容のメッセージには「重複の可能性」と付けます。\n• LINE、WhatsApp、Telegram、Instagram、Messenger への対応は、架空のメッセージでのみテストしています。</string>
     <string name="about_licenses">オープンソースライセンス</string>
@@ -393,7 +393,7 @@
     <string name="ob_step_of">ステップ %1$d / %2$d</string>
     <string name="ob_scope_title">通知のコピーを、この端末に</string>
     <string name="ob_scope_body">メッセージアプリは新着メッセージを通知に表示します。QuietInbox はそのコピーを保存するので、チャットを開かずに後から読めます。</string>
-    <string name="ob_scope_point_1">この端末の外には何も出ません。インターネット権限も分析もありません。</string>
+    <string name="ob_scope_point_1">この端末の外には何も出ません。インターネット権限はなく、利用状況の収集もしません。</string>
     <string name="ob_scope_point_2">コピーを読んでも既読にならず、返信が送られることもありません。</string>
     <string name="ob_scope_point_3">保存できるのは、アプリが通知に載せた内容だけです。抜けは隠さずに表示します。</string>
     <string name="ob_scope_point_4">すべて暗号化された保管庫に入ります。鍵はこの端末で作られます。</string>
@@ -413,7 +413,7 @@
     <string name="ob_test_failed_body">テスト通知は送られましたが、コピーは保存されませんでした。通知へのアクセスがオフになったか、仕事用プロファイルに妨げられている可能性があります。このまま進み、後で「記録」を確認することもできます。</string>
     <string name="ob_test_retry">もう一度送る</string>
     <string name="ob_skip_unverified">テストせずに続ける</string>
-    <string name="ob_extras">画像のコピー、リマインダー、暗号化バックアップは、「設定」でオンにするまでオフです。</string>
+    <string name="ob_extras">画像のコピーとリマインダーは、「設定」でオンにするまでオフです。自動バックアップはありません。暗号化バックアップは「設定」から自分で書き出します。</string>
     <string name="ob_preview_title">表示される内容</string>
     <string name="ob_preview_body">コピーごとにアプリと時刻が表示されます。相手が不確かなとき、プレビューが隠されたとき、重複の可能性があるときは、ラベルでお知らせします。</string>
     <string name="ob_next">次へ</string>

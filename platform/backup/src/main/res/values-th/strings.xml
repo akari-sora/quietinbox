@@ -12,8 +12,8 @@
     <string name="export_sender_self">ฉัน</string>
     <string name="export_sender_unknown">ไม่ทราบผู้ส่ง</string>
     <string name="export_untitled">การสนทนาไม่มีชื่อ</string>
-    <string name="export_identity_inferred">น่าจะเป็นผู้ส่งคนนี้</string>
-    <string name="export_identity_unresolved">ไม่แน่ใจว่าเป็นใคร</string>
+    <string name="export_identity_inferred">น่าจะเป็นแชทนี้</string>
+    <string name="export_identity_unresolved">ไม่แน่ใจว่าเป็นแชทของใคร</string>
     <string name="export_repeat">อาจซ้ำ</string>
     <string name="export_preview_hidden">ตัวอย่างข้อความถูกซ่อน</string>
     <string name="export_shortened">ถูกตัดให้สั้นในการแจ้งเตือน</string>

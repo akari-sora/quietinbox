@@ -12,7 +12,7 @@
     <string name="export_sender_self">Saya</string>
     <string name="export_sender_unknown">Pengirim tidak dikenal</string>
     <string name="export_untitled">Percakapan tanpa nama</string>
-    <string name="export_identity_inferred">Identitas cukup pasti</string>
+    <string name="export_identity_inferred">Identitas kemungkinan benar</string>
     <string name="export_identity_unresolved">Identitas belum pasti</string>
     <string name="export_repeat">mungkin ganda</string>
     <string name="export_preview_hidden">pratinjau disembunyikan</string>

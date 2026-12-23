@@ -12,7 +12,7 @@
     <string name="export_sender_self">自分</string>
     <string name="export_sender_unknown">送信者不明</string>
     <string name="export_untitled">無題の会話</string>
-    <string name="export_identity_inferred">相手はほぼ確実</string>
+    <string name="export_identity_inferred">相手は推定</string>
     <string name="export_identity_unresolved">相手が不確か</string>
     <string name="export_repeat">重複の可能性</string>
     <string name="export_preview_hidden">プレビュー非表示</string>
@@ -27,6 +27,6 @@
     <string name="export_gaps_title">抜けの可能性</string>
     <string name="export_gap">%1$s～%2$s に抜けがあるかもしれません。何件抜けたかは分かりません。</string>
     <string name="export_gap_unknown">長さの分からない抜けがあるかもしれません。何件抜けたかは分かりません。</string>
-    <string name="export_gap_open">継続中</string>
+    <string name="export_gap_open">書き出し時点</string>
     <string name="export_time_unknown">時刻不明</string>
 </resources>

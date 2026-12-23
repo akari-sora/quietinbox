@@ -84,11 +84,11 @@
     <string name="inbox_status_no_copy">nenhuma cópia ainda</string>
     <string name="inbox_status_no_sources">Nenhum app foi escolhido, então nada é salvo.</string>
     <string name="inbox_pinned">Fixada</string>
-    <string name="inbox_unviewed">Não vista</string>
+    <string name="inbox_unviewed">Não vistas</string>
     <string name="a11y_selected">Selecionado</string>
     <string name="a11y_not_selected">Não selecionado</string>
     <string name="inbox_delete_title">Excluir esta conversa?</string>
-    <string name="inbox_delete_body">Todas as cópias desta conversa serão excluídas deste dispositivo. O app de mensagens não é afetado. As cópias não voltam enquanto as notificações delas continuarem visíveis.</string>
+    <string name="inbox_delete_body">Todas as cópias desta conversa serão excluídas deste dispositivo. O app de mensagens não é afetado. As cópias não voltam, mesmo que as notificações delas continuem visíveis.</string>
     <string name="inbox_group">Grupo</string>
 
     <string name="detail_placeholder_title">Escolha uma conversa</string>
@@ -129,7 +129,7 @@
         <item quantity="many">Excluir %1$d mensagens?</item>
         <item quantity="other">Excluir %1$d mensagens?</item>
     </plurals>
-    <string name="conv_delete_messages_body">A exclusão vale só para este dispositivo. As cópias não voltam enquanto as notificações delas continuarem visíveis.</string>
+    <string name="conv_delete_messages_body">A exclusão vale só para este dispositivo. As cópias não voltam, mesmo que as notificações delas continuem visíveis.</string>
     <string name="conv_unknown_sender">Remetente desconhecido</string>
     <string name="conv_observed_times">vista %1$d×</string>
     <string name="conv_image_desc">Cópia de uma imagem</string>
@@ -338,7 +338,7 @@
     </plurals>
     <string name="section_backup">Backup e restauração</string>
     <string name="backup_recovery_key">Chave de recuperação</string>
-    <string name="backup_recovery_key_desc">A única forma de abrir seus backups em outro dispositivo. Anote e guarde em um lugar sem internet. Se você a perder, ninguém conseguirá abrir os backups que já existem. “Excluir todos os dados” também destrói a chave deste dispositivo.</string>
+    <string name="backup_recovery_key_desc">A única forma de abrir seus backups em outro dispositivo. Anote a chave em papel e não a guarde na internet. Se você a perder, ninguém conseguirá abrir os backups que já existem. “Excluir todos os dados” também destrói a chave deste dispositivo.</string>
     <string name="backup_key_screenshot_warning">O bloqueio de capturas de tela está desativado. Outro app pode enviar uma captura desta chave para um álbum na nuvem.</string>
     <string name="backup_show_key">Mostrar a chave de recuperação</string>
     <string name="backup_key_warning">Quem tiver esta chave e um arquivo de backup pode ler suas cópias. O QuietInbox não consegue recuperar a chave para você.</string>
@@ -435,7 +435,7 @@
     <string name="ob_test_failed_body">A notificação de teste foi enviada, mas a cópia não apareceu. O acesso às notificações pode ter sido desativado ou bloqueado por um perfil de trabalho. Você pode continuar e ver a página Registro depois.</string>
     <string name="ob_test_retry">Enviar de novo</string>
     <string name="ob_skip_unverified">Continuar sem o teste</string>
-    <string name="ob_extras">A cópia de imagens, os lembretes e os backups criptografados ficam desativados até você ativá-los em Configurações.</string>
+    <string name="ob_extras">A cópia de imagens e os lembretes ficam desativados até você ativá-los em Configurações. Não há backup automático: é você quem exporta o backup criptografado, em Configurações.</string>
     <string name="ob_preview_title">O que você vai ver</string>
     <string name="ob_preview_body">Cada cópia mostra o app e o horário. Etiquetas avisam quando não está claro de quem é a conversa, a prévia está oculta ou a mensagem pode ser repetida.</string>
     <string name="ob_next">Próxima</string>

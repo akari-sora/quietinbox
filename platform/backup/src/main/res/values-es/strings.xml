@@ -13,7 +13,7 @@
     <string name="export_sender_unknown">Remitente desconocido</string>
     <string name="export_untitled">Conversación sin nombre</string>
     <string name="export_identity_inferred">Identidad probable</string>
-    <string name="export_identity_unresolved">Identidad dudosa</string>
+    <string name="export_identity_unresolved">Identidad incierta</string>
     <string name="export_repeat">posible repetición</string>
     <string name="export_preview_hidden">vista previa oculta</string>
     <string name="export_shortened">recortado en la notificación</string>

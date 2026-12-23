@@ -9,7 +9,7 @@ DAS KANNST DU TUN
 • In 15 Sprachen nutzen, hell oder dunkel, auf Smartphones und Tablets.
 
 VIER VERSPRECHEN
-1. Nichts verlässt dein Gerät. Die App hat keine Internetberechtigung, und das kannst du selbst prüfen. Keine Werbung, keine Analyse, kein Abo.
+1. Nichts verlässt dein Gerät. Die App hat keine Internetberechtigung, und das kannst du selbst prüfen. Keine Werbung, keine Nutzungsanalyse, kein Abo.
 2. Eine Kopie zu lesen markiert nie eine Nachricht als gelesen und sendet nie eine Antwort.
 3. Lücken werden gezeigt, nicht versteckt. Der Eingang sagt dir, ob Benachrichtigungen gespeichert werden.
 4. Alles ist verschlüsselt (SQLCipher, AES-256). Der Schlüssel entsteht auf deinem Gerät und wird vom Android Keystore geschützt.
@@ -20,7 +20,7 @@ Du erlaubst den Benachrichtigungszugriff einmal in den Systemeinstellungen. Dana
 GUT ZU WISSEN
 • Sendet eine App keine Benachrichtigung (stummer Chat, ausgeblendeter Inhalt oder ein gerade geöffneter Chat), gibt es nichts zu speichern.
 • Gespeichert werden kann nur, was die Benachrichtigung zeigt. Ältere Nachrichten und solche von vor der Installation lassen sich nicht zurückholen.
-• Bilder werden nur kopiert, wenn sie in der Benachrichtigung stehen und du das einschaltest.
+• Bilder werden nur kopiert, wenn die Benachrichtigung sie enthält und du das einschaltest.
 • Die Unterstützung für LINE, WhatsApp, Telegram, Instagram und Messenger ist mit erfundenen Nachrichten getestet, nicht mit den echten Apps.
 
 OPEN SOURCE

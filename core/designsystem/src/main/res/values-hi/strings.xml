@@ -85,7 +85,7 @@
     <string name="a11y_selected">चुना गया</string>
     <string name="a11y_not_selected">नहीं चुना गया</string>
     <string name="inbox_delete_title">यह बातचीत मिटाएं?</string>
-    <string name="inbox_delete_body">इस बातचीत की सभी कॉपी इस डिवाइस से मिट जाएंगी। मैसेज वाले ऐप पर कोई असर नहीं पड़ेगा। जब तक इनकी सूचनाएं दिख रही हैं, ये कॉपी वापस नहीं आएंगी।</string>
+    <string name="inbox_delete_body">इस बातचीत की सभी कॉपी इस डिवाइस से मिट जाएंगी। मैसेज वाले ऐप पर कोई असर नहीं पड़ेगा। भले ही इनकी सूचनाएं अब भी दिख रही हों, ये कॉपी वापस नहीं आएंगी।</string>
     <string name="inbox_group">ग्रुप</string>
 
     <string name="detail_placeholder_title">कोई बातचीत चुनें</string>
@@ -125,7 +125,7 @@
         <item quantity="one">%1$d मैसेज मिटाएं?</item>
         <item quantity="other">%1$d मैसेज मिटाएं?</item>
     </plurals>
-    <string name="conv_delete_messages_body">ये सिर्फ़ इस डिवाइस से मिटेंगे। जब तक इनकी सूचनाएं दिख रही हैं, ये कॉपी वापस नहीं आएंगी।</string>
+    <string name="conv_delete_messages_body">ये सिर्फ़ इस डिवाइस से मिटेंगे। भले ही इनकी सूचनाएं अब भी दिख रही हों, ये कॉपी वापस नहीं आएंगी।</string>
     <string name="conv_unknown_sender">भेजने वाले का पता नहीं</string>
     <string name="conv_observed_times">%1$d× दिखा</string>
     <string name="conv_image_desc">इमेज की कॉपी</string>
@@ -204,13 +204,13 @@
     <string name="health_source_paused">रुका हुआ है</string>
     <string name="health_source_notification_settings">इस ऐप की सूचना सेटिंग</string>
     <string name="health_preview_hint">अगर कॉपी में असली मैसेज की जगह “आपके लिए नया मैसेज है” लिखा है, तो मैसेज वाला ऐप या Android झलक छिपा रहा है। QuietInbox यह नहीं जान सकता कि दोनों में से कौन। पहले उस ऐप की सूचना सेटिंग देखें, फिर Android की संवेदनशील सूचनाओं की सेटिंग।</string>
-    <string name="health_remove_source">ऐप हटाएं</string>
-    <string name="health_remove_title">%1$s को हटाएं?</string>
+    <string name="health_remove_source">ऐप को सूची से हटाएं</string>
+    <string name="health_remove_title">%1$s को सूची से हटाएं?</string>
     <string name="health_remove_body">आप कैप्चर बंद करके मौजूदा कॉपी रख सकते हैं।</string>
     <string name="health_remove_keep_data">बंद करें, कॉपी रखें</string>
     <string name="health_remove_delete_data">बंद करें और कॉपी मिटाएं</string>
     <string name="health_policy_failed_title">%1$s को नहीं बदला जा सका</string>
-    <string name="health_policy_failed_body_settle">कुछ नहीं बदला। इस ऐप को बंद करने या हटाने से पहले QuietInbox को लिखना होता है कि इंतज़ार कर रही सूचनाओं में क्या छूटा, और यह नहीं लिखा जा सका। फिर से कोशिश करें; अगर फिर भी न हो, तो डिवाइस में खाली जगह देखें।</string>
+    <string name="health_policy_failed_body_settle">कुछ नहीं बदला। इस ऐप को बंद करने या सूची से हटाने से पहले QuietInbox को लिखना होता है कि इंतज़ार कर रही सूचनाओं में क्या छूटा, और यह नहीं लिखा जा सका। फिर से कोशिश करें; अगर फिर भी न हो, तो डिवाइस में खाली जगह देखें।</string>
     <string name="health_policy_failed_body">कुछ नहीं बदला। फिर से कोशिश करें; अगर फिर भी न हो, तो डिवाइस में खाली जगह देखें।</string>
     <string name="health_policy_failed_body_locked">तिजोरी लॉक है, इसलिए कुछ नहीं बदला। इसे अनलॉक करके फिर से कोशिश करें।</string>
     <string name="health_policy_failed_body_reload">बदलाव सेव हो गया, लेकिन QuietInbox ऐप की सूची दोबारा नहीं पढ़ सका। QuietInbox के फिर से शुरू होने तक पुरानी सेटिंग लागू रह सकती है।</string>
@@ -220,7 +220,7 @@
     <string name="health_gaps_title">शायद छूटा हुआ समय</string>
     <string name="health_no_gaps">कोई छूटा हुआ समय दर्ज नहीं है।</string>
     <string name="health_gap_unknown_time">समय पता नहीं</string>
-    <string name="health_gap_open">अभी जारी है</string>
+    <string name="health_gap_open">अब तक</string>
     <string name="gap_reason_disconnected">Android ने QuietInbox को डिसकनेक्ट किया</string>
     <string name="gap_reason_restart">QuietInbox फिर से शुरू हुआ</string>
     <string name="gap_reason_not_granted">सूचनाओं का ऐक्सेस बंद था</string>
@@ -275,7 +275,7 @@
     <string name="background_state_restricted">बैकग्राउंड में इस्तेमाल बंद है। सूचनाएं छूट जाएंगी।</string>
     <string name="background_steps_title">%1$s डिवाइस पर</string>
     <string name="background_steps_samsung">1. सेटिंग में बैटरी खोलें, फिर बैकग्राउंड इस्तेमाल की सीमाएं खोलें।\n2. QuietInbox को कभी स्लीप न होने वाले ऐप में जोड़ें।\n3. ऐप्लिकेशन की जानकारी में बैटरी को बिना पाबंदी वाला करें।</string>
-    <string name="background_steps_xiaomi">1. ऐप्लिकेशन की जानकारी में ऑटोस्टार्ट चालू करें।\n2. बैटरी सेवर में कोई पाबंदी नहीं चुनें।\n3. हाल ही के ऐप की सूची में QuietInbox को लॉक करें।</string>
+    <string name="background_steps_xiaomi">1. ऐप्लिकेशन की जानकारी में “ऑटोस्टार्ट” चालू करें।\n2. “बैटरी सेवर” में “कोई पाबंदी नहीं” वाला विकल्प चुनें।\n3. हाल ही के ऐप की सूची में QuietInbox को लॉक करें।</string>
     <string name="background_steps_oppo">1. ऐप्लिकेशन की जानकारी में बैटरी का इस्तेमाल खोलें।\n2. बैकग्राउंड गतिविधि और अपने-आप शुरू होने की अनुमति दें।\n3. हाल ही के ऐप की सूची में QuietInbox को लॉक करें।</string>
     <string name="background_steps_vivo">1. सेटिंग में बैटरी खोलें और QuietInbox को बैकग्राउंड में बैटरी इस्तेमाल करने दें।\n2. ऐप की अनुमतियों में ऑटोस्टार्ट चालू करें।</string>
     <string name="background_steps_huawei">1. सेटिंग में बैटरी खोलें, फिर ऐप लॉन्च खोलें।\n2. QuietInbox को मैन्युअल पर सेट करें।\n3. तीनों स्विच चालू करें: अपने-आप शुरू होना, दूसरे ऐप से शुरू होना और बैकग्राउंड में चलना।</string>
@@ -328,7 +328,7 @@
         <item quantity="one">%1$d बातचीत में देखने के लिए नई कॉपी हैं।</item>
         <item quantity="other">%1$d बातचीत में देखने के लिए नई कॉपी हैं।</item>
     </plurals>
-    <string name="section_backup">बैकअप और वापसी</string>
+    <string name="section_backup">बैकअप लेना और वापस लाना</string>
     <string name="backup_recovery_key">रिकवरी कुंजी</string>
     <string name="backup_recovery_key_desc">किसी दूसरे डिवाइस पर अपना बैकअप खोलने का एकमात्र तरीका। इसे लिखकर ऑफ़लाइन रखें। अगर यह खो गई, तो मौजूदा बैकअप कोई नहीं खोल पाएगा। “सारा डेटा मिटाएं” इस डिवाइस की कुंजी भी नष्ट कर देता है।</string>
     <string name="backup_key_screenshot_warning">स्क्रीनशॉट रोकने की सुविधा बंद है। कोई दूसरा ऐप इस कुंजी का स्क्रीनशॉट क्लाउड एल्बम में अपलोड कर सकता है।</string>
@@ -424,7 +424,7 @@
     <string name="ob_test_failed_body">जांच वाली सूचना भेजी गई, लेकिन उसकी कॉपी नहीं दिखी। हो सकता है कि सूचनाओं का ऐक्सेस बंद हो गया हो या वर्क प्रोफ़ाइल ने उसे रोका हो। आप आगे बढ़ सकते हैं और बाद में कैप्चर पेज देख सकते हैं।</string>
     <string name="ob_test_retry">फिर से भेजें</string>
     <string name="ob_skip_unverified">जांच के बिना आगे बढ़ें</string>
-    <string name="ob_extras">इमेज कॉपी, रिमाइंडर और एन्क्रिप्ट किए गए बैकअप तब तक बंद रहते हैं, जब तक आप उन्हें सेटिंग में चालू न करें।</string>
+    <string name="ob_extras">इमेज कॉपी और रिमाइंडर तब तक बंद रहते हैं, जब तक आप उन्हें सेटिंग में चालू न करें। बैकअप अपने-आप नहीं बनता: एन्क्रिप्ट किया गया बैकअप आपको सेटिंग से खुद एक्सपोर्ट करना होता है।</string>
     <string name="ob_preview_title">आपको क्या दिखेगा</string>
     <string name="ob_preview_body">हर कॉपी में उसका ऐप और समय दिखता है। लेबल बताते हैं कि कब यह साफ़ नहीं कि चैट किसकी है, झलक छिपी है या मैसेज शायद दोहराया गया है।</string>
     <string name="ob_next">आगे</string>

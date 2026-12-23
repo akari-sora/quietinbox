@@ -84,11 +84,11 @@
     <string name="inbox_status_no_copy">aucune copie pour l’instant</string>
     <string name="inbox_status_no_sources">Aucune appli n’est choisie : rien n’est enregistré.</string>
     <string name="inbox_pinned">Épinglée</string>
-    <string name="inbox_unviewed">Non vue</string>
+    <string name="inbox_unviewed">Non vues</string>
     <string name="a11y_selected">Sélectionné</string>
     <string name="a11y_not_selected">Non sélectionné</string>
     <string name="inbox_delete_title">Supprimer cette conversation ?</string>
-    <string name="inbox_delete_body">Toutes les copies de cette conversation seront supprimées de cet appareil. L’appli de messagerie n’est pas modifiée. Les copies ne reviendront pas tant que leurs notifications sont encore affichées.</string>
+    <string name="inbox_delete_body">Toutes les copies de cette conversation seront supprimées de cet appareil. L’appli de messagerie n’est pas modifiée. Les copies ne reviendront pas, même si leurs notifications sont encore affichées.</string>
     <string name="inbox_group">Groupe</string>
 
     <string name="detail_placeholder_title">Choisissez une conversation</string>
@@ -129,7 +129,7 @@
         <item quantity="many">Supprimer %1$d messages ?</item>
         <item quantity="other">Supprimer %1$d messages ?</item>
     </plurals>
-    <string name="conv_delete_messages_body">La suppression ne concerne que cet appareil. Les copies ne reviendront pas tant que leurs notifications sont encore affichées.</string>
+    <string name="conv_delete_messages_body">La suppression ne concerne que cet appareil. Les copies ne reviendront pas, même si leurs notifications sont encore affichées.</string>
     <string name="conv_unknown_sender">Expéditeur inconnu</string>
     <string name="conv_observed_times">vu %1$d×</string>
     <string name="conv_image_desc">Copie d’une image</string>
@@ -197,7 +197,7 @@
     <string name="health_resume">Reprendre la capture</string>
     <string name="health_pipeline_title">Traitement</string>
     <string name="health_queue">en file d’attente</string>
-    <string name="health_accepted">acceptées</string>
+    <string name="health_accepted">reçues</string>
     <string name="health_overflow">perdues, file pleine</string>
     <string name="health_dropped">ignorées après la fin de l’accès</string>
     <string name="health_pending_journal">à enregistrer</string>
@@ -246,7 +246,7 @@
     <string name="diag_parse_warnings">Une partie d’une notification a dû être raccourcie</string>
     <string name="diag_parse_exception">Une notification n’a pas pu être comprise</string>
     <string name="diag_reconcile_degraded">Les doublons ont été comparés avec une règle plus simple et plus sûre</string>
-    <string name="diag_journal_failed">Une notification acceptée n’a pas pu être notée</string>
+    <string name="diag_journal_failed">Une notification reçue n’a pas pu être notée</string>
     <string name="diag_lockdown_removal">Android a retiré des notifications à cause du blocage de sécurité</string>
     <string name="diag_media_queue_overflow">Trop d’images en même temps ; certaines n’ont pas été copiées</string>
     <string name="diag_skipped">Une notification ne contenait rien à enregistrer</string>
@@ -268,8 +268,8 @@
     <string name="source_tier_partial">Vérifiée en partie</string>
     <string name="source_tier_regressed">Problème constaté après une mise à jour</string>
     <string name="source_tier_blocked">L’appli empêche la capture</string>
-    <string name="health_last_event">dernière notification acceptée : %1$s</string>
-    <string name="health_last_event_never">aucune notification acceptée pour l’instant</string>
+    <string name="health_last_event">dernière notification reçue : %1$s</string>
+    <string name="health_last_event_never">aucune notification reçue pour l’instant</string>
     <string name="health_last_saved">dernière copie enregistrée : %1$s</string>
     <string name="health_last_saved_never">aucune copie depuis le dernier démarrage</string>
     <string name="health_gaps_caveat">Une interruption est un moment où QuietInbox ne voyait pas les notifications. Elle n’indique pas combien de messages ont été manqués ; ce nombre est inconnu.</string>
@@ -435,7 +435,7 @@
     <string name="ob_test_failed_body">La notification de test a été envoyée, mais sa copie n’est pas apparue. L’accès aux notifications a peut-être été désactivé, ou un profil professionnel le bloque. Vous pouvez continuer et consulter la page Capture plus tard.</string>
     <string name="ob_test_retry">Renvoyer</string>
     <string name="ob_skip_unverified">Continuer sans le test</string>
-    <string name="ob_extras">La copie des images, les rappels et les sauvegardes chiffrées restent désactivés tant que vous ne les activez pas dans Paramètres.</string>
+    <string name="ob_extras">La copie des images et les rappels restent désactivés tant que vous ne les activez pas dans Paramètres. Aucune sauvegarde n’est automatique : vous exportez vous-même une sauvegarde chiffrée depuis Paramètres.</string>
     <string name="ob_preview_title">Ce que vous verrez</string>
     <string name="ob_preview_body">Chaque copie indique son appli et son heure. Des étiquettes vous préviennent quand on ne sait pas à qui appartient une discussion, quand un aperçu est masqué ou quand un message est peut-être en double.</string>
     <string name="ob_next">Suivant</string>

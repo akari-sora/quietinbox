@@ -39,7 +39,7 @@
 
     <!-- Identity / quality -->
     <string name="identity_verified">身份已确认</string>
-    <string name="identity_inferred">身份大致确定</string>
+    <string name="identity_inferred">身份为推测</string>
     <string name="identity_unresolved">身份不确定</string>
 
     <!-- Inbox -->
@@ -144,7 +144,7 @@
     <string name="search_no_results_yet">目前找过的部分没有匹配的内容。</string>
     <string name="search_load_more">加载更多</string>
     <string name="search_all_sources">所有应用</string>
-    <string name="search_only_in">仅在 %1$s</string>
+    <string name="search_only_in">仅在“%1$s”中搜索</string>
     <string name="search_failed_title">搜索失败</string>
     <string name="search_failed_body">无法读取保存的副本，这不代表没有匹配的内容。</string>
 
@@ -215,14 +215,14 @@
     <string name="health_gaps_title">可能的中断</string>
     <string name="health_no_gaps">没有记下任何中断。</string>
     <string name="health_gap_unknown_time">时间不明</string>
-    <string name="health_gap_open">持续中</string>
+    <string name="health_gap_open">现在</string>
     <string name="gap_reason_disconnected">Android 断开了 QuietInbox 的连接</string>
     <string name="gap_reason_restart">QuietInbox 重新启动</string>
     <string name="gap_reason_not_granted">通知使用权未开启</string>
     <string name="gap_reason_paused">你暂停了记录</string>
     <string name="gap_reason_overflow">一次涌入太多通知</string>
     <string name="gap_reason_first_unlock">重新开机后首次解锁之前</string>
-    <string name="gap_reason_maintenance">正在重置或恢复</string>
+    <string name="gap_reason_maintenance">重置或恢复期间</string>
     <string name="gap_reason_cold_start">应用列表加载之前</string>
     <string name="gap_reason_source_disabled">你关闭了这个应用</string>
     <string name="gap_reason_source_paused">你暂停了这个应用</string>
@@ -382,7 +382,7 @@
     <string name="delete_everything_failed">没有全部删除（步骤：%1$s）。请再试一次，或到系统设置清除 QuietInbox 的存储空间。</string>
     <string name="section_about">关于</string>
     <string name="about_version">版本 %1$s</string>
-    <string name="about_offline">没有网络权限 · 没有分析 · 没有崩溃报告</string>
+    <string name="about_offline">没有网络权限 · 不收集使用数据 · 没有崩溃报告</string>
     <string name="about_limitations">已知限制</string>
     <string name="about_limitations_body">• QuietInbox 只看得到应用以通知发出的内容。正在屏幕上打开的聊天可能不会发通知，漏了多少没有人知道。\n• 预览被隐藏时，只会保存占位文字。\n• 如果应用没有提供固定的标识，同名联系人会分开保存。\n• 没有标识或时间的相同消息，会标为“可能重复”。\n• LINE、WhatsApp、Telegram、Instagram 和 Messenger 的支持只用虚构消息测试过。</string>
     <string name="about_licenses">开源许可</string>
@@ -393,7 +393,7 @@
     <string name="ob_step_of">第 %1$d 步，共 %2$d 步</string>
     <string name="ob_scope_title">通知的副本，留在这台设备</string>
     <string name="ob_scope_body">聊天应用会把新消息放进通知。QuietInbox 保存一份副本，让你之后不用打开聊天也能读。</string>
-    <string name="ob_scope_point_1">数据不会离开这台设备：没有网络权限，没有分析。</string>
+    <string name="ob_scope_point_1">数据不会离开这台设备：没有网络权限，也不收集使用数据。</string>
     <string name="ob_scope_point_2">看副本绝不会把消息标为已读，也不会发出回复。</string>
     <string name="ob_scope_point_3">只能保存应用放进通知的内容。有中断会显示出来，不会隐藏。</string>
     <string name="ob_scope_point_4">所有内容都放在加密保险库里，密钥在这台设备上生成。</string>
@@ -413,7 +413,7 @@
     <string name="ob_test_failed_body">测试通知已发出，但没有保存到副本。通知使用权可能被关闭，或被工作资料拦住。你可以先继续，之后再到“记录”页查看。</string>
     <string name="ob_test_retry">再发一次</string>
     <string name="ob_skip_unverified">跳过测试，继续</string>
-    <string name="ob_extras">图片副本、提醒和加密备份一开始都是关闭的，需要时请到“设置”开启。</string>
+    <string name="ob_extras">图片副本和提醒一开始都是关闭的，需要时请到“设置”开启。应用不会自动备份：加密备份要由你自己到“设置”导出。</string>
     <string name="ob_preview_title">你会看到什么</string>
     <string name="ob_preview_body">每条副本都会显示应用和时间。标签会告诉你：对话属于谁还不确定、预览被隐藏，或消息可能重复。</string>
     <string name="ob_next">下一步</string>

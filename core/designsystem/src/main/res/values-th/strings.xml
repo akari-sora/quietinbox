@@ -38,9 +38,9 @@
     <string name="date_yesterday">เมื่อวาน</string>
 
     <!-- Identity / quality -->
-    <string name="identity_verified">ยืนยันตัวตนผู้ส่งได้</string>
-    <string name="identity_inferred">น่าจะเป็นผู้ส่งคนนี้</string>
-    <string name="identity_unresolved">ไม่แน่ใจว่าเป็นใคร</string>
+    <string name="identity_verified">ยืนยันได้ว่าเป็นแชทนี้</string>
+    <string name="identity_inferred">น่าจะเป็นแชทนี้</string>
+    <string name="identity_unresolved">ไม่แน่ใจว่าเป็นแชทของใคร</string>
 
     <!-- Inbox -->
     <string name="inbox_title">กล่องข้อความ</string>
@@ -82,7 +82,7 @@
     <string name="a11y_selected">เลือกแล้ว</string>
     <string name="a11y_not_selected">ไม่ได้เลือก</string>
     <string name="inbox_delete_title">ลบการสนทนานี้ไหม</string>
-    <string name="inbox_delete_body">สำเนาทั้งหมดของการสนทนานี้จะถูกลบออกจากอุปกรณ์นี้ แอปแชทจะไม่ได้รับผลกระทบ สำเนาจะไม่กลับมาตราบใดที่การแจ้งเตือนเดิมยังแสดงอยู่</string>
+    <string name="inbox_delete_body">สำเนาทั้งหมดของการสนทนานี้จะถูกลบออกจากอุปกรณ์นี้ แอปแชทจะไม่ได้รับผลกระทบ สำเนาจะไม่กลับมา แม้การแจ้งเตือนเดิมยังแสดงอยู่</string>
     <string name="inbox_group">กลุ่ม</string>
 
     <string name="detail_placeholder_title">เลือกการสนทนา</string>
@@ -121,7 +121,7 @@
     <plurals name="conv_delete_messages_title">
         <item quantity="other">ลบ %1$d ข้อความไหม</item>
     </plurals>
-    <string name="conv_delete_messages_body">จะลบออกจากอุปกรณ์นี้เท่านั้น สำเนาจะไม่กลับมาตราบใดที่การแจ้งเตือนเดิมยังแสดงอยู่</string>
+    <string name="conv_delete_messages_body">จะลบออกจากอุปกรณ์นี้เท่านั้น สำเนาจะไม่กลับมา แม้การแจ้งเตือนเดิมยังแสดงอยู่</string>
     <string name="conv_unknown_sender">ไม่ทราบผู้ส่ง</string>
     <string name="conv_observed_times">พบ %1$d×</string>
     <string name="conv_image_desc">สำเนารูปภาพ</string>
@@ -199,13 +199,13 @@
     <string name="health_source_paused">หยุดชั่วคราว</string>
     <string name="health_source_notification_settings">การตั้งค่าการแจ้งเตือนของแอปนี้</string>
     <string name="health_preview_hint">หากสำเนาขึ้นว่า “คุณมีข้อความใหม่” แทนเนื้อหา แสดงว่าแอปแชทหรือ Android ซ่อนตัวอย่างข้อความไว้ QuietInbox ไม่ทราบว่าเป็นฝ่ายใด ให้ดูการตั้งค่าการแจ้งเตือนของแอปนั้นก่อน แล้วจึงดูการตั้งค่าการแจ้งเตือนที่ละเอียดอ่อนของ Android</string>
-    <string name="health_remove_source">นำแอปออก</string>
-    <string name="health_remove_title">นำ %1$s ออกไหม</string>
+    <string name="health_remove_source">นำแอปออกจากรายการ</string>
+    <string name="health_remove_title">นำ %1$s ออกจากรายการไหม</string>
     <string name="health_remove_body">คุณหยุดบันทึกและเก็บสำเนาที่มีอยู่ไว้ได้</string>
     <string name="health_remove_keep_data">หยุด แต่เก็บสำเนาไว้</string>
     <string name="health_remove_delete_data">หยุดและลบสำเนา</string>
     <string name="health_policy_failed_title">เปลี่ยน %1$s ไม่ได้</string>
-    <string name="health_policy_failed_body_settle">ยังไม่มีอะไรเปลี่ยนแปลง ก่อนปิดหรือนำแอปนี้ออก QuietInbox ต้องจดสิ่งที่หายไปในการแจ้งเตือนที่ยังรออยู่ แต่จดไม่สำเร็จ โปรดลองอีกครั้ง หากยังไม่ได้ ให้ตรวจสอบพื้นที่ว่างของอุปกรณ์</string>
+    <string name="health_policy_failed_body_settle">ยังไม่มีอะไรเปลี่ยนแปลง ก่อนปิดแอปนี้หรือนำออกจากรายการ QuietInbox ต้องจดสิ่งที่หายไปในการแจ้งเตือนที่ยังรออยู่ แต่จดไม่สำเร็จ โปรดลองอีกครั้ง หากยังไม่ได้ ให้ตรวจสอบพื้นที่ว่างของอุปกรณ์</string>
     <string name="health_policy_failed_body">ยังไม่มีอะไรเปลี่ยนแปลง โปรดลองอีกครั้ง หากยังไม่ได้ ให้ตรวจสอบพื้นที่ว่างของอุปกรณ์</string>
     <string name="health_policy_failed_body_locked">คลังนิรภัยถูกล็อกอยู่ จึงไม่มีอะไรเปลี่ยนแปลง ปลดล็อกแล้วลองอีกครั้ง</string>
     <string name="health_policy_failed_body_reload">บันทึกการเปลี่ยนแปลงแล้ว แต่ QuietInbox อ่านรายชื่อแอปใหม่ไม่ได้ การตั้งค่าเดิมอาจยังมีผลจนกว่า QuietInbox จะเริ่มใหม่</string>
@@ -213,7 +213,7 @@
     <string name="health_adapter">ตัวอ่าน: %1$s</string>
     <string name="health_adapter_standard">ทั่วไป</string>
     <string name="health_gaps_title">ช่วงที่อาจขาดหาย</string>
-    <string name="health_no_gaps">ไม่มีช่วงที่ขาดหาย</string>
+    <string name="health_no_gaps">ยังไม่พบช่วงที่ขาดหาย</string>
     <string name="health_gap_unknown_time">ไม่ทราบเวลา</string>
     <string name="health_gap_open">ยังดำเนินอยู่</string>
     <string name="gap_reason_disconnected">Android ตัดการเชื่อมต่อ QuietInbox</string>
@@ -224,7 +224,7 @@
     <string name="gap_reason_first_unlock">ก่อนปลดล็อกครั้งแรกหลังรีสตาร์ท</string>
     <string name="gap_reason_maintenance">ระหว่างรีเซ็ตหรือกู้คืน</string>
     <string name="gap_reason_cold_start">ก่อนโหลดรายชื่อแอป</string>
-    <string name="gap_reason_source_disabled">คุณปิดแอปนี้</string>
+    <string name="gap_reason_source_disabled">คุณปิดการบันทึกของแอปนี้</string>
     <string name="gap_reason_source_paused">คุณหยุดแอปนี้ชั่วคราว</string>
     <string name="gap_reason_messages_dropped">การแจ้งเตือนมีข้อความมากเกินกว่าจะอ่านได้หมด</string>
     <string name="gap_reason_unknown">ไม่ทราบสาเหตุ</string>
@@ -269,13 +269,13 @@
     <string name="background_state_optimized">แบตเตอรี่: Android อาจจำกัด QuietInbox</string>
     <string name="background_state_restricted">ปิดการทำงานเบื้องหลังอยู่ การแจ้งเตือนจะพลาดไป</string>
     <string name="background_steps_title">ในอุปกรณ์ %1$s</string>
-    <string name="background_steps_samsung">1. ในการตั้งค่า เปิดแบตเตอรี่ แล้วเปิดขีดจำกัดการใช้งานพื้นหลัง\n2. เพิ่ม QuietInbox ในแอปที่ไม่ให้พักเลย\n3. ในข้อมูลแอป ตั้งแบตเตอรี่เป็นไม่จำกัด</string>
-    <string name="background_steps_xiaomi">1. ในข้อมูลแอป เปิดเริ่มอัตโนมัติ\n2. ในโหมดประหยัดแบตเตอรี่ เลือกไม่มีข้อจำกัด\n3. ในรายการแอปล่าสุด ล็อก QuietInbox ไว้</string>
-    <string name="background_steps_oppo">1. ในข้อมูลแอป เปิดการใช้แบตเตอรี่\n2. อนุญาตกิจกรรมเบื้องหลังและการเปิดอัตโนมัติ\n3. ในรายการแอปล่าสุด ล็อก QuietInbox ไว้</string>
-    <string name="background_steps_vivo">1. ในการตั้งค่า เปิดแบตเตอรี่ แล้วอนุญาตให้ QuietInbox ใช้พลังงานเบื้องหลัง\n2. ในสิทธิ์ของแอป เปิดเริ่มอัตโนมัติ</string>
-    <string name="background_steps_huawei">1. ในการตั้งค่า เปิดแบตเตอรี่ แล้วเปิดการเปิดแอป\n2. เปลี่ยน QuietInbox เป็นจัดการเอง\n3. เปิดสวิตช์ทั้งสามรายการ: เปิดอัตโนมัติ เปิดโดยแอปอื่น และทำงานเบื้องหลัง</string>
-    <string name="background_steps_transsion">1. เปิด Phone Master แล้วหาการจัดการเริ่มอัตโนมัติ\n2. อนุญาตให้ QuietInbox เริ่มเองได้\n3. ในข้อมูลแอป ตั้งแบตเตอรี่เป็นไม่จำกัด</string>
-    <string name="background_steps_other">ในข้อมูลแอป เปิดแบตเตอรี่ แล้วเลือกไม่จำกัด หากอุปกรณ์มีตัวเลือกนี้</string>
+    <string name="background_steps_samsung">1. ในการตั้งค่า ไปที่ “แบตเตอรี่” แล้วแตะ “ขีดจำกัดการใช้งานพื้นหลัง”\n2. เพิ่ม QuietInbox ในแอปที่ไม่ให้พักเลย\n3. ในข้อมูลแอป ตั้งแบตเตอรี่เป็น “ไม่จำกัด”</string>
+    <string name="background_steps_xiaomi">1. ในข้อมูลแอป เปิด “เริ่มอัตโนมัติ”\n2. ใน “โหมดประหยัดแบตเตอรี่” เลือก “ไม่มีข้อจำกัด”\n3. ในรายการแอปล่าสุด ล็อก QuietInbox ไว้</string>
+    <string name="background_steps_oppo">1. ในข้อมูลแอป แตะ “การใช้แบตเตอรี่”\n2. อนุญาตกิจกรรมเบื้องหลังและการเปิดอัตโนมัติ\n3. ในรายการแอปล่าสุด ล็อก QuietInbox ไว้</string>
+    <string name="background_steps_vivo">1. ในการตั้งค่า ไปที่ “แบตเตอรี่” แล้วอนุญาตให้ QuietInbox ใช้พลังงานเบื้องหลัง\n2. ในสิทธิ์ของแอป เปิด “เริ่มอัตโนมัติ”</string>
+    <string name="background_steps_huawei">1. ในการตั้งค่า ไปที่ “แบตเตอรี่” แล้วแตะ “การเปิดแอป”\n2. เปลี่ยน QuietInbox เป็นจัดการเอง\n3. เปิดสวิตช์ทั้งสามรายการ: เปิดอัตโนมัติ เปิดโดยแอปอื่น และทำงานเบื้องหลัง</string>
+    <string name="background_steps_transsion">1. เปิด Phone Master แล้วหาการจัดการเริ่มอัตโนมัติ\n2. อนุญาตให้ QuietInbox เริ่มเองได้\n3. ในข้อมูลแอป ตั้งแบตเตอรี่เป็น “ไม่จำกัด”</string>
+    <string name="background_steps_other">ในข้อมูลแอป แตะ “แบตเตอรี่” แล้วเลือก “ไม่จำกัด” หากอุปกรณ์มีตัวเลือกนี้</string>
     <string name="background_names_vary">ชื่อเมนูในอุปกรณ์ของคุณอาจต่างไปเล็กน้อย</string>
     <string name="background_open_battery">การตั้งค่าแบตเตอรี่</string>
 
@@ -322,7 +322,7 @@
     </plurals>
     <string name="section_backup">สำรองและกู้คืน</string>
     <string name="backup_recovery_key">กุญแจกู้คืน</string>
-    <string name="backup_recovery_key_desc">วิธีเดียวที่จะเปิดข้อมูลสำรองของคุณในอุปกรณ์อื่น จดไว้และเก็บในที่ที่ไม่เชื่อมต่ออินเทอร์เน็ต หากทำหาย จะไม่มีใครเปิดข้อมูลสำรองที่มีอยู่ได้ “ลบข้อมูลทั้งหมด” จะทำลายกุญแจในอุปกรณ์นี้ด้วย</string>
+    <string name="backup_recovery_key_desc">วิธีเดียวที่จะเปิดข้อมูลสำรองของคุณในอุปกรณ์อื่น จดลงกระดาษและอย่าเก็บไว้ในอินเทอร์เน็ต หากทำหาย จะไม่มีใครเปิดข้อมูลสำรองที่มีอยู่ได้ “ลบข้อมูลทั้งหมด” จะทำลายกุญแจในอุปกรณ์นี้ด้วย</string>
     <string name="backup_key_screenshot_warning">การบล็อกภาพหน้าจอปิดอยู่ แอปอื่นอาจอัปโหลดภาพหน้าจอของกุญแจนี้ไปยังอัลบั้มบนคลาวด์</string>
     <string name="backup_show_key">แสดงกุญแจกู้คืน</string>
     <string name="backup_key_warning">ใครก็ตามที่มีกุญแจนี้และไฟล์สำรองจะอ่านสำเนาของคุณได้ QuietInbox กู้กุญแจคืนให้คุณไม่ได้</string>
@@ -382,7 +382,7 @@
     <string name="delete_everything_failed">ลบไม่ได้ทั้งหมด (ขั้นตอน: %1$s) ลองอีกครั้ง หรือล้างพื้นที่เก็บข้อมูลของ QuietInbox ในการตั้งค่าระบบ</string>
     <string name="section_about">เกี่ยวกับ</string>
     <string name="about_version">เวอร์ชัน %1$s</string>
-    <string name="about_offline">ไม่มีสิทธิ์ใช้อินเทอร์เน็ต · ไม่มีการวิเคราะห์ · ไม่มีรายงานข้อขัดข้อง</string>
+    <string name="about_offline">ไม่มีสิทธิ์ใช้อินเทอร์เน็ต · ไม่เก็บข้อมูลการใช้งาน · ไม่มีรายงานข้อขัดข้อง</string>
     <string name="about_limitations">ข้อจำกัดที่ทราบ</string>
     <string name="about_limitations_body">• QuietInbox เห็นเฉพาะสิ่งที่แอปส่งเป็นการแจ้งเตือน แชทที่เปิดอยู่บนหน้าจออาจไม่ส่งอะไรเลย และไม่มีใครบอกได้ว่าพลาดไปเท่าใด\n• หากตัวอย่างข้อความถูกซ่อน จะบันทึกได้เพียงข้อความแทนที่\n• รายชื่อที่ชื่อเหมือนกันจะแยกจากกัน หากแอปไม่ได้ให้รหัสประจำตัวที่แน่นอน\n• ข้อความที่เหมือนกันและไม่มีรหัสหรือเวลาจะมีเครื่องหมายว่าอาจซ้ำ\n• การรองรับ LINE, WhatsApp, Telegram, Instagram และ Messenger ทดสอบด้วยข้อความสมมติเท่านั้น</string>
     <string name="about_licenses">สัญญาอนุญาตโอเพนซอร์ส</string>
@@ -393,7 +393,7 @@
     <string name="ob_step_of">ขั้นที่ %1$d จาก %2$d</string>
     <string name="ob_scope_title">สำเนาการแจ้งเตือนของคุณ เก็บไว้ในอุปกรณ์นี้</string>
     <string name="ob_scope_body">แอปแชทแสดงข้อความใหม่ในการแจ้งเตือน QuietInbox บันทึกสำเนาไว้ให้คุณอ่านทีหลังได้โดยไม่ต้องเปิดแชท</string>
-    <string name="ob_scope_point_1">ไม่มีอะไรออกจากอุปกรณ์นี้: ไม่มีสิทธิ์ใช้อินเทอร์เน็ต ไม่มีการวิเคราะห์</string>
+    <string name="ob_scope_point_1">ไม่มีอะไรออกจากอุปกรณ์นี้: ไม่มีสิทธิ์ใช้อินเทอร์เน็ต ไม่เก็บข้อมูลการใช้งาน</string>
     <string name="ob_scope_point_2">การอ่านสำเนาไม่ทำให้ข้อความขึ้นว่าอ่านแล้ว และไม่ส่งข้อความตอบกลับ</string>
     <string name="ob_scope_point_3">บันทึกได้เฉพาะสิ่งที่แอปใส่ไว้ในการแจ้งเตือน ช่วงที่ขาดหายจะแสดงให้เห็น ไม่ปิดบัง</string>
     <string name="ob_scope_point_4">ทุกอย่างเก็บในคลังนิรภัยที่เข้ารหัส กุญแจถูกสร้างขึ้นในอุปกรณ์นี้</string>
@@ -413,7 +413,7 @@
     <string name="ob_test_failed_body">ส่งการแจ้งเตือนทดสอบแล้ว แต่ไม่พบสำเนา การเข้าถึงการแจ้งเตือนอาจถูกปิด หรือถูกโปรไฟล์งานบล็อก คุณดำเนินการต่อแล้วดูหน้าการบันทึกภายหลังได้</string>
     <string name="ob_test_retry">ส่งอีกครั้ง</string>
     <string name="ob_skip_unverified">ดำเนินการต่อโดยไม่ทดสอบ</string>
-    <string name="ob_extras">การคัดลอกรูปภาพ การเตือน และข้อมูลสำรองที่เข้ารหัสจะปิดอยู่จนกว่าคุณจะเปิดในการตั้งค่า</string>
+    <string name="ob_extras">การคัดลอกรูปภาพและการเตือนจะปิดอยู่จนกว่าคุณจะเปิดในการตั้งค่า ไม่มีการสำรองข้อมูลอัตโนมัติ คุณต้องส่งออกข้อมูลสำรองที่เข้ารหัสเองในการตั้งค่า</string>
     <string name="ob_preview_title">สิ่งที่คุณจะเห็น</string>
     <string name="ob_preview_body">สำเนาทุกรายการแสดงแอปและเวลา ป้ายกำกับจะบอกเมื่อไม่แน่ใจว่าเป็นแชทของใคร ตัวอย่างข้อความถูกซ่อน หรือข้อความอาจซ้ำ</string>
     <string name="ob_next">ถัดไป</string>

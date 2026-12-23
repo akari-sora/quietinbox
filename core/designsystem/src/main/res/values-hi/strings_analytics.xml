@@ -8,7 +8,7 @@
 <resources>
     <string name="analytics_tab_overview">सारांश</string>
     <string name="analytics_tab_rankings">रैंकिंग</string>
-    <string name="analytics_tab_best_time">सबसे अच्छा समय</string>
+    <string name="analytics_tab_best_time">सक्रिय समय</string>
     <string name="analytics_tab_chattiness">हर दिन</string>
     <string name="analytics_tab_quiet">शांत दिन</string>
 

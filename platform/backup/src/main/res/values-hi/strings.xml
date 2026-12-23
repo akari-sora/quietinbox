@@ -27,6 +27,6 @@
     <string name="export_gaps_title">शायद छूटा हुआ समय</string>
     <string name="export_gap">शायद %1$s – %2$s के बीच कुछ छूटा है; कितना छूटा, यह पता नहीं।</string>
     <string name="export_gap_unknown">शायद कुछ समय के मैसेज छूटे हैं; कितना समय और कितने मैसेज, यह पता नहीं।</string>
-    <string name="export_gap_open">अभी जारी है</string>
+    <string name="export_gap_open">एक्सपोर्ट के समय</string>
     <string name="export_time_unknown">समय पता नहीं</string>
 </resources>

@@ -12,7 +12,7 @@
     <string name="export_sender_self">我</string>
     <string name="export_sender_unknown">未知发送者</string>
     <string name="export_untitled">未命名对话</string>
-    <string name="export_identity_inferred">身份大致确定</string>
+    <string name="export_identity_inferred">身份为推测</string>
     <string name="export_identity_unresolved">身份不确定</string>
     <string name="export_repeat">可能重复</string>
     <string name="export_preview_hidden">预览已隐藏</string>
@@ -27,6 +27,6 @@
     <string name="export_gaps_title">可能的中断</string>
     <string name="export_gap">%1$s 至 %2$s 可能中断，漏掉多少无从得知。</string>
     <string name="export_gap_unknown">可能有一段时长不明的中断，漏掉多少无从得知。</string>
-    <string name="export_gap_open">持续中</string>
+    <string name="export_gap_open">导出时</string>
     <string name="export_time_unknown">时间不明</string>
 </resources>
