@@ -46,6 +46,9 @@ All notable changes to this project are documented here. The format follows Keep
 - An app list that could not be read is not reported as "no app chosen".
 - A message in the inbox list keeps its own direction: an English one in an Arabic inbox had its full
   stop in front of it.
+- **A screen reader said only "on" or "not checked" for a switch**, without the name of what it switches:
+  the settings, the apps on the Capture page and the apps at first start. The whole row is the control
+  now, so it is also easier to hit. The letters and the icon next to a written name are not read out.
 - The search field keeps its own text. It used to wait for the page's state to come back, and the
   screenshot tool had once seen fast typing arrive in the wrong order ("metinge").
 - The steps for a restricted setting name the buttons as Android names them. Compared with the strings of

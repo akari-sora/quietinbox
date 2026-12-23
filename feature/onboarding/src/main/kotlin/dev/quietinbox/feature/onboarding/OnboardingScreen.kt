@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Label
@@ -61,6 +62,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -207,14 +209,17 @@ internal fun SourcesStep(state: OnboardingUiState, onToggle: (String) -> Unit) {
     StepTitle(stringResource(R.string.ob_sources_title), stringResource(R.string.ob_sources_body))
     Column {
         for (c in state.choices) {
+            val chosen = c.packageName in state.selected
             ListItem(
-                leadingContent = { SourceBadge(c.packageName, size = 40.dp, label = c.label) },
+                // The whole row is the control: a larger target, and a screen reader says the name with the state.
+                modifier = Modifier.toggleable(value = chosen, enabled = c.installed, role = Role.Checkbox, onValueChange = { onToggle(c.packageName) }),
+                leadingContent = { SourceBadge(c.packageName, size = 40.dp, label = c.label, named = true) },
                 headlineContent = { Text(c.label) },
                 supportingContent = {
                     if (!c.installed) Text(stringResource(R.string.ob_sources_not_installed), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     else SourceVerificationTag(c.tier)
                 },
-                trailingContent = { Checkbox(checked = c.packageName in state.selected, onCheckedChange = { onToggle(c.packageName) }, enabled = c.installed) },
+                trailingContent = { Checkbox(checked = chosen, onCheckedChange = null, enabled = c.installed) },
                 colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
             )
         }

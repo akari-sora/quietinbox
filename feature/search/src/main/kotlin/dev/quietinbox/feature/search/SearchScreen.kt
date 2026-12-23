@@ -174,7 +174,7 @@ fun SearchScreen(
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     item { FilterChip(selected = state.packages.isEmpty(), onClick = viewModel::clearPackages, label = { Text(stringResource(R.string.search_all_sources)) }) }
                     items(state.availablePackages, key = { it }) { p ->
-                        FilterChip(selected = p in state.packages, onClick = { viewModel.togglePackage(p) }, label = { Text(rememberAppLabel(p)) }, leadingIcon = { SourceBadge(p, size = 18.dp) })
+                        FilterChip(selected = p in state.packages, onClick = { viewModel.togglePackage(p) }, label = { Text(rememberAppLabel(p)) }, leadingIcon = { SourceBadge(p, size = 18.dp, named = true) })
                     }
                 }
             }

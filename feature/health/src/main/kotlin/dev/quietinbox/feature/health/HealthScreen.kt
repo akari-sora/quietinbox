@@ -74,6 +74,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -440,7 +441,7 @@ internal fun SourceRow(source: SourceConfiguration, onEnabled: (Boolean) -> Unit
             modifier = Modifier.semantics {
                 stateDescription = listOfNotNull(adapterText, tierText, pausedText.takeIf { source.paused }).joinToString(", ")
             },
-            leadingContent = { SourceBadge(source.packageName, size = 40.dp, label = source.displayName) },
+            leadingContent = { SourceBadge(source.packageName, size = 40.dp, label = source.displayName, named = true) },
             headlineContent = { Text(source.displayName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
             trailingContent = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -453,7 +454,12 @@ internal fun SourceRow(source: SourceConfiguration, onEnabled: (Boolean) -> Unit
                     IconButton(onClick = { onPaused(!source.paused) }) {
                         Icon(Icons.Outlined.PauseCircle, stringResource(if (source.paused) R.string.health_resume else R.string.health_pause), tint = if (source.paused) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    Switch(checked = source.enabled, onCheckedChange = onEnabled)
+                    Switch(
+                        checked = source.enabled,
+                        onCheckedChange = onEnabled,
+                        // Without it a screen reader says only "on", not for which app.
+                        modifier = Modifier.semantics { contentDescription = source.displayName },
+                    )
                     IconButton(onClick = onRemove) { Icon(Icons.Outlined.RemoveCircleOutline, stringResource(R.string.health_remove_source), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
             },
@@ -499,7 +505,7 @@ internal fun AddSourceSheet(onDismiss: () -> Unit, search: suspend (String) -> L
             LazyColumn(contentPadding = PaddingValues(bottom = 32.dp)) {
                 items(apps, key = { it.packageName }) { app ->
                     ListItem(
-                        leadingContent = { SourceBadge(app.packageName, size = 36.dp, label = app.label) },
+                        leadingContent = { SourceBadge(app.packageName, size = 36.dp, label = app.label, named = true) },
                         headlineContent = { Text(app.label) },
                         supportingContent = {
                             when {

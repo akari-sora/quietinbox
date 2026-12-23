@@ -368,7 +368,7 @@ private fun LazyListScope.overviewTab(state: AnalyticsUiState, report: ActivityR
                 for (source in report.sources) {
                     SuggestionChip(
                         onClick = {},
-                        icon = { SourceBadge(source.packageName, size = 16.dp) },
+                        icon = { SourceBadge(source.packageName, size = 16.dp, named = true) },
                         label = { Text("${rememberAppLabel(source.packageName)} · ${numberText(source.count)}") },
                     )
                 }

@@ -405,7 +405,7 @@ private fun SourceFilters(
                 selected = pkg in selected,
                 onClick = { onToggle(pkg) },
                 label = { Text(label) },
-                leadingIcon = { SourceBadge(pkg, size = 18.dp) },
+                leadingIcon = { SourceBadge(pkg, size = 18.dp, named = true) },
             )
         }
         item {

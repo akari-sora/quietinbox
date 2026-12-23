@@ -20,8 +20,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -32,13 +32,20 @@ import dev.quietinbox.core.designsystem.theme.LocalQuietDark
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Monogram avatar with a stable colour derived from [key]; never shows a source photo. */
+/**
+ * Monogram avatar with a stable colour derived from [key]; never shows a source photo.
+ *
+ * The name always stands next to it, so a screen reader skips the picture: its letters ("QT") say
+ * nothing, and the name would be read twice. [description] is for the one place where it is the
+ * only sign of what it stands for.
+ */
 @Composable
 fun MonogramAvatar(
     label: String?,
     key: String,
     modifier: Modifier = Modifier,
     size: Dp = 48.dp,
+    description: String? = null,
 ) {
     val palette = if (LocalQuietDark.current) AvatarPaletteDark else AvatarPalette
     val (bg, fg) = palette[(key.hashCode() and 0x7fffffff) % palette.size]
@@ -50,7 +57,7 @@ fun MonogramAvatar(
             .size(size)
             .clip(CircleShape)
             .background(bg)
-            .semantics { contentDescription = label ?: "" },
+            .clearAndSetSemantics { if (description != null) contentDescription = description },
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -134,20 +141,23 @@ fun rememberAppLabel(packageName: String): String {
  * Small source badge: the app icon clipped to a circle, or a fallback monogram. Pass [label] when
  * the caller knows the source's name: an app that is not installed has no label to look up, and
  * its package's last segment ("android", "orca") makes a misleading monogram.
+ *
+ * [named] is true where the app's name is written next to the badge: a screen reader then skips the
+ * picture instead of saying the name twice.
  */
 @Composable
-fun SourceBadge(packageName: String, modifier: Modifier = Modifier, size: Dp = 20.dp, label: String? = null) {
+fun SourceBadge(packageName: String, modifier: Modifier = Modifier, size: Dp = 20.dp, label: String? = null, named: Boolean = false) {
     val icon = rememberAppIcon(packageName)
     val installedLabel = rememberAppLabel(packageName)
     val name = label ?: installedLabel
     if (icon != null) {
         Image(
             bitmap = icon,
-            contentDescription = name,
+            contentDescription = name.takeUnless { named },
             modifier = modifier.size(size).clip(CircleShape),
         )
     } else {
-        MonogramAvatar(label = name, key = packageName, modifier = modifier, size = size)
+        MonogramAvatar(label = name, key = packageName, modifier = modifier, size = size, description = name.takeUnless { named })
     }
 }
 
