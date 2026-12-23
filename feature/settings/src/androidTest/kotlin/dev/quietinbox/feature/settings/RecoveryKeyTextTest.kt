@@ -77,9 +77,9 @@ class RecoveryKeyTextTest {
 
         /** About one random key in 150 starts with four digits and goes on with a letter; these all do, and some do not. */
         val KEYS: List<ByteArray> = Random(1_224).let { random ->
-            val all = generateSequence { ByteArray(RecoveryKeyCodec.KEY_BYTES).also(random::nextBytes) }
-            all.filter { bytes -> RecoveryKeyCodec.encode(bytes).let { it.take(4).all(Char::isDigit) && it[5].isLetter() } }.take(40).toList() +
-                all.take(160).toList()
+            fun next() = ByteArray(RecoveryKeyCodec.KEY_BYTES).also(random::nextBytes)
+            fun changesPlaces(bytes: ByteArray) = RecoveryKeyCodec.encode(bytes).let { it.take(4).all(Char::isDigit) && it[5].isLetter() }
+            generateSequence(::next).filter(::changesPlaces).take(40).toList() + List(160) { next() }
         }
     }
 }

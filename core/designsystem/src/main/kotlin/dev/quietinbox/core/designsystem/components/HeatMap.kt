@@ -23,6 +23,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
@@ -43,7 +44,6 @@ fun HeatMapChart(
     columnLabels: Map<Int, String> = emptyMap(),
     cellHeight: Dp = 16.dp,
     gap: Dp = 2.dp,
-    rowLabelWidth: Dp = 30.dp,
     lowColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
     highColor: Color = MaterialTheme.colorScheme.primary,
 ) {
@@ -52,17 +52,22 @@ fun HeatMapChart(
     if (rows == 0 || columns == 0) return
     val max = (values.maxOfOrNull { row -> row.maxOrNull() ?: 0 } ?: 0).coerceAtLeast(1)
     val labelColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val gridHeight = cellHeight * rows + gap * (rows - 1)
+    val labelStyle = MaterialTheme.typography.labelSmall
+    // The names of the days come from the system: some are wider than others, and all grow with the font.
+    val rowLabelWidth = maxOf(30.dp, rowLabels.map { textWidth(it, labelStyle) }.maxOrNull()?.plus(4.dp) ?: 0.dp)
+    val rowHeight = maxOf(cellHeight, with(LocalDensity.current) { labelStyle.lineHeight.toDp() })
+    val gridHeight = rowHeight * rows + gap * (rows - 1)
 
     Column(modifier = modifier.semantics { contentDescription = description }) {
         Row(verticalAlignment = Alignment.Top) {
             Column(Modifier.width(rowLabelWidth)) {
                 for (index in 0 until rows) {
-                    Box(Modifier.height(cellHeight), contentAlignment = Alignment.CenterStart) {
+                    Box(Modifier.height(rowHeight), contentAlignment = Alignment.CenterStart) {
                         Text(
                             rowLabels.getOrElse(index) { "" },
-                            style = MaterialTheme.typography.labelSmall,
+                            style = labelStyle,
                             color = labelColor,
+                            softWrap = false,
                             maxLines = 1,
                         )
                     }
@@ -79,7 +84,7 @@ fun HeatMapChart(
                         val count = counts.getOrElse(column) { 0 }
                         drawRoundRect(
                             color = if (count <= 0) lowColor else lerp(lowColor, highColor, count.toFloat() / max),
-                            topLeft = Offset(column * (cellW + gapPx), row * (cellH + gapPx)),
+                            topLeft = Offset(columnFromLeft(column, columns) * (cellW + gapPx), row * (cellH + gapPx)),
                             size = Size(cellW, cellH),
                             cornerRadius = radius,
                         )
@@ -91,13 +96,7 @@ fun HeatMapChart(
             Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
                 Spacer(Modifier.width(rowLabelWidth))
                 for (column in 0 until columns) {
-                    Text(
-                        columnLabels[column] ?: "",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = labelColor,
-                        maxLines = 1,
-                        modifier = Modifier.weight(1f),
-                    )
+                    ColumnLabel(columnLabels[column], last = column == columns - 1)
                 }
             }
         }
