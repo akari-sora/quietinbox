@@ -367,9 +367,10 @@
     <string name="backup_failed_corrupt">Die Sicherungsdatei ist beschädigt: Einige Daten sind nicht lesbar.</string>
     <string name="backup_file_name">quietinbox-backup-%1$s.qibk</string>
     <string name="readable_export">Lesbare Kopie exportieren</string>
-    <string name="readable_export_desc">Speichert deine Kopien als Webseite oder Tabelle, die andere Apps öffnen können. Bilder sind nicht enthalten. Die Datei ist nicht verschlüsselt und lässt sich nicht wiederherstellen.</string>
+    <string name="readable_export_desc">Speichert deine Kopien als Webseite oder Tabelle, die andere Apps öffnen können. Bilder sind nicht enthalten. Die Datei ist nicht verschlüsselt und eignet sich nicht zum Wiederherstellen.</string>
     <string name="readable_export_warn_title">Diese Datei ist nicht verschlüsselt</string>
-    <string name="readable_export_warn_body">Wer diese Datei bekommt, kann deine Nachrichten lesen. Auch andere Apps auf diesem Gerät können sie möglicherweise öffnen. Bewahre sie sicher auf und lösche sie, wenn du sie nicht mehr brauchst.</string>
+    <string name="readable_export_warn_body">Wer diese Datei bekommt, kann deine Nachrichten lesen. Auch andere Apps auf diesem Gerät können sie möglicherweise öffnen. Wählst du einen Cloud-Ordner, verlässt die unverschlüsselte Datei dieses Gerät. Bewahre sie sicher auf und lösche sie, wenn du sie nicht mehr brauchst.</string>
+    <string name="readable_export_no_images">Bilder sind nicht enthalten.</string>
     <string name="readable_export_html">Webseite (HTML)</string>
     <string name="readable_export_csv">Tabelle (CSV)</string>
     <string name="readable_export_confirm">Speicherort auswählen</string>

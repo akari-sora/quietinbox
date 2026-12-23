@@ -9,7 +9,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.quietinbox.core.model.BuildInfo
 import dev.quietinbox.platform.backup.BackupResult
 import dev.quietinbox.platform.backup.BackupService
-import dev.quietinbox.platform.backup.ReadableExportResult
 import dev.quietinbox.platform.backup.ReadableExportService
 import dev.quietinbox.platform.crypto.KeyResult
 import dev.quietinbox.platform.storage.repo.DemoData
@@ -42,7 +41,6 @@ data class SettingsUiState(
     val lastBackup: BackupResult? = null,
     /** A readable export is being written; it has its own flag because Stop belongs to backups. */
     val readableRunning: Boolean = false,
-    val lastReadable: ReadableExportResult? = null,
     /** Gates the Developer section; false in every release build. */
     val developerTools: Boolean = false,
     val lastDemo: DemoResult? = null,
@@ -78,7 +76,7 @@ class SettingsViewModel @Inject constructor(
     private val local = MutableStateFlow(SettingsUiState(versionName = versionName(), developerTools = buildInfo.debug))
     private var backupJob: Job? = null
 
-    val state: StateFlow<SettingsUiState> = combine(settings.settings, local) { s, l -> l.copy(settings = s) }
+    val state: StateFlow<SettingsUiState> = combine(settings.settings, local, readable.state) { s, l, r -> l.copy(settings = s, busy = l.busy || r.running, readableRunning = r.running) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), local.value)
 
     private fun versionName(): String = runCatching {
@@ -126,13 +124,7 @@ class SettingsViewModel @Inject constructor(
     }
 
     /** Every conversation as an unencrypted file people can read. */
-    fun exportReadable(target: Uri, html: Boolean) = viewModelScope.launch {
-        local.update { it.copy(busy = true, readableRunning = true, lastReadable = null) }
-        val result = readable.export(target, html)
-        local.update { it.copy(busy = false, readableRunning = false, lastReadable = result) }
-    }
-
-    fun clearReadableResult() = local.update { it.copy(lastReadable = null) }
+    fun exportReadable(target: Uri, html: Boolean) = readable.start(target, html)
 
     fun import(source: Uri, key: String) {
         backupJob = viewModelScope.launch {

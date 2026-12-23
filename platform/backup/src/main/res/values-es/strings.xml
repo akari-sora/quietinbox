@@ -2,7 +2,7 @@
 <!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
 <resources>
     <string name="export_title">Copias de notificaciones de QuietInbox</string>
-    <string name="export_note">Guardado el %1$s. Este archivo no está cifrado. Contiene solo lo que había en las notificaciones; lo que las apps no mostraron allí no está aquí.</string>
+    <string name="export_note">Guardado el %1$s. Este archivo no está cifrado. Contiene solo lo que había en las notificaciones; lo que las apps no mostraron allí no está aquí. No incluye imágenes.</string>
     <string name="export_col_time">Hora</string>
     <string name="export_col_app">App</string>
     <string name="export_col_conversation">Conversación</string>
@@ -12,11 +12,14 @@
     <string name="export_sender_self">Yo</string>
     <string name="export_sender_unknown">Remitente desconocido</string>
     <string name="export_untitled">Conversación sin nombre</string>
+    <string name="export_identity_inferred">Identidad probable</string>
+    <string name="export_identity_unresolved">Identidad dudosa</string>
     <string name="export_repeat">posible repetición</string>
     <string name="export_preview_hidden">vista previa oculta</string>
     <string name="export_shortened">recortado en la notificación</string>
     <string name="export_edited">editado ×%1$d</string>
-    <string name="export_image">Copia de una imagen</string>
+    <string name="export_test">prueba</string>
+    <string name="export_image">la imagen no está en este archivo</string>
     <string name="export_image_placeholder">la notificación no traía la imagen</string>
     <string name="export_image_off">copia de imágenes desactivada</string>
     <string name="export_image_failed">no se pudo copiar la imagen</string>

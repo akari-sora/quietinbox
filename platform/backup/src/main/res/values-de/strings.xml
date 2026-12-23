@@ -2,7 +2,7 @@
 <!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
 <resources>
     <string name="export_title">Benachrichtigungskopien aus QuietInbox</string>
-    <string name="export_note">Gespeichert am %1$s. Diese Datei ist nicht verschlüsselt. Sie enthält nur, was in Benachrichtigungen stand; was die Apps dort nicht gezeigt haben, fehlt hier.</string>
+    <string name="export_note">Gespeichert am %1$s. Diese Datei ist nicht verschlüsselt. Sie enthält nur, was in Benachrichtigungen stand; was die Apps dort nicht gezeigt haben, fehlt hier. Bilder sind nicht enthalten.</string>
     <string name="export_col_time">Zeit</string>
     <string name="export_col_app">App</string>
     <string name="export_col_conversation">Unterhaltung</string>
@@ -12,11 +12,14 @@
     <string name="export_sender_self">Ich</string>
     <string name="export_sender_unknown">Unbekannter Absender</string>
     <string name="export_untitled">Unterhaltung ohne Namen</string>
+    <string name="export_identity_inferred">Zuordnung wahrscheinlich</string>
+    <string name="export_identity_unresolved">Zuordnung unsicher</string>
     <string name="export_repeat">mögliche Wiederholung</string>
     <string name="export_preview_hidden">Vorschau ausgeblendet</string>
     <string name="export_shortened">in der Benachrichtigung gekürzt</string>
     <string name="export_edited">bearbeitet ×%1$d</string>
-    <string name="export_image">Kopie eines Bildes</string>
+    <string name="export_test">Test</string>
+    <string name="export_image">Bild nicht in dieser Datei</string>
     <string name="export_image_placeholder">Bild nicht in der Benachrichtigung</string>
     <string name="export_image_off">Bildkopien sind aus</string>
     <string name="export_image_failed">Bild konnte nicht kopiert werden</string>

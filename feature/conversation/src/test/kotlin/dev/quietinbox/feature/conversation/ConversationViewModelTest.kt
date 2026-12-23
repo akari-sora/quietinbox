@@ -1,10 +1,12 @@
 package dev.quietinbox.feature.conversation
 
 import android.content.Context
+import android.net.Uri
 import dev.quietinbox.core.model.Conversation
 import dev.quietinbox.core.model.Message
 import dev.quietinbox.platform.backup.ReadableExportResult
 import dev.quietinbox.platform.backup.ReadableExportService
+import dev.quietinbox.platform.backup.ReadableExportState
 import dev.quietinbox.platform.crypto.KeyFailure
 import dev.quietinbox.platform.media.MediaCopier
 import dev.quietinbox.platform.storage.db.VaultState
@@ -12,12 +14,10 @@ import dev.quietinbox.platform.storage.repo.InboxRepository
 import dev.quietinbox.platform.storage.repo.VaultRepository
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
-import io.mockk.coEvery
-import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.verify
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,7 +46,8 @@ class ConversationViewModelTest : FunSpec({
         val inbox: InboxRepository = mockk(relaxed = true)
         val media: MediaCopier = mockk(relaxed = true)
         val vault: VaultRepository = mockk()
-        val readable: ReadableExportService = mockk()
+        val export = MutableStateFlow(ReadableExportState())
+        val readable: ReadableExportService = mockk(relaxed = true) { every { state } returns export }
         val vaultState = MutableStateFlow<VaultState>(VaultState.Opening)
         val conversation: Conversation = mockk(relaxed = true)
         val message: Message = mockk(relaxed = true)
@@ -81,18 +82,19 @@ class ConversationViewModelTest : FunSpec({
         collector.cancel()
     }
 
-    test("the export covers this conversation only, and a second tap does not start another") {
+    test("the export covers this conversation only and belongs to the app, not to the page") {
         val h = Harness()
-        val gate = CompletableDeferred<Unit>()
-        coEvery { h.readable.export(any(), any(), any()) } coAnswers { gate.await(); ReadableExportResult.Done(3) }
         val vm = h.viewModel()
-        vm.exportReadable(mockk(), html = false)
-        vm.exportReadable(mockk(), html = false)
-        vm.export.value.running shouldBe true
+        val target = mockk<Uri>()
+        vm.exportReadable(target, html = false)
+        verify(exactly = 1) { h.readable.start(target, false, 7L) }
 
-        gate.complete(Unit)
-        awaitUntil { vm.export.value shouldBe ConversationViewModel.Export(result = ReadableExportResult.Done(3)) }
-        coVerify(exactly = 1) { h.readable.export(any(), false, 7L) }
+        val collector = launch { vm.exporting.collect {} }
+        h.export.value = ReadableExportState(running = true)
+        awaitUntil { vm.exporting.value shouldBe true }
+        h.export.value = ReadableExportState(result = ReadableExportResult.Done(3))
+        awaitUntil { vm.exporting.value shouldBe false }
+        collector.cancel()
     }
 
     test("the time a copy was saved is shown only when the clock says something else") {

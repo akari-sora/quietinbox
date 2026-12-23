@@ -2,7 +2,7 @@
 <!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
 <resources>
     <string name="export_title">Копии уведомлений из QuietInbox</string>
-    <string name="export_note">Сохранено: %1$s. Этот файл не зашифрован. В нём только то, что было в уведомлениях; того, что приложения там не показали, здесь нет.</string>
+    <string name="export_note">Сохранено: %1$s. Этот файл не зашифрован. В нём только то, что было в уведомлениях; того, что приложения там не показали, здесь нет. Изображения не включаются.</string>
     <string name="export_col_time">Время</string>
     <string name="export_col_app">Приложение</string>
     <string name="export_col_conversation">Чат</string>
@@ -12,11 +12,14 @@
     <string name="export_sender_self">Я</string>
     <string name="export_sender_unknown">Неизвестный отправитель</string>
     <string name="export_untitled">Чат без названия</string>
+    <string name="export_identity_inferred">Вероятный собеседник</string>
+    <string name="export_identity_unresolved">Собеседник не определён</string>
     <string name="export_repeat">возможный повтор</string>
     <string name="export_preview_hidden">текст скрыт</string>
     <string name="export_shortened">сокращено в уведомлении</string>
     <string name="export_edited">изменено ×%1$d</string>
-    <string name="export_image">Копия изображения</string>
+    <string name="export_test">тест</string>
+    <string name="export_image">изображения нет в этом файле</string>
     <string name="export_image_placeholder">изображения не было в уведомлении</string>
     <string name="export_image_off">копирование изображений выключено</string>
     <string name="export_image_failed">не удалось скопировать изображение</string>

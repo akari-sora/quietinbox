@@ -2,7 +2,7 @@
 <!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
 <resources>
     <string name="export_title">Notification copies from QuietInbox</string>
-    <string name="export_note">Saved on %1$s. This file is not encrypted. It holds only what was in notifications; anything the apps did not show there is missing.</string>
+    <string name="export_note">Saved on %1$s. This file is not encrypted. It holds only the text that was in notifications. Images are not included, and anything the apps did not show there is missing.</string>
     <string name="export_col_time">Time</string>
     <string name="export_col_app">App</string>
     <string name="export_col_conversation">Conversation</string>
@@ -12,11 +12,14 @@
     <string name="export_sender_self">Me</string>
     <string name="export_sender_unknown">Unknown sender</string>
     <string name="export_untitled">Untitled conversation</string>
+    <string name="export_identity_inferred">Identity likely</string>
+    <string name="export_identity_unresolved">Identity uncertain</string>
     <string name="export_repeat">possible repeat</string>
     <string name="export_preview_hidden">preview hidden</string>
     <string name="export_shortened">shortened in a notification</string>
     <string name="export_edited">edited ×%1$d</string>
-    <string name="export_image">Image copy</string>
+    <string name="export_test">test</string>
+    <string name="export_image">image not in this file</string>
     <string name="export_image_placeholder">image not in the notification</string>
     <string name="export_image_off">image copies are off</string>
     <string name="export_image_failed">image could not be copied</string>

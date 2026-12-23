@@ -47,6 +47,7 @@ fun rememberReadableExport(onHtml: (fileName: String) -> Unit, onCsv: (fileName:
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(stringResource(R.string.readable_export_warn_body))
+                    Text(stringResource(R.string.readable_export_no_images))
                     Column(Modifier.selectableGroup()) {
                         FormatRow(stringResource(R.string.readable_export_html), html) { html = true }
                         FormatRow(stringResource(R.string.readable_export_csv), !html) { html = false }

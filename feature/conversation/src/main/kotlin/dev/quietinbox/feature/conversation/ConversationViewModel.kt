@@ -12,7 +12,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.quietinbox.core.model.Conversation
 import dev.quietinbox.core.model.Message
-import dev.quietinbox.platform.backup.ReadableExportResult
 import dev.quietinbox.platform.backup.ReadableExportService
 import dev.quietinbox.platform.media.MediaCopier
 import dev.quietinbox.platform.storage.db.VaultState
@@ -25,7 +24,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
@@ -140,19 +138,11 @@ class ConversationViewModel @AssistedInject constructor(
         return OpenSourceResult.Launch(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
-    /** The readable export of this conversation: running, and how the last one ended. */
-    data class Export(val running: Boolean = false, val result: ReadableExportResult? = null)
+    /** True while any readable export is written. How it ended is said by the app, on whatever page the user is then. */
+    val exporting: StateFlow<Boolean> = readable.state.map { it.running }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), readable.state.value.running)
 
-    private val _export = MutableStateFlow(Export())
-    val export: StateFlow<Export> = _export.asStateFlow()
-
-    fun exportReadable(target: Uri, html: Boolean) {
-        if (_export.value.running) return
-        _export.value = Export(running = true)
-        viewModelScope.launch { _export.value = Export(result = readable.export(target, html, conversationId)) }
-    }
-
-    fun clearExportResult() = _export.update { it.copy(result = null) }
+    fun exportReadable(target: Uri, html: Boolean) = readable.start(target, html, conversationId)
 
     suspend fun loadThumbnail(blobId: Long): ByteArray? = media.load(blobId, thumbnail = true)
 

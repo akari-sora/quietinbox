@@ -409,7 +409,8 @@
     <string name="readable_export">تصدير نسخة قابلة للقراءة</string>
     <string name="readable_export_desc">يحفظ نُسخك كصفحة ويب أو جدول تستطيع التطبيقات الأخرى فتحه. الصور غير مشمولة. الملف غير مشفّر ولا يمكن الاستعادة منه.</string>
     <string name="readable_export_warn_title">هذا الملف غير مشفّر</string>
-    <string name="readable_export_warn_body">من يحصل على هذا الملف يستطيع قراءة رسائلك. وقد تستطيع تطبيقات أخرى على هذا الجهاز فتحه أيضًا. احفظه في مكان آمن واحذفه عندما لا تعود بحاجة إليه.</string>
+    <string name="readable_export_warn_body">من يحصل على هذا الملف يستطيع قراءة رسائلك. وقد تستطيع تطبيقات أخرى على هذا الجهاز فتحه أيضًا. إذا اخترت مجلدًا سحابيًا فسيغادر الملف غير المشفّر هذا الجهاز. احفظه في مكان آمن واحذفه عندما لا تعود بحاجة إليه.</string>
+    <string name="readable_export_no_images">الصور غير مشمولة.</string>
     <string name="readable_export_html">صفحة ويب (HTML)</string>
     <string name="readable_export_csv">جدول (CSV)</string>
     <string name="readable_export_confirm">اختيار مكان الحفظ</string>

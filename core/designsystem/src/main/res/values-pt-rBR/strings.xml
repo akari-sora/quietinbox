@@ -377,9 +377,10 @@
     <string name="backup_failed_corrupt">O arquivo de backup está danificado: há dados que não podem ser lidos.</string>
     <string name="backup_file_name">quietinbox-backup-%1$s.qibk</string>
     <string name="readable_export">Exportar uma cópia legível</string>
-    <string name="readable_export_desc">Salva suas cópias como página da web ou tabela que outros apps podem abrir. As imagens não são incluídas. O arquivo não é criptografado e não pode ser restaurado.</string>
+    <string name="readable_export_desc">Salva suas cópias como página da web ou tabela que outros apps podem abrir. As imagens não são incluídas. O arquivo não é criptografado e não serve para restaurar.</string>
     <string name="readable_export_warn_title">Este arquivo não é criptografado</string>
-    <string name="readable_export_warn_body">Quem tiver este arquivo pode ler suas mensagens. Outros apps deste dispositivo talvez também consigam abri-lo. Guarde-o em um lugar seguro e exclua quando não precisar mais.</string>
+    <string name="readable_export_warn_body">Quem tiver este arquivo pode ler suas mensagens. Outros apps deste dispositivo talvez também consigam abri-lo. Se você escolher uma pasta na nuvem, o arquivo sem criptografia sai deste dispositivo. Guarde-o em um lugar seguro e exclua quando não precisar mais.</string>
+    <string name="readable_export_no_images">As imagens não são incluídas.</string>
     <string name="readable_export_html">Página da web (HTML)</string>
     <string name="readable_export_csv">Tabela (CSV)</string>
     <string name="readable_export_confirm">Escolher onde salvar</string>

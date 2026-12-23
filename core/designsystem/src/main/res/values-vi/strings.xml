@@ -359,7 +359,8 @@
     <string name="readable_export">Xuất bản đọc được</string>
     <string name="readable_export_desc">Lưu các bản lưu của bạn thành trang web hoặc bảng mà ứng dụng khác mở được. Không kèm ảnh. Tệp không được mã hóa và không dùng để khôi phục được.</string>
     <string name="readable_export_warn_title">Tệp này không được mã hóa</string>
-    <string name="readable_export_warn_body">Bất kỳ ai có tệp này đều đọc được tin nhắn của bạn. Các ứng dụng khác trên thiết bị cũng có thể mở được. Hãy cất ở nơi an toàn và xóa khi không cần nữa.</string>
+    <string name="readable_export_warn_body">Bất kỳ ai có tệp này đều đọc được tin nhắn của bạn. Các ứng dụng khác trên thiết bị cũng có thể mở được. Nếu bạn chọn thư mục đám mây, tệp không mã hóa này sẽ rời khỏi thiết bị. Hãy cất ở nơi an toàn và xóa khi không cần nữa.</string>
+    <string name="readable_export_no_images">Không kèm ảnh.</string>
     <string name="readable_export_html">Trang web (HTML)</string>
     <string name="readable_export_csv">Bảng (CSV)</string>
     <string name="readable_export_confirm">Chọn nơi lưu</string>

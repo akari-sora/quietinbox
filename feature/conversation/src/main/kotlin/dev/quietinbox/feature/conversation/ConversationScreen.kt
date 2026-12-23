@@ -63,9 +63,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -115,7 +112,6 @@ import dev.quietinbox.core.designsystem.components.dayLabel
 import dev.quietinbox.core.designsystem.components.identityLabel
 import dev.quietinbox.core.designsystem.components.mediaLabel
 import dev.quietinbox.core.designsystem.components.originLabel
-import dev.quietinbox.core.designsystem.components.readableExportText
 import dev.quietinbox.core.designsystem.components.rememberReadableExport
 import dev.quietinbox.core.designsystem.components.textWidth
 import dev.quietinbox.core.designsystem.components.truncationLabel
@@ -127,7 +123,6 @@ import dev.quietinbox.core.model.DedupState
 import dev.quietinbox.core.model.MediaState
 import dev.quietinbox.core.model.Message
 import dev.quietinbox.core.model.TimestampQuality
-import dev.quietinbox.platform.backup.ReadableExportResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -191,21 +186,11 @@ fun ConversationScreen(
     }
 
     val conversation = state.conversation
-    val snackbar = remember { SnackbarHostState() }
-    val export by viewModel.export.collectAsStateWithLifecycle()
+    val exporting by viewModel.exporting.collectAsStateWithLifecycle()
     val htmlFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/html")) { uri -> if (uri != null) viewModel.exportReadable(uri, html = true) }
     val csvFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri -> if (uri != null) viewModel.exportReadable(uri, html = false) }
     val openExport = rememberReadableExport(htmlFile::launch, csvFile::launch)
-    val exportText = export.result?.let { readableExportText((it as? ReadableExportResult.Done)?.messages) }
-        ?: if (export.running) stringResource(R.string.readable_export_running) else null
-    LaunchedEffect(export) {
-        if (exportText == null) return@LaunchedEffect
-        // While it runs the line stays; the result replaces it and leaves by itself.
-        snackbar.showSnackbar(exportText, duration = if (export.running) SnackbarDuration.Indefinite else SnackbarDuration.Long)
-        if (!export.running) viewModel.clearExportResult()
-    }
     Scaffold(
-        snackbarHost = { SnackbarHost(snackbar) },
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
@@ -232,7 +217,7 @@ fun ConversationScreen(
                             onPin = { viewModel.setPinned(!conversation.pinned) },
                             onArchive = { viewModel.setArchived(!conversation.archived) },
                             onExport = openExport,
-                            exporting = export.running,
+                            exporting = exporting,
                         )
                     }
                 },

@@ -2,7 +2,7 @@
 <!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
 <resources>
     <string name="export_title">QuietInbox 通知副本</string>
-    <string name="export_note">保存时间：%1$s。这个文件没有加密。里面只有通知带到的内容，应用没有显示在通知里的都不在这里。</string>
+    <string name="export_note">保存时间：%1$s。这个文件没有加密。里面只有通知带到的文字，不含图片；应用没有显示在通知里的也不在这里。</string>
     <string name="export_col_time">时间</string>
     <string name="export_col_app">应用</string>
     <string name="export_col_conversation">对话</string>
@@ -12,11 +12,14 @@
     <string name="export_sender_self">我</string>
     <string name="export_sender_unknown">未知发送者</string>
     <string name="export_untitled">未命名对话</string>
+    <string name="export_identity_inferred">身份大致确定</string>
+    <string name="export_identity_unresolved">身份不确定</string>
     <string name="export_repeat">可能重复</string>
     <string name="export_preview_hidden">预览已隐藏</string>
     <string name="export_shortened">在通知里被截短</string>
     <string name="export_edited">已修改 ×%1$d</string>
-    <string name="export_image">图片副本</string>
+    <string name="export_test">测试</string>
+    <string name="export_image">图片不在这个文件里</string>
     <string name="export_image_placeholder">通知里没有图片</string>
     <string name="export_image_off">没有开启图片副本</string>
     <string name="export_image_failed">图片复制失败</string>

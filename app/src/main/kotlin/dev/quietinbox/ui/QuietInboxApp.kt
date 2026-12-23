@@ -38,6 +38,8 @@ import dev.quietinbox.core.designsystem.components.LoadingScreen
 import dev.quietinbox.core.designsystem.theme.QuietInboxTheme
 import dev.quietinbox.core.designsystem.theme.QuietThemeMode
 import dev.quietinbox.feature.onboarding.OnboardingScreen
+import dev.quietinbox.platform.backup.ReadableExportService
+import dev.quietinbox.platform.backup.ReadableExportState
 import dev.quietinbox.platform.storage.settings.AppSettings
 import dev.quietinbox.platform.storage.settings.SettingsRepository
 import dev.quietinbox.platform.storage.settings.ThemeMode
@@ -51,7 +53,11 @@ import javax.inject.Inject
 class AppViewModel @Inject constructor(
     settings: SettingsRepository,
     val lock: LockController,
+    private val readable: ReadableExportService,
 ) : ViewModel() {
+    val export: StateFlow<ReadableExportState> = readable.state
+    fun exportResultShown() = readable.resultShown()
+
     val settings: StateFlow<AppSettings?> = settings.settings.map { it }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 }
@@ -90,7 +96,10 @@ fun QuietInboxApp(activity: FragmentActivity, viewModel: AppViewModel = hiltView
                 s == null || locked == null -> LoadingScreen()
                 locked == true -> LockScreen(onUnlock = { viewModel.lock.prompt(activity, activity.getString(R.string.lock_prompt_title)) }, canAuthenticate = viewModel.lock.canAuthenticate())
                 !s.onboardingCompleted -> OnboardingScreen(onFinished = {})
-                else -> MainNavigation()
+                else -> {
+                    val export by viewModel.export.collectAsStateWithLifecycle()
+                    MainNavigation(export, viewModel::exportResultShown)
+                }
             }
         }
     }

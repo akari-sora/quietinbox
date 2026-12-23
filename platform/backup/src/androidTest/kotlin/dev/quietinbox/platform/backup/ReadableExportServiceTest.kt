@@ -20,16 +20,25 @@ import dev.quietinbox.platform.storage.repo.IngestRepository
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldNotContain
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 /** The copy for people to read, from a real vault: what is in it, what is not, and what it says about gaps. */
 @RunWith(AndroidJUnit4::class)
@@ -106,6 +115,39 @@ class ReadableExportServiceTest {
         table shouldContain "'=1+1"
         table shouldNotContain "sampai jumpa"
         table.trimEnd().lines().size shouldBe 3
+    }
+
+    /** The page is left while the destination is still taking the file, as a slow card or a cloud folder does. */
+    @Test
+    fun theFileIsCompleteAndItsResultIsKeptWhenWhoeverStartedItIsGone(): Unit = runBlocking {
+        fill()
+        val writing = CountDownLatch(1)
+        val goOn = CountDownLatch(1)
+        service.openOutput = { FileOutputStream(target).also { writing.countDown(); goOn.await(10, TimeUnit.SECONDS) } }
+        val page = CoroutineScope(Job() + Dispatchers.IO)
+        page.launch { service.start(Uri.fromFile(target), html = true) }
+        withContext(Dispatchers.IO) { writing.await(10, TimeUnit.SECONDS) } shouldBe true
+        service.state.value shouldBe ReadableExportState(running = true)
+        // A second tap meanwhile, from another page, is not a second export.
+        service.start(Uri.fromFile(File(context.cacheDir, "second.out")), html = false)
+
+        page.cancel()
+        goOn.countDown()
+
+        withTimeout(10_000) { service.state.first { !it.running } }.result shouldBe ReadableExportResult.Done(2)
+        target.readText().trimEnd().endsWith("</html>") shouldBe true
+        File(context.cacheDir, "second.out").exists() shouldBe false
+        service.resultShown()
+        service.state.value shouldBe ReadableExportState()
+    }
+
+    @Test
+    fun aGapNamesItsAppAndAnIdentityThatIsNotProvenSaysSo(): Unit = runBlocking {
+        fill()
+        service.export(Uri.fromFile(target), html = false) shouldBe ReadableExportResult.Done(2)
+        val lines = target.readText().trimEnd().lines()
+        lines.filter { "sampai jumpa" in it }.single() shouldContain context.getString(R.string.export_identity_inferred)
+        for (app in listOf(KnownSources.TELEGRAM, KnownSources.WHATSAPP)) lines.count { "Possible gap" in it && app in it } shouldBe 1
     }
 
     @Test

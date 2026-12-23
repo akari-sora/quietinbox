@@ -359,7 +359,8 @@
     <string name="readable_export">导出可阅读的副本</string>
     <string name="readable_export_desc">把副本存成网页或表格，其他应用也能打开。不含图片。文件没有加密，也不能用来恢复。</string>
     <string name="readable_export_warn_title">这个文件没有加密</string>
-    <string name="readable_export_warn_body">任何人拿到这个文件都能读你的消息，这台设备上的其他应用也可能打得开。请放在安全的地方，不需要时就删除。</string>
+    <string name="readable_export_warn_body">任何人拿到这个文件都能读你的消息，这台设备上的其他应用也可能打得开。如果选的是云端文件夹，这个没有加密的文件就会离开这台设备。请放在安全的地方，不需要时就删除。</string>
+    <string name="readable_export_no_images">不含图片。</string>
     <string name="readable_export_html">网页（HTML）</string>
     <string name="readable_export_csv">表格（CSV）</string>
     <string name="readable_export_confirm">选择保存位置</string>

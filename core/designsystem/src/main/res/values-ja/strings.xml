@@ -359,7 +359,8 @@
     <string name="readable_export">読める形で書き出す</string>
     <string name="readable_export_desc">コピーを、ほかのアプリで開けるウェブページか表として保存します。画像は含まれません。ファイルは暗号化されず、復元にも使えません。</string>
     <string name="readable_export_warn_title">このファイルは暗号化されません</string>
-    <string name="readable_export_warn_body">このファイルを手にした人は、誰でもメッセージを読めます。この端末のほかのアプリからも開けることがあります。安全な場所に保管し、不要になったら削除してください。</string>
+    <string name="readable_export_warn_body">このファイルを手にした人は、誰でもメッセージを読めます。この端末のほかのアプリからも開けることがあります。クラウドのフォルダを選ぶと、暗号化されていないファイルがこの端末の外に出ます。安全な場所に保管し、不要になったら削除してください。</string>
+    <string name="readable_export_no_images">画像は含まれません。</string>
     <string name="readable_export_html">ウェブページ（HTML）</string>
     <string name="readable_export_csv">表（CSV）</string>
     <string name="readable_export_confirm">保存先を選ぶ</string>

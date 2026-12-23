@@ -1,6 +1,7 @@
 package dev.quietinbox.platform.backup
 
 import java.io.Writer
+import java.text.DecimalFormatSymbols
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -33,12 +34,17 @@ internal data class ReadableMessage(
     val notes: List<String>,
 )
 
+/** A time in which something may be missing; [app] is null when it was the whole capture. */
+internal data class ReadableGap(val atEpochMs: Long?, val app: String?, val text: String)
+
 /** One conversation after the other, then the gaps. Nothing is kept in memory between calls. */
 internal interface ReadableWriter {
     fun begin()
-    fun conversation(title: String, app: String)
+
+    /** [identity] says that who is behind [title] is inferred or unknown; null when it is proven. */
+    fun conversation(title: String, app: String, identity: String?)
     fun message(message: ReadableMessage)
-    fun gaps(sentences: List<Pair<Long?, String>>)
+    fun gaps(gaps: List<ReadableGap>)
     fun end()
 }
 
@@ -60,9 +66,9 @@ internal class HtmlWriter(private val out: Writer, private val words: ReadableWo
         out.write("<title>${esc(words.title)}</title>\n<style>$CSS</style>\n</head>\n<body>\n<h1>${esc(words.title)}</h1>\n<p class=\"n\">${esc(words.note)}</p>\n")
     }
 
-    override fun conversation(title: String, app: String) {
+    override fun conversation(title: String, app: String, identity: String?) {
         close()
-        out.write("<section>\n<h2><bdi>${esc(title)}</bdi> <small><bdi>${esc(app)}</bdi></small></h2>\n")
+        out.write("<section>\n<h2><bdi>${esc(title)}</bdi> <small><bdi>${esc(app)}</bdi>${if (identity == null) "" else " · " + esc(identity)}</small></h2>\n")
         open = true
         day = null
     }
@@ -79,11 +85,11 @@ internal class HtmlWriter(private val out: Writer, private val words: ReadableWo
         out.write("<small>${esc(meta)}</small></div>\n")
     }
 
-    override fun gaps(sentences: List<Pair<Long?, String>>) {
+    override fun gaps(gaps: List<ReadableGap>) {
         close()
-        if (sentences.isEmpty()) return
+        if (gaps.isEmpty()) return
         out.write("<section>\n<h2>${esc(words.gapsTitle)}</h2>\n<ul>\n")
-        for ((_, text) in sentences) out.write("<li>${esc(text)}</li>\n")
+        for (gap in gaps) out.write("<li>${esc(gap.text)}${if (gap.app == null) "" else " · <bdi>${esc(gap.app)}</bdi>"}</li>\n")
         out.write("</ul>\n</section>\n")
     }
 
@@ -104,8 +110,8 @@ internal class HtmlWriter(private val out: Writer, private val words: ReadableWo
             c == '>' -> append("&gt;")
             c == '"' -> append("&quot;")
             c == '\'' -> append("&#39;")
-            // Control characters are not allowed in HTML, not even escaped.
-            c < ' ' && c != '\n' && c != '\t' -> append('\uFFFD')
+            // Other control characters are not allowed in HTML, not even escaped.
+            c < ' ' && c != '\n' && c != '\r' && c != '\t' -> append('\uFFFD')
             else -> append(c)
         }
     }
@@ -121,28 +127,44 @@ internal class HtmlWriter(private val out: Writer, private val words: ReadableWo
 }
 
 /**
- * RFC 4180 with a byte order mark, which is what makes a spreadsheet read it as UTF-8. Times are
- * plain local times in one fixed form, so that a spreadsheet can sort them in every language.
+ * What a spreadsheet of the region splits a table at: where the comma is the decimal sign, a
+ * semicolon. It is the region of the device that counts, not the language chosen for QuietInbox. The
+ * computer that opens the file may be set up differently, so this is the usual case and no promise.
  */
-internal class CsvWriter(private val out: Writer, private val words: ReadableWords, private val zone: ZoneId) : ReadableWriter {
+internal fun tableSeparator(region: Locale): Char = if (DecimalFormatSymbols.getInstance(region).decimalSeparator == ',') ';' else ','
+
+/**
+ * RFC 4180 but for the [separator], with a byte order mark, which is what makes a spreadsheet read it
+ * as UTF-8. Times are plain local times in one fixed form, so that a spreadsheet can sort them in
+ * every language.
+ */
+internal class CsvWriter(private val out: Writer, private val words: ReadableWords, private val zone: ZoneId, private val separator: Char) : ReadableWriter {
     private var title = ""
     private var app = ""
+    private var identity: String? = null
+
+    /** Two people of the same name in one app stay two people, also after the table was sorted by time. */
+    private val used = HashSet<Pair<String, String>>()
 
     override fun begin() {
         out.write("\uFEFF")
         row(words.colTime, words.colApp, words.colConversation, words.colSender, words.colText, words.colNotes)
     }
 
-    override fun conversation(title: String, app: String) {
-        this.title = title
+    override fun conversation(title: String, app: String, identity: String?) {
+        var name = title
+        var number = 2
+        while (!used.add(app to name)) name = "$title (${number++})"
+        this.title = name
         this.app = app
+        this.identity = identity
     }
 
     override fun message(message: ReadableMessage) =
-        row(time(message.atEpochMs), app, title, message.sender, message.body, message.notes.joinToString("; "))
+        row(time(message.atEpochMs), app, title, message.sender, message.body, (message.notes + listOfNotNull(identity)).joinToString(" · "))
 
-    override fun gaps(sentences: List<Pair<Long?, String>>) {
-        for ((at, text) in sentences) row(at?.let(::time).orEmpty(), "", "", "", "", text)
+    override fun gaps(gaps: List<ReadableGap>) {
+        for (gap in gaps) row(gap.atEpochMs?.let(::time).orEmpty(), gap.app.orEmpty(), "", "", "", gap.text)
     }
 
     override fun end() = Unit
@@ -150,7 +172,7 @@ internal class CsvWriter(private val out: Writer, private val words: ReadableWor
     private fun time(epochMs: Long): String = TIME.format(Instant.ofEpochMilli(epochMs).atZone(zone))
 
     private fun row(vararg cells: String) {
-        cells.joinTo(out, ",", postfix = "\r\n") { cell ->
+        cells.joinTo(out, separator.toString(), postfix = "\r\n") { cell ->
             // A message may start like a formula, and a spreadsheet would run it. The apostrophe is
             // the spreadsheet's own mark for "this is text".
             val text = if (cell.isNotEmpty() && cell.first() in "=+-@\t\r") "'$cell" else cell

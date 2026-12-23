@@ -379,7 +379,8 @@
     <string name="readable_export">Exportar una copia legible</string>
     <string name="readable_export_desc">Guarda tus copias como página web o tabla que otras apps pueden abrir. No incluye imágenes. El archivo no está cifrado y no sirve para restaurar.</string>
     <string name="readable_export_warn_title">Este archivo no está cifrado</string>
-    <string name="readable_export_warn_body">Quien consiga este archivo podrá leer tus mensajes. Puede que otras apps de este dispositivo también puedan abrirlo. Guárdalo en un lugar seguro y elimínalo cuando ya no lo necesites.</string>
+    <string name="readable_export_warn_body">Quien consiga este archivo podrá leer tus mensajes. Puede que otras apps de este dispositivo también puedan abrirlo. Si eliges una carpeta en la nube, el archivo sin cifrar sale de este dispositivo. Guárdalo en un lugar seguro y elimínalo cuando ya no lo necesites.</string>
+    <string name="readable_export_no_images">No incluye imágenes.</string>
     <string name="readable_export_html">Página web (HTML)</string>
     <string name="readable_export_csv">Tabla (CSV)</string>
     <string name="readable_export_confirm">Elegir dónde guardarlo</string>

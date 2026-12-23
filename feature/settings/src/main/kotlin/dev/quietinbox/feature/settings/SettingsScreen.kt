@@ -81,11 +81,9 @@ import dev.quietinbox.core.designsystem.components.SectionHeader
 import dev.quietinbox.core.designsystem.components.TimeFormat
 import dev.quietinbox.core.designsystem.components.currentLocale
 import dev.quietinbox.core.designsystem.components.numberText
-import dev.quietinbox.core.designsystem.components.readableExportText
 import dev.quietinbox.core.designsystem.components.rememberReadableExport
 import dev.quietinbox.core.designsystem.components.textWidth
 import dev.quietinbox.platform.backup.BackupResult
-import dev.quietinbox.platform.backup.ReadableExportResult
 import dev.quietinbox.platform.storage.settings.AppLanguage
 import dev.quietinbox.platform.storage.settings.ThemeMode
 import java.time.LocalDate
@@ -126,13 +124,6 @@ fun SettingsScreen(
     val htmlFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/html")) { uri -> if (uri != null) viewModel.exportReadable(uri, html = true) }
     val csvFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri -> if (uri != null) viewModel.exportReadable(uri, html = false) }
     val openReadable = rememberReadableExport(htmlFile::launch, csvFile::launch)
-    val readableText = state.lastReadable?.let { readableExportText((it as? ReadableExportResult.Done)?.messages) }
-    LaunchedEffect(state.lastReadable) {
-        if (readableText != null) {
-            snackbar.showSnackbar(readableText)
-            viewModel.clearReadableResult()
-        }
-    }
 
     val activity = LocalActivity.current
     var languageDialog by rememberSaveable { mutableStateOf(false) }

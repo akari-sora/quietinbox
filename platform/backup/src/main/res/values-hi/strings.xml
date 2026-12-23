@@ -2,7 +2,7 @@
 <!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
 <resources>
     <string name="export_title">QuietInbox से सूचनाओं की कॉपी</string>
-    <string name="export_note">%1$s को सेव की गई। यह फ़ाइल एन्क्रिप्ट नहीं है। इसमें सिर्फ़ वही है जो सूचनाओं में था; जो ऐप ने वहां नहीं दिखाया, वह यहां नहीं है।</string>
+    <string name="export_note">%1$s को सेव की गई। यह फ़ाइल एन्क्रिप्ट नहीं है। इसमें सिर्फ़ वही है जो सूचनाओं में था; जो ऐप ने वहां नहीं दिखाया, वह यहां नहीं है। इसमें इमेज शामिल नहीं हैं।</string>
     <string name="export_col_time">समय</string>
     <string name="export_col_app">ऐप</string>
     <string name="export_col_conversation">बातचीत</string>
@@ -12,11 +12,14 @@
     <string name="export_sender_self">मैं</string>
     <string name="export_sender_unknown">भेजने वाले का पता नहीं</string>
     <string name="export_untitled">बिना नाम की बातचीत</string>
+    <string name="export_identity_inferred">पहचान शायद सही है</string>
+    <string name="export_identity_unresolved">पहचान पक्की नहीं है</string>
     <string name="export_repeat">शायद दोहराया गया</string>
     <string name="export_preview_hidden">झलक छिपी है</string>
     <string name="export_shortened">सूचना में छोटा किया गया</string>
     <string name="export_edited">बदला गया ×%1$d</string>
-    <string name="export_image">इमेज की कॉपी</string>
+    <string name="export_test">जांच</string>
+    <string name="export_image">इमेज इस फ़ाइल में नहीं है</string>
     <string name="export_image_placeholder">सूचना में इमेज नहीं थी</string>
     <string name="export_image_off">इमेज कॉपी करना बंद है</string>
     <string name="export_image_failed">इमेज कॉपी नहीं हो सकी</string>

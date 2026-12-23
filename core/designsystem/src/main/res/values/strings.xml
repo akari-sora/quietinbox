@@ -367,9 +367,10 @@
     <string name="backup_failed_corrupt">The backup file is damaged: an entry could not be read.</string>
     <string name="backup_file_name">quietinbox-backup-%1$s.qibk</string>
     <string name="readable_export">Export a readable copy</string>
-    <string name="readable_export_desc">Saves your copies as a web page or a table that other apps can open. Images are not included. The file is not encrypted and cannot be restored.</string>
+    <string name="readable_export_desc">Saves your copies as a web page or a table that other apps can open. Images are not included. The file is not encrypted and cannot be used to restore your copies.</string>
     <string name="readable_export_warn_title">This file is not encrypted</string>
-    <string name="readable_export_warn_body">Anyone who gets this file can read your messages. Other apps on this device may be able to open it too. Keep it in a safe place and delete it when you no longer need it.</string>
+    <string name="readable_export_warn_body">Anyone who gets this file can read your messages. Other apps on this device may be able to open it too. If you choose a cloud folder, the unencrypted file leaves this device. Keep it in a safe place and delete it when you no longer need it.</string>
+    <string name="readable_export_no_images">Images are not included.</string>
     <string name="readable_export_html">Web page (HTML)</string>
     <string name="readable_export_csv">Table (CSV)</string>
     <string name="readable_export_confirm">Choose where to save</string>

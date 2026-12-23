@@ -357,9 +357,10 @@
     <string name="backup_failed_corrupt">File cadangan rusak: ada data yang tidak dapat dibaca.</string>
     <string name="backup_file_name">quietinbox-backup-%1$s.qibk</string>
     <string name="readable_export">Ekspor salinan yang bisa dibaca</string>
-    <string name="readable_export_desc">Menyimpan salinan Anda sebagai halaman web atau tabel yang bisa dibuka aplikasi lain. Gambar tidak disertakan. File ini tidak dienkripsi dan tidak bisa dipulihkan.</string>
+    <string name="readable_export_desc">Menyimpan salinan Anda sebagai halaman web atau tabel yang bisa dibuka aplikasi lain. Gambar tidak disertakan. File ini tidak dienkripsi dan tidak bisa dipakai untuk memulihkan salinan.</string>
     <string name="readable_export_warn_title">File ini tidak dienkripsi</string>
-    <string name="readable_export_warn_body">Siapa pun yang mendapatkan file ini dapat membaca pesan Anda. Aplikasi lain di perangkat ini mungkin juga bisa membukanya. Simpan di tempat aman dan hapus jika sudah tidak diperlukan.</string>
+    <string name="readable_export_warn_body">Siapa pun yang mendapatkan file ini dapat membaca pesan Anda. Aplikasi lain di perangkat ini mungkin juga bisa membukanya. Jika Anda memilih folder cloud, file ini keluar dari perangkat Anda tanpa enkripsi. Simpan di tempat aman dan hapus jika sudah tidak diperlukan.</string>
+    <string name="readable_export_no_images">Gambar tidak disertakan.</string>
     <string name="readable_export_html">Halaman web (HTML)</string>
     <string name="readable_export_csv">Tabel (CSV)</string>
     <string name="readable_export_confirm">Pilih tempat menyimpan</string>

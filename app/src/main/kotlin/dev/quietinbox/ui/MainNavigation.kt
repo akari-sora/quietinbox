@@ -1,11 +1,14 @@
 package dev.quietinbox.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Inbox
 import androidx.compose.material.icons.filled.Insights
@@ -24,12 +27,17 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
@@ -49,12 +57,15 @@ import androidx.navigation3.ui.NavDisplay
 import androidx.window.core.layout.WindowSizeClass
 import dev.quietinbox.core.designsystem.R
 import dev.quietinbox.core.designsystem.components.EmptyState
+import dev.quietinbox.core.designsystem.components.readableExportText
 import dev.quietinbox.feature.analytics.AnalyticsScreen
 import dev.quietinbox.feature.conversation.ConversationScreen
 import dev.quietinbox.feature.health.HealthScreen
 import dev.quietinbox.feature.inbox.InboxScreen
 import dev.quietinbox.feature.search.SearchScreen
 import dev.quietinbox.feature.settings.SettingsScreen
+import dev.quietinbox.platform.backup.ReadableExportResult
+import dev.quietinbox.platform.backup.ReadableExportState
 import kotlinx.serialization.Serializable
 
 @Serializable data object InboxRoute : NavKey
@@ -96,7 +107,7 @@ private val topLevel = listOf(
  * the rail (FT-02).
  */
 @Composable
-fun MainNavigation() {
+fun MainNavigation(export: ReadableExportState, onExportResultShown: () -> Unit) {
     val backStack = rememberNavBackStack(InboxRoute)
     val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
     val railLayout = windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
@@ -178,6 +189,21 @@ fun MainNavigation() {
         )
     }
 
+    val bottomBar = !railLayout && showChrome
+    val exportMessage: @Composable BoxScope.() -> Unit = {
+        ReadableExportMessage(
+            export = export,
+            onResultShown = onExportResultShown,
+            // On its own page the export says that it runs; there only the result is news.
+            showRunning = current !is SettingsRoute,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .then(if (bottomBar) Modifier else Modifier.navigationBarsPadding())
+                // The conversation has its own toolbar down there, which has to stay in reach.
+                .padding(bottom = if (current is ConversationRoute) CONVERSATION_TOOLBAR else 0.dp),
+        )
+    }
+
     if (railLayout) {
         Row(Modifier.fillMaxSize()) {
             val labelSize = navigationLabelSize(RAIL_LABEL_WIDTH)
@@ -191,12 +217,18 @@ fun MainNavigation() {
                     )
                 }
             }
-            Box(Modifier.weight(1f)) { display(Modifier.fillMaxSize()) }
+            Box(Modifier.weight(1f)) {
+                display(Modifier.fillMaxSize())
+                exportMessage()
+            }
         }
     } else {
         Column(Modifier.fillMaxSize()) {
-            Box(Modifier.weight(1f)) { display(Modifier.fillMaxSize()) }
-            if (showChrome) {
+            Box(Modifier.weight(1f)) {
+                display(Modifier.fillMaxSize())
+                exportMessage()
+            }
+            if (bottomBar) {
                 BoxWithConstraints {
                     val labelSize = navigationLabelSize((maxWidth - BAR_ITEM_SPACING * (topLevel.size - 1)) / topLevel.size - 8.dp)
                     NavigationBar(Modifier.fillMaxWidth(), containerColor = MaterialTheme.colorScheme.surfaceContainer) {
@@ -213,6 +245,28 @@ fun MainNavigation() {
             }
         }
     }
+}
+
+/**
+ * The readable export goes on when its page is left, so this is where it is said that it runs and
+ * how it ended: over every page, and again after unlocking when the app was locked meanwhile.
+ */
+@Composable
+private fun ReadableExportMessage(export: ReadableExportState, onResultShown: () -> Unit, showRunning: Boolean, modifier: Modifier = Modifier) {
+    val snackbar = remember { SnackbarHostState() }
+    val result = export.result
+    val text = when {
+        result != null -> readableExportText((result as? ReadableExportResult.Done)?.messages)
+        export.running && showRunning -> stringResource(R.string.readable_export_running)
+        else -> null
+    }
+    LaunchedEffect(result, text) {
+        if (text == null) return@LaunchedEffect
+        // While it runs the line stays; the result replaces it and leaves by itself.
+        snackbar.showSnackbar(text, duration = if (result == null) SnackbarDuration.Indefinite else SnackbarDuration.Long)
+        if (result != null) onResultShown()
+    }
+    SnackbarHost(snackbar, modifier)
 }
 
 /**
@@ -246,6 +300,9 @@ private val SMALLEST_LABEL = 9.dp
 
 /** Relative to the letters. The theme's is in sp: it grew with the font setting while the letters shrank. */
 private val LABEL_SPACING = 0.02.em
+
+/** The conversation's floating toolbar and its distance from the edge. */
+private val CONVERSATION_TOOLBAR = 80.dp
 
 /** Material's rail, less a little air on both sides. */
 private val RAIL_LABEL_WIDTH = 72.dp

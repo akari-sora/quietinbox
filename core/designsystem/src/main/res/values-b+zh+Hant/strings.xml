@@ -359,7 +359,8 @@
     <string name="readable_export">匯出可閱讀的副本</string>
     <string name="readable_export_desc">把副本存成網頁或表格，其他 App 也能打開。不含圖片。檔案沒有加密，也不能用來還原。</string>
     <string name="readable_export_warn_title">這個檔案沒有加密</string>
-    <string name="readable_export_warn_body">任何人拿到這個檔案都能讀你的訊息，這台裝置上的其他 App 也可能打得開。請放在安全的地方，不需要時就刪除。</string>
+    <string name="readable_export_warn_body">任何人拿到這個檔案都能讀你的訊息，這台裝置上的其他 App 也可能打得開。如果選的是雲端資料夾，這個沒有加密的檔案就會離開這台裝置。請放在安全的地方，不需要時就刪除。</string>
+    <string name="readable_export_no_images">不含圖片。</string>
     <string name="readable_export_html">網頁（HTML）</string>
     <string name="readable_export_csv">表格（CSV）</string>
     <string name="readable_export_confirm">選擇儲存位置</string>

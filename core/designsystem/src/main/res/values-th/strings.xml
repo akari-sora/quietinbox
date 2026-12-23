@@ -359,7 +359,8 @@
     <string name="readable_export">ส่งออกสำเนาที่อ่านได้</string>
     <string name="readable_export_desc">บันทึกสำเนาของคุณเป็นหน้าเว็บหรือตารางที่แอปอื่นเปิดได้ ไม่รวมรูปภาพ ไฟล์นี้ไม่ได้เข้ารหัสและใช้กู้คืนไม่ได้</string>
     <string name="readable_export_warn_title">ไฟล์นี้ไม่ได้เข้ารหัส</string>
-    <string name="readable_export_warn_body">ใครก็ตามที่ได้ไฟล์นี้จะอ่านข้อความของคุณได้ แอปอื่นในอุปกรณ์นี้ก็อาจเปิดได้เช่นกัน เก็บไว้ในที่ปลอดภัย และลบเมื่อไม่ต้องใช้แล้ว</string>
+    <string name="readable_export_warn_body">ใครก็ตามที่ได้ไฟล์นี้จะอ่านข้อความของคุณได้ แอปอื่นในอุปกรณ์นี้ก็อาจเปิดได้เช่นกัน หากเลือกโฟลเดอร์บนคลาวด์ ไฟล์ที่ไม่ได้เข้ารหัสนี้จะออกจากอุปกรณ์นี้ เก็บไว้ในที่ปลอดภัย และลบเมื่อไม่ต้องใช้แล้ว</string>
+    <string name="readable_export_no_images">ไม่รวมรูปภาพ</string>
     <string name="readable_export_html">หน้าเว็บ (HTML)</string>
     <string name="readable_export_csv">ตาราง (CSV)</string>
     <string name="readable_export_confirm">เลือกที่บันทึก</string>

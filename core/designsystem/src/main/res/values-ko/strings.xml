@@ -359,7 +359,8 @@
     <string name="readable_export">읽을 수 있는 사본 내보내기</string>
     <string name="readable_export_desc">사본을 다른 앱에서 열 수 있는 웹페이지나 표로 저장합니다. 이미지는 포함되지 않습니다. 파일은 암호화되지 않으며 복원에 쓸 수 없습니다.</string>
     <string name="readable_export_warn_title">이 파일은 암호화되지 않습니다</string>
-    <string name="readable_export_warn_body">이 파일을 가진 사람은 누구나 메시지를 읽을 수 있습니다. 이 기기의 다른 앱도 열 수 있을지 모릅니다. 안전한 곳에 두고, 필요 없어지면 삭제하세요.</string>
+    <string name="readable_export_warn_body">이 파일을 가진 사람은 누구나 메시지를 읽을 수 있습니다. 이 기기의 다른 앱도 열 수 있을지 모릅니다. 클라우드 폴더를 선택하면 암호화되지 않은 파일이 이 기기를 벗어납니다. 안전한 곳에 두고, 필요 없어지면 삭제하세요.</string>
+    <string name="readable_export_no_images">이미지는 포함되지 않습니다.</string>
     <string name="readable_export_html">웹페이지(HTML)</string>
     <string name="readable_export_csv">표(CSV)</string>
     <string name="readable_export_confirm">저장 위치 선택</string>

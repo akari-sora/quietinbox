@@ -377,9 +377,10 @@
     <string name="backup_failed_corrupt">Le fichier de sauvegarde est endommagé : certaines données sont illisibles.</string>
     <string name="backup_file_name">quietinbox-backup-%1$s.qibk</string>
     <string name="readable_export">Exporter une copie lisible</string>
-    <string name="readable_export_desc">Enregistre vos copies sous forme de page web ou de tableau que d’autres applis peuvent ouvrir. Les images ne sont pas incluses. Le fichier n’est pas chiffré et ne peut pas être restauré.</string>
+    <string name="readable_export_desc">Enregistre vos copies sous forme de page web ou de tableau que d’autres applis peuvent ouvrir. Les images ne sont pas incluses. Le fichier n’est pas chiffré et ne permet pas de restaurer vos copies.</string>
     <string name="readable_export_warn_title">Ce fichier n’est pas chiffré</string>
-    <string name="readable_export_warn_body">Toute personne qui obtient ce fichier peut lire vos messages. D’autres applis de cet appareil peuvent peut-être aussi l’ouvrir. Gardez-le en lieu sûr et supprimez-le quand vous n’en avez plus besoin.</string>
+    <string name="readable_export_warn_body">Toute personne qui obtient ce fichier peut lire vos messages. D’autres applis de cet appareil peuvent peut-être aussi l’ouvrir. Si vous choisissez un dossier en ligne, le fichier non chiffré quitte cet appareil. Gardez-le en lieu sûr et supprimez-le quand vous n’en avez plus besoin.</string>
+    <string name="readable_export_no_images">Les images ne sont pas incluses.</string>
     <string name="readable_export_html">Page web (HTML)</string>
     <string name="readable_export_csv">Tableau (CSV)</string>
     <string name="readable_export_confirm">Choisir où l’enregistrer</string>

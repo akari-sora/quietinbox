@@ -2,7 +2,7 @@
 <!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
 <resources>
     <string name="export_title">نُسخ الإشعارات من QuietInbox</string>
-    <string name="export_note">حُفظ في %1$s. هذا الملف غير مشفّر. يحتوي فقط على ما كان في الإشعارات؛ وما لم تعرضه التطبيقات فيها غير موجود هنا.</string>
+    <string name="export_note">حُفظ في %1$s. هذا الملف غير مشفّر. يحتوي فقط على ما كان في الإشعارات؛ وما لم تعرضه التطبيقات فيها غير موجود هنا. الصور غير مشمولة.</string>
     <string name="export_col_time">الوقت</string>
     <string name="export_col_app">التطبيق</string>
     <string name="export_col_conversation">المحادثة</string>
@@ -12,11 +12,14 @@
     <string name="export_sender_self">أنا</string>
     <string name="export_sender_unknown">مرسل غير معروف</string>
     <string name="export_untitled">محادثة بلا اسم</string>
+    <string name="export_identity_inferred">الهوية مرجّحة</string>
+    <string name="export_identity_unresolved">الهوية غير مؤكدة</string>
     <string name="export_repeat">تكرار محتمل</string>
     <string name="export_preview_hidden">المعاينة مخفية</string>
     <string name="export_shortened">مختصرة في الإشعار</string>
     <string name="export_edited">عُدّلت ×%1$d</string>
-    <string name="export_image">نسخة من صورة</string>
+    <string name="export_test">تجربة</string>
+    <string name="export_image">الصورة ليست في هذا الملف</string>
     <string name="export_image_placeholder">لم تكن الصورة في الإشعار</string>
     <string name="export_image_off">نسخ الصور متوقف</string>
     <string name="export_image_failed">تعذّر نسخ الصورة</string>

@@ -2,7 +2,7 @@
 <!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
 <resources>
     <string name="export_title">QuietInbox の通知のコピー</string>
-    <string name="export_note">保存日時: %1$s。このファイルは暗号化されていません。通知にあった内容だけが入っています。アプリが通知に表示しなかったものは含まれません。</string>
+    <string name="export_note">保存日時: %1$s。このファイルは暗号化されていません。通知にあった文章だけが入っています。画像は含まれず、アプリが通知に表示しなかったものもありません。</string>
     <string name="export_col_time">日時</string>
     <string name="export_col_app">アプリ</string>
     <string name="export_col_conversation">会話</string>
@@ -12,11 +12,14 @@
     <string name="export_sender_self">自分</string>
     <string name="export_sender_unknown">送信者不明</string>
     <string name="export_untitled">無題の会話</string>
+    <string name="export_identity_inferred">相手はほぼ確実</string>
+    <string name="export_identity_unresolved">相手が不確か</string>
     <string name="export_repeat">重複の可能性</string>
     <string name="export_preview_hidden">プレビュー非表示</string>
     <string name="export_shortened">通知で省略されています</string>
     <string name="export_edited">編集 ×%1$d</string>
-    <string name="export_image">画像のコピー</string>
+    <string name="export_test">テスト</string>
+    <string name="export_image">画像はこのファイルに含まれません</string>
     <string name="export_image_placeholder">通知に画像がありません</string>
     <string name="export_image_off">画像のコピーはオフです</string>
     <string name="export_image_failed">画像をコピーできませんでした</string>
