@@ -8,6 +8,106 @@ internal object DemoWords {
     fun of(language: String, keys: Collection<String>): Map<String, String> =
         keys.zip(BY_LANGUAGE.getValue(language).trimIndent().lines()).toMap()
 
+    /** The messages written in English that the store pictures show; the rest of them stays English. */
+    val RECENT_KEYS = listOf(
+        "On my way, give me ten minutes.",
+        "I finished the draft last night — want to read it before the meeting?",
+        "Weather looks terrible tomorrow, maybe we move the walk to Sunday.",
+        "I pushed the fix; the flaky test is green on three runs now.",
+        "Two options attached — I prefer the second one.",
+    )
+
+    /** [RECENT_KEYS] in [language]; empty for English and Chinese, where they are shown as written. */
+    fun recent(language: String): Map<String, String> =
+        RECENT[language]?.let { RECENT_KEYS.zip(it.trimIndent().lines()).toMap() }.orEmpty()
+
+    val RECENT: Map<String, String> = mapOf(
+        "ja" to """
+            向かってるよ、あと10分。
+            昨日の夜に下書きが終わったよ。会議の前に読む？
+            明日は天気が悪そう。散歩は日曜にしようか？
+            修正を入れました。不安定だったテストも3回続けて通っています。
+            2案を添付しました。私は2つ目がいいと思います。
+        """,
+        "ko" to """
+            가는 중이야, 10분만 기다려 줘.
+            어젯밤에 초안 다 썼어. 회의 전에 읽어 볼래?
+            내일 날씨가 안 좋을 것 같아. 산책은 일요일로 미룰까?
+            수정 사항 올렸어요. 가끔 실패하던 테스트도 세 번 연속 통과했어요.
+            두 가지 안을 첨부했어요. 저는 두 번째가 더 좋아요.
+        """,
+        "id" to """
+            Aku di jalan, sepuluh menit lagi sampai.
+            Drafnya selesai semalam. Mau baca sebelum meeting?
+            Besok cuacanya kelihatan jelek. Jalan-jalannya kita geser ke Minggu?
+            Perbaikannya sudah kukirim; tes yang sering gagal itu sudah tiga kali lolos.
+            Kulampirkan dua pilihan. Aku lebih suka yang kedua.
+        """,
+        "vi" to """
+            Mình đang trên đường, mười phút nữa tới.
+            Tối qua mình viết xong bản nháp rồi. Bạn đọc trước cuộc họp nhé?
+            Mai thời tiết có vẻ xấu, hay mình dời buổi đi dạo sang Chủ nhật?
+            Mình đã đẩy bản sửa lên; bài kiểm thử hay lỗi đã qua ba lần liên tiếp.
+            Mình gửi kèm hai phương án, mình thích cái thứ hai hơn.
+        """,
+        "th" to """
+            กำลังไปนะ อีกสิบนาทีถึง
+            เมื่อคืนเขียนร่างเสร็จแล้ว อยากอ่านก่อนประชุมไหม
+            พรุ่งนี้อากาศน่าจะแย่ เลื่อนไปเดินเล่นวันอาทิตย์ดีไหม
+            ส่งตัวแก้ขึ้นไปแล้ว เทสต์ที่ชอบล้มผ่านสามรอบติดแล้ว
+            แนบมาให้สองแบบ เราชอบแบบที่สองมากกว่า
+        """,
+        "es" to """
+            Voy de camino, dame diez minutos.
+            Anoche terminé el borrador. ¿Quieres leerlo antes de la reunión?
+            Mañana hará mal tiempo, ¿pasamos el paseo al domingo?
+            Ya subí el arreglo; la prueba que fallaba a ratos ha pasado tres veces seguidas.
+            Adjunto dos opciones; yo prefiero la segunda.
+        """,
+        "pt" to """
+            Estou a caminho, me dá dez minutinhos.
+            Terminei o rascunho ontem à noite. Quer ler antes da reunião?
+            O tempo amanhã vai estar péssimo, passamos a caminhada para domingo?
+            Já subi a correção; o teste que falhava às vezes passou três vezes seguidas.
+            Seguem duas opções. Eu prefiro a segunda.
+        """,
+        "de" to """
+            Bin unterwegs, gib mir zehn Minuten.
+            Der Entwurf ist seit gestern Abend fertig. Willst du ihn vor dem Meeting lesen?
+            Morgen wird das Wetter furchtbar. Verschieben wir den Spaziergang auf Sonntag?
+            Der Fix ist drin; der wacklige Test lief jetzt dreimal durch.
+            Zwei Varianten im Anhang. Mir gefällt die zweite besser.
+        """,
+        "fr" to """
+            J’arrive, laisse-moi dix minutes.
+            J’ai fini le brouillon hier soir. Tu veux le lire avant la réunion ?
+            Il va faire un temps affreux demain, on décale la balade à dimanche ?
+            J’ai poussé le correctif ; le test capricieux est passé trois fois de suite.
+            Deux options en pièce jointe, je préfère la deuxième.
+        """,
+        "ru" to """
+            Уже еду, буду через десять минут.
+            Вчера вечером закончила черновик. Хочешь прочитать до встречи?
+            Завтра погода ужасная. Может, перенесём прогулку на воскресенье?
+            Исправление залито; капризный тест прошёл три раза подряд.
+            Два варианта во вложении, мне больше нравится второй.
+        """,
+        "hi" to """
+            रास्ते में हूं, बस दस मिनट।
+            कल रात ड्राफ़्ट पूरा हो गया। मीटिंग से पहले एक बार देख लो?
+            कल मौसम बहुत खराब लग रहा है, टहलने का प्लान रविवार को कर लें?
+            सुधार डाल दिया है; बार-बार फ़ेल होने वाला टेस्ट लगातार तीन बार पास हुआ।
+            दो विकल्प भेजे हैं, मुझे दूसरा ज़्यादा पसंद है।
+        """,
+        "ar" to """
+            أنا في الطريق، أمهليني عشر دقائق.
+            أنهيت المسودة ليلة أمس. هل تريد قراءتها قبل الاجتماع؟
+            يبدو أن الطقس سيئ غدًا، ما رأيك أن نؤجل المشي إلى الأحد؟
+            رفعت الإصلاح؛ والاختبار المتقلب نجح ثلاث مرات متتالية.
+            أرفقت خيارين، وأفضّل الثاني.
+        """,
+    )
+
     private const val INDONESIAN = """
         Aku
         Oke, nanti aku balas ya 👍

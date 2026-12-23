@@ -272,7 +272,7 @@ private fun HitRow(hit: SearchHit, query: String, showConversation: Boolean, onC
     ListItem(
         modifier = Modifier.clickable(onClick = onClick),
         leadingContent = if (showConversation) {
-            { MonogramAvatar(hit.conversationTitle, hit.conversationTitle ?: hit.packageName, size = 40.dp) }
+            { MonogramAvatar(hit.conversationTitle, hit.identityKey ?: hit.packageName, size = 40.dp) }
         } else {
             null
         },

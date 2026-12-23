@@ -39,7 +39,7 @@
 
     <!-- Identity / quality -->
     <string name="identity_verified">Собеседник определён точно</string>
-    <string name="identity_inferred">Собеседник определён предположительно</string>
+    <string name="identity_inferred">Вероятный собеседник</string>
     <string name="identity_unresolved">Собеседник не определён</string>
 
     <!-- Inbox -->
@@ -170,7 +170,7 @@
     <string name="analytics_tile_captured">сообщения</string>
     <string name="analytics_tile_conversations">чаты</string>
     <string name="analytics_tile_sources">приложения</string>
-    <string name="analytics_tile_median">медианный промежуток</string>
+    <string name="analytics_tile_median">медианная пауза</string>
     <string name="analytics_hourly_title">По часам</string>
     <string name="analytics_daily_title">По дням</string>
     <string name="analytics_top_conversations">Самые активные чаты</string>

@@ -7,7 +7,7 @@ import dev.quietinbox.platform.storage.db.DatabaseHolder
 import javax.inject.Inject
 import javax.inject.Singleton
 
-data class ConversationLabel(val id: Long, val title: String?, val packageName: String)
+data class ConversationLabel(val id: Long, val title: String?, val packageName: String, val identityKey: String)
 
 @Singleton
 class AnalyticsRepository @Inject constructor(
@@ -34,7 +34,7 @@ class AnalyticsRepository @Inject constructor(
 
     suspend fun labels(ids: Collection<Long>): Map<Long, ConversationLabel> {
         val dao = holder.db().conversationDao()
-        return ids.distinct().mapNotNull { id -> dao.get(id)?.let { ConversationLabel(it.id, it.title, it.packageName) } }.associateBy { it.id }
+        return ids.distinct().mapNotNull { id -> dao.get(id)?.let { ConversationLabel(it.id, it.title, it.packageName, it.identityKey) } }.associateBy { it.id }
     }
 
     suspend fun summaryCountSince(since: Long): Int = holder.db().healthDao().summaryCountSince(since)

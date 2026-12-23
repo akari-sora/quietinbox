@@ -13,7 +13,9 @@ import java.util.Locale
  */
 internal object DemoLocalisation {
 
-    fun forLocale(locale: Locale): Map<String, String> = when {
+    fun forLocale(locale: Locale): Map<String, String> = authored(locale) + DemoWords.recent(locale.language)
+
+    private fun authored(locale: Locale): Map<String, String> = when {
         locale.language == "ja" -> JA
         locale.language == "ko" -> KO
         locale.language in DemoWords.BY_LANGUAGE -> DemoWords.of(locale.language, JA.keys)

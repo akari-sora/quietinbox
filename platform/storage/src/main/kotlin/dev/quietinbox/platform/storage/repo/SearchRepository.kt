@@ -7,7 +7,8 @@ import dev.quietinbox.platform.storage.db.MessageEntity
 import javax.inject.Inject
 import javax.inject.Singleton
 
-data class SearchHit(val message: Message, val conversationTitle: String?, val packageName: String)
+/** [identityKey] is what the inbox colours the avatar by, so that one chat has one colour everywhere. */
+data class SearchHit(val message: Message, val conversationTitle: String?, val packageName: String, val identityKey: String? = null)
 
 /** Keyset position after the last candidate examined (newest first): resume with it, never with an offset. */
 data class SearchCursor(val sortKey: Long, val id: Long)
@@ -76,7 +77,7 @@ class SearchRepository @Inject constructor(
         val conversations = verified.map { it.conversationId }.distinct().associateWith { db.conversationDao().get(it) }
         val hits = verified.map { row ->
             val c = conversations[row.conversationId]
-            SearchHit(row.toDomain(), c?.title, c?.packageName ?: "")
+            SearchHit(row.toDomain(), c?.title, c?.packageName ?: "", c?.identityKey)
         }
         return SearchPage(hits, if (exhausted) null else position)
     }

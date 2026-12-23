@@ -571,7 +571,7 @@ private fun ConversationRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxWidth().clickable { onOpen(conversationId) },
     ) {
-        MonogramAvatar(title, "conv-$conversationId", size = 36.dp)
+        MonogramAvatar(title, label?.identityKey ?: "conv-$conversationId", size = 36.dp)
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 label?.let { SourceBadge(it.packageName, size = 14.dp) }

@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -452,6 +453,8 @@ private fun ConversationRow(
                     size = 20.dp,
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
+                        // Past the edge of the circle, or it covers the second of two letters.
+                        .offset(x = 4.dp, y = 4.dp)
                         .background(MaterialTheme.colorScheme.surface, CircleShape)
                         .padding(1.5.dp),
                 )
