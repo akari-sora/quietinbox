@@ -438,7 +438,7 @@ private fun LazyListScope.board(
 
 // --------------------------------------------------------------------------------- best time
 
-private fun LazyListScope.bestTimeTab(state: AnalyticsUiState, onOpen: (Long) -> Unit) {
+internal fun LazyListScope.bestTimeTab(state: AnalyticsUiState, onOpen: (Long) -> Unit) {
     val best = state.bestTime ?: return
     if (best.distribution.sumOf { it.count } == 0) {
         item(key = "band-empty") {

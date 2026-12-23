@@ -76,6 +76,13 @@ android {
         localeFilters += listOf("en", "in", "de", "es", "fr", "pt-rBR", "vi", "ru", "ar", "hi", "th", "b+zh+Hant", "b+zh+Hans", "zh-rTW", "zh-rCN", "zh-rHK", "ja", "ko")
     }
 
+    bundle {
+        // The language can be chosen inside the app, so every install has to contain all of them. Split
+        // by language, Google Play leaves out what the phone is not set to, and below Android 13 the
+        // choice then shows English.
+        language { enableSplit = false }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

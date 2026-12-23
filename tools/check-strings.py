@@ -4,7 +4,7 @@ and plurals names of the default `values` directory (all resource XML files of a
 with the same format placeholders, and every plurals must have exactly the CLDR categories its language
 uses. Labels in tight places (bottom bar, tabs, chips) have a length limit. The languages must be the
 same everywhere: each module's catalogues, `AppLanguage.CHOICES`, `locales_config.xml` and
-`localeFilters`. Store texts under fastlane/ must exist for each of them and fit Google Play's limits.
+`localeFilters`, and the bundle must not split them. Store texts under fastlane/ must exist for each of them and fit Google Play's limits.
 
 The owner's GitHub accounts 404. Catalogues must not name github.com/aa22396584 or github.com/ImL1s,
 and `about_source` (when present) must name the canonical GitLab project.
@@ -117,6 +117,14 @@ def language_errors(modules):
     return errors, offered
 
 
+def bundle_errors():
+    """Google Play would leave the languages out that the phone is not set to; the picker offers them all."""
+    build = (ROOT / "app/build.gradle.kts").read_text()
+    if not re.search(r"bundle\s*\{(?:[^{}]|\{[^{}]*\})*language\s*\{\s*enableSplit\s*=\s*false\s*\}", build):
+        return ["app/build.gradle.kts: bundle { language { enableSplit = false } } is missing"]
+    return []
+
+
 def store_errors(offered):
     errors = []
     version = re.search(r"versionCode = (\d+)", (ROOT / "app/build.gradle.kts").read_text()).group(1)
@@ -186,6 +194,7 @@ def main() -> int:
                         failures.append(f"{rel}: placeholders differ for plurals {name}/{q}")
     errors, offered = language_errors(modules)
     failures.extend(errors)
+    failures.extend(bundle_errors())
     failures.extend(store_errors(offered))
     for w in warnings:
         print(f"warning: {w}")
