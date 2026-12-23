@@ -22,9 +22,10 @@ private fun recoveryKeyStyle(): TextStyle = MaterialTheme.typography.bodyMedium.
     hyphens = Hyphens.None,
 )
 
+/** A line ends between two groups, never inside one, so that the key can be copied group by group. */
 @Composable
 internal fun RecoveryKeyText(key: String, modifier: Modifier = Modifier) {
-    Text(key, modifier = modifier, style = recoveryKeyStyle())
+    Text(key.replace("-", "-\u200B"), modifier = modifier, style = recoveryKeyStyle())
 }
 
 @Composable
