@@ -38,7 +38,7 @@ APP_TAG="$LOCALE"
 SEARCH_QUERY="meeting"
 DEMO_PINNED_TITLE="林小美 Mia Lin"
 case "$LOCALE" in
-  en-US) VALUES_DIR="values" ;;
+  en-US) VALUES_DIR="values"; DEMO_PINNED_TITLE="Mia Lin" ;;
   zh-TW) VALUES_DIR="values-b+zh+Hant" ;;
   zh-CN) VALUES_DIR="values-b+zh+Hans" ;;
   ja-JP) VALUES_DIR="values-ja"; DEMO_PINNED_TITLE="林 美咲 Misaki Hayashi" ;;

@@ -15,7 +15,8 @@ class DemoWordsTest : FunSpec({
             withClue(language) {
                 DemoWords.BY_LANGUAGE.getValue(language).trimIndent().lines().size shouldBe keys.size - DemoWords.RECENT_KEYS.size
                 val words = DemoLocalisation.forLocale(Locale.forLanguageTag(language))
-                words.keys shouldBe keys
+                // Five of the messages are written in English and need no English words.
+                words.keys shouldBe if (language == "en") keys - DemoWords.RECENT_KEYS.toSet() else keys
                 words.values.filter { it.isBlank() || han.containsMatchIn(it) }.shouldBeEmpty()
                 // The one line the parser has to know: a shifted list would show here.
                 TextHeuristics.isPreviewPlaceholder(words.getValue("您有一則新訊息 You have a new message")) shouldBe true
@@ -24,7 +25,7 @@ class DemoWordsTest : FunSpec({
     }
 
     test("the English messages of the store pictures are translated for every language but English and Chinese") {
-        DemoWords.RECENT.keys shouldBe DemoWords.BY_LANGUAGE.keys + setOf("ja", "ko")
+        DemoWords.RECENT.keys shouldBe DemoWords.BY_LANGUAGE.keys - "en" + setOf("ja", "ko")
         DemoWords.RECENT.forEach { (language, lines) ->
             withClue(language) { lines.trimIndent().lines().count { it.isNotBlank() } shouldBe DemoWords.RECENT_KEYS.size }
         }

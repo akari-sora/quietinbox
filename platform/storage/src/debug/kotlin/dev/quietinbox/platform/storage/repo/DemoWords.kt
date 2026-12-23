@@ -1,7 +1,7 @@
 package dev.quietinbox.platform.storage.repo
 
 /**
- * The demo conversations in the ten languages added in 0.2.0, one line for one line in the order of
+ * The demo conversations in English and in the ten languages added in 0.2.0, one line for one line in the order of
  * [DemoLocalisation]'s other maps. Every name is invented. `DemoWordsTest` counts the lines.
  */
 internal object DemoWords {
@@ -107,6 +107,67 @@ internal object DemoWords {
             أرفقت خيارين، وأفضّل الثاني.
         """,
     )
+
+    /** The default store listing is English and is what most countries see. */
+    private const val ENGLISH = """
+        Me
+        OK, I'll get back to you in a bit 👍
+        Got it. I'll check once more later.
+        Grabbing lunch first, I'll look after 🍜
+        All done, have another look.
+        Mia Lin
+        Morning! Today's meeting moved to 3 pm ☕
+        Just walked past that new bookshop. Shall we go this weekend? 📚
+        I updated the calendar, can you see it?
+        What do you want for dinner? I'm fine with anything 🍲
+        Thanks for reading that document today, it helped a lot 🙏
+        Remember the plan from last time? I think we should try a small version first instead of doing it all at once, so it's easier to change direction. What do you think?
+        Wen Chen
+        Done with work? Get home safe 🚲
+        I'm off tomorrow. Call me if anything comes up.
+        I put the file in the shared folder.
+        The rain today is unreal ☔
+        You have a new message
+        Product Team
+        Yaqi Wang
+        Kevin Huang
+        Standup starts in ten minutes ⏰
+        The designs are updated. Please send feedback by tomorrow 🎨
+        This week's numbers are a little better, but the sample is still small. Let's not conclude anything yet.
+        Can someone review this small change? Only two lines 🙋
+        I sorted the to-do list into three: must do, could do and won't do. The third one matters most, because once it's written down we stop discussing it again and again.
+        Correction: release moved to Tuesday 10:00
+        Release is Monday 10:00
+        Design Review
+        Leo Martin
+        The spacing in version three looks much better ✨
+        The font size is still a bit tight on small screens.
+        Did the dark mode contrast pass?
+        Family
+        Mom
+        Dad
+        Sis
+        Dinner is ready, come home soon 🍚
+        Shall we go for a walk in the park on Sunday? 🌳
+        There's still fruit in the fridge, don't forget 🍎
+        The sunset is beautiful today 🌇
+        I'll be home late next Wednesday, start without me.
+        [Photo] Weekend at the beach 🌊
+        Landlord
+        The utility bill this month is $64. Please pay before the end of the month.
+        The garbage truck now comes at 7:30 pm.
+        Okay
+        Book Club
+        Emma Clarke
+        This month's book is better than I expected 📖
+        I don't quite agree with chapter three. What do you all think?
+        Could someone pick up coffee on the way? ☕
+        Old Classmates
+        Class Rep
+        Tina Wu
+        The reunion is set for November for now 🎓
+        I scanned the photos and will send them to the group later.
+    """
 
     private const val INDONESIAN = """
         Aku
@@ -709,6 +770,7 @@ internal object DemoWords {
     """
 
     val BY_LANGUAGE: Map<String, String> = mapOf(
+        "en" to ENGLISH,
         "id" to INDONESIAN,
         "vi" to VIETNAMESE,
         "th" to THAI,

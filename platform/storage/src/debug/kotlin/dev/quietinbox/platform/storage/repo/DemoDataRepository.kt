@@ -63,7 +63,7 @@ class DemoDataRepository @Inject constructor(
     override suspend fun seed(now: Long, locale: java.util.Locale?): DemoCounts {
         val db = holder.db()
         // The demo speaks the app's language: names, titles and bodies are swapped for their
-        // zh-Hans / ja / ko equivalents (DemoLocalisation); any other language keeps the authored text.
+        // equivalents (DemoLocalisation); Traditional Chinese is the authored text.
         // A caller may name the language (the screenshot tool does) instead of trusting the
         // configuration, which can lag behind a per-app locale request on a freshly cleared app.
         val words = DemoLocalisation.forLocale(locale ?: context.resources.configuration.locales[0])
