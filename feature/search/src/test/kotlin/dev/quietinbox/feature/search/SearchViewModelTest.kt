@@ -445,5 +445,13 @@ class SearchViewModelTest : FunSpec({
             val cut = excerptStart(emoji + "needle", match)
             emoji[cut].isLowSurrogate() shouldBe false
         }
+        // Thai writes no spaces, and a vowel sign or tone mark cannot stand without its letter.
+        fun mark(c: Char) = Character.getType(c).toByte() in setOf(Character.NON_SPACING_MARK, Character.COMBINING_SPACING_MARK, Character.ENCLOSING_MARK)
+        val thai = "พรุ่งนี้เจอกันที่ร้านกาแฟหน้ามหาวิทยาลัยตอนบ่ายสองโมงครึ่งนะอย่าลืมเอาหนังสือที่ยืมไปมาคืนด้วยเพราะต้องใช้อ่านสอบสัปดาห์หน้า".repeat(2)
+        for (match in thai.indices.filter { it > 72 && !mark(thai[it]) }) {
+            val cut = excerptStart(thai, match)
+            mark(thai[cut]) shouldBe false
+            (cut <= match) shouldBe true
+        }
     }
 })

@@ -479,7 +479,8 @@ private fun LazyListScope.bestTimeTab(state: AnalyticsUiState, onOpen: (Long) ->
                     conversationId = entry.conversationId,
                     state = state,
                     onOpen = onOpen,
-                    trailing = bandLabel(entry.band),
+                    // Not the time of day: it is said below, and in Spanish it took the whole row from the name.
+                    trailing = stringResource(R.string.analytics_share, (entry.share * 100).roundToInt()),
                     secondary = stringResource(
                         R.string.analytics_band_dominant,
                         bandLabel(entry.band),

@@ -33,6 +33,14 @@ class MonogramTest {
     }
 
     @Test
+    fun aHindiNameNeverEndsInAJoinerLeftOver() {
+        monogram("प्रिया") shouldBe "प"
+        monogram("ज्योति") shouldBe "ज"
+        monogram("राहुल") shouldBe "रा"
+        monogram("अमित") shouldBe "अम"
+    }
+
+    @Test
     fun blankOrMissingLabelIsAQuestionMark() {
         monogram(null) shouldBe "?"
         monogram("   ") shouldBe "?"

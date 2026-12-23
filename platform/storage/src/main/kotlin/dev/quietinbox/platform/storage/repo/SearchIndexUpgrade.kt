@@ -11,6 +11,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -19,8 +22,9 @@ import javax.inject.Singleton
 
 /**
  * Writes the search tokens of stored messages again after an update changed how text is split into
- * tokens ([SearchNormalizer.INDEX_VERSION]). Until a message is reached it is still found the old
- * way, so nothing blocks on this and nothing is lost when it is interrupted.
+ * tokens ([SearchNormalizer.INDEX_VERSION]). Until a message is reached, a word in it with an accent
+ * or with a Thai or Hindi vowel sign is not found; plain Latin letters, Chinese, Japanese and Korean
+ * are. Nothing waits for this and nothing is lost when it is interrupted: it goes on where it was.
  *
  * Not a Room migration: the table is unchanged, and re-reading every body inside `onUpgrade` would
  * keep the vault — and with it capture — closed for as long as it takes.
@@ -33,16 +37,26 @@ class SearchIndexUpgrade @Inject constructor(
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    /** Runs once the vault is open. A failure waits for the next start of the app. */
+    /** Test seam. */
+    internal var retryAfterMs: Long = 60_000
+
+    /**
+     * Runs once the vault is open. A restore or a full disk ends an attempt, and the listener keeps
+     * this process alive for weeks, so it is tried again a few times before the next start of the app.
+     */
     fun start() {
         scope.launch {
             holder.state.filterIsInstance<VaultState.Ready>().first()
-            try {
-                runIfNeeded()
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                // The old tokens are still there and still work for what they always covered.
+            repeat(ATTEMPTS) {
+                try {
+                    if (runIfNeeded() != null) return@launch
+                } catch (_: CancellationException) {
+                    // Maintenance cancels the work it interrupts, not this scope.
+                    currentCoroutineContext().ensureActive()
+                } catch (_: Exception) {
+                    // What was written stays, and the next attempt goes on behind it.
+                }
+                delay(retryAfterMs)
             }
         }
     }
@@ -77,5 +91,6 @@ class SearchIndexUpgrade @Inject constructor(
 
     private companion object {
         const val PAGE = 200
+        const val ATTEMPTS = 5
     }
 }

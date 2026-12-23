@@ -258,8 +258,13 @@ internal fun excerptStart(body: String, match: Int): Int {
     val from = match - LEAD
     val space = body.indexOfAny(charArrayOf(' ', '\n'), from)
     if (space in from until match) return space + 1
-    return if (body[from].isLowSurrogate()) from + 1 else from
+    // Thai has no spaces: never start with half an emoji or with a vowel sign without its letter.
+    var start = if (body[from].isLowSurrogate()) from + 1 else from
+    while (start < match && Character.getType(body[start]).toByte() in MARKS) start++
+    return start
 }
+
+private val MARKS = setOf(Character.NON_SPACING_MARK, Character.COMBINING_SPACING_MARK, Character.ENCLOSING_MARK)
 
 @Composable
 private fun HitRow(hit: SearchHit, query: String, showConversation: Boolean, onClick: () -> Unit) {

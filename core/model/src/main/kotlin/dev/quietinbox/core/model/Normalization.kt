@@ -8,7 +8,8 @@ import java.text.Normalizer
  *
  * Accents are dropped because people type without them: "xin chao" finds "Xin chào", "manana"
  * finds "mañana", and an Arabic word is found with or without its vowel signs. Marks that are part
- * of the spelling (Thai and Indic vowels) stay.
+ * of the spelling (Thai and Indic vowels) stay, and so does the one that makes Russian й a letter of
+ * its own. A curly apostrophe is the straight one: a keyboard writes either.
  *
  * A change to [normalize] or [tokens] makes the tokens of stored messages stale: raise
  * [INDEX_VERSION] with it, so `SearchIndexUpgrade` writes them again.
@@ -49,7 +50,7 @@ object SearchNormalizer {
     private fun appendNormalized(input: String, out: StringBuilder) {
         val decomposed = Normalizer.normalize(input, Normalizer.Form.NFKD)
         val kept = StringBuilder(decomposed.length)
-        for (ch in decomposed) if (!isIgnorable(ch)) kept.append(ch)
+        for (ch in decomposed) if (!isIgnorable(ch) || (ch == BREVE && kept.endsWith('и', ignoreCase = true))) kept.append(ch)
         for (ch in Normalizer.normalize(kept, Normalizer.Form.NFKC)) {
             if (ch.isWhitespace()) {
                 if (!out.endsWith(' ')) out.append(' ')
@@ -70,9 +71,12 @@ object SearchNormalizer {
         else -> false
     }
 
-    /** Letters that have no decomposition but are commonly typed as the plain one. */
+    private const val BREVE = '\u0306'
+
+    /** Letters and signs that have no decomposition but are commonly typed as the plain one. */
     private val FOLDED: Map<Char, String> = mapOf(
-        'đ' to "d", 'ø' to "o", 'ł' to "l", 'ı' to "i", 'ß' to "ss",
+        'đ' to "d", 'ø' to "o", 'ł' to "l", 'ı' to "i", 'ß' to "ss", 'œ' to "oe", 'æ' to "ae",
+        '\u2018' to "'", '\u2019' to "'",
         '\u0649' to "\u064A", '\u06CC' to "\u064A", '\u06A9' to "\u0643", '\u0629' to "\u0647",
     )
 

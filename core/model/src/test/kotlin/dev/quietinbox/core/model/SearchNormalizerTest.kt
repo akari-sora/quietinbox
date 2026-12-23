@@ -69,6 +69,29 @@ class SearchNormalizerTest : FunSpec({
         SearchNormalizer.normalize("がんばって 회의") shouldBe "がんばって 회의"
     }
 
+    test("a word with an apostrophe is found whichever apostrophe either side was typed with") {
+        SearchNormalizer.normalize("On se voit aujourd’hui ? D’accord") shouldBe "on se voit aujourd'hui ? d'accord"
+        SearchNormalizer.normalize("don‘t") shouldBe "don't"
+        SearchNormalizer.findRange("On se voit aujourd’hui", SearchNormalizer.normalize("aujourd'hui")) shouldBe (11 until 22)
+        SearchNormalizer.findRange("d'accord", SearchNormalizer.normalize("d’accord")) shouldBe (0 until 8)
+        // It splits words, so the stored tokens are the same for both.
+        SearchNormalizer.tokens(SearchNormalizer.normalize("d’accord")) shouldBe SearchNormalizer.tokens(SearchNormalizer.normalize("d'accord"))
+    }
+
+    test("a French ligature is found when it is typed as two letters, and the other way round") {
+        SearchNormalizer.normalize("J’ai mal au cœur, ma sœur. Œuvre, curriculum vitæ") shouldBe "j'ai mal au coeur, ma soeur. oeuvre, curriculum vitae"
+        "ma sœur".let { it.substring(SearchNormalizer.findRange(it, SearchNormalizer.normalize("soeur"))!!) } shouldBe "sœur"
+    }
+
+    test("Russian й is a letter, ё is е with dots") {
+        SearchNormalizer.normalize("Мой") shouldBe "мой"
+        SearchNormalizer.normalize("МОИ\u0306") shouldBe "мой"
+        SearchNormalizer.normalize("Мои ключи") shouldBe "мои ключи"
+        SearchNormalizer.findRange("Мои ключи", SearchNormalizer.normalize("мой")) shouldBe null
+        SearchNormalizer.findRange("Мой дом", SearchNormalizer.normalize("мои")) shouldBe null
+        SearchNormalizer.findRange("ещё", SearchNormalizer.normalize("еще")) shouldBe (0 until 3)
+    }
+
     test("a match is located in the raw text even when normalising changes its length") {
         fun found(body: String, query: String) =
             SearchNormalizer.findRange(body, SearchNormalizer.normalize(query))?.let { body.substring(it) }

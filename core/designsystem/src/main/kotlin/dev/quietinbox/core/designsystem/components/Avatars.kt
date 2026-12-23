@@ -87,7 +87,8 @@ fun monogram(label: String?): String {
     return if (parts.size >= 2) {
         (parts[0].firstCodePoints(1) + parts[1].firstCodePoints(1)).uppercase()
     } else {
-        t.firstCodePoints(2).uppercase()
+        // प्रिया starts with a joined pair of consonants; half of it is a letter with a joiner left over.
+        t.firstCodePoints(2).trimEnd('\u094D').uppercase()
     }
 }
 

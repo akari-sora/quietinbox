@@ -5,6 +5,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import dev.quietinbox.core.identity.IdentityResolver
 import dev.quietinbox.core.model.KnownSources
 import dev.quietinbox.core.model.NotificationSnapshot
+import dev.quietinbox.core.model.SearchNormalizer
 import dev.quietinbox.core.parser.StandardParser
 import dev.quietinbox.core.reconcile.Reconciler
 import dev.quietinbox.core.testing.Fixtures
@@ -23,6 +24,7 @@ import dev.quietinbox.platform.storage.settings.SettingsRepository
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -130,6 +132,27 @@ class SearchPagingTest {
         search.search("ประชุม").map { it.message.id } shouldBe listOf(thai)
         search.search("plain") shouldHaveSize 1
         upgrade.runIfNeeded() shouldBe 0
+        settings.clearAll()
+    }
+
+    /** The listener keeps the process alive for weeks, so "at the next start of the app" is no answer. */
+    @Test
+    fun anUpgradeThatARestoreInterruptedIsTriedAgainInTheSameProcess(): Unit = runBlocking {
+        val db = ready().db
+        commit(Fixtures.snapshot(Fixtures.bigText("Mali", "วันนี้ประชุมกี่โมง", tag = "th"), packageName = KnownSources.TELEGRAM, eventId = "th", observedAt = 1_700_000_000_000L))
+        val thai = search.search("ประชุม").single().message.id
+        db.searchDao().deleteForMessage(thai)
+        val settings = SettingsRepository(context)
+        settings.clearAll()
+        val maintenance = VaultMaintenance()
+        val upgrade = SearchIndexUpgrade(holder, settings, maintenance).apply { retryAfterMs = 200 }
+
+        maintenance.exclusive {
+            upgrade.start()
+            delay(100)
+        }
+        withTimeout(10_000) { while (settings.searchIndexVersion() < SearchNormalizer.INDEX_VERSION) delay(50) }
+        search.search("ประชุม").map { it.message.id } shouldBe listOf(thai)
         settings.clearAll()
     }
 
