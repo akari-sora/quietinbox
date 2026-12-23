@@ -79,11 +79,16 @@ app keeps it itself (`AppLanguage`) and applies it when a screen is created. The
 notification and the readable export use it too. Dates, times and numbers follow it, never the
 language of the device.
 
+Google Play splits a bundle by language and installs only the phone's own. `app/build.gradle.kts` turns
+that off (`bundle { language { enableSplit = false } }`), otherwise the choice inside the app would show
+English; `tools/check-strings.py` fails without that line.
+
 ## What the search ignores
 
 Capitals, accents and vowel marks: "reuniao" finds "reunião", "cuoc hop" finds "cuộc họp", an Arabic
-text is found with or without its marks, and with any of the forms of alif. Thai has no spaces, so it
-is found by any two letters, like Chinese (`SearchNormalizer`).
+text is found with or without its marks, and with any of the forms of alif. A curly apostrophe is the
+straight one, œ is oe and æ is ae; Russian й is a letter of its own and not и with a mark. Thai has no
+spaces, so it is found by any two letters, like Chinese (`SearchNormalizer`).
 
 ## Names that belong to Android
 

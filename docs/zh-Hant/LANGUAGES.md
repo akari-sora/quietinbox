@@ -33,3 +33,7 @@
 
 設定 → 語言，以各語言自己的名稱列出。Android 13 以上用的是系統的「個別 App 語言」；Android 8 到 12
 由 App 自己記住（`AppLanguage`）。提醒、測試通知與可閱讀的匯出也用同一個語言，日期與數字跟著它走。
+
+Google Play 預設依語言拆分安裝檔，只給手機自己的語言。`app/build.gradle.kts` 關掉了這件事
+（`bundle { language { enableSplit = false } }`），否則在 App 內選的語言會顯示成英文；少了這行，
+`tools/check-strings.py` 會失敗。

@@ -16,7 +16,8 @@ All notable changes to this project are documented here. The format follows Keep
   no such setting, and before this release the app did not either.
 - **An export people can read**: all conversations or a single one, as a web page or a table. The
   encrypted backup stays what it is: only QuietInbox opens it. The screen and the page itself say that
-  this file is not encrypted. Gaps, possible repeats and hidden previews are named in it.
+  this file is not encrypted and holds no images. Gaps, possible repeats, hidden previews and uncertain
+  identities are named in it. It goes on when its page is left, and every page shows how it ended.
 - **Search between two dates, and inside one conversation** (GitLab #27).
 - **"Saving notifications · last copy: 5 min ago" on the inbox**, and a notice with a button when no
   app is chosen. Both used to need a look at the Capture page.
@@ -31,13 +32,32 @@ All notable changes to this project are documented here. The format follows Keep
   stood there twice. The second one appears when it says something else.
 - A gap is shown as day and time, without this year. In the inbox list a message no longer repeats the
   name its row is already headed by.
-- The search ignores accents and vowel marks, and finds Thai by any two letters. The index of an
-  existing vault is rebuilt once, in the background.
+- The search ignores accents and vowel marks, reads a curly apostrophe as a straight one and œ as oe, and
+  finds Thai by any two letters. The index of an existing vault is rebuilt once, in the background; an
+  interrupted run goes on where it was.
+- "Best time" is called "Busy hours": the page counts when messages came and gives no advice.
+- Every install contains all 15 languages. Google Play would otherwise deliver only the phone's own, and a
+  language chosen in the app before Android 13 would have shown English.
 - With large text the five labels of the bar keep one size, a notice puts its button underneath, the
   number tiles go from three to two to one per row, and the letters stay inside their avatar.
 - One chat has one avatar colour on every page. The badge of the app no longer covers the second letter.
 
 ### Fixed
+- **"Pause capture" ended by itself** when the app was updated or the phone restarted: it was kept in memory
+  only. It is stored now. A pause left behind by 0.1.5 leaves an open gap in the vault and is taken over.
+- **A vault that cannot be opened left the inbox and the Capture page loading for ever**, without a way to
+  "Try again" or "Reset". Both pages say it now. A vault that takes no writes is no longer called connected.
+- **The recovery key was drawn in another order in Arabic**, so a key copied by hand could not be typed in
+  again. It is left to right everywhere, breaks only between its groups, and digits of any script are read.
+- **A notification that only says "3 new messages" left no trace** when its app has no adapter of its own.
+  It is stored as a summary now, so the inbox can say that messages are missing. A sentence somebody typed
+  that merely ends like such a notice is no longer marked as a hidden preview.
+- **A message deleted or replaced in the middle of a chat stored the messages after it a second time.**
+- In Arabic the bars of the charts stood over the wrong hour and day.
+- The delete dialogs said "while their notification is still showing", which reads as if copies come back
+  afterwards. They do not. Ten languages had copied the sentence.
+- The last page of the first start said that the encrypted backup can be turned on. There is no automatic
+  backup: it says so now.
 - **Android's own notice that it hid a text was only recognised in English.** In every other language
   "sensitive notification content hidden" was stored as if somebody had written it. The sentence is
   quoted from Android's string resources in 19 forms.

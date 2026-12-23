@@ -49,6 +49,10 @@ GitLab shared runners are disabled). Jobs: `host-gate` (`python3 tools/check-str
    (≤ 500 chars) plus `fastlane/whatsnew/whatsnew-<locale>`.
 2. Run the gate locally: `./gradlew test :app:assembleRelease && tools/check-permissions.sh app/build/outputs/apk/release/app-release.apk`,
    install the release APK on a device and walk every user-facing flow in the changelog.
+   Every install must contain all 15 languages, because the choice inside the app cannot download one
+   before Android 13 (`bundle { language { enableSplit = false } }`, required by `tools/check-strings.py`).
+   To see what a phone gets: `bundletool build-apks --bundle … --device-spec …` for a device with one
+   language, then `aapt2 dump configurations` on each APK of the set.
 3. Independent review (`docs/reviews/README.md` roster); fix; re-review.
 4. The maintainer makes the GitLab release by hand. There is no release job, so a `v*` tag does not
    publish a release and does not touch Play. Build the signed APK locally with the upload key,
