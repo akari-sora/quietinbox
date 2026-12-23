@@ -12,6 +12,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.core.app.Person
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.quietinbox.platform.storage.settings.AppLanguage
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -31,20 +32,21 @@ class SyntheticNotifications @Inject constructor(
     fun postConversation(count: Int = 3, iconRes: Int): Int {
         ensureChannel()
         val now = System.currentTimeMillis()
-        val alice = Person.Builder().setName("測試聯絡人 Alice").setKey("synthetic:alice").build()
-        val bob = Person.Builder().setName("測試聯絡人 Bob").setKey("synthetic:bob").build()
-        val me = Person.Builder().setName("我").setKey("synthetic:me").build()
+        val strings = AppLanguage.localized(context)
+        val alice = Person.Builder().setName(strings.getString(R.string.test_person_a)).setKey("synthetic:alice").build()
+        val bob = Person.Builder().setName(strings.getString(R.string.test_person_b)).setKey("synthetic:bob").build()
+        val me = Person.Builder().setName(strings.getString(R.string.test_person_me)).setKey("synthetic:me").build()
         val style = NotificationCompat.MessagingStyle(me)
-            .setConversationTitle("QuietInbox 測試群組")
+            .setConversationTitle(strings.getString(R.string.test_group))
             .setGroupConversation(true)
         val samples = listOf(
-            "這是一則合成測試訊息 👋",
-            "副本會保存在你的加密收件匣裡",
-            "看副本不會讓來源 App 標記已讀 ✅",
-            "同一段文字出現兩次也會被分開保留",
-            "同一段文字出現兩次也會被分開保留",
-            "支援 Emoji 統計 😀🎉🇹🇼",
-        )
+            R.string.test_message_1,
+            R.string.test_message_2,
+            R.string.test_message_3,
+            R.string.test_message_repeat,
+            R.string.test_message_repeat,
+            R.string.test_message_emoji,
+        ).map(strings::getString)
         for (i in 0 until count.coerceIn(1, samples.size)) {
             style.addMessage(samples[i], now - (count - i) * 60_000L, if (i % 2 == 0) alice else bob)
         }
@@ -100,13 +102,13 @@ class SyntheticNotifications @Inject constructor(
 
     private fun ensureChannel() {
         val nm = context.getSystemService(NotificationManager::class.java)
-        if (nm.getNotificationChannel(CHANNEL_ID) == null) {
-            nm.createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, "Synthetic test notifications", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                    description = "Only used to demonstrate capture; never contains real messages."
-                },
-            )
-        }
+        val strings = AppLanguage.localized(context)
+        // Creating it again changes only the name and the description, so both follow the language.
+        nm.createNotificationChannel(
+            NotificationChannel(CHANNEL_ID, strings.getString(R.string.test_channel_name), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = strings.getString(R.string.test_channel_description)
+            },
+        )
     }
 
     companion object {

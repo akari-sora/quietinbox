@@ -6,9 +6,11 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.quietinbox.core.designsystem.R
+import dev.quietinbox.core.model.BackgroundUse
 import dev.quietinbox.core.model.KnownSources
 import dev.quietinbox.core.parser.ParserRegistry
 import dev.quietinbox.parsers.apps.AppParsers
+import dev.quietinbox.platform.capture.BackgroundAccess
 import dev.quietinbox.platform.capture.CaptureCoordinator
 import dev.quietinbox.platform.capture.ListenerAccess
 import dev.quietinbox.platform.capture.SyntheticNotifications
@@ -61,6 +63,7 @@ data class OnboardingUiState(
     val testTimedOut: Boolean = false,
     val listenerState: ListenerState = ListenerState.NOT_GRANTED,
     val canPostNotifications: Boolean = true,
+    val backgroundUse: BackgroundUse = BackgroundUse.OPTIMIZED,
 ) {
     val stepCount: Int get() = 5
     val testSucceeded: Boolean get() = capturedMessages >= TEST_MESSAGES
@@ -76,6 +79,7 @@ class OnboardingViewModel @Inject constructor(
     private val synthetic: SyntheticNotifications,
     private val coordinator: CaptureCoordinator,
     private val inbox: InboxRepository,
+    val background: BackgroundAccess,
 ) : ViewModel() {
     private val registry = ParserRegistry(AppParsers.all())
     private val local = MutableStateFlow(OnboardingUiState(choices = buildChoices(), selected = defaultSelection()))
@@ -99,6 +103,7 @@ class OnboardingViewModel @Inject constructor(
             listenerState = status.listenerState,
             granted = listenerAccess.isGranted(),
             canPostNotifications = synthetic.canPost(),
+            backgroundUse = background.use(),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), local.value)
 
@@ -135,7 +140,7 @@ class OnboardingViewModel @Inject constructor(
 
     fun refreshPermission() {
         coordinator.refreshPermissionState()
-        local.update { it.copy(granted = listenerAccess.isGranted()) }
+        local.update { it.copy(granted = listenerAccess.isGranted(), backgroundUse = background.use()) }
     }
 
     /** False when no settings screen exists on this device; the screen then shows the manual path. */

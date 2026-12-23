@@ -9,6 +9,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.quietinbox.core.model.BuildInfo
 import dev.quietinbox.platform.backup.BackupResult
 import dev.quietinbox.platform.backup.BackupService
+import dev.quietinbox.platform.backup.ReadableExportResult
+import dev.quietinbox.platform.backup.ReadableExportService
 import dev.quietinbox.platform.crypto.KeyResult
 import dev.quietinbox.platform.storage.repo.DemoData
 import dev.quietinbox.platform.storage.repo.ResetResult
@@ -16,6 +18,7 @@ import dev.quietinbox.platform.storage.repo.VaultRepository
 import dev.quietinbox.platform.storage.settings.AppSettings
 import dev.quietinbox.platform.storage.settings.SettingsRepository
 import dev.quietinbox.platform.storage.settings.ThemeMode
+import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -26,7 +29,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 data class SettingsUiState(
     val settings: AppSettings = AppSettings(),
@@ -38,6 +40,9 @@ data class SettingsUiState(
     /** Set when "delete everything" did not complete; names the step that failed. */
     val resetFailedStep: String? = null,
     val lastBackup: BackupResult? = null,
+    /** A readable export is being written; it has its own flag because Stop belongs to backups. */
+    val readableRunning: Boolean = false,
+    val lastReadable: ReadableExportResult? = null,
     /** Gates the Developer section; false in every release build. */
     val developerTools: Boolean = false,
     val lastDemo: DemoResult? = null,
@@ -64,6 +69,7 @@ class SettingsViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val settings: SettingsRepository,
     private val backup: BackupService,
+    private val readable: ReadableExportService,
     private val vault: VaultRepository,
     private val reminders: ReminderScheduling,
     private val demoData: DemoData,
@@ -118,6 +124,15 @@ class SettingsViewModel @Inject constructor(
             local.update { it.copy(busy = false, backupOperation = null, lastBackup = result) }
         }
     }
+
+    /** Every conversation as an unencrypted file people can read. */
+    fun exportReadable(target: Uri, html: Boolean) = viewModelScope.launch {
+        local.update { it.copy(busy = true, readableRunning = true, lastReadable = null) }
+        val result = readable.export(target, html)
+        local.update { it.copy(busy = false, readableRunning = false, lastReadable = result) }
+    }
+
+    fun clearReadableResult() = local.update { it.copy(lastReadable = null) }
 
     fun import(source: Uri, key: String) {
         backupJob = viewModelScope.launch {

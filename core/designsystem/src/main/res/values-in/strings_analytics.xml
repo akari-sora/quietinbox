@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Strings for the extended Activity views (tabs, periods, heat map, bands, chattiness, quiet rate,
+  catchphrases). Every label describes *observed* messages: what a source app put in a notification
+  and QuietInbox copied. Nothing here may claim a reply, a read receipt or a true message total.
+  Keys must stay in sync with every values-*/strings_analytics.xml (tools/check-strings.py).
+-->
+<resources>
+    <string name="analytics_tab_overview">Ringkasan</string>
+    <string name="analytics_tab_rankings">Peringkat</string>
+    <string name="analytics_tab_best_time">Waktu teramai</string>
+    <string name="analytics_tab_chattiness">Per hari</string>
+    <string name="analytics_tab_quiet">Hari sepi</string>
+
+    <string name="analytics_sub_overview">Hanya pesan yang terlihat di notifikasi, dalam periode yang Anda pilih.</string>
+    <string name="analytics_sub_rankings">Hanya pesan yang terlihat di notifikasi. Ini bukan peringkat siapa membalas siapa.</string>
+    <string name="analytics_sub_best_time">Hanya pesan yang terlihat di notifikasi: jam-jam saat percakapan muncul.</string>
+    <string name="analytics_sub_chattiness">Hanya pesan yang terlihat di notifikasi, per hari yang ada pesannya.</string>
+    <string name="analytics_sub_quiet">Hanya pesan yang terlihat di notifikasi. Hari sepi bisa juga berarti tidak ada yang tercatat.</string>
+
+    <string name="analytics_period_7d">7 hari</string>
+    <string name="analytics_period_this_month">Bulan ini</string>
+    <string name="analytics_period_last_month">Bulan lalu</string>
+    <string name="analytics_period_3m">3 bulan</string>
+    <string name="analytics_period_all">Semua</string>
+    <string name="analytics_period_custom">Pilih sendiri</string>
+    <string name="analytics_period_pick">Pilih rentang tanggal</string>
+    <plurals name="analytics_period_days">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <string name="analytics_dialog_confirm">Selesai</string>
+    <string name="analytics_dialog_cancel">Batal</string>
+
+    <string name="analytics_heatmap_title">Hari × jam</string>
+    <string name="analytics_heatmap_desc">Pesan menurut hari dan jam: %1$s</string>
+    <string name="analytics_heatmap_less">Sedikit</string>
+    <string name="analytics_heatmap_more">Banyak</string>
+    <string name="analytics_heatmap_row_desc">%1$s: %2$s</string>
+
+    <string name="analytics_band_morning">Pagi %1$d–%2$d</string>
+    <string name="analytics_band_leisure">Siang %1$d–%2$d</string>
+    <string name="analytics_band_afternoon">Sore %1$d–%2$d</string>
+    <string name="analytics_band_evening">Petang %1$d–%2$d</string>
+    <string name="analytics_band_night">Malam %1$d–%2$d</string>
+    <string name="analytics_band_distribution_title">Kapan pesan muncul</string>
+    <string name="analytics_band_desc">Pesan menurut waktu dalam sehari: %1$s</string>
+    <string name="analytics_band_dominant">%1$s · %2$d%% dari %3$d pesan</string>
+
+    <string name="analytics_board_all">Semua hari</string>
+    <string name="analytics_board_weekdays">Hari kerja</string>
+    <string name="analytics_board_weekends">Akhir pekan</string>
+    <string name="analytics_observed_count">pesan: %1$d</string>
+
+    <string name="analytics_chattiness_title">Pesan per hari aktif</string>
+    <string name="analytics_chattiness_value">%1$s per hari aktif</string>
+    <string name="analytics_chattiness_days">hari dengan pesan: %1$d · pesan: %2$d</string>
+    <string name="analytics_chattiness_formula">Jumlah pesan dibagi jumlah hari yang ada pesannya. Hari tanpa pesan tidak dihitung.</string>
+
+    <string name="analytics_quiet_title">Hari tanpa pesan</string>
+    <string name="analytics_quiet_value">%1$d%% sepi</string>
+    <string name="analytics_quiet_days">hari sepi: %1$d dari %2$d</string>
+    <plurals name="analytics_quiet_streak">
+        <item quantity="other">sepi terlama: %1$d hari</item>
+    </plurals>
+    <string name="analytics_quiet_formula">Hari tanpa pesan dibagi semua hari dalam periode, termasuk hari sebelum percakapan pertama kali muncul. Hari sepi bisa juga berarti aplikasinya tidak mengirim notifikasi.</string>
+
+    <string name="analytics_catchphrase_title">Kata yang sering diulang</string>
+    <string name="analytics_catchphrase_note">Kata dan frasa yang dipakai pengirim minimal dua kali. Pesan Anda sendiri tidak pernah dipindai.</string>
+    <string name="analytics_catchphrase_sender">%1$s · pesan: %2$d</string>
+
+    <string name="analytics_empty_messages_title">Pesan belum cukup</string>
+    <string name="analytics_empty_messages_body">Tampilan ini perlu lebih banyak pesan dalam periode yang Anda pilih. QuietInbox hanya menghitung yang ada di notifikasi.</string>
+    <string name="analytics_capped">Periode ini berisi lebih dari %1$d pesan; hanya %1$d terbaru yang dihitung.</string>
+    <string name="analytics_degraded">Sebagian brankas tidak dapat dibaca. Laporan ini mungkin tidak lengkap.</string>
+</resources>

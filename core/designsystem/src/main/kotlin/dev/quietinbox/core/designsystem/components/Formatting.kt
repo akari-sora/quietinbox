@@ -1,14 +1,19 @@
 package dev.quietinbox.core.designsystem.components
 
+import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import dev.quietinbox.core.designsystem.R
+import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.time.format.FormatStyle
+import java.time.format.TextStyle
 import java.util.Locale
 
 /**
@@ -18,13 +23,30 @@ import java.util.Locale
  */
 object TimeFormat {
     fun time(epochMs: Long, zone: ZoneId = ZoneId.systemDefault(), locale: Locale): String =
-        DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale).format(Instant.ofEpochMilli(epochMs).atZone(zone))
+        DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).inLocale(locale).format(Instant.ofEpochMilli(epochMs).atZone(zone))
+
+    fun time(hour: Int, minute: Int, locale: Locale): String =
+        DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).inLocale(locale).format(LocalTime.of(hour, minute))
 
     fun dateTime(epochMs: Long, zone: ZoneId = ZoneId.systemDefault(), locale: Locale): String =
-        DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).withLocale(locale).format(Instant.ofEpochMilli(epochMs).atZone(zone))
+        DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT).inLocale(locale).format(Instant.ofEpochMilli(epochMs).atZone(zone))
 
     fun date(epochMs: Long, zone: ZoneId = ZoneId.systemDefault(), locale: Locale): String =
-        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale).format(Instant.ofEpochMilli(epochMs).atZone(zone))
+        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).inLocale(locale).format(Instant.ofEpochMilli(epochMs).atZone(zone))
+
+    /** Day and month in the order the language uses: 9/3 in English, 3/9 in Indonesian, 3.9. in German. */
+    fun monthDay(date: LocalDate, locale: Locale): String =
+        DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "Md"), locale).inLocale(locale).format(date)
+
+    /** Short weekday name; 1 is Monday, as in `java.time`. */
+    fun weekday(isoDay: Int, locale: Locale): String = DayOfWeek.of(isoDay).getDisplayName(TextStyle.SHORT, locale)
+
+    /**
+     * `java.time` keeps writing 0–9 unless told otherwise, while Android's `getString` writes the
+     * digits of the language. Without this an Arabic screen would mix both in one sentence.
+     */
+    private fun DateTimeFormatter.inLocale(locale: Locale): DateTimeFormatter =
+        withLocale(locale).withDecimalStyle(DecimalStyle.of(locale))
 
     fun localDate(epochMs: Long, zone: ZoneId = ZoneId.systemDefault()): LocalDate = Instant.ofEpochMilli(epochMs).atZone(zone).toLocalDate()
 }
@@ -40,6 +62,13 @@ object TimeFormat {
 @Composable
 fun currentLocale(): Locale = LocalConfiguration.current.locales.let { if (it.isEmpty) Locale.ENGLISH else it[0] }
 
+/** A bare number in the digits of the UI language, as `getString("%1$d")` would write it. */
+@Composable
+fun numberText(value: Long): String = String.format(currentLocale(), "%d", value)
+
+@Composable
+fun numberText(value: Int): String = numberText(value.toLong())
+
 /** "just now", "5 min", "yesterday", or a date, for list rows. */
 @Composable
 fun relativeTime(epochMs: Long, nowMs: Long = System.currentTimeMillis()): String {
@@ -54,8 +83,8 @@ fun relativeTime(epochMs: Long, nowMs: Long = System.currentTimeMillis()): Strin
         minutes < 60 -> stringResource(R.string.time_minutes_ago, minutes)
         day == today -> TimeFormat.time(epochMs, locale = locale)
         day == today.minusDays(1) -> stringResource(R.string.time_yesterday)
-        hours < 24 * 6 -> DateTimeFormatter.ofPattern("EEE", locale).format(Instant.ofEpochMilli(epochMs).atZone(ZoneId.systemDefault()))
-        else -> DateTimeFormatter.ofPattern("M/d", locale).format(Instant.ofEpochMilli(epochMs).atZone(ZoneId.systemDefault()))
+        hours < 24 * 6 -> TimeFormat.weekday(day.dayOfWeek.value, locale)
+        else -> TimeFormat.monthDay(day, locale)
     }
 }
 

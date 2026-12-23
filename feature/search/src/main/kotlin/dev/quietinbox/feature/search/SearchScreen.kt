@@ -1,9 +1,10 @@
 package dev.quietinbox.feature.search
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,13 +15,15 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Clear
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.SyncProblem
 import androidx.compose.material.icons.outlined.SearchOff
+import androidx.compose.material.icons.outlined.SyncProblem
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -29,33 +32,41 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SearchBarDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.quietinbox.core.designsystem.R
+import dev.quietinbox.core.designsystem.components.DateRangeDialog
 import dev.quietinbox.core.designsystem.components.EmptyState
 import dev.quietinbox.core.designsystem.components.MonogramAvatar
 import dev.quietinbox.core.designsystem.components.QualityTag
-import dev.quietinbox.core.designsystem.components.mediaLabel
 import dev.quietinbox.core.designsystem.components.SourceBadge
+import dev.quietinbox.core.designsystem.components.TimeFormat
+import dev.quietinbox.core.designsystem.components.currentLocale
+import dev.quietinbox.core.designsystem.components.mediaLabel
 import dev.quietinbox.core.designsystem.components.relativeTime
 import dev.quietinbox.core.designsystem.components.rememberAppLabel
 import dev.quietinbox.core.model.SearchNormalizer
@@ -65,17 +76,47 @@ import dev.quietinbox.platform.storage.repo.SearchHit
 fun SearchScreen(
     onOpenConversation: (Long, Long?) -> Unit,
     modifier: Modifier = Modifier,
+    /** Set when the search was opened from a conversation and stays inside it. */
+    within: Long? = null,
+    withinTitle: String? = null,
+    onBack: (() -> Unit)? = null,
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    var pickerOpen by rememberSaveable { mutableStateOf(false) }
+    val focus = remember { FocusRequester() }
+    var focused by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(within) {
+        viewModel.searchWithin(within)
+        // "Search in this conversation" was the tap; a second one on the field would be one too many.
+        if (within != null && !focused) {
+            focused = true
+            focus.requestFocus()
+        }
+    }
+    if (pickerOpen) {
+        DateRangeDialog(
+            onDismiss = { pickerOpen = false },
+            onConfirm = { from, to ->
+                pickerOpen = false
+                viewModel.setDates(from, to)
+            },
+        )
+    }
     Scaffold(modifier = modifier) { padding ->
         Column(Modifier.fillMaxSize().padding(top = padding.calculateTopPadding())) {
             TextField(
                 value = state.query,
                 onValueChange = viewModel::setQuery,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-                placeholder = { Text(stringResource(R.string.search_hint)) },
-                leadingIcon = { Icon(Icons.Outlined.Search, null) },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).focusRequester(focus),
+                placeholder = { Text(stringResource(if (within == null) R.string.search_hint else R.string.conv_search), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                leadingIcon = {
+                    if (onBack == null) {
+                        Icon(Icons.Outlined.Search, null)
+                    } else {
+                        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.action_back)) }
+                    }
+                },
                 trailingIcon = {
                     if (state.query.isNotEmpty()) IconButton(onClick = { viewModel.setQuery("") }) { Icon(Icons.Outlined.Clear, stringResource(R.string.action_close)) }
                 },
@@ -88,31 +129,40 @@ fun SearchScreen(
                     unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                 ),
             )
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-                val ranges = SearchRange.entries
-                ranges.forEachIndexed { i, r ->
-                    SegmentedButton(
-                        selected = state.range == r,
-                        onClick = { viewModel.setRange(r) },
-                        shape = SegmentedButtonDefaults.itemShape(i, ranges.size),
+            if (within != null) {
+                Text(
+                    stringResource(R.string.search_only_in, withinTitle ?: stringResource(R.string.analytics_unknown_conversation)),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp),
+                )
+            }
+            LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(RANGES, key = { it.first }) { (range, label) ->
+                    FilterChip(selected = state.range == range, onClick = { viewModel.setRange(range) }, label = { Text(stringResource(label)) })
+                }
+                item {
+                    val dates = state.dates
+                    val locale = currentLocale()
+                    FilterChip(
+                        selected = dates != null,
+                        onClick = { pickerOpen = true },
                         label = {
                             Text(
-                                stringResource(
-                                    when (r) {
-                                        SearchRange.ALL -> R.string.search_range_all
-                                        SearchRange.TODAY -> R.string.search_range_today
-                                        SearchRange.DAYS_7 -> R.string.search_range_7d
-                                        SearchRange.DAYS_30 -> R.string.search_range_30d
-                                    },
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
+                                when {
+                                    dates == null -> stringResource(R.string.search_range_dates)
+                                    dates.first == dates.second -> TimeFormat.monthDay(dates.first, locale)
+                                    else -> TimeFormat.monthDay(dates.first, locale) + " – " + TimeFormat.monthDay(dates.second, locale)
+                                },
                             )
                         },
+                        leadingIcon = { Icon(Icons.Outlined.CalendarMonth, contentDescription = null, modifier = Modifier.size(18.dp)) },
                     )
                 }
             }
-            if (state.availablePackages.size > 1) {
+            if (within == null && state.availablePackages.size > 1) {
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     item { FilterChip(selected = state.packages.isEmpty(), onClick = viewModel::clearPackages, label = { Text(stringResource(R.string.search_all_sources)) }) }
                     items(state.availablePackages, key = { it }) { p ->
@@ -154,7 +204,7 @@ fun SearchScreen(
                         // remains, the page has a hundred hits and no idea how many exist.
                         Text(
                             when {
-                                state.next == null -> stringResource(R.string.search_results_count, state.results.size)
+                                state.next == null -> pluralStringResource(R.plurals.search_results_count, state.results.size, state.results.size)
                                 state.results.isEmpty() -> stringResource(R.string.search_no_results_yet)
                                 else -> stringResource(R.string.search_results_shown, state.results.size)
                             },
@@ -164,8 +214,8 @@ fun SearchScreen(
                         )
                     }
                     items(state.results, key = { it.message.id }) { hit ->
-                        HitRow(hit, state.query, onClick = { onOpenConversation(hit.message.conversationId, hit.message.id) })
-                        HorizontalDivider(Modifier.padding(start = 72.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                        HitRow(hit, state.query, showConversation = within == null, onClick = { onOpenConversation(hit.message.conversationId, hit.message.id) })
+                        HorizontalDivider(Modifier.padding(start = if (within == null) 72.dp else 16.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                     }
                     if (state.next != null) {
                         item {
@@ -184,37 +234,70 @@ fun SearchScreen(
     }
 }
 
+private val RANGES = listOf(
+    SearchRange.ALL to R.string.search_range_all,
+    SearchRange.TODAY to R.string.search_range_today,
+    SearchRange.DAYS_7 to R.string.search_range_7d,
+    SearchRange.DAYS_30 to R.string.search_range_30d,
+)
+
+/** Characters kept before a match that lies further into the message than the row can show. */
+private const val LEAD = 24
+
+/** Where a row starts showing [body] so that a match at [match] is on screen: at the start of a word if one is near. */
+internal fun excerptStart(body: String, match: Int): Int {
+    if (match <= LEAD * 3) return 0
+    val from = match - LEAD
+    val space = body.indexOfAny(charArrayOf(' ', '\n'), from)
+    if (space in from until match) return space + 1
+    return if (body[from].isLowSurrogate()) from + 1 else from
+}
+
 @Composable
-private fun HitRow(hit: SearchHit, query: String, onClick: () -> Unit) {
+private fun HitRow(hit: SearchHit, query: String, showConversation: Boolean, onClick: () -> Unit) {
     val highlight = MaterialTheme.colorScheme.primary
     val body = hit.message.body
-    val normalizedQuery = SearchNormalizer.normalize(query)
-    val annotated = buildAnnotatedString {
-        val lower = SearchNormalizer.normalize(body)
-        // Highlight only when the normalised body has the same length as the raw one (no width folding changed offsets).
-        val idx = if (lower.length == body.length) lower.indexOf(normalizedQuery) else -1
-        if (idx < 0) {
-            append(body)
-        } else {
-            append(body.substring(0, idx))
-            withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = highlight)) { append(body.substring(idx, idx + normalizedQuery.length)) }
-            append(body.substring(idx + normalizedQuery.length))
+    val annotated = remember(body, query, highlight) {
+        val match = SearchNormalizer.findRange(body, SearchNormalizer.normalize(query))
+        val start = match?.let { excerptStart(body, it.first) } ?: 0
+        buildAnnotatedString {
+            if (start > 0) append("…")
+            append(body.substring(start))
+            if (match != null) {
+                val shift = (if (start > 0) 1 else 0) - start
+                addStyle(SpanStyle(fontWeight = FontWeight.Bold, color = highlight), match.first + shift, match.last + 1 + shift)
+            }
         }
     }
     ListItem(
         modifier = Modifier.clickable(onClick = onClick),
-        leadingContent = { MonogramAvatar(hit.conversationTitle, hit.conversationTitle ?: hit.packageName, size = 40.dp) },
-        overlineContent = {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                SourceBadge(hit.packageName, size = 14.dp)
-                Text(hit.conversationTitle ?: stringResource(R.string.analytics_unknown_conversation), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+        leadingContent = if (showConversation) {
+            { MonogramAvatar(hit.conversationTitle, hit.conversationTitle ?: hit.packageName, size = 40.dp) }
+        } else {
+            null
         },
-        headlineContent = { Text(annotated, maxLines = 3, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium) },
+        overlineContent = if (showConversation) {
+            {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    SourceBadge(hit.packageName, size = 14.dp)
+                    Text(hit.conversationTitle ?: stringResource(R.string.analytics_unknown_conversation), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+            }
+        } else {
+            null
+        },
+        headlineContent = {
+            Text(
+                annotated,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
+            )
+        },
         supportingContent = {
             // A hit on a photo's caption used to render as plain text, with no sign that the
             // message carries an image at all (S9).
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 hit.message.senderName?.let { Text(it, style = MaterialTheme.typography.labelSmall) }
                 mediaLabel(hit.message.mediaState)?.let { QualityTag(it.text, it.icon, it.tint) }
             }
@@ -222,5 +305,4 @@ private fun HitRow(hit: SearchHit, query: String, onClick: () -> Unit) {
         trailingContent = { Text(relativeTime(hit.message.sortKey), style = MaterialTheme.typography.labelSmall) },
         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
     )
-    @Suppress("UNUSED_VARIABLE") val unused = Modifier.size(0.dp)
 }

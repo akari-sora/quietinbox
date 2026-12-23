@@ -24,13 +24,20 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.LocalDate
+import java.time.ZoneId
 import javax.inject.Inject
 
-enum class SearchRange { ALL, TODAY, DAYS_7, DAYS_30 }
+/** [DATES] is a first and a last day the user picked; [SearchUiState.dates] holds them. */
+enum class SearchRange { ALL, TODAY, DAYS_7, DAYS_30, DATES }
 
 data class SearchUiState(
     val query: String = "",
     val range: SearchRange = SearchRange.ALL,
+    /** First and last day, both included; set while [range] is [SearchRange.DATES]. */
+    val dates: Pair<LocalDate, LocalDate>? = null,
+    /** Search inside one conversation; null searches all of them. */
+    val conversationId: Long? = null,
     val packages: Set<String> = emptySet(),
     val availablePackages: ImmutableList<String> = persistentListOf(),
     val results: ImmutableList<SearchHit> = persistentListOf(),
@@ -55,6 +62,7 @@ data class SearchUiState(
     val failed: Boolean = false,
     /** Time range frozen when this [sessionId] started, so paging cannot drift across midnight. */
     val frozenFromMs: Long? = null,
+    val frozenToMs: Long? = null,
     /** The vault could not be opened: nothing can be searched and "no results" would be a lie (QI-VAULT-010). */
     val vaultLocked: Boolean = false,
     /** The vault is still opening; a query typed now runs once it is ready. */
@@ -101,7 +109,15 @@ class SearchViewModel @Inject constructor(
     }
 
     fun setQuery(q: String) = local.update { if (q == it.query) it else newSession(it.copy(query = q)) }
-    fun setRange(r: SearchRange) = local.update { if (r == it.range) it else newSession(it.copy(range = r)) }
+    fun setRange(r: SearchRange) = local.update { if (r == it.range) it else newSession(it.copy(range = r, dates = null)) }
+
+    /** Both days are searched in full, whichever of them was picked first. */
+    fun setDates(from: LocalDate, to: LocalDate) = local.update {
+        newSession(it.copy(range = SearchRange.DATES, dates = minOf(from, to) to maxOf(from, to)))
+    }
+
+    /** Called by the screen when it was opened from a conversation. */
+    fun searchWithin(conversationId: Long?) = local.update { if (conversationId == it.conversationId) it else newSession(it.copy(conversationId = conversationId)) }
 
     /**
      * Appends the next page. The screen used to show the first 100 hits and call them "%d results",
@@ -116,7 +132,7 @@ class SearchViewModel @Inject constructor(
         local.update { it.copy(loadingMore = true, pageRequestId = requestId) }
         viewModelScope.launch {
             val page = try {
-                search.searchPage(s.query, s.packages, s.frozenFromMs, null, limit = PAGE, cursor = cursor)
+                search.searchPage(s.query, s.packages, s.frozenFromMs, s.frozenToMs, limit = PAGE, cursor = cursor, conversationId = s.conversationId)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -158,17 +174,21 @@ class SearchViewModel @Inject constructor(
             searching = base.query.isNotBlank(),
             searched = false,
             failed = false,
-            frozenFromMs = fromMs(base.range),
+            frozenFromMs = fromMs(base),
+            frozenToMs = base.dates?.let { startOfDay(it.second.plusDays(1)) - 1 },
         )
     }
 
-    private fun fromMs(range: SearchRange): Long? {
+    private fun startOfDay(day: LocalDate): Long = day.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+
+    private fun fromMs(base: SearchUiState): Long? {
         val now = System.currentTimeMillis()
-        return when (range) {
+        return when (base.range) {
             SearchRange.ALL -> null
-            SearchRange.TODAY -> java.time.LocalDate.now().atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+            SearchRange.TODAY -> startOfDay(LocalDate.now())
             SearchRange.DAYS_7 -> now - 7L * 24 * 60 * 60 * 1000
             SearchRange.DAYS_30 -> now - 30L * 24 * 60 * 60 * 1000
+            SearchRange.DATES -> base.dates?.let { startOfDay(it.first) }
         }
     }
 
@@ -187,7 +207,7 @@ class SearchViewModel @Inject constructor(
             else cur.copy(pageRequestId = requestId, searching = true, failed = false)
         }
         val page = try {
-            search.searchPage(s.query, s.packages, s.frozenFromMs, null, limit = PAGE, cursor = null)
+            search.searchPage(s.query, s.packages, s.frozenFromMs, s.frozenToMs, limit = PAGE, cursor = null, conversationId = s.conversationId)
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {

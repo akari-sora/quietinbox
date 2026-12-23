@@ -3,6 +3,8 @@ package dev.quietinbox.feature.conversation
 import android.content.Context
 import dev.quietinbox.core.model.Conversation
 import dev.quietinbox.core.model.Message
+import dev.quietinbox.platform.backup.ReadableExportResult
+import dev.quietinbox.platform.backup.ReadableExportService
 import dev.quietinbox.platform.crypto.KeyFailure
 import dev.quietinbox.platform.media.MediaCopier
 import dev.quietinbox.platform.storage.db.VaultState
@@ -10,15 +12,18 @@ import dev.quietinbox.platform.storage.repo.InboxRepository
 import dev.quietinbox.platform.storage.repo.VaultRepository
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
+import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -41,6 +46,7 @@ class ConversationViewModelTest : FunSpec({
         val inbox: InboxRepository = mockk(relaxed = true)
         val media: MediaCopier = mockk(relaxed = true)
         val vault: VaultRepository = mockk()
+        val readable: ReadableExportService = mockk()
         val vaultState = MutableStateFlow<VaultState>(VaultState.Opening)
         val conversation: Conversation = mockk(relaxed = true)
         val message: Message = mockk(relaxed = true)
@@ -52,7 +58,7 @@ class ConversationViewModelTest : FunSpec({
             every { inbox.observeMessages(any(), any()) } returns vaultState.flatMapLatest { v -> if (v is VaultState.Ready) flowOf(listOf(message)) else emptyFlow() }
         }
 
-        fun viewModel() = ConversationViewModel(7L, context, inbox, media, vault)
+        fun viewModel() = ConversationViewModel(7L, context, inbox, media, vault, readable)
     }
 
     test("opening keeps loading, locked is shown as locked, ready shows the rows") {
@@ -73,5 +79,19 @@ class ConversationViewModelTest : FunSpec({
         vm.state.value.vaultLocked shouldBe false
         vm.state.value.conversation shouldBe h.conversation
         collector.cancel()
+    }
+
+    test("the export covers this conversation only, and a second tap does not start another") {
+        val h = Harness()
+        val gate = CompletableDeferred<Unit>()
+        coEvery { h.readable.export(any(), any(), any()) } coAnswers { gate.await(); ReadableExportResult.Done(3) }
+        val vm = h.viewModel()
+        vm.exportReadable(mockk(), html = false)
+        vm.exportReadable(mockk(), html = false)
+        vm.export.value.running shouldBe true
+
+        gate.complete(Unit)
+        awaitUntil { vm.export.value shouldBe ConversationViewModel.Export(result = ReadableExportResult.Done(3)) }
+        coVerify(exactly = 1) { h.readable.export(any(), false, 7L) }
     }
 })

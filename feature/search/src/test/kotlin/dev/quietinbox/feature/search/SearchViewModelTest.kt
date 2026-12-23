@@ -75,11 +75,11 @@ class SearchViewModelTest : FunSpec({
             every { vault.state } returns vaultState
             // The screen pages now: it asks for a page and keeps the cursor, instead of calling the
             // one-shot helper that threw `next` away.
-            coEvery { search.searchPage(any(), any(), any(), any(), any(), any(), any()) } returns SearchPage(listOf(hit), null)
+            coEvery { search.searchPage(any(), any(), any(), any(), any(), any(), any(), any()) } returns SearchPage(listOf(hit), null)
         }
 
         fun parkPages() {
-            coEvery { search.searchPage(any(), any(), any(), any(), any(), any(), any()) } coAnswers {
+            coEvery { search.searchPage(any(), any(), any(), any(), any(), any(), any(), any()) } coAnswers {
                 @Suppress("UNCHECKED_CAST")
                 val call = Call(
                     query = args[0] as String,
@@ -104,7 +104,7 @@ class SearchViewModelTest : FunSpec({
 
         awaitUntil { vm.state.value.vaultLocked shouldBe true }
         delay(400)
-        coVerify(exactly = 0) { h.search.searchPage(any(), any(), any(), any(), any(), any(), any()) }
+        coVerify(exactly = 0) { h.search.searchPage(any(), any(), any(), any(), any(), any(), any(), any()) }
         vm.state.value.searched shouldBe false
         vm.state.value.results.size shouldBe 0
         collector.cancel()
@@ -116,7 +116,7 @@ class SearchViewModelTest : FunSpec({
         val collector: Job = launch { vm.state.collect {} }
         vm.setQuery("hello")
         delay(400)
-        coVerify(exactly = 0) { h.search.searchPage(any(), any(), any(), any(), any(), any(), any()) }
+        coVerify(exactly = 0) { h.search.searchPage(any(), any(), any(), any(), any(), any(), any(), any()) }
         vm.state.value.vaultOpening shouldBe true
 
         h.vaultState.value = VaultState.Ready(mockk(relaxed = true))
@@ -129,14 +129,14 @@ class SearchViewModelTest : FunSpec({
         vm.state.value.results.size shouldBe 0
         h.vaultState.value = VaultState.Ready(mockk(relaxed = true))
         awaitUntil { vm.state.value.results.size shouldBe 1 }
-        coVerify(exactly = 2) { h.search.searchPage(any(), any(), any(), any(), any(), any(), any()) }
+        coVerify(exactly = 2) { h.search.searchPage(any(), any(), any(), any(), any(), any(), any(), any()) }
         collector.cancel()
     }
 
     test("a full page keeps its cursor, so the header can never call it a total") {
         val h = Harness()
         val cursor = SearchCursor(sortKey = 5, id = 5)
-        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), any(), any()) } returns
+        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), any(), any(), any()) } returns
             SearchPage(List(100) { h.hit }, cursor)
         val vm = h.viewModel()
         val collector = launch { vm.state.collect {} }
@@ -151,12 +151,12 @@ class SearchViewModelTest : FunSpec({
         val h = Harness()
         val cursor = SearchCursor(sortKey = 5, id = 5)
         val deeper = SearchCursor(sortKey = 4, id = 4)
-        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), isNull(), any()) } returns
+        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), isNull(), any(), any()) } returns
             SearchPage(List(100) { h.hit }, cursor)
         // No candidate on this page verified, but the repository still handed back a cursor: that
         // means its scan budget ran out, not that the index is exhausted. Only a null cursor may
         // ever let the header state a total.
-        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), eq(cursor), any()) } returns
+        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), eq(cursor), any(), any()) } returns
             SearchPage(emptyList(), deeper)
         val vm = h.viewModel()
         val collector = launch { vm.state.collect {} }
@@ -172,9 +172,9 @@ class SearchViewModelTest : FunSpec({
     test("a stale page is discarded when the query has moved on") {
         val h = Harness()
         val cursor = SearchCursor(sortKey = 5, id = 5)
-        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), isNull(), any()) } returns
+        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), isNull(), any(), any()) } returns
             SearchPage(List(100) { h.hit }, cursor)
-        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), eq(cursor), any()) } coAnswers {
+        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), eq(cursor), any(), any()) } coAnswers {
             delay(300)
             SearchPage(List(5) { h.hit }, null)
         }
@@ -319,7 +319,7 @@ class SearchViewModelTest : FunSpec({
     test("a repository throw is a failed search, not an empty success, and the same query can be retried") {
         val h = Harness()
         var n = 0
-        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), any(), any()) } coAnswers {
+        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), any(), any(), any()) } coAnswers {
             n++
             if (n == 1) error("index")
             SearchPage(listOf(h.hit), null)
@@ -341,9 +341,9 @@ class SearchViewModelTest : FunSpec({
     test("a load-more throw keeps already-shown hits and the cursor") {
         val h = Harness()
         val cursor = SearchCursor(sortKey = 5, id = 5)
-        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), isNull(), any()) } returns
+        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), isNull(), any(), any()) } returns
             SearchPage(hits(1, 100), cursor)
-        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), eq(cursor), any()) } throws IllegalStateException("page")
+        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), eq(cursor), any(), any()) } throws IllegalStateException("page")
         val vm = h.viewModel()
         val collector = launch { vm.state.collect {} }
         h.vaultState.value = VaultState.Ready(mockk(relaxed = true))
@@ -359,7 +359,7 @@ class SearchViewModelTest : FunSpec({
 
     test("CancellationException is not turned into an empty success") {
         val h = Harness()
-        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), any(), any()) } throws CancellationException("cancelled")
+        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), any(), any(), any()) } throws CancellationException("cancelled")
         val vm = h.viewModel()
         val collector = launch { vm.state.collect {} }
         h.vaultState.value = VaultState.Ready(mockk(relaxed = true))

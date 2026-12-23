@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ContentCopy
@@ -37,7 +38,6 @@ import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material.icons.outlined.PauseCircle
 import androidx.compose.material.icons.outlined.RemoveCircleOutline
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Send
 import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material.icons.outlined.Tune
@@ -83,6 +83,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.quietinbox.core.designsystem.R
+import dev.quietinbox.core.designsystem.components.BackgroundCard
 import dev.quietinbox.core.designsystem.components.QualityTag
 import dev.quietinbox.core.designsystem.components.SectionHeader
 import dev.quietinbox.core.designsystem.components.SourceBadge
@@ -94,6 +95,7 @@ import dev.quietinbox.core.designsystem.components.currentLocale
 import dev.quietinbox.core.designsystem.components.diagnosticLabel
 import dev.quietinbox.core.designsystem.components.gapReasonLabel
 import dev.quietinbox.core.designsystem.components.listenerStateLabel
+import dev.quietinbox.core.designsystem.components.numberText
 import dev.quietinbox.core.designsystem.components.relativeTime
 import dev.quietinbox.core.designsystem.components.sourceTierLabel
 import dev.quietinbox.core.designsystem.theme.QualityColors
@@ -203,19 +205,19 @@ fun HealthScreen(
             item(key = "pipeline") {
                 SectionHeader(stringResource(R.string.health_pipeline_title))
                 Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    StatTile(state.capture.acceptedCount.toString(), stringResource(R.string.health_accepted), Modifier.weight(1f))
-                    StatTile(state.capture.queueDepth.toString(), stringResource(R.string.health_queue), Modifier.weight(1f))
-                    StatTile(state.pendingJournal.toString(), stringResource(R.string.health_pending_journal), Modifier.weight(1f))
+                    StatTile(numberText(state.capture.acceptedCount), stringResource(R.string.health_accepted), Modifier.weight(1f))
+                    StatTile(numberText(state.capture.queueDepth), stringResource(R.string.health_queue), Modifier.weight(1f))
+                    StatTile(numberText(state.pendingJournal), stringResource(R.string.health_pending_journal), Modifier.weight(1f))
                 }
                 Spacer(Modifier.height(8.dp))
                 Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     StatTile(
-                        state.capture.overflowCount.toString(),
+                        numberText(state.capture.overflowCount),
                         stringResource(R.string.health_overflow),
                         Modifier.weight(1f),
                         container = if (state.capture.overflowCount > 0) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surfaceContainer,
                     )
-                    StatTile(state.capture.droppedAfterRevoke.toString(), stringResource(R.string.health_dropped), Modifier.weight(1f))
+                    StatTile(numberText(state.capture.droppedAfterRevoke), stringResource(R.string.health_dropped), Modifier.weight(1f))
                 }
                 Spacer(Modifier.height(8.dp))
                 // `admitted` counts events that reached the journal, before parsing; this is the
@@ -231,10 +233,22 @@ fun HealthScreen(
                 Spacer(Modifier.height(8.dp))
                 Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilledTonalButton(onClick = sendTest, enabled = state.listenerGranted) {
-                        Icon(Icons.Outlined.Send, null, Modifier.size(18.dp))
+                        Icon(Icons.AutoMirrored.Outlined.Send, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.health_send_test))
                     }
+                }
+            }
+            if (state.listenerGranted) {
+                item(key = "background") {
+                    BackgroundCard(
+                        maker = viewModel.background.maker,
+                        deviceName = viewModel.background.deviceName,
+                        use = state.backgroundUse,
+                        onAppInfo = { viewModel.background.openAppInfo(context) },
+                        onBattery = { viewModel.background.openBatterySettings(context) },
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
                 }
             }
             item(key = "sources-header") {
@@ -311,7 +325,7 @@ fun HealthScreen(
                 ListItem(
                     headlineContent = { Text(diagnosticLabel(d.code), style = MaterialTheme.typography.bodyMedium) },
                     supportingContent = { Text(d.code, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) },
-                    trailingContent = { Text(d.n.toString(), style = MaterialTheme.typography.labelLarge) },
+                    trailingContent = { Text(numberText(d.n), style = MaterialTheme.typography.labelLarge) },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
                 )
             }

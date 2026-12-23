@@ -5,9 +5,11 @@ import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
+import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.PersistableBundle
-import android.graphics.BitmapFactory
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -33,19 +35,25 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.Forum
-import androidx.compose.material.icons.outlined.SyncProblem
 import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.material.icons.outlined.Science
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.SyncProblem
 import androidx.compose.material.icons.outlined.Unarchive
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FloatingToolbarDefaults
 import androidx.compose.material3.FloatingToolbarDefaults.ScreenOffset
 import androidx.compose.material3.HorizontalFloatingToolbar
@@ -53,6 +61,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -74,6 +85,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
@@ -81,6 +93,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -98,13 +111,17 @@ import dev.quietinbox.core.designsystem.components.dayLabel
 import dev.quietinbox.core.designsystem.components.identityLabel
 import dev.quietinbox.core.designsystem.components.mediaLabel
 import dev.quietinbox.core.designsystem.components.originLabel
+import dev.quietinbox.core.designsystem.components.readableExportText
+import dev.quietinbox.core.designsystem.components.rememberReadableExport
 import dev.quietinbox.core.designsystem.components.truncationLabel
 import dev.quietinbox.core.designsystem.theme.QualityColors
 import dev.quietinbox.core.model.ContentStatus
+import dev.quietinbox.core.model.Conversation
 import dev.quietinbox.core.model.DedupState
 import dev.quietinbox.core.model.MediaState
 import dev.quietinbox.core.model.Message
 import dev.quietinbox.core.model.TimestampQuality
+import dev.quietinbox.platform.backup.ReadableExportResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -116,6 +133,8 @@ fun ConversationScreen(
     /** A search hit to land on. Null means land on the newest message, as every other entry does. */
     messageId: Long? = null,
     onBack: () -> Unit,
+    /** Opens a search that stays inside this conversation. */
+    onSearch: (title: String?) -> Unit,
     modifier: Modifier = Modifier,
     showBackButton: Boolean = true,
     viewModel: ConversationViewModel = hiltViewModel<ConversationViewModel, ConversationViewModel.Factory>(
@@ -166,7 +185,21 @@ fun ConversationScreen(
     }
 
     val conversation = state.conversation
+    val snackbar = remember { SnackbarHostState() }
+    val export by viewModel.export.collectAsStateWithLifecycle()
+    val htmlFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/html")) { uri -> if (uri != null) viewModel.exportReadable(uri, html = true) }
+    val csvFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri -> if (uri != null) viewModel.exportReadable(uri, html = false) }
+    val openExport = rememberReadableExport(htmlFile::launch, csvFile::launch)
+    val exportText = export.result?.let { readableExportText((it as? ReadableExportResult.Done)?.messages) }
+        ?: if (export.running) stringResource(R.string.readable_export_running) else null
+    LaunchedEffect(export) {
+        if (exportText == null) return@LaunchedEffect
+        // While it runs the line stays; the result replaces it and leaves by itself.
+        snackbar.showSnackbar(exportText, duration = if (export.running) SnackbarDuration.Indefinite else SnackbarDuration.Long)
+        if (!export.running) viewModel.clearExportResult()
+    }
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbar) },
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBar(
@@ -195,12 +228,17 @@ fun ConversationScreen(
                 },
                 actions = {
                     if (conversation != null) {
-                        IconButton(onClick = { viewModel.setPinned(!conversation.pinned) }) {
-                            Icon(Icons.Outlined.PushPin, stringResource(if (conversation.pinned) R.string.action_unpin else R.string.action_pin), tint = if (conversation.pinned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (conversation.pinned) {
+                            Icon(Icons.Filled.PushPin, stringResource(R.string.inbox_pinned), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                         }
-                        IconButton(onClick = { viewModel.setArchived(!conversation.archived) }) {
-                            Icon(if (conversation.archived) Icons.Outlined.Unarchive else Icons.Outlined.Archive, stringResource(if (conversation.archived) R.string.action_unarchive else R.string.action_archive))
-                        }
+                        IconButton(onClick = { onSearch(conversation.title) }) { Icon(Icons.Outlined.Search, stringResource(R.string.conv_search)) }
+                        ConversationMenu(
+                            conversation = conversation,
+                            onPin = { viewModel.setPinned(!conversation.pinned) },
+                            onArchive = { viewModel.setArchived(!conversation.archived) },
+                            onExport = openExport,
+                            exporting = export.running,
+                        )
                     }
                 },
                 scrollBehavior = scrollBehavior,
@@ -278,7 +316,7 @@ fun ConversationScreen(
                                 SuggestionChip(onClick = {}, label = { Text(identity.text) }, icon = { Icon(identity.icon, null, tint = identity.tint, modifier = Modifier.size(16.dp)) })
                                 SuggestionChip(onClick = {}, label = { Text(stringResource(R.string.conv_saved_count, c.messageCount)) })
                                 if (c.ambiguousCount > 0) {
-                                    SuggestionChip(onClick = {}, label = { Text(stringResource(R.string.ambiguous_count, c.ambiguousCount)) }, icon = { Icon(Icons.Outlined.ContentCopy, null, tint = QualityColors.uncertain, modifier = Modifier.size(16.dp)) })
+                                    SuggestionChip(onClick = {}, label = { Text(pluralStringResource(R.plurals.ambiguous_count_plural, c.ambiguousCount, c.ambiguousCount)) }, icon = { Icon(Icons.Outlined.ContentCopy, null, tint = QualityColors.uncertain, modifier = Modifier.size(16.dp)) })
                                 }
                             }
                         }
@@ -358,7 +396,7 @@ fun ConversationScreen(
     if (deleteDialog) {
         AlertDialog(
             onDismissRequest = { deleteDialog = false },
-            title = { Text(stringResource(R.string.conv_delete_messages_title, state.selection.size)) },
+            title = { Text(pluralStringResource(R.plurals.conv_delete_messages_title, state.selection.size, state.selection.size)) },
             text = { Text(stringResource(R.string.conv_delete_messages_body)) },
             confirmButton = { TextButton(onClick = { deleteDialog = false; viewModel.deleteSelected() }) { Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error) } },
             dismissButton = { TextButton(onClick = { deleteDialog = false }) { Text(stringResource(R.string.action_cancel)) } },
@@ -372,6 +410,32 @@ fun ConversationScreen(
             confirmButton = { TextButton(onClick = { deleteConversationDialog = false; viewModel.deleteConversation(onBack) }) { Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error) } },
             dismissButton = { TextButton(onClick = { deleteConversationDialog = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
+    }
+}
+
+@Composable
+private fun ConversationMenu(conversation: Conversation, onPin: () -> Unit, onArchive: () -> Unit, onExport: () -> Unit, exporting: Boolean) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { open = true }) { Icon(Icons.Outlined.MoreVert, stringResource(R.string.action_more)) }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(
+                text = { Text(stringResource(if (conversation.pinned) R.string.action_unpin else R.string.action_pin)) },
+                leadingIcon = { Icon(Icons.Outlined.PushPin, null) },
+                onClick = { open = false; onPin() },
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(if (conversation.archived) R.string.action_unarchive else R.string.action_archive)) },
+                leadingIcon = { Icon(if (conversation.archived) Icons.Outlined.Unarchive else Icons.Outlined.Archive, null) },
+                onClick = { open = false; onArchive() },
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.conv_export)) },
+                leadingIcon = { Icon(Icons.Outlined.FileDownload, null) },
+                enabled = !exporting,
+                onClick = { open = false; onExport() },
+            )
+        }
     }
 }
 
@@ -463,7 +527,7 @@ internal fun MessageBubble(
                 SelectionContainer {
                     Text(
                         message.body,
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Content),
                         color = content,
                         fontWeight = if (message.contentStatus == ContentStatus.PREVIEW_RESTRICTED_SUSPECTED) FontWeight.Light else FontWeight.Normal,
                     )

@@ -60,6 +60,9 @@ import kotlinx.serialization.Serializable
     val messageId: Long? = null,
 ) : NavKey
 
+/** Search inside one conversation; [title] is what the screen calls it. */
+@Serializable data class ConversationSearchRoute(val id: Long, val title: String?) : NavKey
+
 private data class TopLevel(val route: NavKey, val label: Int, val icon: ImageVector, val selectedIcon: ImageVector)
 
 private val topLevel = listOf(
@@ -96,7 +99,7 @@ fun MainNavigation() {
     // opened from search or activity fills the window even at expanded width and needs its back
     // arrow. Hiding it whenever the window was wide was the same defect FT-02 fixed, one route over.
     val besideList = twoPane && backStack.getOrNull(backStack.lastIndex - 1) is InboxRoute
-    val showChrome = current !is ConversationRoute || twoPane
+    val showChrome = (current !is ConversationRoute && current !is ConversationSearchRoute) || twoPane
 
     fun goTop(route: NavKey) {
         if (backStack.lastOrNull() == route) return
@@ -142,6 +145,15 @@ fun MainNavigation() {
                         messageId = key.messageId,
                         onBack = { backStack.removeLastOrNull() },
                         showBackButton = !besideList,
+                        onSearch = { title -> backStack.add(ConversationSearchRoute(key.id, title)) },
+                    )
+                }
+                entry<ConversationSearchRoute> { key ->
+                    SearchScreen(
+                        onOpenConversation = { conversationId, messageId -> backStack.add(ConversationRoute(conversationId, messageId)) },
+                        within = key.id,
+                        withinTitle = key.title,
+                        onBack = { backStack.removeLastOrNull() },
                     )
                 }
                 entry<SearchRoute> {

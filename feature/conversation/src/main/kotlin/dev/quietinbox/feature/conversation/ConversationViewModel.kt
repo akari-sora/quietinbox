@@ -2,6 +2,7 @@ package dev.quietinbox.feature.conversation
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.assisted.Assisted
@@ -11,6 +12,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.quietinbox.core.model.Conversation
 import dev.quietinbox.core.model.Message
+import dev.quietinbox.platform.backup.ReadableExportResult
+import dev.quietinbox.platform.backup.ReadableExportService
 import dev.quietinbox.platform.media.MediaCopier
 import dev.quietinbox.platform.storage.db.VaultState
 import dev.quietinbox.platform.storage.repo.InboxRepository
@@ -22,6 +25,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
@@ -56,6 +60,7 @@ class ConversationViewModel @AssistedInject constructor(
     private val inbox: InboxRepository,
     private val media: MediaCopier,
     private val vault: VaultRepository,
+    private val readable: ReadableExportService,
 ) : ViewModel() {
 
     @AssistedFactory
@@ -134,6 +139,20 @@ class ConversationViewModel @AssistedInject constructor(
         val intent = context.packageManager.getLaunchIntentForPackage(pkg) ?: return OpenSourceResult.NotInstalled
         return OpenSourceResult.Launch(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
+
+    /** The readable export of this conversation: running, and how the last one ended. */
+    data class Export(val running: Boolean = false, val result: ReadableExportResult? = null)
+
+    private val _export = MutableStateFlow(Export())
+    val export: StateFlow<Export> = _export.asStateFlow()
+
+    fun exportReadable(target: Uri, html: Boolean) {
+        if (_export.value.running) return
+        _export.value = Export(running = true)
+        viewModelScope.launch { _export.value = Export(result = readable.export(target, html, conversationId)) }
+    }
+
+    fun clearExportResult() = _export.update { it.copy(result = null) }
 
     suspend fun loadThumbnail(blobId: Long): ByteArray? = media.load(blobId, thumbnail = true)
 

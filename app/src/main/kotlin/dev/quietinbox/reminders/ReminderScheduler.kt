@@ -21,6 +21,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.quietinbox.core.designsystem.R
 import dev.quietinbox.feature.settings.ReminderScheduling
 import dev.quietinbox.platform.storage.repo.InboxRepository
+import dev.quietinbox.platform.storage.settings.AppLanguage
 import dev.quietinbox.platform.storage.settings.AppSettings
 import dev.quietinbox.platform.storage.settings.SettingsRepository
 import kotlinx.coroutines.CancellationException
@@ -133,19 +134,19 @@ class ReminderWorker @AssistedInject constructor(
 
     private fun post(unviewed: Int) {
         val nm = context.getSystemService(NotificationManager::class.java)
-        if (nm.getNotificationChannel(ReminderScheduler.CHANNEL_ID) == null) {
-            nm.createNotificationChannel(
-                NotificationChannel(ReminderScheduler.CHANNEL_ID, context.getString(R.string.reminder_channel), NotificationManager.IMPORTANCE_DEFAULT),
-            )
-        }
+        val strings = AppLanguage.localized(context)
+        // Creating it again changes nothing but the name, which follows the language that way.
+        nm.createNotificationChannel(
+            NotificationChannel(ReminderScheduler.CHANNEL_ID, strings.getString(R.string.reminder_channel), NotificationManager.IMPORTANCE_DEFAULT),
+        )
         val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
         val pending = launch?.let {
             android.app.PendingIntent.getActivity(context, 0, it, android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT)
         }
         val n = NotificationCompat.Builder(context, ReminderScheduler.CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_quiet)
-            .setContentTitle(context.getString(R.string.reminder_title))
-            .setContentText(context.resources.getQuantityString(R.plurals.reminder_body_count, unviewed, unviewed))
+            .setContentTitle(strings.getString(R.string.reminder_title))
+            .setContentText(strings.resources.getQuantityString(R.plurals.reminder_body_count, unviewed, unviewed))
             .setContentIntent(pending)
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)

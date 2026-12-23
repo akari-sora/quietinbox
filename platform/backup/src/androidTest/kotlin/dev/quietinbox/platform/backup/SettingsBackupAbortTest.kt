@@ -76,6 +76,7 @@ class SettingsBackupAbortTest {
             context,
             settings,
             service,
+            ReadableExportService(context, holder, maintenance),
             VaultRepository(holder, keys, mediaDir, settings, maintenance),
             object : ReminderScheduling { override fun reschedule() {} },
             DemoDataRepository(holder, context),

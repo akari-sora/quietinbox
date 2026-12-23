@@ -1,8 +1,10 @@
 package dev.quietinbox.feature.settings
 
 import android.os.Build
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -16,8 +18,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Backup
 import androidx.compose.material.icons.outlined.DeleteForever
 import androidx.compose.material.icons.outlined.DeleteSweep
+import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Key
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.WifiOff
@@ -51,11 +55,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -63,7 +70,14 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.quietinbox.core.designsystem.R
 import dev.quietinbox.core.designsystem.components.SectionHeader
+import dev.quietinbox.core.designsystem.components.TimeFormat
+import dev.quietinbox.core.designsystem.components.currentLocale
+import dev.quietinbox.core.designsystem.components.numberText
+import dev.quietinbox.core.designsystem.components.readableExportText
+import dev.quietinbox.core.designsystem.components.rememberReadableExport
 import dev.quietinbox.platform.backup.BackupResult
+import dev.quietinbox.platform.backup.ReadableExportResult
+import dev.quietinbox.platform.storage.settings.AppLanguage
 import dev.quietinbox.platform.storage.settings.ThemeMode
 import java.time.LocalDate
 
@@ -98,6 +112,32 @@ fun SettingsScreen(
             snackbar.showSnackbar(resultText)
             viewModel.clearBackupResult()
         }
+    }
+
+    val htmlFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/html")) { uri -> if (uri != null) viewModel.exportReadable(uri, html = true) }
+    val csvFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri -> if (uri != null) viewModel.exportReadable(uri, html = false) }
+    val openReadable = rememberReadableExport(htmlFile::launch, csvFile::launch)
+    val readableText = state.lastReadable?.let { readableExportText((it as? ReadableExportResult.Done)?.messages) }
+    LaunchedEffect(state.lastReadable) {
+        if (readableText != null) {
+            snackbar.showSnackbar(readableText)
+            viewModel.clearReadableResult()
+        }
+    }
+
+    val activity = LocalActivity.current
+    var languageDialog by rememberSaveable { mutableStateOf(false) }
+    // Read again after the dialog: from Android 13 on the system may also change it in its own settings.
+    val language = remember(languageDialog, LocalConfiguration.current) { activity?.let(AppLanguage::current) }
+    if (languageDialog && activity != null) {
+        LanguageDialog(
+            current = language,
+            onDismiss = { languageDialog = false },
+            onChoose = {
+                languageDialog = false
+                AppLanguage.choose(activity, it)
+            },
+        )
     }
 
     val demoText = demoResultText(state.lastDemo)
@@ -136,6 +176,15 @@ fun SettingsScreen(
         ) {
             item { SectionHeader(stringResource(R.string.section_appearance)) }
             item {
+                ListItem(
+                    modifier = Modifier.clickable(onClickLabel = stringResource(R.string.language_title)) { languageDialog = true },
+                    leadingContent = { Icon(Icons.Outlined.Language, null) },
+                    headlineContent = { Text(stringResource(R.string.language_title)) },
+                    supportingContent = { Text(language?.name ?: stringResource(R.string.language_system)) },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                )
+            }
+            item {
                 Column(Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) {
                     Text(stringResource(R.string.theme_mode), style = MaterialTheme.typography.bodyLarge)
                     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(top = 8.dp)) {
@@ -163,7 +212,7 @@ fun SettingsScreen(
             item { SectionHeader(stringResource(R.string.section_retention)) }
             item {
                 Column(Modifier.padding(horizontal = 20.dp)) {
-                    Text(stringResource(R.string.retention_days, s.retentionDays), style = MaterialTheme.typography.bodyLarge)
+                    Text(pluralStringResource(R.plurals.retention_days, s.retentionDays, s.retentionDays), style = MaterialTheme.typography.bodyLarge)
                     var sliderValue by remember(s.retentionDays) { mutableStateOf(s.retentionDays.toFloat()) }
                     Slider(
                         value = sliderValue,
@@ -174,11 +223,11 @@ fun SettingsScreen(
                     )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         for (preset in listOf(7, 30, 90, 365)) {
-                            FilterChip(selected = s.retentionDays == preset, onClick = { viewModel.setRetentionDays(preset) }, label = { Text("$preset") })
+                            FilterChip(selected = s.retentionDays == preset, onClick = { viewModel.setRetentionDays(preset) }, label = { Text(numberText(preset)) })
                         }
                     }
                     Text(stringResource(R.string.retention_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
-                    Text(stringResource(R.string.journal_ttl, s.journalTtlHours), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 12.dp))
+                    Text(pluralStringResource(R.plurals.journal_ttl, s.journalTtlHours, s.journalTtlHours), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 12.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         for (preset in listOf(6, 24, 72)) {
                             FilterChip(selected = s.journalTtlHours == preset, onClick = { viewModel.setJournalTtl(preset) }, label = { Text(stringResource(R.string.hours_short, preset)) })
@@ -200,7 +249,7 @@ fun SettingsScreen(
                 item {
                     ListItem(
                         headlineContent = { Text(stringResource(R.string.reminder_time)) },
-                        trailingContent = { TextButton(onClick = { timeDialog = true }) { Text("%02d:%02d".format(s.reminderHour, s.reminderMinute)) } },
+                        trailingContent = { TextButton(onClick = { timeDialog = true }) { Text(TimeFormat.time(s.reminderHour, s.reminderMinute, currentLocale())) } },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     )
                     Column(Modifier.padding(horizontal = 20.dp)) {
@@ -210,7 +259,7 @@ fun SettingsScreen(
                                 FilterChip(
                                     selected = d in s.reminderWeekdays,
                                     onClick = { viewModel.toggleReminderDay(d) },
-                                    label = { Text(stringResource(weekdayRes(d))) },
+                                    label = { Text(TimeFormat.weekday(d, currentLocale())) },
                                 )
                             }
                         }
@@ -268,7 +317,7 @@ fun SettingsScreen(
                     trailingContent = {
                         when {
                             state.backupOperation == BackupOperation.EXPORT -> BackupRunning(onStop = viewModel::abortBackup)
-                            state.busy && !state.backupInProgress -> LoadingIndicator()
+                            state.busy && !state.backupInProgress && !state.readableRunning -> LoadingIndicator()
                             else -> TextButton(onClick = { exportLauncher.launch(fileName) }, enabled = s.recoveryKeyAcknowledged && !state.busy) { Text(stringResource(R.string.action_export)) }
                         }
                     },
@@ -285,6 +334,18 @@ fun SettingsScreen(
                             BackupOperation.IMPORT -> BackupRunning(onStop = viewModel::abortBackup)
                             else -> TextButton(onClick = { importLauncher.launch(arrayOf("*/*")) }, enabled = !state.busy) { Text(stringResource(R.string.action_restore)) }
                         }
+                    },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                )
+            }
+
+            item {
+                ListItem(
+                    leadingContent = { Icon(Icons.Outlined.Description, null) },
+                    headlineContent = { Text(stringResource(R.string.readable_export)) },
+                    supportingContent = { Text(stringResource(if (state.readableRunning) R.string.readable_export_running else R.string.readable_export_desc)) },
+                    trailingContent = {
+                        if (state.readableRunning) LoadingIndicator() else TextButton(onClick = openReadable, enabled = !state.busy) { Text(stringResource(R.string.action_export)) }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 )
@@ -439,8 +500,8 @@ private fun ToggleRow(title: String, description: String, checked: Boolean, onCh
 private fun backupResultText(result: BackupResult?): String? = when (result) {
     null -> null
     is BackupResult.Ok -> stringResource(R.string.backup_result_ok, result.counts.conversations, result.counts.messages, result.counts.media) +
-        (if (result.skippedMedia > 0) " " + stringResource(R.string.backup_result_partial_media, result.skippedMedia) else "") +
-        (if (result.mediaNotRestored > 0) " " + stringResource(R.string.restore_result_partial_media, result.mediaNotRestored) else "")
+        (if (result.skippedMedia > 0) " " + pluralStringResource(R.plurals.backup_result_partial_media, result.skippedMedia, result.skippedMedia) else "") +
+        (if (result.mediaNotRestored > 0) " " + pluralStringResource(R.plurals.restore_result_partial_media, result.mediaNotRestored, result.mediaNotRestored) else "")
     is BackupResult.Failed -> when (result.reason) {
         BackupResult.Reason.NO_RECOVERY_KEY, BackupResult.Reason.KEY_UNAVAILABLE -> stringResource(R.string.backup_failed_no_key)
         BackupResult.Reason.WRONG_KEY_OR_TAMPERED -> stringResource(R.string.backup_failed_key)
@@ -464,14 +525,4 @@ private fun demoResultText(result: DemoResult?): String? = when (result) {
     is DemoResult.Seeded -> stringResource(R.string.dev_result_seeded, result.conversations, result.messages)
     DemoResult.Cleared -> stringResource(R.string.dev_result_cleared)
     is DemoResult.Failed -> stringResource(R.string.dev_result_failed, result.reason)
-}
-
-private fun weekdayRes(day: Int): Int = when (day) {
-    1 -> R.string.weekday_1
-    2 -> R.string.weekday_2
-    3 -> R.string.weekday_3
-    4 -> R.string.weekday_4
-    5 -> R.string.weekday_5
-    6 -> R.string.weekday_6
-    else -> R.string.weekday_7
 }

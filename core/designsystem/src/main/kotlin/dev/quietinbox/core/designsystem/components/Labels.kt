@@ -4,7 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.BrokenImage
 import androidx.compose.material.icons.outlined.ContentCut
-import androidx.compose.material.icons.outlined.HelpOutline
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.HideImage
 import androidx.compose.material.icons.outlined.HourglassEmpty
 import androidx.compose.material.icons.outlined.Image
@@ -37,8 +37,8 @@ data class Labelled(val text: String, val icon: ImageVector, val tint: Color)
 fun sourceTierLabel(tier: SourceVerificationTier): Labelled = when (tier) {
     SourceVerificationTier.REAL_DEVICE_PASSED -> Labelled(stringResource(R.string.source_tier_verified), Icons.Outlined.Verified, QualityColors.verified)
     SourceVerificationTier.SYNTHETIC_ONLY -> Labelled(stringResource(R.string.source_tier_synthetic_only), Icons.Outlined.Science, QualityColors.inferred)
-    SourceVerificationTier.UNTESTED -> Labelled(stringResource(R.string.source_tier_untested), Icons.Outlined.HelpOutline, QualityColors.uncertain)
-    SourceVerificationTier.PARTIAL -> Labelled(stringResource(R.string.source_tier_partial), Icons.Outlined.HelpOutline, QualityColors.uncertain)
+    SourceVerificationTier.UNTESTED -> Labelled(stringResource(R.string.source_tier_untested), Icons.AutoMirrored.Outlined.HelpOutline, QualityColors.uncertain)
+    SourceVerificationTier.PARTIAL -> Labelled(stringResource(R.string.source_tier_partial), Icons.AutoMirrored.Outlined.HelpOutline, QualityColors.uncertain)
     SourceVerificationTier.REGRESSED -> Labelled(stringResource(R.string.source_tier_regressed), Icons.Outlined.WarningAmber, QualityColors.uncertain)
     SourceVerificationTier.BLOCKED -> Labelled(stringResource(R.string.source_tier_blocked), Icons.Outlined.Block, QualityColors.failed)
 }
@@ -47,7 +47,7 @@ fun sourceTierLabel(tier: SourceVerificationTier): Labelled = when (tier) {
 fun identityLabel(confidence: IdentityConfidence): Labelled = when (confidence) {
     IdentityConfidence.VERIFIED_SOURCE_ID -> Labelled(stringResource(R.string.identity_verified), Icons.Outlined.Verified, QualityColors.verified)
     IdentityConfidence.INFERRED_FROM_STREAM -> Labelled(stringResource(R.string.identity_inferred), Icons.Outlined.Link, QualityColors.inferred)
-    IdentityConfidence.UNRESOLVED -> Labelled(stringResource(R.string.identity_unresolved), Icons.Outlined.HelpOutline, QualityColors.uncertain)
+    IdentityConfidence.UNRESOLVED -> Labelled(stringResource(R.string.identity_unresolved), Icons.AutoMirrored.Outlined.HelpOutline, QualityColors.uncertain)
 }
 
 @Composable

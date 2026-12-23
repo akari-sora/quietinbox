@@ -1,6 +1,5 @@
 package dev.quietinbox.feature.analytics
 
-import dev.quietinbox.platform.storage.repo.AnalyticsRepository
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -26,8 +25,6 @@ import androidx.compose.material.icons.outlined.SyncProblem
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeFlexibleTopAppBar
@@ -39,7 +36,6 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -49,6 +45,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -62,6 +59,7 @@ import dev.quietinbox.core.analytics.QuietRank
 import dev.quietinbox.core.analytics.TimeBand
 import dev.quietinbox.core.designsystem.R
 import dev.quietinbox.core.designsystem.components.BarChart
+import dev.quietinbox.core.designsystem.components.DateRangeDialog
 import dev.quietinbox.core.designsystem.components.EmptyState
 import dev.quietinbox.core.designsystem.components.HeatMapChart
 import dev.quietinbox.core.designsystem.components.HeatMapLegend
@@ -73,12 +71,16 @@ import dev.quietinbox.core.designsystem.components.SourceBadge
 import dev.quietinbox.core.designsystem.components.StatTile
 import dev.quietinbox.core.designsystem.components.TimeFormat
 import dev.quietinbox.core.designsystem.components.currentLocale
+import dev.quietinbox.core.designsystem.components.numberText
 import dev.quietinbox.core.designsystem.components.rememberAppLabel
+import dev.quietinbox.platform.storage.repo.AnalyticsRepository
+import java.util.Locale
 import kotlin.math.roundToInt
 import kotlin.time.Instant
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toJavaLocalDate
+import kotlinx.datetime.toKotlinLocalDate
 import kotlinx.datetime.toLocalDateTime
-import java.util.Locale
 
 @Composable
 fun AnalyticsScreen(
@@ -113,7 +115,7 @@ fun AnalyticsScreen(
                                 report.previewRestrictedCount,
                             ),
                             style = MaterialTheme.typography.bodySmall,
-                            maxLines = 2,
+                            maxLines = 4,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
@@ -199,10 +201,10 @@ fun AnalyticsScreen(
     }
 
     if (pickerOpen) {
-        RangePickerDialog(
+        DateRangeDialog(
             onDismiss = { pickerOpen = false },
             onConfirm = { start, end ->
-                viewModel.setCustomPeriod(start, end)
+                viewModel.setCustomPeriod(start.toKotlinLocalDate(), end.toKotlinLocalDate())
                 pickerOpen = false
             },
         )
@@ -241,45 +243,6 @@ private fun PeriodRow(
     }
 }
 
-@Composable
-private fun RangePickerDialog(
-    onDismiss: () -> Unit,
-    onConfirm: (kotlinx.datetime.LocalDate, kotlinx.datetime.LocalDate) -> Unit,
-) {
-    val pickerState = rememberDateRangePickerState()
-    DatePickerDialog(
-        onDismissRequest = onDismiss,
-        confirmButton = {
-            TextButton(
-                enabled = pickerState.selectedStartDateMillis != null,
-                onClick = {
-                    val start = pickerState.selectedStartDateMillis ?: return@TextButton
-                    val end = pickerState.selectedEndDateMillis ?: start
-                    onConfirm(utcDate(start), utcDate(end))
-                },
-            ) { Text(stringResource(R.string.analytics_dialog_confirm)) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.analytics_dialog_cancel)) }
-        },
-    ) {
-        DateRangePicker(
-            state = pickerState,
-            modifier = Modifier.weight(1f),
-            title = {
-                Text(
-                    stringResource(R.string.analytics_period_pick),
-                    modifier = Modifier.padding(start = 24.dp, end = 12.dp, top = 16.dp),
-                )
-            },
-        )
-    }
-}
-
-/** `DateRangePicker` hands back UTC midnights; the calendar day is the one in UTC, not the phone's. */
-private fun utcDate(epochMs: Long) =
-    Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.UTC).date
-
 // ---------------------------------------------------------------------------------- overview
 
 private fun LazyListScope.overviewTab(state: AnalyticsUiState, report: ActivityReport) {
@@ -290,7 +253,7 @@ private fun LazyListScope.overviewTab(state: AnalyticsUiState, report: ActivityR
         ChartCard {
             BarChart(
                 values = report.hourly,
-                labels = mapOf(0 to "0", 6 to "6", 12 to "12", 18 to "18", 23 to "23"),
+                labels = listOf(0, 6, 12, 18, 23).associateWith { numberText(it) },
                 description = stringResource(R.string.analytics_hourly_desc, report.hourly.joinToString(",")),
                 modifier = Modifier.padding(16.dp),
             )
@@ -298,9 +261,10 @@ private fun LazyListScope.overviewTab(state: AnalyticsUiState, report: ActivityR
     }
     item(key = "ov-heatmap") {
         SectionHeader(stringResource(R.string.analytics_heatmap_title))
-        val weekdays = WEEKDAY_LABELS.map { stringResource(it) }
+        val locale = currentLocale()
+        val weekdays = (1..7).map { TimeFormat.weekday(it, locale) }
         val rowSummary = state.heatmap.mapIndexed { row, counts ->
-            stringResource(R.string.analytics_heatmap_row_desc, weekdays.getOrElse(row) { "" }, counts.sum().toString())
+            stringResource(R.string.analytics_heatmap_row_desc, weekdays.getOrElse(row) { "" }, numberText(counts.sum()))
         }.joinToString("; ")
         ChartCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -308,7 +272,7 @@ private fun LazyListScope.overviewTab(state: AnalyticsUiState, report: ActivityR
                     values = state.heatmap,
                     rowLabels = weekdays,
                     description = stringResource(R.string.analytics_heatmap_desc, rowSummary),
-                    columnLabels = mapOf(0 to "0", 6 to "6", 12 to "12", 18 to "18"),
+                    columnLabels = listOf(0, 6, 12, 18).associateWith { numberText(it) },
                 )
                 HeatMapLegend(
                     lowLabel = stringResource(R.string.analytics_heatmap_less),
@@ -325,8 +289,8 @@ private fun LazyListScope.overviewTab(state: AnalyticsUiState, report: ActivityR
                 BarChart(
                     values = days.map { it.count },
                     labels = mapOf(
-                        0 to days.first().date.toString().substring(5),
-                        days.lastIndex to days.last().date.toString().substring(5),
+                        0 to TimeFormat.monthDay(days.first().date.toJavaLocalDate(), currentLocale()),
+                        days.lastIndex to TimeFormat.monthDay(days.last().date.toJavaLocalDate(), currentLocale()),
                     ),
                     description = stringResource(
                         R.string.analytics_daily_desc,
@@ -347,7 +311,7 @@ private fun LazyListScope.overviewTab(state: AnalyticsUiState, report: ActivityR
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 for (sender in report.topSenders) {
-                    SuggestionChip(onClick = {}, label = { Text("${sender.name} · ${sender.count}") })
+                    SuggestionChip(onClick = {}, label = { Text("${sender.name} · ${numberText(sender.count)}") })
                 }
             }
         }
@@ -361,7 +325,7 @@ private fun LazyListScope.overviewTab(state: AnalyticsUiState, report: ActivityR
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 for (emoji in state.emoji) {
-                    SuggestionChip(onClick = {}, label = { Text("${emoji.emoji} ${emoji.count}") })
+                    SuggestionChip(onClick = {}, label = { Text("${emoji.emoji} ${numberText(emoji.count)}") })
                 }
             }
         }
@@ -384,7 +348,7 @@ private fun LazyListScope.overviewTab(state: AnalyticsUiState, report: ActivityR
                             verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             for (phrase in sender.phrases) {
-                                SuggestionChip(onClick = {}, label = { Text("${phrase.phrase} · ${phrase.count}") })
+                                SuggestionChip(onClick = {}, label = { Text("${phrase.phrase} · ${numberText(phrase.count)}") })
                             }
                         }
                     }
@@ -394,7 +358,7 @@ private fun LazyListScope.overviewTab(state: AnalyticsUiState, report: ActivityR
     }
     if (report.sources.size > 1) {
         item(key = "ov-sources") {
-            SectionHeader(stringResource(R.string.analytics_tile_sources))
+            SectionHeader(stringResource(R.string.health_sources_title))
             FlowRow(
                 Modifier.padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -404,7 +368,7 @@ private fun LazyListScope.overviewTab(state: AnalyticsUiState, report: ActivityR
                     SuggestionChip(
                         onClick = {},
                         icon = { SourceBadge(source.packageName, size = 16.dp) },
-                        label = { Text("${rememberAppLabel(source.packageName)} · ${source.count}") },
+                        label = { Text("${rememberAppLabel(source.packageName)} · ${numberText(source.count)}") },
                     )
                 }
             }
@@ -481,7 +445,7 @@ private fun LazyListScope.bestTimeTab(state: AnalyticsUiState, onOpen: (Long) ->
     }
     item(key = "band-dist") {
         SectionHeader(stringResource(R.string.analytics_band_distribution_title))
-        val labels = best.distribution.map { stringResource(it.band.labelRes()) }
+        val labels = best.distribution.map { bandLabel(it.band) }
         ChartCard {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 BarChart(
@@ -496,7 +460,7 @@ private fun LazyListScope.bestTimeTab(state: AnalyticsUiState, onOpen: (Long) ->
                     best.distribution.forEachIndexed { i, band ->
                         SuggestionChip(
                             onClick = {},
-                            label = { Text("${labels[i]} · ${(band.share * 100).roundToInt()}%") },
+                            label = { Text("${labels[i]} · ${stringResource(R.string.analytics_share, (band.share * 100).roundToInt())}") },
                         )
                     }
                 }
@@ -511,10 +475,10 @@ private fun LazyListScope.bestTimeTab(state: AnalyticsUiState, onOpen: (Long) ->
                     conversationId = entry.conversationId,
                     state = state,
                     onOpen = onOpen,
-                    trailing = stringResource(entry.band.labelRes()),
+                    trailing = bandLabel(entry.band),
                     secondary = stringResource(
                         R.string.analytics_band_dominant,
-                        stringResource(entry.band.labelRes()),
+                        bandLabel(entry.band),
                         (entry.share * 100).roundToInt(),
                         entry.total,
                     ),
@@ -586,7 +550,7 @@ private fun LazyListScope.quietTab(state: AnalyticsUiState, onOpen: (Long) -> Un
 @Composable
 private fun quietSecondary(rank: QuietRank): String =
     stringResource(R.string.analytics_quiet_days, rank.quietDays, rank.totalDays) + " · " +
-        stringResource(R.string.analytics_quiet_streak, rank.longestQuietStreakDays)
+        pluralStringResource(R.plurals.analytics_quiet_streak, rank.longestQuietStreakDays, rank.longestQuietStreakDays)
 
 // ----------------------------------------------------------------------------------- pieces
 
@@ -628,8 +592,6 @@ private fun ConversationRow(
                 secondary,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(4.dp))
             ShareBar(share.coerceIn(0f, 1f))
@@ -670,7 +632,7 @@ private fun RangeLine(state: AnalyticsUiState, report: ActivityReport) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
-            stringResource(R.string.analytics_period_days, state.dayCount),
+            pluralStringResource(R.plurals.analytics_period_days, state.dayCount, state.dayCount),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -682,7 +644,7 @@ private fun Tiles(report: ActivityReport) {
     Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             StatTile(
-                (report.sampleSize - report.ambiguousCount).toString(),
+                numberText(report.sampleSize - report.ambiguousCount),
                 stringResource(R.string.analytics_tile_captured),
                 Modifier.weight(1f),
                 icon = Icons.Outlined.Insights,
@@ -690,7 +652,7 @@ private fun Tiles(report: ActivityReport) {
                 content = MaterialTheme.colorScheme.onPrimaryContainer,
             )
             StatTile(
-                report.conversationCount.toString(),
+                numberText(report.conversationCount),
                 stringResource(R.string.analytics_tile_conversations),
                 Modifier.weight(1f),
                 icon = Icons.Outlined.Forum,
@@ -698,7 +660,7 @@ private fun Tiles(report: ActivityReport) {
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             StatTile(
-                report.sources.size.toString(),
+                numberText(report.sources.size),
                 stringResource(R.string.analytics_tile_sources),
                 Modifier.weight(1f),
                 icon = Icons.Outlined.Apps,
@@ -733,16 +695,6 @@ private val PRESET_PERIODS = listOf(
     PeriodKind.ALL,
 )
 
-private val WEEKDAY_LABELS = listOf(
-    R.string.analytics_weekday_mon,
-    R.string.analytics_weekday_tue,
-    R.string.analytics_weekday_wed,
-    R.string.analytics_weekday_thu,
-    R.string.analytics_weekday_fri,
-    R.string.analytics_weekday_sat,
-    R.string.analytics_weekday_sun,
-)
-
 @StringRes
 private fun AnalyticsTab.labelRes(): Int = when (this) {
     AnalyticsTab.OVERVIEW -> R.string.analytics_tab_overview
@@ -770,6 +722,9 @@ private fun PeriodKind.labelRes(): Int = when (this) {
     PeriodKind.ALL -> R.string.analytics_period_all
     PeriodKind.CUSTOM -> R.string.analytics_period_custom
 }
+
+@Composable
+private fun bandLabel(band: TimeBand): String = stringResource(band.labelRes(), band.startHour, band.endHourExclusive)
 
 @StringRes
 private fun TimeBand.labelRes(): Int = when (this) {

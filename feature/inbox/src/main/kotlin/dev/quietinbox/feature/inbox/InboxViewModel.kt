@@ -14,6 +14,7 @@ import dev.quietinbox.platform.storage.db.VaultState
 import dev.quietinbox.platform.storage.repo.HealthRepository
 import dev.quietinbox.platform.storage.repo.InboxCounts
 import dev.quietinbox.platform.storage.repo.InboxRepository
+import dev.quietinbox.platform.storage.repo.SourceRepository
 import dev.quietinbox.platform.storage.repo.VaultRepository
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -51,6 +52,9 @@ data class InboxUiState(
     val vaultLocked: Boolean = false,
     val listenerGranted: Boolean = false,
     val testSent: Boolean = false,
+    /** Apps that are switched on and not paused; with none of them nothing can be saved. */
+    val activeSources: Int = 0,
+    val lastSavedAtEpochMs: Long? = null,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -62,6 +66,7 @@ class InboxViewModel @Inject constructor(
     private val synthetic: SyntheticNotifications,
     private val listenerAccess: ListenerAccess,
     private val saved: SavedStateHandle,
+    sources: SourceRepository,
     vault: VaultRepository,
 ) : ViewModel() {
     // Plain in-memory state meant the chosen filter was gone after a process death, so the list
@@ -84,11 +89,14 @@ class InboxViewModel @Inject constructor(
 
     val state: StateFlow<InboxUiState> = combine(
         combine(conversations, inbox.observePackagesWithData().catch { emit(emptyList()) }, filter) { c, p, f -> Triple(c, p, f) },
+        combine(
+            inbox.observeLastSavedAt().catch { emit(null) },
+            sources.observeSources().catch { emit(emptyList()) },
+        ) { last, list -> last to list.count { it.enabled && !it.paused } }.combine(testSent) { (last, active), sent -> Triple(last, active, sent) },
         combine(inbox.observeCounts().catch { emit(InboxCounts(0, 0, 0, 0)) }, health.observeGaps(1).catch { emit(emptyList()) }) { c, g -> c to g.firstOrNull() },
         coordinator.status,
         vault.state,
-        testSent,
-    ) { (c, p, f), (counts, gap), capture, vaultState, sent ->
+    ) { (c, p, f), (lastSaved, active, sent), (counts, gap), capture, vaultState ->
         InboxUiState(
             loading = false,
             conversations = c.toImmutableList(),
@@ -100,6 +108,8 @@ class InboxViewModel @Inject constructor(
             vaultLocked = vaultState is VaultState.Locked,
             listenerGranted = listenerAccess.isGranted(),
             testSent = sent,
+            activeSources = active,
+            lastSavedAtEpochMs = lastSaved,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), InboxUiState())
 

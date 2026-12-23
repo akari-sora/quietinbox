@@ -2,7 +2,9 @@ package dev.quietinbox.feature.onboarding
 
 import android.content.Context
 import android.content.pm.PackageManager
+import dev.quietinbox.core.model.BackgroundUse
 import dev.quietinbox.core.model.ListenerState
+import dev.quietinbox.platform.capture.BackgroundAccess
 import dev.quietinbox.platform.capture.CaptureCoordinator
 import dev.quietinbox.platform.capture.CaptureStatus
 import dev.quietinbox.platform.capture.ListenerAccess
@@ -66,6 +68,7 @@ class OnboardingViewModelTest : FunSpec({
             synthetic = synthetic,
             coordinator = coordinator,
             inbox = inbox,
+            background = mockk<BackgroundAccess> { every { use() } returns BackgroundUse.OPTIMIZED },
         )
     }
 

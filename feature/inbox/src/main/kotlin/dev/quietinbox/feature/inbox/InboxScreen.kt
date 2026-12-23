@@ -7,16 +7,19 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -25,8 +28,11 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.Archive
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.ErrorOutline
@@ -37,7 +43,6 @@ import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material.icons.outlined.PauseCircle
 import androidx.compose.material.icons.outlined.PushPin
-import androidx.compose.material.icons.outlined.Send
 import androidx.compose.material.icons.outlined.SyncProblem
 import androidx.compose.material.icons.outlined.Timeline
 import androidx.compose.material.icons.outlined.Unarchive
@@ -58,6 +63,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -91,6 +97,7 @@ import dev.quietinbox.core.designsystem.theme.QualityColors
 import dev.quietinbox.core.model.Conversation
 import dev.quietinbox.core.model.IdentityConfidence
 import dev.quietinbox.core.model.ListenerState
+import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -187,6 +194,7 @@ fun InboxScreen(
                     // "Nothing captured yet" is only true when nothing is filtered. A vault full of
                     // read conversations must not be told it has never captured anything, and the
                     // send-a-test prompt makes no sense when a filter is what emptied the list.
+                    val noSources = state.listenerGranted && state.activeSources == 0
                     val filtered = state.filter.archived || state.filter.unviewed || state.filter.packages.isNotEmpty()
                     EmptyState(
                         title = stringResource(
@@ -194,10 +202,11 @@ fun InboxScreen(
                                 state.filter.archived -> R.string.inbox_empty_archived_title
                                 state.filter.unviewed -> R.string.inbox_empty_unviewed_title
                                 state.filter.packages.isNotEmpty() -> R.string.inbox_empty_filtered_title
+                                noSources -> R.string.inbox_no_sources_title
                                 else -> R.string.inbox_empty_title
                             },
                         ),
-                        body = if (filtered) "" else stringResource(R.string.inbox_empty_body),
+                        body = if (filtered) "" else stringResource(if (noSources) R.string.inbox_no_sources_body else R.string.inbox_empty_body),
                         icon = Icons.Outlined.Inbox,
                         actions = {
                             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -211,9 +220,12 @@ fun InboxScreen(
                                         Text(stringResource(R.string.inbox_grant_access))
                                     }
                                 }
+                                if (noSources && !filtered) {
+                                    Button(onClick = onOpenHealth) { Text(stringResource(R.string.inbox_choose_sources)) }
+                                }
                                 if (!filtered) {
                                     FilledTonalButton(onClick = sendTest, enabled = state.listenerGranted) {
-                                        Icon(Icons.Outlined.Send, contentDescription = null)
+                                        Icon(Icons.AutoMirrored.Outlined.Send, contentDescription = null)
                                         Spacer(Modifier.width(8.dp))
                                         Text(stringResource(R.string.inbox_send_test))
                                     }
@@ -289,7 +301,6 @@ private fun gapSummary(state: InboxUiState): String? {
 
 @Composable
 private fun HealthBanner(state: InboxUiState, onOpenHealth: () -> Unit) {
-    val context = LocalContext.current
     when {
         state.vaultLocked -> NoticeBanner(
             text = stringResource(R.string.inbox_banner_locked),
@@ -301,7 +312,7 @@ private fun HealthBanner(state: InboxUiState, onOpenHealth: () -> Unit) {
         !state.listenerGranted -> NoticeBanner(
             text = stringResource(R.string.inbox_banner_not_granted),
             icon = Icons.Outlined.NotificationsOff,
-            action = { TextButton(onClick = onOpenHealth) { Text(stringResource(R.string.action_settings)) } },
+            action = { TextButton(onClick = onOpenHealth) { Text(stringResource(R.string.nav_health)) } },
         )
         state.capture.listenerState == ListenerState.DEGRADED -> NoticeBanner(
             text = if (state.capture.overflowCount > 0) stringResource(R.string.health_degraded_overflow) else stringResource(R.string.inbox_banner_degraded),
@@ -323,9 +334,38 @@ private fun HealthBanner(state: InboxUiState, onOpenHealth: () -> Unit) {
             container = MaterialTheme.colorScheme.secondaryContainer,
             content = MaterialTheme.colorScheme.onSecondaryContainer,
         )
-        else -> Unit
+        state.activeSources == 0 -> NoticeBanner(
+            text = stringResource(R.string.inbox_status_no_sources),
+            icon = Icons.Outlined.NotificationsOff,
+            action = { TextButton(onClick = onOpenHealth) { Text(stringResource(R.string.inbox_choose_sources)) } },
+        )
+        else -> SavingStatus(state.lastSavedAtEpochMs, onOpenHealth)
     }
-    @Suppress("UNUSED_VARIABLE") val unused = context
+}
+
+/**
+ * "Is it working?" answered without leaving the inbox. Shown only when nothing above applies, so it
+ * never claims to save while access is off, capture is paused or no app is chosen.
+ */
+@Composable
+private fun SavingStatus(lastSavedAtEpochMs: Long?, onOpenHealth: () -> Unit) {
+    // The time since the last copy has to move on while the screen stays open.
+    val now by produceState(System.currentTimeMillis(), lastSavedAtEpochMs) {
+        while (true) {
+            value = System.currentTimeMillis()
+            delay(30_000)
+        }
+    }
+    val last = lastSavedAtEpochMs?.let { stringResource(R.string.inbox_status_last_copy, relativeTime(it, now)) } ?: stringResource(R.string.inbox_status_no_copy)
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onOpenHealth).heightIn(min = 48.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = QualityColors.verified, modifier = Modifier.size(20.dp))
+        Text(stringResource(R.string.inbox_status_on) + " · " + last, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = stringResource(R.string.nav_health), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
 }
 
 @Composable
@@ -447,7 +487,7 @@ private fun ConversationRow(
                     overflow = TextOverflow.Ellipsis,
                 )
                 AnimatedVisibility(visible = conversation.identityConfidence != IdentityConfidence.VERIFIED_SOURCE_ID || conversation.ambiguousCount > 0) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 2.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 2.dp)) {
                         if (conversation.identityConfidence != IdentityConfidence.VERIFIED_SOURCE_ID) {
                             QualityTag(identity.text, identity.icon, identity.tint)
                         }

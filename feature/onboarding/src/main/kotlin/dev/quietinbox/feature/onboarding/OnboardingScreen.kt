@@ -26,9 +26,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Label
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Science
@@ -66,6 +66,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.quietinbox.core.designsystem.R
+import dev.quietinbox.core.designsystem.components.BackgroundCard
 import dev.quietinbox.core.designsystem.components.QualityTag
 import dev.quietinbox.core.designsystem.components.SourceVerificationTag
 import dev.quietinbox.core.designsystem.components.listenerStateLabel
@@ -124,7 +125,18 @@ fun OnboardingScreen(
                         1 -> SourcesStep(state, viewModel::toggle)
                         2 -> AccessStep(state, settingsMissing = settingsMissing, onOpen = { settingsMissing = !viewModel.openListenerSettings(context) })
                         3 -> TestStep(state, sendTest)
-                        else -> PreviewStep(state)
+                        else -> PreviewStep(
+                            state,
+                            background = {
+                                BackgroundCard(
+                                    maker = viewModel.background.maker,
+                                    deviceName = viewModel.background.deviceName,
+                                    use = state.backgroundUse,
+                                    onAppInfo = { viewModel.background.openAppInfo(context) },
+                                    onBattery = { viewModel.background.openBatterySettings(context) },
+                                )
+                            },
+                        )
                     }
                 }
             }
@@ -184,7 +196,7 @@ private fun ScopeStep() {
     StepTitle(stringResource(R.string.ob_scope_title), stringResource(R.string.ob_scope_body))
     Point(Icons.Outlined.WifiOff, stringResource(R.string.ob_scope_point_1))
     Point(Icons.Outlined.Visibility, stringResource(R.string.ob_scope_point_2))
-    Point(Icons.Outlined.Label, stringResource(R.string.ob_scope_point_3))
+    Point(Icons.AutoMirrored.Outlined.Label, stringResource(R.string.ob_scope_point_3))
     Point(Icons.Outlined.Lock, stringResource(R.string.ob_scope_point_4))
 }
 
@@ -263,13 +275,13 @@ private fun TestStep(state: OnboardingUiState, onSend: () -> Unit) {
 }
 
 @Composable
-private fun PreviewStep(state: OnboardingUiState) {
+private fun PreviewStep(state: OnboardingUiState, background: @Composable () -> Unit) {
     Illustration(Icons.Outlined.Visibility, MaterialShapes.Ghostish.toShape())
     StepTitle(stringResource(R.string.ob_preview_title), stringResource(R.string.ob_preview_body))
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        QualityTag(stringResource(R.string.identity_inferred), Icons.Outlined.Label, QualityColors.inferred)
+        QualityTag(stringResource(R.string.identity_inferred), Icons.AutoMirrored.Outlined.Label, QualityColors.inferred)
         QualityTag(stringResource(R.string.conv_preview_restricted), Icons.Outlined.VisibilityOff, QualityColors.uncertain)
-        QualityTag(stringResource(R.string.conv_ambiguous_tag), Icons.Outlined.Label, QualityColors.uncertain)
+        QualityTag(stringResource(R.string.conv_ambiguous_tag), Icons.AutoMirrored.Outlined.Label, QualityColors.uncertain)
         // The last screen of onboarding used to end without ever saying how the capture test went
         // (O8), what to do about a hidden preview (O6), or that three further features exist and
         // are off (O9).
@@ -280,6 +292,7 @@ private fun PreviewStep(state: OnboardingUiState) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        background()
         Text(stringResource(R.string.health_preview_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(stringResource(R.string.ob_extras), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }

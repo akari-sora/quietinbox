@@ -1,5 +1,6 @@
 package dev.quietinbox
 
+import android.content.Context
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.compose.setContent
@@ -8,6 +9,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
+import dev.quietinbox.platform.storage.settings.AppLanguage
 import dev.quietinbox.platform.storage.settings.SettingsRepository
 import dev.quietinbox.ui.LockController
 import dev.quietinbox.ui.QuietInboxApp
@@ -28,6 +30,12 @@ class MainActivity : FragmentActivity() {
 
     @Inject
     lateinit var lock: LockController
+
+    /** Before Android 13 the app's own language has to be laid over the device's by hand. */
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        AppLanguage.overrideFor(newBase)?.let(::applyOverrideConfiguration)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()

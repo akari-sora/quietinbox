@@ -11,6 +11,7 @@ dependencies {
     implementation(project(":platform:storage"))
     implementation(project(":platform:capture"))
     implementation(project(":platform:media"))
+    implementation(project(":platform:backup"))
 
     testImplementation(libs.kotest.runner.junit5)
     testImplementation(libs.mockk)

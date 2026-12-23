@@ -1,3 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Shown by Android in its list of apps with notification access. -->
     <string name="quietinbox_listener_label">QuietInbox 通知のコピー</string>
+
+    <!-- The made-up conversation behind "Send test notification". -->
+    <string name="test_channel_name">テスト通知</string>
+    <string name="test_channel_description">QuietInbox 内のテスト専用です。本物のメッセージは含みません。</string>
+    <string name="test_group">QuietInbox テストグループ</string>
+    <string name="test_person_a">テスト連絡先 アオイ</string>
+    <string name="test_person_b">テスト連絡先 ハル</string>
+    <string name="test_person_me">自分</string>
+    <string name="test_message_1">これは架空のテストメッセージです 👋</string>
+    <string name="test_message_2">コピーは暗号化された受信トレイに保存されます</string>
+    <string name="test_message_3">コピーを読んでも、アプリでは既読になりません ✅</string>
+    <string name="test_message_repeat">同じ文を 2 回送ると、2 回とも保存されます</string>
+    <string name="test_message_emoji">絵文字も数えます 😀🎉🌙</string>
 </resources>

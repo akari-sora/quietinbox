@@ -1,3 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Shown by Android in its list of apps with notification access. -->
     <string name="quietinbox_listener_label">QuietInbox notification copies</string>
+
+    <!-- The made-up conversation behind "Send test notification". -->
+    <string name="test_channel_name">Test notifications</string>
+    <string name="test_channel_description">Only for the test inside QuietInbox. Never holds a real message.</string>
+    <string name="test_group">QuietInbox test group</string>
+    <string name="test_person_a">Test contact Alice</string>
+    <string name="test_person_b">Test contact Bob</string>
+    <string name="test_person_me">Me</string>
+    <string name="test_message_1">This is a made-up test message 👋</string>
+    <string name="test_message_2">Copies are kept in your encrypted inbox</string>
+    <string name="test_message_3">Reading a copy does not mark it as read in the app ✅</string>
+    <string name="test_message_repeat">The same text sent twice is kept twice</string>
+    <string name="test_message_emoji">Emoji are counted too 😀🎉🌙</string>
 </resources>

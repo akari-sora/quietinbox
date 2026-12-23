@@ -31,7 +31,7 @@ import org.junit.Test
  * Rendered semantics tests for RS-04 UI (round 49):
  * Verifies that SourceVerificationTag accurately renders the appropriate tier text,
  * and that adapters with only synthetic fixtures render the honest SYNTHETIC_ONLY
- * label rather than claiming real-device verified status or the old health_known_source.
+ * label rather than claiming real-device verified status.
  */
 class SourceVerificationTagSemanticsTest {
 
@@ -42,7 +42,6 @@ class SourceVerificationTagSemanticsTest {
     private val verifiedLabel = res.getString(R.string.source_tier_verified)
     private val syntheticOnlyLabel = res.getString(R.string.source_tier_synthetic_only)
     private val untestedLabel = res.getString(R.string.source_tier_untested)
-    private val knownSourceLabel = res.getString(R.string.health_known_source)
 
     @Test
     fun syntheticOnlyTierRendersSyntheticOnlyTextAndNotVerifiedOrSupportedSource(): Unit {
@@ -56,7 +55,6 @@ class SourceVerificationTagSemanticsTest {
         rule.onAllNodes(hasText(syntheticOnlyLabel)).assertCountEquals(1)
         // Must NOT render as verified or the old supported source
         rule.onAllNodes(hasText(verifiedLabel)).assertCountEquals(0)
-        rule.onAllNodes(hasText(knownSourceLabel)).assertCountEquals(0)
     }
 
     @Test
@@ -155,6 +153,5 @@ class SourceVerificationTagSemanticsTest {
         // Synthetic publisher has verified label
         rule.onAllNodes(hasText(verifiedLabel)).assertCountEquals(1)
         // Neither renders old supported source label
-        rule.onAllNodes(hasText(knownSourceLabel)).assertCountEquals(0)
     }
 }

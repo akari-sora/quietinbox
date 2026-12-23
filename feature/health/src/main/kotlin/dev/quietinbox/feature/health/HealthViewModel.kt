@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.quietinbox.core.designsystem.R
+import dev.quietinbox.core.model.BackgroundUse
 import dev.quietinbox.core.model.GapInterval
 import dev.quietinbox.core.model.KnownSources
 import dev.quietinbox.core.model.SourceVerificationTier
@@ -15,6 +16,7 @@ import dev.quietinbox.core.model.SourceEvidenceResolver
 import dev.quietinbox.core.model.SourceConfiguration
 import dev.quietinbox.core.parser.ParserRegistry
 import dev.quietinbox.parsers.apps.AppParsers
+import dev.quietinbox.platform.capture.BackgroundAccess
 import dev.quietinbox.platform.capture.CaptureCoordinator
 import dev.quietinbox.platform.capture.PolicyChangeException
 import dev.quietinbox.platform.storage.db.VaultUnavailableException
@@ -61,6 +63,7 @@ data class HealthUiState(
     val testSentAt: Long? = null,
     /** A source change the coordinator refused, until the user dismisses it. */
     val policyFailure: PolicyFailure? = null,
+    val backgroundUse: BackgroundUse = BackgroundUse.OPTIMIZED,
 )
 
 @HiltViewModel
@@ -72,6 +75,7 @@ class HealthViewModel @Inject constructor(
     private val health: HealthRepository,
     private val vault: VaultRepository,
     private val synthetic: SyntheticNotifications,
+    val background: BackgroundAccess,
 ) : ViewModel() {
     private val registry = ParserRegistry(AppParsers.all())
     private val diagnostics = MutableStateFlow<List<DiagnosticCount>>(emptyList())
@@ -95,6 +99,7 @@ class HealthViewModel @Inject constructor(
             diagnostics = diag.toImmutableList(),
             testSentAt = sent,
             policyFailure = failure,
+            backgroundUse = background.use(),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HealthUiState())
 

@@ -1,8 +1,10 @@
 package dev.quietinbox.feature.health
 
 import android.content.Context
+import dev.quietinbox.core.model.BackgroundUse
 import dev.quietinbox.core.model.ListenerState
 import dev.quietinbox.core.model.SourceConfiguration
+import dev.quietinbox.platform.capture.BackgroundAccess
 import dev.quietinbox.platform.capture.CaptureCoordinator
 import dev.quietinbox.platform.capture.CaptureStatus
 import dev.quietinbox.platform.capture.ListenerAccess
@@ -74,6 +76,7 @@ class HealthViewModelTest : FunSpec({
             health = health,
             vault = vault,
             synthetic = mockk<SyntheticNotifications>(relaxed = true),
+            background = mockk<BackgroundAccess> { every { use() } returns BackgroundUse.OPTIMIZED },
         )
     }
 
