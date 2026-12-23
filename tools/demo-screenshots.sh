@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # Store screenshots of every QuietInbox screen, filled with the synthetic demo vault.
 #
-#   tools/demo-screenshots.sh <adb-serial> <en-US|zh-TW|zh-CN|ja-JP|ko-KR> <out-dir>
+#   tools/demo-screenshots.sh <adb-serial> <store-locale> <out-dir>
+#
+# <store-locale> is a folder of fastlane/metadata/android: en-US zh-TW zh-CN ja-JP ko-KR id vi th
+# es-ES pt-BR de-DE fr-FR ru-RU hi-IN ar. For looking at a layout rather than for the store:
+# FONT_SCALE=1.3 (or 2.0) takes the same set with larger text.
 #
 # It installs the debug APK on the named device, wipes its data, grants the notification listener
 # and POST_NOTIFICATIONS, walks onboarding, seeds the demo data through the debug-only broadcast
@@ -17,7 +21,7 @@
 set -euo pipefail
 
 if [ "$#" -ne 3 ]; then
-  echo "usage: $0 <adb-serial> <en-US|zh-TW|zh-CN|ja-JP|ko-KR> <out-dir>" >&2
+  echo "usage: $0 <adb-serial> <store-locale> <out-dir>" >&2
   exit 2
 fi
 
@@ -25,9 +29,31 @@ SERIAL="$1"
 LOCALE="$2"
 OUT_DIR="$3"
 
+# VALUES_DIR: the app's strings. APP_TAG: the language as the app lists it. DEMO_PINNED_TITLE: the one
+# conversation DemoDataRepository pins, so the inbox always opens it first; the demo words rename it
+# per language. SEARCH_QUERY: a word several of the seeded messages contain, in ASCII, because
+# `adb shell input text` can type nothing else. The search ignores accents, so "reunion" finds
+# "reunión"; Thai, Russian, Hindi and Arabic look for the English word, which some messages have.
+APP_TAG="$LOCALE"
+SEARCH_QUERY="meeting"
+DEMO_PINNED_TITLE="林小美 Mia Lin"
 case "$LOCALE" in
-  en-US|zh-TW|zh-CN|ja-JP|ko-KR) ;;
-  *) echo "locale must be one of en-US zh-TW zh-CN ja-JP ko-KR, got: $LOCALE" >&2; exit 2 ;;
+  en-US) VALUES_DIR="values" ;;
+  zh-TW) VALUES_DIR="values-b+zh+Hant" ;;
+  zh-CN) VALUES_DIR="values-b+zh+Hans" ;;
+  ja-JP) VALUES_DIR="values-ja"; DEMO_PINNED_TITLE="林 美咲 Misaki Hayashi" ;;
+  ko-KR) VALUES_DIR="values-ko"; DEMO_PINNED_TITLE="김미아 Mia Kim" ;;
+  id)    VALUES_DIR="values-in"; DEMO_PINNED_TITLE="Mia Lestari" ;;
+  vi)    VALUES_DIR="values-vi"; DEMO_PINNED_TITLE="Nguyễn Minh Anh"; SEARCH_QUERY="cuoc hop" ;;
+  th)    VALUES_DIR="values-th"; DEMO_PINNED_TITLE="มินตรา ใจดี" ;;
+  es-ES) VALUES_DIR="values-es"; APP_TAG="es"; DEMO_PINNED_TITLE="Lucía Romero"; SEARCH_QUERY="reunion" ;;
+  pt-BR) VALUES_DIR="values-pt-rBR"; DEMO_PINNED_TITLE="Marina Alves"; SEARCH_QUERY="reuniao" ;;
+  de-DE) VALUES_DIR="values-de"; APP_TAG="de"; DEMO_PINNED_TITLE="Mia Lindner" ;;
+  fr-FR) VALUES_DIR="values-fr"; APP_TAG="fr"; DEMO_PINNED_TITLE="Camille Laurent"; SEARCH_QUERY="reunion" ;;
+  ru-RU) VALUES_DIR="values-ru"; APP_TAG="ru"; DEMO_PINNED_TITLE="Мария Лебедева" ;;
+  hi-IN) VALUES_DIR="values-hi"; APP_TAG="hi"; DEMO_PINNED_TITLE="मीरा शर्मा" ;;
+  ar)    VALUES_DIR="values-ar"; DEMO_PINNED_TITLE="ليلى حداد" ;;
+  *) echo "unknown store locale: $LOCALE" >&2; exit 2 ;;
 esac
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -36,19 +62,9 @@ MAIN_ACTIVITY="$APP_ID/dev.quietinbox.MainActivity"
 LISTENER="$APP_ID/dev.quietinbox.platform.capture.QuietInboxListenerService"
 DEMO_RECEIVER="$APP_ID/dev.quietinbox.debug.DemoReceiver"
 DEMO_ACTION="dev.quietinbox.debug.DEMO"
-# Matches DemoDataRepository.SEARCH_SAMPLE — several seeded bodies contain it, and it is ASCII, so
-# `adb shell input text` can type it (the input command cannot send CJK).
-SEARCH_QUERY="meeting"
 # Every screen in the set compresses to well over this once its content is on screen (the smallest
 # real shot so far is ~140 KB); a loading placeholder is ~30 KB.
 MIN_SHOT_BYTES=80000
-# The one conversation DemoDataRepository pins, so the inbox always opens it first; DemoLocalisation
-# renames it per app language.
-case "$LOCALE" in
-  ja-JP) DEMO_PINNED_TITLE="林 美咲 Misaki Hayashi" ;;
-  ko-KR) DEMO_PINNED_TITLE="김미아 Mia Kim" ;;
-  *)     DEMO_PINNED_TITLE="林小美 Mia Lin" ;;
-esac
 WORK_DIR="$(mktemp -d)"
 # Narrow until the device says otherwise (screen_dp_width, in the run section). Declared here because
 # tap_tab reads it and `set -u` would abort on a forward reference if a call ever moved earlier.
@@ -70,10 +86,15 @@ shell() { adb -s "$SERIAL" shell "$@"; }
 # A single python3 helper: reads a uiautomator dump on stdin and answers questions about it.
 # Keeping it in one file avoids re-quoting XML through the shell.
 HELPER="$WORK_DIR/uihelper.py"
+if [ "$LOCALE" = "ar" ]; then export QI_RTL=1; fi
 cat > "$HELPER" <<'PYTHON'
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
+
+# The rail of a wide window is on the right in Arabic.
+RIGHT_TO_LEFT = os.environ.get("QI_RTL") == "1"
 
 
 def nodes(tree):
@@ -107,6 +128,8 @@ def screen(tree):
 def in_navigation_strip(box, layout, width, height):
     if layout == "narrow":
         return box[1] >= int(height * 0.85)
+    if RIGHT_TO_LEFT:
+        return box[0] >= int(width * 0.85)
     return box[2] <= int(width * 0.15)
 
 
@@ -210,7 +233,7 @@ def main():
         # (argv[2] is the package; the status bar clock belongs to SystemUI and is ignored): what
         # a CJK locale shows when the process default locale lagged behind the app language.
         package = sys.argv[2]
-        pattern = re.compile(r"\b(AM|PM)\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d")
+        pattern = re.compile(r"\b(AM|PM)\b|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}\b")
         for node in nodes(tree):
             if (node.get("package") or "") != package:
                 continue
@@ -323,7 +346,7 @@ imes_on() {
 }
 # Registered after the helpers it calls: under `set -e` a trap whose first command is missing would
 # skip the rest of the cleanup as well.
-trap 'imes_on; rm -rf "$WORK_DIR"' EXIT
+trap 'imes_on; [ -z "${FONT_SCALE:-}" ] || shell settings put system font_scale 1.0 || true; rm -rf "$WORK_DIR"' EXIT
 
 # ime_shown — true while an input method window is on screen (field names differ across API levels).
 ime_shown() {
@@ -423,6 +446,17 @@ tap_first_list_item() {
     sleep 1
     return 0
   fi
+  # With large text the notices above the list fill the first screen.
+  if [ -n "${FONT_SCALE:-}" ]; then
+    local size width height
+    size="$(shell wm size | tr -d '\r' | awk -F': *' '{print $2}' | tail -1)"
+    width="${size%x*}"; height="${size#*x}"
+    for _ in 1 2 3; do
+      shell input swipe "$((width / 2))" "$((height * 7 / 10))" "$((width / 2))" "$((height * 4 / 10))" 400
+      sleep 1
+      if tap_text "$DEMO_PINNED_TITLE"; then sleep 1; return 0; fi
+    done
+  fi
   if dump_ui; then
     local point
     if point="$(python3 "$HELPER" first-list-item < "$WORK_DIR/ui.xml")"; then
@@ -490,24 +524,34 @@ shot() {
 
 # ------------------------------------------------------------------ labels
 
-# Tab labels and the search hint per locale (nav_* / search_hint in core/designsystem strings).
-case "$LOCALE" in
-  zh-TW) NAV_INBOX="收件匣"; NAV_SEARCH="搜尋"; NAV_ACTIVITY="活動"; NAV_CAPTURE="擷取"; NAV_SETTINGS="設定"; SEARCH_HINT="搜尋已保存的副本" ;;
-  zh-CN) NAV_INBOX="收件箱"; NAV_SEARCH="搜索"; NAV_ACTIVITY="活动"; NAV_CAPTURE="捕获"; NAV_SETTINGS="设置"; SEARCH_HINT="搜索已保存的副本" ;;
-  ja-JP) NAV_INBOX="受信箱"; NAV_SEARCH="検索"; NAV_ACTIVITY="活動"; NAV_CAPTURE="キャプチャ"; NAV_SETTINGS="設定"; SEARCH_HINT="保存したコピーを検索" ;;
-  ko-KR) NAV_INBOX="받은편지함"; NAV_SEARCH="검색"; NAV_ACTIVITY="활동"; NAV_CAPTURE="캡처"; NAV_SETTINGS="설정"; SEARCH_HINT="저장된 사본 검색" ;;
-  *)     NAV_INBOX="Inbox"; NAV_SEARCH="Search"; NAV_ACTIVITY="Activity"; NAV_CAPTURE="Capture"; NAV_SETTINGS="Settings"; SEARCH_HINT="Search saved copies" ;;
-esac
+# Every label the run has to find is read from the app's own strings, so a reworded label or a new
+# language needs no second table here. A language's file may lack a string: English is the fallback,
+# as in the app.
+app_string() {
+  python3 - "$REPO_ROOT/core/designsystem/src/main/res" "$1" "${2:-$VALUES_DIR}" <<'PYTHON'
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+root, name, folder = sys.argv[1:]
+for candidate in (folder, "values"):
+    for node in ET.parse("%s/%s/strings.xml" % (root, candidate)).getroot().iter("string"):
+        if node.get("name") == name:
+            print(re.sub(r"\\(.)", r"\1", "".join(node.itertext())))
+            raise SystemExit
+raise SystemExit("no string " + name)
+PYTHON
+}
+NAV_INBOX="$(app_string nav_inbox)"
+NAV_SEARCH="$(app_string nav_search)"
+NAV_ACTIVITY="$(app_string nav_analytics)"
+NAV_CAPTURE="$(app_string nav_health)"
+NAV_SETTINGS="$(app_string nav_settings)"
+SEARCH_HINT="$(app_string search_hint)"
 # Onboarding buttons are matched in English and in the requested language, so a device that
 # ignores the locale request still completes the walkthrough.
-case "$LOCALE" in
-  zh-TW) OB_NEXT_ZH="下一步"; OB_START_ZH="開始使用"; OB_SKIP_ZH="略過" ;;
-  zh-CN) OB_NEXT_ZH="下一步"; OB_START_ZH="开始使用"; OB_SKIP_ZH="跳过" ;;
-  ja-JP) OB_NEXT_ZH="次へ"; OB_START_ZH="開始"; OB_SKIP_ZH="スキップ" ;;
-  ko-KR) OB_NEXT_ZH="다음"; OB_START_ZH="시작"; OB_SKIP_ZH="건너뛰기" ;;
-  *)     OB_NEXT_ZH="下一步"; OB_START_ZH="開始使用"; OB_SKIP_ZH="略過" ;;
-esac
-OB_NEXT_EN="Next"; OB_START_EN="Start"; OB_SKIP_EN="Skip"
+OB_NEXT="$(app_string ob_next)"; OB_START="$(app_string ob_finish)"; OB_SKIP="$(app_string ob_skip)"
+OB_NEXT_EN="$(app_string ob_next values)"; OB_START_EN="$(app_string ob_finish values)"; OB_SKIP_EN="$(app_string ob_skip values)"
 
 # -------------------------------------------------------------------- run
 
@@ -541,8 +585,9 @@ fi
 
 mkdir -p "$OUT_DIR"
 
-APK=""
-for candidate in \
+# APK=<file> takes another build than the one Gradle left last.
+APK="${APK:-}"
+[ -n "$APK" ] || for candidate in \
   "$REPO_ROOT/app/build/outputs/apk/debug/app-debug.apk" \
   "$REPO_ROOT"/app/build/outputs/apk/*/debug/*.apk
 do
@@ -559,17 +604,17 @@ shell pm clear "$APP_ID" >/dev/null
 # it and brings the process up): a per-app language applied to a live process reaches the resources
 # but not the process default locale. `pm clear` also resets the language asynchronously, so the
 # request is confirmed with get-app-locales and the process is stopped again before the launch.
-log "requesting app locale $LOCALE"
+log "requesting app locale $APP_TAG"
 app_locale_is() {
   local current
   current="$(shell cmd locale get-app-locales "$APP_ID" --user 0 2>/dev/null | tr -d '\r')"
-  case "$current" in *"$LOCALE"*) return 0 ;; *) return 1 ;; esac
+  case "$current" in *"$APP_TAG"*) return 0 ;; *) return 1 ;; esac
 }
-if shell cmd locale set-app-locales "$APP_ID" --user 0 --locales "$LOCALE" >/dev/null 2>&1; then
+if shell cmd locale set-app-locales "$APP_ID" --user 0 --locales "$APP_TAG" >/dev/null 2>&1; then
   for _ in 1 2 3 4 5; do
     app_locale_is && break
     sleep 1
-    shell cmd locale set-app-locales "$APP_ID" --user 0 --locales "$LOCALE" >/dev/null 2>&1 || true
+    shell cmd locale set-app-locales "$APP_ID" --user 0 --locales "$APP_TAG" >/dev/null 2>&1 || true
   done
   app_locale_is || warn "the app locale is not $LOCALE; screens will be in the device language"
 else
@@ -583,6 +628,7 @@ shell pm grant "$APP_ID" android.permission.POST_NOTIFICATIONS >/dev/null 2>&1 |
 shell am force-stop "$APP_ID" >/dev/null 2>&1 || true
 
 shell cmd uimode night no >/dev/null 2>&1 || true
+if [ -n "${FONT_SCALE:-}" ]; then shell settings put system font_scale "$FONT_SCALE"; fi
 imes_off
 log "launching $MAIN_ACTIVITY"
 shell am start -W -n "$MAIN_ACTIVITY" >/dev/null
@@ -590,13 +636,13 @@ sleep 3
 
 log "walking through onboarding"
 for _ in 1 2 3 4 5 6 7 8 9 10 11 12; do
-  if tap_text "$OB_START_EN" "$OB_START_ZH"; then
+  if tap_text "$OB_START_EN" "$OB_START"; then
     log "onboarding finished"
     break
   fi
   # Step 4 offers "Skip" instead of sending a synthetic test notification: the demo data is what
   # these screenshots are for, and a real capture would add an unrelated conversation.
-  tap_text "$OB_SKIP_EN" "$OB_SKIP_ZH" || tap_text "$OB_NEXT_EN" "$OB_NEXT_ZH" || sleep 1
+  tap_text "$OB_SKIP_EN" "$OB_SKIP" || tap_text "$OB_NEXT_EN" "$OB_NEXT" || sleep 1
 done
 sleep 2
 
@@ -647,7 +693,10 @@ tap_text "$SEARCH_HINT" || die "could not focus the search field"
 # up were seen to arrive out of order ("metinge"). One character per call keeps the order strict.
 sleep 2
 for ((i = 0; i < ${#SEARCH_QUERY}; i++)); do
-  shell input text "${SEARCH_QUERY:$i:1}"
+  char="${SEARCH_QUERY:$i:1}"
+  # `input text` takes %s for a space.
+  [ "$char" = " " ] && char="%s"
+  shell input text "$char"
   sleep 0.3
 done
 sleep 1

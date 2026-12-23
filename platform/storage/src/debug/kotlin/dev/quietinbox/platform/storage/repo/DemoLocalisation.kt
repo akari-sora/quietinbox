@@ -4,7 +4,7 @@ import java.util.Locale
 
 /**
  * Demo content in the app's own language. [DemoDataRepository] authors its conversations in
- * Traditional Chinese and English; for a Simplified Chinese, Japanese or Korean app language the
+ * Traditional Chinese and English; for every other app language except English the
  * Chinese halves (names, group titles, message bodies) are swapped for these equivalents at seed
  * time, so a store screenshot reads naturally in every listed language. Every name is invented.
  *
@@ -16,6 +16,7 @@ internal object DemoLocalisation {
     fun forLocale(locale: Locale): Map<String, String> = when {
         locale.language == "ja" -> JA
         locale.language == "ko" -> KO
+        locale.language in DemoWords.BY_LANGUAGE -> DemoWords.of(locale.language, JA.keys)
         locale.language == "zh" && (locale.script == "Hans" || (locale.script.isEmpty() && locale.country in SIMPLIFIED_REGIONS)) -> ZH_HANS
         else -> emptyMap()
     }

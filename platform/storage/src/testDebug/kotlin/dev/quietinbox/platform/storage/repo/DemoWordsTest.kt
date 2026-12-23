@@ -1,0 +1,25 @@
+package dev.quietinbox.platform.storage.repo
+
+import dev.quietinbox.core.parser.TextHeuristics
+import io.kotest.assertions.withClue
+import io.kotest.core.spec.style.FunSpec
+import io.kotest.matchers.collections.shouldBeEmpty
+import io.kotest.matchers.shouldBe
+import java.util.Locale
+
+class DemoWordsTest : FunSpec({
+    test("every language has one line for every demo text, and no Chinese is left in it") {
+        val keys = DemoLocalisation.forLocale(Locale.JAPANESE).keys
+        val han = Regex("""\p{IsHan}""")
+        DemoWords.BY_LANGUAGE.keys.forEach { language ->
+            withClue(language) {
+                DemoWords.BY_LANGUAGE.getValue(language).trimIndent().lines().size shouldBe keys.size
+                val words = DemoLocalisation.forLocale(Locale.forLanguageTag(language))
+                words.keys shouldBe keys
+                words.values.filter { it.isBlank() || han.containsMatchIn(it) }.shouldBeEmpty()
+                // The one line the parser has to know: a shifted list would show here.
+                TextHeuristics.isPreviewPlaceholder(words.getValue("您有一則新訊息 You have a new message")) shouldBe true
+            }
+        }
+    }
+})
