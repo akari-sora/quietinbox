@@ -83,6 +83,14 @@ fun SearchScreen(
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    // The field owns its text. Read back from [state], which is combined on another turn of the loop,
+    // fast typing lost letters or put them in the wrong order ("metinge").
+    var typed by rememberSaveable { mutableStateOf(viewModel.query) }
+    val onType: (String) -> Unit = {
+        typed = it
+        viewModel.setQuery(it)
+    }
+    LaunchedEffect(Unit) { viewModel.setQuery(typed) }
     var pickerOpen by rememberSaveable { mutableStateOf(false) }
     val focus = remember { FocusRequester() }
     var focused by rememberSaveable { mutableStateOf(false) }
@@ -106,8 +114,8 @@ fun SearchScreen(
     Scaffold(modifier = modifier) { padding ->
         Column(Modifier.fillMaxSize().padding(top = padding.calculateTopPadding())) {
             TextField(
-                value = state.query,
-                onValueChange = viewModel::setQuery,
+                value = typed,
+                onValueChange = onType,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).focusRequester(focus),
                 placeholder = { Text(stringResource(if (within == null) R.string.search_hint else R.string.conv_search), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 leadingIcon = {
@@ -118,7 +126,7 @@ fun SearchScreen(
                     }
                 },
                 trailingIcon = {
-                    if (state.query.isNotEmpty()) IconButton(onClick = { viewModel.setQuery("") }) { Icon(Icons.Outlined.Clear, stringResource(R.string.action_close)) }
+                    if (typed.isNotEmpty()) IconButton(onClick = { onType("") }) { Icon(Icons.Outlined.Clear, stringResource(R.string.action_close)) }
                 },
                 singleLine = true,
                 shape = SearchBarDefaults.inputFieldShape,

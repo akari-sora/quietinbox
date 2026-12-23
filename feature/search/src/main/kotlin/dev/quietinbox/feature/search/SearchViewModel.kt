@@ -108,6 +108,9 @@ class SearchViewModel @Inject constructor(
         viewModelScope.launch { run(s) }
     }
 
+    /** The query as it was last set, without the detour through [state]. */
+    val query: String get() = local.value.query
+
     fun setQuery(q: String) = local.update { if (q == it.query) it else newSession(it.copy(query = q)) }
     fun setRange(r: SearchRange) = local.update { if (r == it.range) it else newSession(it.copy(range = r, dates = null)) }
 

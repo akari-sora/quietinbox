@@ -280,6 +280,13 @@ def main():
                 return 0
         return 1
 
+    if command == "field-text":
+        for node in nodes(tree):
+            if node.get("class") == "android.widget.EditText":
+                print(node.get("text") or "")
+                return 0
+        return 1
+
     if command == "first-list-item":
         # The topmost clickable node that spans most of the width and sits between the app bar and
         # the navigation bar: the first row of whatever list is on screen, with no fixed position.
@@ -719,7 +726,10 @@ for _ in 1 2 3 4 5; do
   query_shown && break
   sleep 1
 done
-query_shown || die "the search field does not show \"$SEARCH_QUERY\" (an input method composed the keystrokes, or the page was left)"
+if ! query_shown; then
+  held="$(python3 "$HELPER" field-text < "$WORK_DIR/ui.xml" || true)"
+  die "the search field shows \"$held\" instead of \"$SEARCH_QUERY\" (an input method composed the keystrokes, or the page was left)"
+fi
 shot "3_search"
 if [ "$LAYOUT" = "narrow" ]; then
   shell input keyevent KEYCODE_BACK
