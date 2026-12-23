@@ -26,6 +26,13 @@ class MonogramTest {
     }
 
     @Test
+    fun aThaiNameGivesItsFirstConsonant() {
+        monogram("มินตรา ใจดี") shouldBe "ม"
+        monogram("ใจดี") shouldBe "จ"
+        monogram("เพื่อน") shouldBe "พ"
+    }
+
+    @Test
     fun blankOrMissingLabelIsAQuestionMark() {
         monogram(null) shouldBe "?"
         monogram("   ") shouldBe "?"

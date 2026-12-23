@@ -72,6 +72,10 @@ fun monogram(label: String?): String {
     val firstStr = String(Character.toChars(first))
     // One glyph for CJK scripts (a kana or hangul name reads like a Han one), two Latin letters otherwise.
     if (Character.isIdeographic(first) || Character.UnicodeScript.of(first) in SINGLE_GLYPH_SCRIPTS) return firstStr
+    // Thai writes some vowels in front of the consonant they follow (ใจดี), and a vowel is not an initial.
+    if (Character.UnicodeScript.of(first) == Character.UnicodeScript.THAI) {
+        return t.firstOrNull { it in '\u0E01'..'\u0E2E' }?.toString() ?: firstStr
+    }
     val parts = t.split(' ', '　').filter { it.isNotBlank() }
     return if (parts.size >= 2) {
         (parts[0].firstCodePoints(1) + parts[1].firstCodePoints(1)).uppercase()
