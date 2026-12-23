@@ -33,7 +33,9 @@ All notable changes to this project are documented here. The format follows Keep
   name its row is already headed by.
 - The search ignores accents and vowel marks, and finds Thai by any two letters. The index of an
   existing vault is rebuilt once, in the background.
-- With large text the five labels of the bar keep one size, and a notice puts its button underneath.
+- With large text the five labels of the bar keep one size, a notice puts its button underneath, the
+  number tiles go from three to two to one per row, and the letters stay inside their avatar.
+- One chat has one avatar colour on every page. The badge of the app no longer covers the second letter.
 
 ### Fixed
 - **Android's own notice that it hid a text was only recognised in English.** In every other language
@@ -42,6 +44,10 @@ All notable changes to this project are documented here. The format follows Keep
 - **"99999999999 new messages" lost the notification.** The count did not fit and the parser threw.
 - **A gap that ended on another day showed only the time it ended**, so three days read as one hour.
 - An app list that could not be read is not reported as "no app chosen".
+- A message in the inbox list keeps its own direction: an English one in an Arabic inbox had its full
+  stop in front of it.
+- The steps for a restricted setting name the buttons as Android names them. Compared with the strings of
+  the Settings app in the API 36 image on 2026-12-24; the Traditional Chinese name was wrong before.
 
 ## [0.1.5] — 2026-10-02
 
