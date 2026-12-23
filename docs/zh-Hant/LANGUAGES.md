@@ -14,6 +14,9 @@
 2. 執行 `python3 tools/check-strings.py`：檢查名稱、佔位符、複數形、長度與商店字數。
 3. 實際看畫面：`tools/demo-screenshots.sh <模擬器> <商店語言> <資料夾>`，再加 `FONT_SCALE=1.3` 與 `2.0` 各看一次。
 
+步驟裡提到 Android 自己的頁面或按鈕時，要用手機上實際顯示的字，不是我們自己翻的。核對方法寫在英文版
+「Names that belong to Android」（2026-12-24 用 API 36 映像檔的「設定」App 核對過）。
+
 ## 新增語言
 
 以下缺一項，`tools/check-strings.py` 就會失敗：

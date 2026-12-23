@@ -47,7 +47,7 @@ All notable changes to this project are documented here. The format follows Keep
 - A message in the inbox list keeps its own direction: an English one in an Arabic inbox had its full
   stop in front of it.
 - The steps for a restricted setting name the buttons as Android names them. Compared with the strings of
-  the Settings app in the API 36 image on 2026-12-24; the Traditional Chinese name was wrong before.
+  the Settings app in the API 36 image on 2026-12-24; the Traditional Chinese text named another button.
 
 ## [0.1.5] — 2026-10-02
 

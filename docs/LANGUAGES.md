@@ -85,6 +85,20 @@ Capitals, accents and vowel marks: "reuniao" finds "reunião", "cuoc hop" finds 
 text is found with or without its marks, and with any of the forms of alif. Thai has no spaces, so it
 is found by any two letters, like Chinese (`SearchNormalizer`).
 
+## Names that belong to Android
+
+Where a step says "open App info" or "Allow restricted settings", the words must be the ones on the
+reader's phone, not a good translation of ours. They were compared on 2026-12-24 with the strings of the
+Settings app in the API 36 emulator image; in twelve of fifteen languages at least one name differed. To
+check again:
+
+    adb pull "$(adb shell pm path com.android.settings | sed 's/package://' | tr -d '\r')" Settings.apk
+    aapt2 dump resources Settings.apk | grep -A90 'string/app_restricted_settings_lockscreen_title'
+
+Other useful keys: `blocked_by_restricted_settings_title`, `application_info_label`, `special_access`,
+`manager_battery_usage_unrestricted_title`, `lock_screen_notifs_redact`. The makers' own pages (Samsung,
+Xiaomi and the others) are not in that image; their steps end with "names may differ a little".
+
 ## Correcting a word
 
 1. Change it in the language's `strings.xml`, and in the table above if it is one of those.

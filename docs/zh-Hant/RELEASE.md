@@ -69,7 +69,8 @@ CI 是 `.gitlab-ci.yml`，跑在專案自己的 runner（標籤 `grok-box`、`on
 ## 截圖
 
 `tools/demo-screenshots.sh <serial> <locale> <out-dir>` 會把完全虛構的示範資料載入 debug 版並逐頁截圖；
-商店用的副本放在 `fastlane/metadata/android/<locale>/images/`，參考用的副本放在 `docs/screenshots/`。
+15 種語言的商店截圖都放在 `fastlane/metadata/android/<locale>/images/`；`docs/screenshots/` 只留 README 會連到的五種
+（en-US、zh-TW、zh-CN、ja-JP、ko-KR）。
 
 ## 相依套件驗證
 

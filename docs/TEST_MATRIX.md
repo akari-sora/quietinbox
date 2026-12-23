@@ -98,7 +98,7 @@ exists, and no source notification is ever read.
 - `seed()` is idempotent (it clears first) and `clear()` deletes strictly by the demo tags — the
   `demo.quietinbox.` package prefix and the `demo-` capture generation — so captured copies are
   never touched. No schema change: the seeder adds queries, not tables or columns.
-- Screenshot harness: `tools/demo-screenshots.sh <adb-serial> <en-US|zh-TW|zh-CN|ja-JP|ko-KR> <out-dir>` installs the
+- Screenshot harness: `tools/demo-screenshots.sh <adb-serial> <store-locale> <out-dir>` (any of the 15 folders of `fastlane/metadata/android`) installs the
   debug APK, wipes app data, grants the listener and `POST_NOTIFICATIONS`, walks onboarding by
   matching button text in both languages, seeds the demo vault and captures
   `1_inbox.png … 7_inbox_dark.png`. Use an emulator: on a real phone the listener would copy the

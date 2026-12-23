@@ -74,8 +74,9 @@ GitLab shared runners are disabled). Jobs: `host-gate` (`python3 tools/check-str
 ## Screenshots
 
 `tools/demo-screenshots.sh <serial> <locale> <out-dir>` seeds the debug build with fully synthetic
-demo data and captures every screen; store copies live under
-`fastlane/metadata/android/<locale>/images/` and reference copies under `docs/screenshots/`.
+demo data and captures every screen. The store pictures of all 15 languages live under
+`fastlane/metadata/android/<locale>/images/`; `docs/screenshots/` keeps copies of the five that the
+README links to (en-US, zh-TW, zh-CN, ja-JP, ko-KR).
 
 ## Dependency verification
 
