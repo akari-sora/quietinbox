@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
+<resources>
+    <string name="export_title">Salinan notifikasi dari QuietInbox</string>
+    <string name="export_note">Disimpan pada %1$s. File ini tidak dienkripsi. Isinya hanya yang ada di notifikasi; apa pun yang tidak ditampilkan aplikasi di sana tidak ada di sini.</string>
+    <string name="export_col_time">Waktu</string>
+    <string name="export_col_app">Aplikasi</string>
+    <string name="export_col_conversation">Percakapan</string>
+    <string name="export_col_sender">Pengirim</string>
+    <string name="export_col_text">Pesan</string>
+    <string name="export_col_notes">Catatan</string>
+    <string name="export_sender_self">Saya</string>
+    <string name="export_sender_unknown">Pengirim tidak dikenal</string>
+    <string name="export_untitled">Percakapan tanpa nama</string>
+    <string name="export_repeat">mungkin ganda</string>
+    <string name="export_preview_hidden">pratinjau disembunyikan</string>
+    <string name="export_shortened">dipotong di notifikasi</string>
+    <string name="export_edited">diedit ×%1$d</string>
+    <string name="export_image">Salinan gambar</string>
+    <string name="export_image_placeholder">gambar tidak ada di notifikasi</string>
+    <string name="export_image_off">salinan gambar nonaktif</string>
+    <string name="export_image_failed">gambar gagal disalin</string>
+    <string name="export_time_saved">waktu disimpan</string>
+    <string name="export_gaps_title">Kemungkinan celah</string>
+    <string name="export_gap">Mungkin ada celah %1$s – %2$s; jumlah yang terlewat tidak diketahui.</string>
+    <string name="export_gap_unknown">Mungkin ada celah yang lamanya tidak diketahui; jumlah yang terlewat juga tidak diketahui.</string>
+    <string name="export_gap_open">masih berlangsung</string>
+    <string name="export_time_unknown">waktu tidak diketahui</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
+<resources>
+    <string name="export_title">QuietInbox の通知のコピー</string>
+    <string name="export_note">保存日時: %1$s。このファイルは暗号化されていません。通知にあった内容だけが入っています。アプリが通知に表示しなかったものは含まれません。</string>
+    <string name="export_col_time">日時</string>
+    <string name="export_col_app">アプリ</string>
+    <string name="export_col_conversation">会話</string>
+    <string name="export_col_sender">送信者</string>
+    <string name="export_col_text">メッセージ</string>
+    <string name="export_col_notes">備考</string>
+    <string name="export_sender_self">自分</string>
+    <string name="export_sender_unknown">送信者不明</string>
+    <string name="export_untitled">無題の会話</string>
+    <string name="export_repeat">重複の可能性</string>
+    <string name="export_preview_hidden">プレビュー非表示</string>
+    <string name="export_shortened">通知で省略されています</string>
+    <string name="export_edited">編集 ×%1$d</string>
+    <string name="export_image">画像のコピー</string>
+    <string name="export_image_placeholder">通知に画像がありません</string>
+    <string name="export_image_off">画像のコピーはオフです</string>
+    <string name="export_image_failed">画像をコピーできませんでした</string>
+    <string name="export_time_saved">保存した時刻</string>
+    <string name="export_gaps_title">抜けの可能性</string>
+    <string name="export_gap">%1$s～%2$s に抜けがあるかもしれません。何件抜けたかは分かりません。</string>
+    <string name="export_gap_unknown">長さの分からない抜けがあるかもしれません。何件抜けたかは分かりません。</string>
+    <string name="export_gap_open">継続中</string>
+    <string name="export_time_unknown">時刻不明</string>
+</resources>
