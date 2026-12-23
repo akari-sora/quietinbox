@@ -38,6 +38,18 @@ object TimeFormat {
     fun monthDay(date: LocalDate, locale: Locale): String =
         DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "Md"), locale).inLocale(locale).format(date)
 
+    /** Day, month and time; the year only when it is not [nowMs]'s, so that a sentence stays short. */
+    fun moment(epochMs: Long, nowMs: Long = System.currentTimeMillis(), zone: ZoneId = ZoneId.systemDefault(), locale: Locale): String {
+        val day = localDate(epochMs, zone)
+        if (day.year != localDate(nowMs, zone).year) return dateTime(epochMs, zone, locale)
+        val date = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "MMMd"), locale).inLocale(locale).format(day)
+        return "$date ${time(epochMs, zone, locale)}"
+    }
+
+    /** The end of a span that began at [startMs]: only the time while it is still the same day. */
+    fun spanEnd(startMs: Long?, endMs: Long, nowMs: Long = System.currentTimeMillis(), zone: ZoneId = ZoneId.systemDefault(), locale: Locale): String =
+        if (startMs != null && localDate(startMs, zone) == localDate(endMs, zone)) time(endMs, zone, locale) else moment(endMs, nowMs, zone, locale)
+
     /** Short weekday name; 1 is Monday, as in `java.time`. */
     fun weekday(isoDay: Int, locale: Locale): String = DayOfWeek.of(isoDay).getDisplayName(TextStyle.SHORT, locale)
 

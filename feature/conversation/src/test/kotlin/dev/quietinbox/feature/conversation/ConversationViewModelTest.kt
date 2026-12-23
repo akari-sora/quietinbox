@@ -94,4 +94,12 @@ class ConversationViewModelTest : FunSpec({
         awaitUntil { vm.export.value shouldBe ConversationViewModel.Export(result = ReadableExportResult.Done(3)) }
         coVerify(exactly = 1) { h.readable.export(any(), false, 7L) }
     }
+
+    test("the time a copy was saved is shown only when the clock says something else") {
+        val noon = 1_757_000_040_000L
+        savedInAnotherMinute(noon, noon + 59_999) shouldBe false
+        savedInAnotherMinute(noon, noon + 60_000) shouldBe true
+        savedInAnotherMinute(noon, noon - 1) shouldBe true
+        savedInAnotherMinute(null, noon) shouldBe true
+    }
 })

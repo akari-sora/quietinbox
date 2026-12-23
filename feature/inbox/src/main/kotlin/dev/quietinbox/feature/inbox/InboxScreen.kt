@@ -291,8 +291,8 @@ private fun gapSummary(state: InboxUiState): String? {
     return if (gap.startEpochMs != null) {
         stringResource(
             R.string.inbox_summary_gap,
-            TimeFormat.dateTime(gap.startEpochMs!!, locale = currentLocale()),
-            gap.endEpochMs?.let { TimeFormat.dateTime(it, locale = currentLocale()) } ?: stringResource(R.string.health_gap_open),
+            TimeFormat.moment(gap.startEpochMs!!, locale = currentLocale()),
+            gap.endEpochMs?.let { TimeFormat.spanEnd(gap.startEpochMs, it, locale = currentLocale()) } ?: stringResource(R.string.health_gap_open),
         )
     } else {
         stringResource(R.string.inbox_summary_gap_unknown)
@@ -339,7 +339,7 @@ private fun HealthBanner(state: InboxUiState, onOpenHealth: () -> Unit) {
             icon = Icons.Outlined.NotificationsOff,
             action = { TextButton(onClick = onOpenHealth) { Text(stringResource(R.string.inbox_choose_sources)) } },
         )
-        else -> SavingStatus(state.lastSavedAtEpochMs, onOpenHealth)
+        state.activeSources != null -> SavingStatus(state.lastSavedAtEpochMs, onOpenHealth)
     }
 }
 
@@ -475,12 +475,8 @@ private fun ConversationRow(
                         Icon(Icons.Filled.PushPin, contentDescription = stringResource(R.string.inbox_pinned), modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
                     }
                 }
-                val preview = buildString {
-                    conversation.lastSenderName?.let { append(it).append(": ") }
-                    append(conversation.lastMessagePreview ?: "")
-                }
                 Text(
-                    preview,
+                    previewLine(conversation.title, conversation.lastSenderName, conversation.lastMessagePreview),
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (conversation.hasUnviewed) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
@@ -540,3 +536,7 @@ private fun ConversationRow(
 
 /** `UserHandle.hashCode()` of the device owner; anything else is a work (or secondary) profile. */
 private const val PRIMARY_PROFILE = "user:0"
+
+/** The last message, with its sender unless the row is already headed by that name. */
+internal fun previewLine(title: String?, sender: String?, body: String?): String =
+    if (sender == null || sender == title) body.orEmpty() else "$sender: ${body.orEmpty()}"

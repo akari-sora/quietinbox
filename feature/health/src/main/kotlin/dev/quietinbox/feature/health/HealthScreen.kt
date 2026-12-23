@@ -291,8 +291,8 @@ fun HealthScreen(
                 }
             }
             items(state.gaps, key = { "gap-${it.id}" }) { gap ->
-                val start = gap.startEpochMs?.let { TimeFormat.dateTime(it, locale = currentLocale()) } ?: stringResource(R.string.health_gap_unknown_time)
-                val end = gap.endEpochMs?.let { TimeFormat.time(it, locale = currentLocale()) } ?: stringResource(R.string.health_gap_open)
+                val start = gap.startEpochMs?.let { TimeFormat.moment(it, locale = currentLocale()) } ?: stringResource(R.string.health_gap_unknown_time)
+                val end = gap.endEpochMs?.let { TimeFormat.spanEnd(gap.startEpochMs, it, locale = currentLocale()) } ?: stringResource(R.string.health_gap_open)
                 ListItem(
                     leadingContent = { Icon(Icons.Outlined.Timeline, null, tint = QualityColors.uncertain) },
                     headlineContent = { Text("$start → $end") },

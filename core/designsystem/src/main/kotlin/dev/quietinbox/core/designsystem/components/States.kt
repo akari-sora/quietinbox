@@ -24,6 +24,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 
 /** Full-screen loading with the expressive indicator. */
@@ -137,8 +138,13 @@ fun NoticeBanner(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Icon(icon, contentDescription = null, modifier = Modifier.size(22.dp))
-            Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-            action?.invoke()
+            // Beside large text a button leaves room for one word a line, so it goes underneath.
+            val below = LocalDensity.current.fontScale >= 1.3f
+            Column(Modifier.weight(1f)) {
+                Text(text, style = MaterialTheme.typography.bodyMedium)
+                if (below) action?.invoke()
+            }
+            if (!below) action?.invoke()
         }
     }
 }

@@ -37,7 +37,7 @@ data class InboxFilter(
     val packages: Set<String> = emptySet(),
     val archived: Boolean = false,
     /** Only conversations with something not yet viewed here. The label for it was already
-     *  translated in all five catalogues and had no caller (#24 `inbox-unviewed-vs-all`). */
+     *  translated in every catalogue and had no caller (#24 `inbox-unviewed-vs-all`). */
     val unviewed: Boolean = false,
 )
 
@@ -52,8 +52,8 @@ data class InboxUiState(
     val vaultLocked: Boolean = false,
     val listenerGranted: Boolean = false,
     val testSent: Boolean = false,
-    /** Apps that are switched on and not paused; with none of them nothing can be saved. */
-    val activeSources: Int = 0,
+    /** Apps that are switched on and not paused; with none of them nothing can be saved. Null: not known. */
+    val activeSources: Int? = null,
     val lastSavedAtEpochMs: Long? = null,
 )
 
@@ -91,8 +91,8 @@ class InboxViewModel @Inject constructor(
         combine(conversations, inbox.observePackagesWithData().catch { emit(emptyList()) }, filter) { c, p, f -> Triple(c, p, f) },
         combine(
             inbox.observeLastSavedAt().catch { emit(null) },
-            sources.observeSources().catch { emit(emptyList()) },
-        ) { last, list -> last to list.count { it.enabled && !it.paused } }.combine(testSent) { (last, active), sent -> Triple(last, active, sent) },
+            sources.observeSources().map<_, Int?> { list -> list.count { it.enabled && !it.paused } }.catch { emit(null) },
+        ) { last, active -> last to active }.combine(testSent) { (last, active), sent -> Triple(last, active, sent) },
         combine(inbox.observeCounts().catch { emit(InboxCounts(0, 0, 0, 0)) }, health.observeGaps(1).catch { emit(emptyList()) }) { c, g -> c to g.firstOrNull() },
         coordinator.status,
         vault.state,

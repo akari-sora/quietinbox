@@ -538,6 +538,16 @@ internal fun MessageBubble(
     }
 }
 
+/** Small print that still has to be read: 0.5 was about 3:1 against the bubble. */
+private const val META_ALPHA = 0.75f
+
+/**
+ * Whether the time a copy was saved says something the app's own time does not. Almost every copy is
+ * saved within the minute, and then the same clock time stood under every message twice.
+ */
+internal fun savedInAnotherMinute(sourceEpochMs: Long?, observedEpochMs: Long): Boolean =
+    sourceEpochMs == null || Math.floorDiv(sourceEpochMs, 60_000L) != Math.floorDiv(observedEpochMs, 60_000L)
+
 @Composable
 private fun MetaLine(message: Message, contentColor: androidx.compose.ui.graphics.Color) {
     val timeLabel = when (message.timestampQuality) {
@@ -550,14 +560,14 @@ private fun MetaLine(message: Message, contentColor: androidx.compose.ui.graphic
         Text(
             "$timeValue · $timeLabel",
             style = MaterialTheme.typography.labelSmall,
-            color = contentColor.copy(alpha = 0.7f),
+            color = contentColor.copy(alpha = META_ALPHA),
             modifier = Modifier.align(Alignment.CenterVertically),
         )
-        if (message.timestampQuality == TimestampQuality.SOURCE_MESSAGE) {
+        if (message.timestampQuality == TimestampQuality.SOURCE_MESSAGE && savedInAnotherMinute(message.sourceTimestampEpochMs, message.observedAtEpochMs)) {
             Text(
                 "${TimeFormat.time(message.observedAtEpochMs, locale = currentLocale())} · ${stringResource(R.string.conv_time_captured)}",
                 style = MaterialTheme.typography.labelSmall,
-                color = contentColor.copy(alpha = 0.5f),
+                color = contentColor.copy(alpha = META_ALPHA),
                 modifier = Modifier.align(Alignment.CenterVertically),
             )
         }

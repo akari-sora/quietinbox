@@ -43,4 +43,17 @@ class TimeFormatTest {
             Locale.setDefault(previous)
         }
     }
+
+    @Test
+    fun aSpanThatEndsAnotherDaySaysWhichDay() {
+        // The gap list used to show the bare time, so a gap of three days read as one of an hour.
+        val nextYear = septemberThirdMorning + 370L * 24 * 60 * 60 * 1000
+        val sameDay = TimeFormat.spanEnd(septemberThirdMorning, septemberThirdMorning + 3_600_000, nextYear, zone, Locale.US)
+        val threeDays = TimeFormat.spanEnd(septemberThirdMorning, septemberThirdMorning + 3L * 24 * 60 * 60 * 1000, nextYear, zone, Locale.US)
+        sameDay shouldNotContain "Sep"
+        sameDay shouldContain "10:00"
+        threeDays shouldContain "Sep 6"
+        threeDays shouldContain "9:00"
+        TimeFormat.spanEnd(null, septemberThirdMorning, nextYear, zone, Locale.US) shouldContain "Sep 3"
+    }
 }

@@ -1,11 +1,11 @@
 package dev.quietinbox.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Inbox
 import androidx.compose.material.icons.filled.Insights
@@ -19,7 +19,6 @@ import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -30,13 +29,16 @@ import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -177,13 +179,14 @@ fun MainNavigation() {
 
     if (railLayout) {
         Row(Modifier.fillMaxSize()) {
+            val labelSize = navigationLabelSize(RAIL_LABEL_WIDTH)
             NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
                 for (item in topLevel) {
                     NavigationRailItem(
                         selected = currentTop == item.route,
                         onClick = { goTop(item.route) },
                         icon = { Icon(if (currentTop == item.route) item.selectedIcon else item.icon, contentDescription = null) },
-                        label = { NavigationLabel(item.label) },
+                        label = { NavigationLabel(item.label, labelSize) },
                     )
                 }
             }
@@ -193,14 +196,17 @@ fun MainNavigation() {
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f)) { display(Modifier.fillMaxSize()) }
             if (showChrome) {
-                NavigationBar(Modifier.fillMaxWidth(), containerColor = MaterialTheme.colorScheme.surfaceContainer) {
-                    for (item in topLevel) {
-                        NavigationBarItem(
-                            selected = currentTop == item.route,
-                            onClick = { goTop(item.route) },
-                            icon = { Icon(if (currentTop == item.route) item.selectedIcon else item.icon, contentDescription = null) },
-                            label = { NavigationLabel(item.label) },
-                        )
+                BoxWithConstraints {
+                    val labelSize = navigationLabelSize((maxWidth - BAR_ITEM_SPACING * (topLevel.size - 1)) / topLevel.size - 2.dp)
+                    NavigationBar(Modifier.fillMaxWidth(), containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+                        for (item in topLevel) {
+                            NavigationBarItem(
+                                selected = currentTop == item.route,
+                                onClick = { goTop(item.route) },
+                                icon = { Icon(if (currentTop == item.route) item.selectedIcon else item.icon, contentDescription = null) },
+                                label = { NavigationLabel(item.label, labelSize) },
+                            )
+                        }
                     }
                 }
             }
@@ -209,21 +215,36 @@ fun MainNavigation() {
 }
 
 /**
- * One line that shrinks before it is cut: "Configurações" and "Einstellungen" are wider than a fifth
- * of a phone. The smallest size is in dp, so that a large font setting cannot push it out again; the
- * full name is always what a screen reader says.
+ * One size for every label of the bar or the rail: the largest at which the widest still fits
+ * [itemWidth]. "Configurações" is wider than a fifth of a phone, and labels that shrink one by one
+ * stand beside each other in five sizes. Neither the largest nor the smallest size grows with the
+ * font setting: the place does not grow either.
  */
 @Composable
-private fun NavigationLabel(label: Int) {
-    val size = LocalTextStyle.current.fontSize
-    val smallest = with(LocalDensity.current) { SMALLEST_LABEL.toSp() }
-    Text(
-        stringResource(label),
-        maxLines = 1,
-        softWrap = false,
-        overflow = TextOverflow.Ellipsis,
-        autoSize = TextAutoSize.StepBased(minFontSize = minOf(smallest.value, size.value).sp, maxFontSize = size, stepSize = 0.5.sp),
-    )
+private fun navigationLabelSize(itemWidth: Dp): TextUnit {
+    val labels = topLevel.map { stringResource(it.label) }
+    val style = MaterialTheme.typography.labelMedium
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(labels, itemWidth, style, density) {
+        with(density) {
+            val largest = minOf(style.fontSize.toDp(), LARGEST_LABEL)
+            val widest = labels.maxOf { measurer.measure(it, style.copy(fontSize = largest.toSp()), softWrap = false, maxLines = 1).size.width }
+            (largest * minOf(1f, itemWidth.toPx() / widest)).coerceAtLeast(SMALLEST_LABEL).toSp()
+        }
+    }
 }
 
+@Composable
+private fun NavigationLabel(label: Int, size: TextUnit) {
+    Text(stringResource(label), fontSize = size, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+}
+
+private val LARGEST_LABEL = 16.dp
 private val SMALLEST_LABEL = 9.dp
+
+/** Material's rail, less a little air on both sides. */
+private val RAIL_LABEL_WIDTH = 72.dp
+
+/** Between two items of Material's bottom bar. */
+private val BAR_ITEM_SPACING = 8.dp
