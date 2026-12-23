@@ -8,6 +8,7 @@ import dev.quietinbox.core.model.NotificationSnapshot
 import dev.quietinbox.core.model.ParseWarning
 import dev.quietinbox.core.model.SenderCandidate
 import dev.quietinbox.core.model.TimestampQuality
+import dev.quietinbox.core.parser.LocalizedPhrases
 import dev.quietinbox.core.parser.TextHeuristics
 
 /**
@@ -31,9 +32,7 @@ class WhatsAppParser : AppParser() {
         "you have unread messages",
     )
 
-    override val noticePhrases: Set<String> = setOf(
-        "checking for new messages",
-        "正在檢查新訊息",
+    override val noticePhrases: Set<String> = LocalizedPhrases.checkingForMessages + setOf(
         "whatsapp web is currently active",
         "whatsapp web 目前已啟用",
     )

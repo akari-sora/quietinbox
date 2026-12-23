@@ -33,11 +33,11 @@ class AppParsersRegistryTest : FunSpec({
         registry.parserFor(Fixtures.snapshot(shape, packageName = "com.example.chat")).id shouldBe "standard"
     }
 
-    test("all() exposes the five adapters at version 0.1.0 and each declares one package") {
+    test("all() exposes the five adapters at version 0.2.0 and each declares one package") {
         val all = AppParsers.all()
         all shouldHaveSize 5
         all.map { it.id } shouldBe routes.map { it.second }
-        all.all { it.version == "0.1.0" } shouldBe true
+        all.all { it.version == "0.2.0" } shouldBe true
         all.all { it.packages.size == 1 } shouldBe true
     }
 

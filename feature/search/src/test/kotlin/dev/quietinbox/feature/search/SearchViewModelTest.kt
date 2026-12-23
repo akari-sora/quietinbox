@@ -26,6 +26,8 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
+import java.time.LocalDate
+import java.time.ZoneId
 import java.util.Collections
 
 /** QI-VAULT-010: a locked vault is shown as locked, never as "no results"; a query waits for the vault. */
@@ -58,6 +60,9 @@ class SearchViewModelTest : FunSpec({
         val query: String,
         val packages: Set<String>,
         val cursor: SearchCursor?,
+        val fromMs: Long?,
+        val toMs: Long?,
+        val conversationId: Long?,
         val entered: CompletableDeferred<Unit> = CompletableDeferred(),
         val gate: CompletableDeferred<SearchPage> = CompletableDeferred(),
     )
@@ -85,6 +90,9 @@ class SearchViewModelTest : FunSpec({
                     query = args[0] as String,
                     packages = args[1] as Set<String>,
                     cursor = args[5] as SearchCursor?,
+                    fromMs = args[2] as Long?,
+                    toMs = args[3] as Long?,
+                    conversationId = args[6] as Long?,
                 )
                 calls += call
                 call.entered.complete(Unit)
@@ -369,5 +377,73 @@ class SearchViewModelTest : FunSpec({
         vm.state.value.failed shouldBe false
         vm.state.value.results.size shouldBe 0
         collector.cancel()
+    }
+
+    test("two dates search both days in full, whichever was picked first, on every page") {
+        val h = Harness()
+        h.parkPages()
+        val vm = h.viewModel()
+        val collector = launch { vm.state.collect {} }
+        h.vaultState.value = VaultState.Ready(mockk(relaxed = true))
+        vm.setQuery("alpha")
+        vm.setDates(LocalDate.of(2026, 3, 31), LocalDate.of(2026, 3, 1))
+        awaitUntil { h.calls.size shouldBe 1 }
+        val from = LocalDate.of(2026, 3, 1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val to = LocalDate.of(2026, 4, 1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli() - 1
+        h.calls[0].fromMs shouldBe from
+        h.calls[0].toMs shouldBe to
+        h.calls[0].gate.complete(SearchPage(hits(1, 100), SearchCursor(1, 1)))
+        awaitUntil { vm.state.value.next shouldBe SearchCursor(1, 1) }
+        vm.loadMore()
+        awaitUntil { h.calls.size shouldBe 2 }
+        h.calls[1].fromMs shouldBe from
+        h.calls[1].toMs shouldBe to
+        h.calls[1].gate.complete(SearchPage(emptyList(), null))
+        // Back to "all": the last day must not stay behind as a hidden limit.
+        vm.setRange(SearchRange.ALL)
+        awaitUntil { h.calls.size shouldBe 3 }
+        h.calls[2].fromMs shouldBe null
+        h.calls[2].toMs shouldBe null
+        h.calls[2].gate.complete(SearchPage(emptyList(), null))
+        vm.state.value.dates shouldBe null
+        collector.cancel()
+    }
+
+    test("a search opened from a conversation stays in it, on every page") {
+        val h = Harness()
+        h.parkPages()
+        val vm = h.viewModel()
+        val collector = launch { vm.state.collect {} }
+        h.vaultState.value = VaultState.Ready(mockk(relaxed = true))
+        vm.searchWithin(42L)
+        vm.setQuery("alpha")
+        awaitUntil { h.calls.size shouldBe 1 }
+        h.calls[0].conversationId shouldBe 42L
+        h.calls[0].gate.complete(SearchPage(hits(1, 100), SearchCursor(1, 1)))
+        awaitUntil { vm.state.value.next shouldBe SearchCursor(1, 1) }
+        val session = vm.state.value.sessionId
+        // The screen says it again after a rotation: same conversation, same search.
+        vm.searchWithin(42L)
+        awaitUntil { vm.state.value.sessionId shouldBe session }
+        vm.loadMore()
+        awaitUntil { h.calls.size shouldBe 2 }
+        h.calls[1].conversationId shouldBe 42L
+        h.calls[1].gate.complete(SearchPage(emptyList(), null))
+        collector.cancel()
+    }
+
+    test("a hit deep inside a long text starts shortly before it, at a word, never inside a character") {
+        excerptStart("found at once", 6) shouldBe 0
+        val words = "word ".repeat(40) + "needle"
+        val start = excerptStart(words, words.indexOf("needle"))
+        (start > 0) shouldBe true
+        words[start - 1] shouldBe ' '
+        words.substring(start).contains("needle") shouldBe true
+        // No spaces to start at, and the cut would fall between the two halves of an emoji.
+        val emoji = "\uD83D\uDE00".repeat(60)
+        for (match in listOf(100, 101)) {
+            val cut = excerptStart(emoji + "needle", match)
+            emoji[cut].isLowSurrogate() shouldBe false
+        }
     }
 })

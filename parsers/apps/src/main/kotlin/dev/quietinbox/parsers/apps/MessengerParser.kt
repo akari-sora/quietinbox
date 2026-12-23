@@ -6,6 +6,7 @@ import dev.quietinbox.core.model.MessageCandidate
 import dev.quietinbox.core.model.MessageKind
 import dev.quietinbox.core.model.NotificationShape
 import dev.quietinbox.core.model.ParseWarning
+import dev.quietinbox.core.parser.LocalizedPhrases
 
 /**
  * Messenger (`com.facebook.orca`).
@@ -22,10 +23,7 @@ class MessengerParser : AppParser() {
     override val id: String = "messenger"
     override val packages: Set<String> = setOf(KnownSources.MESSENGER)
 
-    override val placeholderSuffixes: Set<String> = setOf(
-        "sent you a message",
-        "傳送了一則訊息給你",
-    )
+    override val placeholderSuffixes: Set<String> = LocalizedPhrases.sentYouAMessage
 
     private val mediaSuffixes: Set<String> = setOf(
         "sent a photo",

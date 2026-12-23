@@ -86,4 +86,15 @@ class InstagramParserTest : FunSpec({
         val shape = Fixtures.base("Alice", "hey").copy(template = NotificationTemplate.UNKNOWN)
         parser.parse(igSnapshot(shape)).warnings shouldContain ParseWarning.ADAPTER_FALLBACK_TO_STANDARD
     }
+
+    test("sent you a message is a hidden preview in every language, and only at the end") {
+        listOf("rani_k mengirimi Anda pesan", "rani_k te envió un mensaje.", "rani_k t’a envoyé un message", "rani_k님이 메시지를 보냈습니다")
+            .forEach { line ->
+                val message = parser.parse(Fixtures.snapshot(Fixtures.bigText("Instagram", line), packageName = KnownSources.INSTAGRAM)).messages.single()
+                message.body shouldBe line
+                message.contentStatus shouldBe ContentStatus.PREVIEW_RESTRICTED_SUSPECTED
+            }
+        parser.parse(Fixtures.snapshot(Fixtures.bigText("rani_k", "te envió un mensaje mi hermana?"), packageName = KnownSources.INSTAGRAM))
+            .messages.single().contentStatus shouldBe ContentStatus.NOTIFICATION_TEXT
+    }
 })

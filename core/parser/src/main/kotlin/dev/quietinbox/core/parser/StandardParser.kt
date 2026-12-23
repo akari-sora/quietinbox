@@ -29,7 +29,7 @@ import dev.quietinbox.core.model.TimestampQuality
  */
 open class StandardParser : NotificationParser {
     override val id: String = "standard"
-    override val version: String = "1.0.0"
+    override val version: String = "1.1.0"
     override val packages: Set<String> = emptySet()
 
     override fun parse(snapshot: NotificationSnapshot): ParsedBatch {

@@ -6,6 +6,7 @@ import dev.quietinbox.core.model.MessageKind
 import dev.quietinbox.core.model.NotificationShape
 import dev.quietinbox.core.model.NotificationSnapshot
 import dev.quietinbox.core.model.ParseWarning
+import dev.quietinbox.core.parser.LocalizedPhrases
 import dev.quietinbox.core.parser.TextHeuristics
 
 /**
@@ -24,11 +25,7 @@ class InstagramParser : AppParser() {
     override val id: String = "instagram"
     override val packages: Set<String> = setOf(KnownSources.INSTAGRAM)
 
-    override val placeholderSuffixes: Set<String> = setOf(
-        "sent you a message",
-        "傳送了一則訊息給你",
-        "向你傳送了一則訊息",
-    )
+    override val placeholderSuffixes: Set<String> = LocalizedPhrases.sentYouAMessage
 
     override fun appSingleCandidates(
         snapshot: NotificationSnapshot,

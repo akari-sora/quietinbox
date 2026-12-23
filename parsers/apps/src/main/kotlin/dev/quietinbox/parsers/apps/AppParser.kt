@@ -20,8 +20,9 @@ import dev.quietinbox.core.parser.TextHeuristics
  *
  * Everything here is built on public Android notification semantics that already exist in
  * [NotificationShape]. There is no reflection, no `RemoteViews`, no private extra and no rule
- * list taken from another product: every phrase below is an invented guess of common wording,
- * exercised only by synthetic fixtures (see `README.md`).
+ * list taken from another product: every phrase is an invented guess of common wording, exercised
+ * only by synthetic fixtures (see `README.md`). Android's own wording for a hidden text is the one
+ * exception, and `LocalizedPhrases` says where it comes from.
  *
  * The three candidate hooks are `final` on purpose: adapters extend behaviour through
  * [appSingleCandidates] and [postProcess] so app rules are applied exactly once.
@@ -30,7 +31,7 @@ abstract class AppParser : StandardParser() {
 
     abstract override val id: String
     abstract override val packages: Set<String>
-    override val version: String = "0.1.0"
+    override val version: String = "0.2.0"
 
     /** Templates this adapter models; anything else falls back to the standard behaviour. */
     protected open val supportedTemplates: Set<NotificationTemplate> = setOf(
@@ -108,9 +109,8 @@ abstract class AppParser : StandardParser() {
         return t in placeholderPhrases || placeholderSuffixes.any { t.endsWith(it) }
     }
 
-    /** Trim, drop trailing sentence punctuation, case fold. Mirrors `TextHeuristics`. */
-    protected fun foldForMatch(text: String): String =
-        text.trim().trimEnd('.', '。', '…').trim().lowercase()
+    /** The one way wording is compared, shared with `TextHeuristics`. */
+    protected fun foldForMatch(text: String): String = TextHeuristics.fold(text)
 
     final override fun singleCandidate(
         snapshot: NotificationSnapshot,

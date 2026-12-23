@@ -141,4 +141,13 @@ class WhatsAppParserTest : FunSpec({
         batch.messages[0].textTruncated shouldBe true
         batch.wholeMessagesLost shouldBe false
     }
+
+    test("looking for new messages is a status in every language, and hides no message") {
+        listOf("Memeriksa pesan baru…", "Buscando mensajes nuevos", "Проверка новых сообщений", "जारी", "جارٍ التحقق من وجود رسائل جديدة")
+            .associateWith { parser.parse(Fixtures.snapshot(Fixtures.bigText("WhatsApp", it), packageName = KnownSources.WHATSAPP)).messages.size } shouldBe
+            mapOf(
+                "Memeriksa pesan baru…" to 0, "Buscando mensajes nuevos" to 0, "Проверка новых сообщений" to 0,
+                "जारी" to 1, "جارٍ التحقق من وجود رسائل جديدة" to 0,
+            )
+    }
 })

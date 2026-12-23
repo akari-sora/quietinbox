@@ -6,11 +6,11 @@ Five versioned adapters for the sources listed in `KnownSources`, plus the share
 
 | Adapter | `id` | Package | Version |
 | --- | --- | --- | --- |
-| `LineParser` | `line` | `jp.naver.line.android` | `0.1.0` |
-| `WhatsAppParser` | `whatsapp` | `com.whatsapp` | `0.1.0` |
-| `TelegramParser` | `telegram` | `org.telegram.messenger` | `0.1.0` |
-| `InstagramParser` | `instagram` | `com.instagram.android` | `0.1.0` |
-| `MessengerParser` | `messenger` | `com.facebook.orca` | `0.1.0` |
+| `LineParser` | `line` | `jp.naver.line.android` | `0.2.0` |
+| `WhatsAppParser` | `whatsapp` | `com.whatsapp` | `0.2.0` |
+| `TelegramParser` | `telegram` | `org.telegram.messenger` | `0.2.0` |
+| `InstagramParser` | `instagram` | `com.instagram.android` | `0.2.0` |
+| `MessengerParser` | `messenger` | `com.facebook.orca` | `0.2.0` |
 
 `AppParsers.all()` returns them in that order. `ParserRegistry(AppParsers.all())`
 routes each package to its adapter and everything else to `StandardParser`.
@@ -34,6 +34,29 @@ Consequences of that status, enforced by `AppParsersRegistryTest`:
 Adapters also never merge conversations, never invent a timestamp, and never
 rewrite body text. The only text change is dropping a `Sender:` prefix while
 splitting, and the resulting sender and body are both trimmed.
+
+## Languages
+
+The wording that hides a message is shared by all adapters and lives in
+`core/parser/.../LocalizedPhrases.kt`, for the 15 languages of the app:
+
+* **Android's own sentence** for a text it takes for a one-time code
+  (`redacted_notification_message`). This one is not a guess: it is quoted from AOSP `main`,
+  `core/res/res/values-<lang>/strings.xml`, read on 2026-12-24 (19 forms with the regional ones).
+* "New message", "You may have new messages", "Checking for new messages" and
+  "Ana sent you a message" — guesses, `SYNTHETIC_ONLY`.
+* **Counts** ("5 pesan baru dari 2 chat"), in the digits of any script. Outside English and
+  Chinese a count alone ("3 pesan") stays a message: it has to say *new* or *unread*, or name the
+  number of chats, because a person may write the short form.
+
+All of it is compared through `TextHeuristics.fold`: composed letters, plain spaces and
+apostrophes, no direction marks, no closing full stop, lower case.
+
+Left out on purpose for the ten languages of 0.2.0: "missed call", "sent a photo" and reactions.
+A person may write these too; without the rule the text is kept as an ordinary message, with it a
+real message could vanish or be called a picture. A notice that a message was deleted
+("Pesan ini telah dihapus") needs no rule: it is kept word for word, and the copy of the first text
+stays beside it.
 
 ## Input surface
 
@@ -71,8 +94,7 @@ Applied in this order, before any app-specific behaviour:
 5. Otherwise the standard pipeline runs, with the adapter hooks below.
 
 `AppParser` also adds per-app preview placeholders. Matching folds the body with
-`trim` + trailing `.`/`。`/`…` removal + lowercase, then compares against whole
-phrases or suffixes. A match sets `ContentStatus.PREVIEW_RESTRICTED_SUSPECTED` and
+`TextHeuristics.fold`, then compares against whole phrases or suffixes. A match sets `ContentStatus.PREVIEW_RESTRICTED_SUSPECTED` and
 raises `PREVIEW_PLACEHOLDER`; the body itself is kept unchanged.
 
 `singleCandidate`, `inboxCandidates` and `messagingCandidates` are `final` here so
@@ -97,7 +119,7 @@ path) and `postProcess` (all paths) instead.
 
 * Extra hidden-preview phrases: `您可能有新訊息`, `你可能有新訊息`,
   `you have unread messages`.
-* Notice phrases: `checking for new messages`, `正在檢查新訊息`,
+* Notice phrases: "checking for new messages" in every language,
   `whatsapp web is currently active`, `whatsapp web 目前已啟用`. Notice prefixes:
   `backing up`, `backup`, `restoring`, `正在備份`, `正在還原`.
   `checking for new messages` also appears in the shared placeholder list; the
@@ -124,8 +146,8 @@ path) and `postProcess` (all paths) instead.
 
 ### Instagram
 
-* Hidden-preview **suffixes** (the sender name varies): `sent you a message`,
-  `傳送了一則訊息給你`, `向你傳送了一則訊息`.
+* Hidden-preview **suffixes** (the sender name varies): `sent you a message` in every
+  language.
 * **Group thread split.** A one-item plain body of the form `Alice: hey` is split
   when the prefix differs from the notification title, adding
   `SENDER_SPLIT_HEURISTIC`. A 1:1 thread repeats the contact name in the title, so
@@ -139,7 +161,7 @@ path) and `postProcess` (all paths) instead.
 ### Messenger
 
 * `MessagingStyle` is the normal path.
-* Hidden-preview suffixes: `sent you a message`, `傳送了一則訊息給你`.
+* Hidden-preview suffixes: `sent you a message` in every language.
 * **Attachment wording** — a body ending in `sent a photo`, `sent you a photo`,
   `sent a video`, `sent you a video`, `sent an attachment`, `傳送了一張相片`,
   `傳送了一張照片`, `傳送了一段影片` or `傳送了一個檔案` becomes

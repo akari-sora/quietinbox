@@ -7,12 +7,12 @@ A new source-app version never inherits an older row's status.
 
 | Source | Package | Adapter | Adapter version | Status | QuietInbox commit | Source versionCode | OS / device | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| LINE | `jp.naver.line.android` | `line` | 0.1.0 | SYNTHETIC_ONLY | HEAD | — | — | `parsers/apps/src/test/.../LineParserTest.kt` |
-| WhatsApp | `com.whatsapp` | `whatsapp` | 0.1.0 | SYNTHETIC_ONLY | HEAD | — | — | `WhatsAppParserTest.kt` |
-| Telegram | `org.telegram.messenger` | `telegram` | 0.1.0 | SYNTHETIC_ONLY | HEAD | — | — | `TelegramParserTest.kt` |
-| Instagram | `com.instagram.android` | `instagram` | 0.1.0 | SYNTHETIC_ONLY | HEAD | — | — | `InstagramParserTest.kt` |
-| Messenger | `com.facebook.orca` | `messenger` | 0.1.0 | SYNTHETIC_ONLY | HEAD | — | — | `MessengerParserTest.kt` |
-| Any other app | — | `standard` | 1.0.0 | SYNTHETIC_ONLY | HEAD | — | — | `core/parser/src/test/.../StandardParserTest.kt` |
+| LINE | `jp.naver.line.android` | `line` | 0.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `parsers/apps/src/test/.../LineParserTest.kt` |
+| WhatsApp | `com.whatsapp` | `whatsapp` | 0.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `WhatsAppParserTest.kt` |
+| Telegram | `org.telegram.messenger` | `telegram` | 0.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `TelegramParserTest.kt` |
+| Instagram | `com.instagram.android` | `instagram` | 0.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `InstagramParserTest.kt` |
+| Messenger | `com.facebook.orca` | `messenger` | 0.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `MessengerParserTest.kt` |
+| Any other app | — | `standard` | 1.1.0 | SYNTHETIC_ONLY | HEAD | — | — | `core/parser/src/test/.../StandardParserTest.kt` |
 | QuietInbox synthetic publisher | `dev.quietinbox.app.debug` | `standard` | 1.0.0 | REAL_DEVICE_PASSED | afa7818 | 1 | Android 16 / Samsung SM-S9280 | Onboarding step 4 captured 3/3 messages (2026-09-06) |
 
 The table above remains the adapter-level synthetic coverage summary. Its historical synthetic-
