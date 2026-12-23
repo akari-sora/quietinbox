@@ -153,7 +153,7 @@ fun HealthScreen(
         topBar = {
             LargeFlexibleTopAppBar(
                 title = { Text(stringResource(R.string.health_title)) },
-                subtitle = { Text(listenerStateLabel(state.capture.listenerState), style = MaterialTheme.typography.bodySmall) },
+                subtitle = { Text(listenerStateLabel(state.capture.shownState), style = MaterialTheme.typography.bodySmall) },
                 scrollBehavior = scrollBehavior,
             )
         },
@@ -302,7 +302,8 @@ fun HealthScreen(
                 val end = gap.endEpochMs?.let { TimeFormat.spanEnd(gap.startEpochMs, it, locale = currentLocale()) } ?: stringResource(R.string.health_gap_open)
                 ListItem(
                     leadingContent = { Icon(Icons.Outlined.Timeline, null, tint = QualityColors.uncertain) },
-                    headlineContent = { Text("$start → $end") },
+                    // A dash has no direction; an arrow pointed back at the start in Arabic.
+                    headlineContent = { Text("$start – $end") },
                     supportingContent = {
                         // Most gaps are process-wide and say nothing about a source; the ones that
                         // do — a source you switched off, a queue overflow — now name it.
@@ -365,7 +366,13 @@ fun HealthScreen(
         AlertDialog(
             onDismissRequest = { resetDialog = false },
             title = { Text(stringResource(R.string.vault_reset_confirm_title)) },
-            text = { DialogBody { Text(stringResource(R.string.vault_reset_confirm_body)) } },
+            text = {
+                DialogBody {
+                    Text(stringResource(R.string.vault_reset_confirm_body))
+                    // The recovery key and the settings go too, and a backup opens only with its key.
+                    Text(stringResource(R.string.delete_everything_desc))
+                }
+            },
             confirmButton = { TextButton(onClick = { resetDialog = false; viewModel.resetVault() }) { Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error) } },
             dismissButton = { TextButton(onClick = { resetDialog = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
@@ -382,7 +389,7 @@ private fun failureText(f: KeyFailure?): String = when (f) {
 
 @Composable
 private fun HeroCard(state: HealthUiState, onGrant: () -> Unit, onPause: (Boolean) -> Unit) {
-    val ls = state.capture.listenerState
+    val ls = state.capture.shownState
     val (container, content) = when (ls) {
         ListenerState.CONNECTED -> MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
         ListenerState.PAUSED, ListenerState.RECONNECTING, ListenerState.GRANTED_DISCONNECTED -> MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
@@ -405,7 +412,7 @@ private fun HeroCard(state: HealthUiState, onGrant: () -> Unit, onPause: (Boolea
         ListenerState.NOT_GRANTED -> stringResource(R.string.health_not_granted_body)
         ListenerState.DEGRADED -> when {
             state.vaultFailure != null -> stringResource(R.string.health_vault_locked)
-            state.capture.overflowCount > 0 -> stringResource(R.string.health_degraded_overflow)
+            state.capture.overflowCount > 0 && !state.capture.writesFailing -> stringResource(R.string.health_degraded_overflow)
             else -> stringResource(R.string.health_degraded_error)
         }
         else -> ""

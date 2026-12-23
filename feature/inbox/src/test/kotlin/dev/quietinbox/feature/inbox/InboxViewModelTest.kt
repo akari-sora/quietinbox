@@ -5,6 +5,7 @@ import dev.quietinbox.core.model.SourceConfiguration
 import dev.quietinbox.platform.capture.CaptureCoordinator
 import dev.quietinbox.platform.capture.CaptureStatus
 import dev.quietinbox.platform.capture.ListenerAccess
+import dev.quietinbox.platform.crypto.KeyFailure
 import dev.quietinbox.platform.storage.db.VaultState
 import dev.quietinbox.platform.storage.repo.HealthRepository
 import dev.quietinbox.platform.storage.repo.InboxCounts
@@ -17,6 +18,7 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
@@ -66,6 +68,40 @@ class InboxViewModelTest : FunSpec({
         val state = withTimeout(5_000) { viewModel(flow { error("vault") }, flow { error("vault") }).state.first { !it.loading } }
         state.activeSources shouldBe null
         state.lastSavedAtEpochMs shouldBe null
+    }
+
+    test("an app that is chosen and paused is not the same as no app") {
+        suspend fun state(vararg list: SourceConfiguration) = withTimeout(5_000) { viewModel(flowOf(list.toList()), flowOf(null)).state.first { !it.loading } }
+        state(source("a", enabled = true, paused = true), source("b", enabled = false, paused = false)).let {
+            it.activeSources shouldBe 0
+            it.onlyPausedSources shouldBe true
+        }
+        state(source("b", enabled = false, paused = false)).onlyPausedSources shouldBe false
+        state(source("a", enabled = true, paused = true), source("c", enabled = true, paused = false)).onlyPausedSources shouldBe false
+    }
+
+    test("a vault that does not open leaves no endless loading: the inbox says it is locked") {
+        val silent = MutableSharedFlow<Nothing>()
+        val inbox = mockk<InboxRepository> {
+            every { observeConversations(any(), any()) } returns silent
+            every { observePackagesWithData() } returns silent
+            every { observeCounts() } returns silent
+            every { observeLastSavedAt() } returns silent
+        }
+        val vm = InboxViewModel(
+            inbox = inbox,
+            health = mockk<HealthRepository> { every { observeGaps(any()) } returns silent },
+            coordinator = mockk<CaptureCoordinator> { every { status } returns MutableStateFlow(CaptureStatus()) },
+            synthetic = mockk(relaxed = true),
+            listenerAccess = mockk<ListenerAccess> { every { isGranted() } returns true },
+            saved = SavedStateHandle(),
+            sources = mockk<SourceRepository> { every { observeSources() } returns silent },
+            vault = mockk<VaultRepository> { every { state } returns MutableStateFlow<VaultState>(VaultState.Locked(KeyFailure.Unavailable("keystore"))) },
+        )
+        val state = withTimeout(5_000) { vm.state.first { !it.loading } }
+        state.vaultLocked shouldBe true
+        state.activeSources shouldBe null
+        state.onlyPausedSources shouldBe false
     }
 
     test("a row headed by a name does not repeat it before the message") {

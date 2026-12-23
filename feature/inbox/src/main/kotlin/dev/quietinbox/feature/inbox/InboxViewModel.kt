@@ -11,6 +11,7 @@ import dev.quietinbox.platform.capture.CaptureStatus
 import dev.quietinbox.platform.capture.ListenerAccess
 import dev.quietinbox.platform.capture.SyntheticNotifications
 import dev.quietinbox.platform.storage.db.VaultState
+import dev.quietinbox.platform.storage.db.orWhenLocked
 import dev.quietinbox.platform.storage.repo.HealthRepository
 import dev.quietinbox.platform.storage.repo.InboxCounts
 import dev.quietinbox.platform.storage.repo.InboxRepository
@@ -54,6 +55,8 @@ data class InboxUiState(
     val testSent: Boolean = false,
     /** Apps that are switched on and not paused; with none of them nothing can be saved. Null: not known. */
     val activeSources: Int? = null,
+    /** No app is active, and at least one is switched on: it is paused, not "not chosen". */
+    val onlyPausedSources: Boolean = false,
     val lastSavedAtEpochMs: Long? = null,
 )
 
@@ -81,22 +84,35 @@ class InboxViewModel @Inject constructor(
     )
     private val testSent = MutableStateFlow(false)
 
+    private val vaultState = vault.state
+
     private val conversations = filter.flatMapLatest { f ->
         inbox.observeConversations(f.archived, f.packages)
             .map { list -> if (f.unviewed) list.filter { it.hasUnviewed } else list }
             .catch { emit(emptyList()) }
+            .orWhenLocked(vaultState, emptyList())
     }
 
+    /** The apps that are switched on, and those of them that are not paused; null when they cannot be read. */
+    private data class Chosen(val enabled: Int, val active: Int)
+
     val state: StateFlow<InboxUiState> = combine(
-        combine(conversations, inbox.observePackagesWithData().catch { emit(emptyList()) }, filter) { c, p, f -> Triple(c, p, f) },
+        combine(conversations, inbox.observePackagesWithData().catch { emit(emptyList()) }.orWhenLocked(vaultState, emptyList()), filter) { c, p, f -> Triple(c, p, f) },
         combine(
-            inbox.observeLastSavedAt().catch { emit(null) },
-            sources.observeSources().map<_, Int?> { list -> list.count { it.enabled && !it.paused } }.catch { emit(null) },
-        ) { last, active -> last to active }.combine(testSent) { (last, active), sent -> Triple(last, active, sent) },
-        combine(inbox.observeCounts().catch { emit(InboxCounts(0, 0, 0, 0)) }, health.observeGaps(1).catch { emit(emptyList()) }) { c, g -> c to g.firstOrNull() },
+            inbox.observeLastSavedAt().catch { emit(null) }.orWhenLocked(vaultState, null),
+            sources.observeSources()
+                .map<_, Chosen?> { list -> Chosen(list.count { it.enabled }, list.count { it.enabled && !it.paused }) }
+                .catch { emit(null) }
+                .orWhenLocked(vaultState, null),
+            testSent,
+        ) { last, chosen, sent -> Triple(last, chosen, sent) },
+        combine(
+            inbox.observeCounts().catch { emit(InboxCounts(0, 0, 0, 0)) }.orWhenLocked(vaultState, InboxCounts(0, 0, 0, 0)),
+            health.observeGaps(1).catch { emit(emptyList()) }.orWhenLocked(vaultState, emptyList()),
+        ) { c, g -> c to g.firstOrNull() },
         coordinator.status,
-        vault.state,
-    ) { (c, p, f), (lastSaved, active, sent), (counts, gap), capture, vaultState ->
+        vaultState,
+    ) { (c, p, f), (lastSaved, chosen, sent), (counts, gap), capture, vaultState ->
         InboxUiState(
             loading = false,
             conversations = c.toImmutableList(),
@@ -108,7 +124,8 @@ class InboxViewModel @Inject constructor(
             vaultLocked = vaultState is VaultState.Locked,
             listenerGranted = listenerAccess.isGranted(),
             testSent = sent,
-            activeSources = active,
+            activeSources = chosen?.active,
+            onlyPausedSources = chosen != null && chosen.active == 0 && chosen.enabled > 0,
             lastSavedAtEpochMs = lastSaved,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), InboxUiState())

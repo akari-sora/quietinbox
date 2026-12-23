@@ -82,7 +82,16 @@ data class CaptureStatus(
     val vaultLocked: Boolean = false,
     val activeGeneration: String? = null,
     val pausedByUser: Boolean = false,
-)
+    /**
+     * The vault took neither the last event nor the record of its loss (a full disk). The listener
+     * is still connected, but no screen may say that notifications are being saved.
+     */
+    val writesFailing: Boolean = false,
+) {
+    /** [listenerState] as a screen may show it: a listener that is connected to a vault that takes nothing saves nothing. */
+    val shownState: ListenerState
+        get() = if (listenerState == ListenerState.CONNECTED && (writesFailing || vaultLocked)) ListenerState.DEGRADED else listenerState
+}
 
 private class Queued(val captured: CapturedNotification, val generation: String)
 
@@ -231,6 +240,14 @@ class CaptureCoordinator @Inject constructor(
     @Volatile
     private var paused: Boolean = false
 
+    /** False until the pause of an earlier process was read back, or the user decided anew. Guarded by [pauseLock]. */
+    @Volatile
+    private var pauseKnown: Boolean = false
+    private val pauseLock = Any()
+
+    /** One writer at a time for what is on disk about the pause. Whoever holds it never waits for [pipelineMutex]. */
+    private val pauseRecord = Mutex()
+
     @Volatile
     private var listenerBound: Boolean = false
 
@@ -259,6 +276,8 @@ class CaptureCoordinator @Inject constructor(
     private var vaultGapOpen: Boolean = false
 
     init {
+        // Read at once: with a stored pause no screen should say "connected", not even for a moment.
+        scope.launch { guarded { restorePause() } }
         // Consumer loop restarts itself after any throwable (including OOM from a huge bitmap).
         scope.launch {
             while (true) {
@@ -326,20 +345,24 @@ class CaptureCoordinator @Inject constructor(
     fun onConnected(service: NotificationListenerService) {
         val now = System.currentTimeMillis()
         val generation = UUID.randomUUID().toString()
-        listenerBound = true
-        activeGeneration = if (paused) null else generation
-        _status.update {
-            it.copy(
-                listenerState = if (paused) ListenerState.PAUSED else ListenerState.CONNECTED,
-                connectedSinceEpochMs = now,
-                activeGeneration = if (paused) null else generation,
-            )
+        synchronized(pauseLock) {
+            listenerBound = true
+            activeGeneration = if (paused) null else generation
+            _status.update {
+                it.copy(
+                    listenerState = if (paused) ListenerState.PAUSED else ListenerState.CONNECTED,
+                    connectedSinceEpochMs = now,
+                    activeGeneration = activeGeneration,
+                )
+            }
         }
         val resync = runCatching { service.activeNotifications?.toList() }.getOrNull().orEmpty()
         // One coroutine: windows must be closed before the active-notification resync is queued.
         scope.launch {
+            guarded { restorePause() }
             guarded {
-                sessionId = health.startSession(generation, bootSessionId, now)
+                // A pause has ended its session: one opened now would look like capture went on.
+                if (!paused) sessionId = health.startSession(generation, bootSessionId, now)
                 health.closeOpenGaps(now, GapReason.LISTENER_DISCONNECTED, GapReason.NOT_GRANTED, GapReason.PROCESS_RESTART)
                 ingest.closeAllWindows(now)
             }
@@ -385,13 +408,56 @@ class CaptureCoordinator @Inject constructor(
 
     // ---- user controls ------------------------------------------------------------------
 
+    /**
+     * Brings back the pause of an earlier process, once, before any third-party notification is
+     * read. "Paused" used to be a field of this class: an update or a restart of the phone started
+     * saving again, copied what was still in the shade, and told nobody.
+     *
+     * The stored value needs no vault. Without one — the first start after an update from 0.1.x —
+     * the vault is asked what that release left behind, so this can wait for the vault to open;
+     * nothing is read from a notification before then either (QI-CAPTURE-013).
+     */
+    private suspend fun restorePause() {
+        if (pauseKnown) return
+        pauseRecord.withLock {
+            if (pauseKnown) return
+            val stored = settings.capturePaused()
+            val restored = stored ?: health.pauseLeftBehind(bootSessionId)
+            val ended = synchronized(pauseLock) {
+                // Somebody tapped pause or resume in the meantime: that is the newer decision.
+                if (pauseKnown) return
+                pauseKnown = true
+                if (!restored) return@synchronized null
+                paused = true
+                activeGeneration = null
+                _status.update {
+                    it.copy(pausedByUser = true, activeGeneration = null, listenerState = if (listenerAccess.isGranted()) ListenerState.PAUSED else ListenerState.NOT_GRANTED)
+                }
+                sessionId.also { sessionId = null }
+            }
+            if (restored) {
+                val now = System.currentTimeMillis()
+                // What is held arrived during the pause, whose own gap already covers it.
+                synchronized(held) {
+                    held.clear()
+                    heldDropped = 0
+                    heldDroppedSince = null
+                }
+                if (ended != null) guarded { health.endSession(ended, now, "PAUSED") }
+            }
+            if (stored == null) guarded { settings.setCapturePaused(paused) }
+        }
+    }
+
     fun setPaused(value: Boolean) {
-        paused = value
         val now = System.currentTimeMillis()
         // Commit fence: pausing rotates the generation so anything already queued is discarded;
         // resuming while still bound starts a fresh generation (and a matching capture session).
-        val resumedGeneration = if (!value && listenerBound) UUID.randomUUID().toString() else null
-        activeGeneration = if (value) null else resumedGeneration
+        val resumedGeneration = synchronized(pauseLock) {
+            pauseKnown = true
+            paused = value
+            (if (!value && listenerBound) UUID.randomUUID().toString() else null).also { activeGeneration = it }
+        }
         scope.launch {
             guarded {
                 if (value) {
@@ -415,8 +481,17 @@ class CaptureCoordinator @Inject constructor(
             )
         }
         scope.launch {
-            guarded {
-                if (value) health.openGap(now, GapReason.PAUSED_BY_USER, GapPrecision.EXACT, now) else health.closeOpenGaps(now, GapReason.PAUSED_BY_USER)
+            pauseRecord.withLock {
+                // Two quick taps may get here in either order: what is stored is what holds now.
+                guarded { settings.setCapturePaused(paused) }
+                guarded {
+                    if (value) {
+                        health.openGap(now, GapReason.PAUSED_BY_USER, GapPrecision.EXACT, now)
+                        if (!paused) health.closeOpenGaps(System.currentTimeMillis(), GapReason.PAUSED_BY_USER)
+                    } else {
+                        health.closeOpenGaps(now, GapReason.PAUSED_BY_USER)
+                    }
+                }
             }
             // Accepted events waited out the pause in the journal; they are committed now.
             if (!value) replayJournal()
@@ -522,6 +597,7 @@ class CaptureCoordinator @Inject constructor(
      * through the buffer and cannot overtake the ones held before it (CI caught the reordering).
      */
     private suspend fun loadSourcePolicy() {
+        restorePause()
         val list = sources.sources()
         enabledPackages = list.filter { it.enabled }.map { it.packageName }.toSet()
         pausedPackages = list.filter { it.enabled && it.paused }.map { it.packageName }.toSet()
@@ -869,6 +945,9 @@ class CaptureCoordinator @Inject constructor(
             // Bookkeeping and replay are launched, not awaited: this runs inside the maintenance
             // caller, which must not be held hostage by a vault that is slow (or failing) to reopen.
             scope.launch {
+                // "Delete everything" takes the stored pause with it, and what is left is a new
+                // installation: it has to capture its first test. A restore leaves the pause alone.
+                guarded { if (paused && pauseRecord.withLock { settings.capturePaused() } == null) setPaused(false) }
                 guarded {
                     if (resumed != null) sessionId = health.startSession(resumed, bootSessionId, now)
                     health.recordGap(startedAt, now, GapReason.MAINTENANCE, GapPrecision.EXACT, now)
@@ -1007,6 +1086,7 @@ class CaptureCoordinator @Inject constructor(
                         }
                     if (!ingest.journal(snapshot, item.generation, ttl, lossOnAccept)) return
                     journaled = true
+                    if (_status.value.writesFailing) _status.update { it.copy(writesFailing = false) }
                     // The vault just took a write, which is the signal a remembered loss was
                     // waiting for. Hanging it on the policy load alone left it in memory for as
                     // long as the user changed no source — capture working normally the whole
@@ -1065,6 +1145,9 @@ class CaptureCoordinator @Inject constructor(
                         // existed. Kept until a later policy load can write it, the same contract
                         // the cold-start and lock-out losses already have (round 34 I3).
                         if (!recorded && journalLossSince == null) journalLossSince = snapshot.observedAtEpochMs
+                        // Said on the inbox and the Capture page until a write succeeds again. A
+                        // failure that could be recorded is a gap, which both already show.
+                        if (!recorded) _status.update { it.copy(writesFailing = true) }
                     }
                 }
             }

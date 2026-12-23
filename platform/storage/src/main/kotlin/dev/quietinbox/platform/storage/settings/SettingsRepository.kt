@@ -69,6 +69,7 @@ class SettingsRepository @Inject constructor(
         val activeOnConnect = booleanPreferencesKey("active_on_connect")
         val recoveryAck = booleanPreferencesKey("recovery_ack")
         val reduceMotion = booleanPreferencesKey("reduce_motion")
+        val capturePaused = booleanPreferencesKey("capture_paused")
         val searchIndexVersion = intPreferencesKey("search_index_version")
         val searchIndexCursor = longPreferencesKey("search_index_cursor")
     }
@@ -116,6 +117,13 @@ class SettingsRepository @Inject constructor(
     suspend fun setCaptureActiveOnConnect(value: Boolean) = edit { it[Keys.activeOnConnect] = value }
     suspend fun setRecoveryKeyAcknowledged(value: Boolean) = edit { it[Keys.recoveryAck] = value }
     suspend fun setReduceMotion(value: Boolean) = edit { it[Keys.reduceMotion] = value }
+
+    /**
+     * The global pause, which has to outlive the process: an update or a restart of the phone must
+     * not start saving again on its own. Null when no release that stores it has written it yet.
+     */
+    suspend fun capturePaused(): Boolean? = context.settingsStore.data.first()[Keys.capturePaused]
+    suspend fun setCapturePaused(paused: Boolean) = edit { it[Keys.capturePaused] = paused }
 
     /** The `SearchNormalizer.INDEX_VERSION` the stored tokens were written with; 1 before it was counted. */
     suspend fun searchIndexVersion(): Int = context.settingsStore.data.first()[Keys.searchIndexVersion] ?: 1

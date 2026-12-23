@@ -14,9 +14,12 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -31,6 +34,14 @@ sealed interface VaultState {
     data class Ready(val db: QuietInboxDatabase) : VaultState
     data class Locked(val failure: KeyFailure) : VaultState
 }
+
+/**
+ * This vault read, and [value] while the vault is locked. [DatabaseHolder.flowWithDb] is silent then,
+ * and a screen that combines several reads would wait for its first value for ever instead of saying
+ * that the vault is locked. While the vault is opening it stays silent: that is a loading screen.
+ */
+fun <T> Flow<T>.orWhenLocked(vault: Flow<VaultState>, value: T): Flow<T> =
+    vault.map { it is VaultState.Locked }.distinctUntilChanged().flatMapLatest { locked -> if (locked) flowOf(value) else this }
 
 class VaultUnavailableException(val failure: KeyFailure) : IllegalStateException("vault unavailable: $failure")
 

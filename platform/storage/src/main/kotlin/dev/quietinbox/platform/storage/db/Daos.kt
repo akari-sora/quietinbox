@@ -800,6 +800,10 @@ interface HealthDao {
     @Query("SELECT * FROM capture_session WHERE endedAtEpochMs IS NULL AND id != :exceptId ORDER BY startedAtEpochMs DESC")
     suspend fun openSessionsExcept(exceptId: Long): List<CaptureSessionEntity>
 
+    /** The sessions that started or ended at [since] or later, oldest first. */
+    @Query("SELECT * FROM capture_session WHERE startedAtEpochMs >= :since OR endedAtEpochMs >= :since ORDER BY startedAtEpochMs, id")
+    suspend fun sessionsSince(since: Long): List<CaptureSessionEntity>
+
     @Insert
     suspend fun insertGap(entity: GapIntervalEntity): Long
 

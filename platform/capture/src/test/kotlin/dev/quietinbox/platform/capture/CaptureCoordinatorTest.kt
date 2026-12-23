@@ -154,6 +154,10 @@ class CaptureCoordinatorTest : FunSpec({
         val observedSources = MutableSharedFlow<List<SourceConfiguration>>(replay = 1)
         val vaultState = MutableStateFlow<VaultState>(VaultState.Opening)
 
+        /** The pause as the settings file holds it: it outlives a coordinator, as a process does not. */
+        @Volatile
+        var storedPause: Boolean? = false
+
         /** Event ids that reached [IngestRepository.journal], in the order the consumer saw them. */
         val journaled: MutableList<String> = Collections.synchronizedList(ArrayList())
 
@@ -164,6 +168,8 @@ class CaptureCoordinatorTest : FunSpec({
             every { vault.state } returns vaultState
             every { service.activeNotifications } returns null
             coEvery { settings.current() } returns AppSettings()
+            coEvery { settings.capturePaused() } answers { storedPause }
+            coEvery { settings.setCapturePaused(any()) } answers { storedPause = firstArg() }
             coEvery { health.startSession(any(), any(), any()) } returns SESSION_ID
             coEvery { sources.sources() } returns listOf(
                 SourceConfiguration(ENABLED_PKG, ENABLED_PKG, true, false, null, true, 0L, null),
@@ -866,8 +872,6 @@ class CaptureCoordinatorTest : FunSpec({
         awaitUntil { h.journaled shouldBe listOf("evt-after-two") }
     }
 
-    // ---- QI-CAPTURE-013: nothing is read from a notification before the policy is known ---------
-
     /** A framework notification object: only `packageName` is ever touched before the policy is known. */
     var nextSbn = 0
     fun sbnOf(pkg: String, id: Int = ++nextSbn, key: String = "0|$pkg|$id|null|10000", postTime: Long = 0L): StatusBarNotification =
@@ -877,6 +881,130 @@ class CaptureCoordinatorTest : FunSpec({
             every { this@mockk.key } returns key
             every { this@mockk.postTime } returns postTime
         }
+
+    // ---- a pause outlives the process ------------------------------------------------------
+
+    test("a pause survives a restart: nothing is saved, no session starts, and resuming works") {
+        val h = Harness()
+        h.coordinator().setPaused(true)
+        awaitUntil { h.storedPause shouldBe true }
+
+        // An update or a restart of the phone: a new process, the same settings.
+        val coordinator = h.coordinator()
+        coordinator.onConnected(h.service)
+        awaitUntil {
+            coordinator.status.value.pausedByUser shouldBe true
+            coordinator.status.value.listenerState shouldBe ListenerState.PAUSED
+        }
+        coordinator.offerCaptured(captured("evt-paused"))
+        stillHolds { h.journaled shouldBe emptyList() }
+        coordinator.status.value.activeGeneration shouldBe null
+        coVerify(exactly = 0) { h.health.startSession(any(), any(), any()) }
+
+        coordinator.setPaused(false)
+        coordinator.offerCaptured(captured("evt-resumed"))
+        awaitUntil { h.journaled shouldBe listOf("evt-resumed") }
+        awaitUntil { h.storedPause shouldBe false }
+    }
+
+    test("a stored pause is shown before the listener connects") {
+        val h = Harness()
+        h.storedPause = true
+        val coordinator = h.coordinator()
+        awaitUntil { coordinator.status.value.listenerState shouldBe ListenerState.PAUSED }
+    }
+
+    test("what arrives while a pause is still being read back is dropped unread, and is no loss of its own") {
+        val h = Harness()
+        val factory: SnapshotFactory = mockk()
+        val settingsRead = CompletableDeferred<Unit>()
+        coEvery { h.settings.capturePaused() } coAnswers { settingsRead.await(); true }
+        val coordinator = h.coordinator().also { it.snapshotFactory = factory }
+        coordinator.onConnected(h.service)
+        coordinator.onPosted(sbnOf(ENABLED_PKG))
+        stillHolds { h.journaled shouldBe emptyList() }
+
+        settingsRead.complete(Unit)
+        awaitUntil { coordinator.status.value.listenerState shouldBe ListenerState.PAUSED }
+        stillHolds { h.journaled shouldBe emptyList() }
+        coVerify(exactly = 0) { factory.create(any(), any(), any(), any()) }
+        h.gaps.filter { it.reason == GapReason.COLD_START.name } shouldBe emptyList()
+    }
+
+    test("the first start after a release that kept the pause in memory asks the vault what it left behind") {
+        val h = Harness()
+        h.storedPause = null
+        coEvery { h.health.pauseLeftBehind(any()) } returns true
+        val coordinator = h.coordinator()
+        coordinator.onConnected(h.service)
+        awaitUntil {
+            coordinator.status.value.listenerState shouldBe ListenerState.PAUSED
+            h.storedPause shouldBe true
+        }
+        coordinator.offerCaptured(captured("evt-paused"))
+        stillHolds { h.journaled shouldBe emptyList() }
+    }
+
+    test("a decision made while the old pause is still being read back wins over it") {
+        val h = Harness()
+        val settingsRead = CompletableDeferred<Unit>()
+        coEvery { h.settings.capturePaused() } coAnswers { settingsRead.await(); true }
+        val coordinator = h.coordinator()
+        coordinator.onConnected(h.service)
+        coordinator.setPaused(false)
+        settingsRead.complete(Unit)
+
+        awaitUntil { h.storedPause shouldBe false }
+        stillHolds { coordinator.status.value.pausedByUser shouldBe false }
+        coordinator.offerCaptured(captured("evt-a"))
+        awaitUntil { h.journaled shouldBe listOf("evt-a") }
+    }
+
+    test("deleting everything ends a pause, any other maintenance keeps it") {
+        val h = Harness()
+        val coordinator = h.coordinator()
+        coordinator.onConnected(h.service)
+        h.awaitConnected()
+        coordinator.setPaused(true)
+        awaitUntil { h.storedPause shouldBe true }
+
+        h.maintenance.exclusive { }
+        stillHolds { coordinator.status.value.listenerState shouldBe ListenerState.PAUSED }
+
+        // The settings go with everything else, and with them the stored pause.
+        h.maintenance.exclusive { h.storedPause = null }
+        awaitUntil { coordinator.status.value.listenerState shouldBe ListenerState.CONNECTED }
+        coordinator.offerCaptured(captured("evt-new"))
+        awaitUntil { h.journaled shouldBe listOf("evt-new") }
+    }
+
+    // ---- what a screen may say -------------------------------------------------------------
+
+    test("a vault that takes neither the event nor the record of its loss is not shown as connected") {
+        val h = Harness()
+        var full = true
+        h.journalAnswers { if (full) throw IllegalStateException("no space left on device") else true }
+        h.gapWritesFail = true
+        val coordinator = h.coordinator()
+        coordinator.onConnected(h.service)
+        h.awaitConnected()
+        coordinator.status.value.shownState shouldBe ListenerState.CONNECTED
+
+        coordinator.offerCaptured(captured("evt-lost"))
+        awaitUntil { coordinator.status.value.shownState shouldBe ListenerState.DEGRADED }
+
+        full = false
+        h.gapWritesFail = false
+        coordinator.offerCaptured(captured("evt-ok"))
+        awaitUntil { coordinator.status.value.shownState shouldBe ListenerState.CONNECTED }
+    }
+
+    test("a listener connected to a locked vault is not shown as connected") {
+        CaptureStatus(listenerState = ListenerState.CONNECTED, vaultLocked = true).shownState shouldBe ListenerState.DEGRADED
+        CaptureStatus(listenerState = ListenerState.PAUSED, vaultLocked = true).shownState shouldBe ListenerState.PAUSED
+    }
+
+    // ---- QI-CAPTURE-013: nothing is read from a notification before the policy is known ---------
 
     test("before the source list is known a notification is held unread; once known, only sources are snapshotted") {
         val h = Harness()

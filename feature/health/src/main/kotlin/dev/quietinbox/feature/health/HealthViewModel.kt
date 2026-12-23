@@ -26,6 +26,7 @@ import dev.quietinbox.platform.capture.SyntheticNotifications
 import dev.quietinbox.platform.crypto.KeyFailure
 import dev.quietinbox.platform.storage.db.DiagnosticCount
 import dev.quietinbox.platform.storage.db.VaultState
+import dev.quietinbox.platform.storage.db.orWhenLocked
 import dev.quietinbox.platform.storage.repo.HealthRepository
 import dev.quietinbox.platform.storage.repo.SourceRepository
 import dev.quietinbox.platform.storage.repo.VaultRepository
@@ -81,12 +82,16 @@ class HealthViewModel @Inject constructor(
     private val diagnostics = MutableStateFlow<List<DiagnosticCount>>(emptyList())
     private val testSentAt = MutableStateFlow<Long?>(null)
     private val policyFailure = MutableStateFlow<PolicyFailure?>(null)
+    private val backgroundUse = MutableStateFlow(background.use())
 
     val state: StateFlow<HealthUiState> = combine(
         coordinator.status,
         vault.state,
-        sourceRepo.observeSources().catch { emit(emptyList()) },
-        combine(health.observeGaps(30).catch { emit(emptyList()) }, health.observePendingJournal().catch { emit(0) }) { g, p -> g to p },
+        sourceRepo.observeSources().catch { emit(emptyList()) }.orWhenLocked(vault.state, emptyList()),
+        combine(
+            health.observeGaps(30).catch { emit(emptyList()) }.orWhenLocked(vault.state, emptyList()),
+            health.observePendingJournal().catch { emit(0) }.orWhenLocked(vault.state, 0),
+        ) { g, p -> g to p },
         combine(diagnostics, testSentAt, policyFailure) { d, t, f -> Triple(d, t, f) },
     ) { capture, vaultState, sources, (gaps, pending), (diag, sent, failure) ->
         HealthUiState(
@@ -99,9 +104,10 @@ class HealthViewModel @Inject constructor(
             diagnostics = diag.toImmutableList(),
             testSentAt = sent,
             policyFailure = failure,
-            backgroundUse = background.use(),
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HealthUiState())
+    }.combine(backgroundUse) { state, use -> state.copy(backgroundUse = use) }
+        // Until the vault has answered the page already knows this much; the defaults said "Access is off".
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HealthUiState(capture = coordinator.status.value, listenerGranted = listenerAccess.isGranted(), backgroundUse = backgroundUse.value))
 
     init {
         refreshDiagnostics()
@@ -109,6 +115,7 @@ class HealthViewModel @Inject constructor(
 
     fun refresh() {
         coordinator.refreshPermissionState()
+        backgroundUse.value = background.use()
         refreshDiagnostics()
     }
 

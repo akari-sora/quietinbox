@@ -59,6 +59,27 @@ class HealthRepository @Inject constructor(
         for (gap in db.healthDao().openGaps(reasons.map { it.name })) db.healthDao().closeGap(gap.id, endEpochMs)
     }
 
+    /**
+     * Whether a global pause of a release that kept it in memory only (up to 0.1.5) still stands,
+     * read from the one trace it left: its open gap. When another process has captured since, the
+     * pause was lost at that restart, unnoticed; such a gap is closed where capture went on, because
+     * "ongoing" beside new copies is not true. [bootSessionId] names this process, whose own session
+     * says nothing about the time before it.
+     */
+    suspend fun pauseLeftBehind(bootSessionId: String): Boolean {
+        val dao = holder.db().healthDao()
+        var stands = false
+        for (gap in dao.openGaps(listOf(GapReason.PAUSED_BY_USER.name))) {
+            val since = gap.startEpochMs ?: gap.createdAtEpochMs
+            val sessions = dao.sessionsSince(since)
+            // A reconnect inside the pausing process opened a session too, although nothing was captured.
+            val pausing = sessions.firstOrNull { it.endReason == "PAUSED" && it.endedAtEpochMs == since }?.bootSessionId
+            val resumed = sessions.firstOrNull { it.startedAtEpochMs >= since && it.bootSessionId != bootSessionId && it.bootSessionId != pausing }
+            if (resumed == null) stands = true else dao.closeGap(gap.id, resumed.startedAtEpochMs)
+        }
+        return stands
+    }
+
     /** Closes the open gaps of one source only, so disabling app A never closes app B's gap. */
     suspend fun closeOpenGapsForSource(endEpochMs: Long?, packageName: String, vararg reasons: GapReason) {
         val db = holder.db()

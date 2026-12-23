@@ -202,7 +202,7 @@ fun InboxScreen(
                     // "Nothing captured yet" is only true when nothing is filtered. A vault full of
                     // read conversations must not be told it has never captured anything, and the
                     // send-a-test prompt makes no sense when a filter is what emptied the list.
-                    val noSources = state.listenerGranted && state.activeSources == 0
+                    val noSources = state.listenerGranted && state.activeSources == 0 && !state.onlyPausedSources
                     val filtered = state.filter.archived || state.filter.unviewed || state.filter.packages.isNotEmpty()
                     EmptyState(
                         title = stringResource(
@@ -322,14 +322,15 @@ private fun HealthBanner(state: InboxUiState, onOpenHealth: () -> Unit) {
             icon = Icons.Outlined.NotificationsOff,
             action = { TextButton(onClick = onOpenHealth) { Text(stringResource(R.string.nav_health)) } },
         )
-        state.capture.listenerState == ListenerState.DEGRADED -> NoticeBanner(
-            text = if (state.capture.overflowCount > 0) stringResource(R.string.health_degraded_overflow) else stringResource(R.string.inbox_banner_degraded),
+        state.capture.shownState == ListenerState.DEGRADED -> NoticeBanner(
+            text = if (state.capture.overflowCount > 0 && !state.capture.writesFailing) stringResource(R.string.health_degraded_overflow) else stringResource(R.string.inbox_banner_degraded),
             icon = Icons.Outlined.ErrorOutline,
             container = MaterialTheme.colorScheme.errorContainer,
             content = MaterialTheme.colorScheme.onErrorContainer,
             action = { TextButton(onClick = onOpenHealth) { Text(stringResource(R.string.nav_health)) } },
         )
-        state.capture.listenerState == ListenerState.PAUSED -> NoticeBanner(
+        // An app that is chosen and paused is not saved either, but "no app is chosen" is not why.
+        state.capture.listenerState == ListenerState.PAUSED || (state.onlyPausedSources && state.capture.listenerState == ListenerState.CONNECTED) -> NoticeBanner(
             text = stringResource(R.string.inbox_banner_paused),
             icon = Icons.Outlined.PauseCircle,
             container = MaterialTheme.colorScheme.secondaryContainer,
@@ -353,7 +354,8 @@ private fun HealthBanner(state: InboxUiState, onOpenHealth: () -> Unit) {
 
 /**
  * "Is it working?" answered without leaving the inbox. Shown only when nothing above applies, so it
- * never claims to save while access is off, capture is paused or no app is chosen.
+ * never claims to save while access is off, capture or every app is paused, no app is chosen or the
+ * vault takes nothing.
  */
 @Composable
 private fun SavingStatus(lastSavedAtEpochMs: Long?, onOpenHealth: () -> Unit) {

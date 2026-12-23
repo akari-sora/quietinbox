@@ -29,6 +29,7 @@ import io.mockk.mockk
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
@@ -36,6 +37,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
 
 private const val PKG = "com.example.chat"
 
@@ -58,6 +60,7 @@ class HealthViewModelTest : FunSpec({
         val health = mockk<HealthRepository>(relaxed = true)
         val vault = mockk<VaultRepository>(relaxed = true)
         val access = mockk<ListenerAccess>(relaxed = true)
+        var backgroundUse = BackgroundUse.OPTIMIZED
 
         init {
             every { coordinator.status } returns MutableStateFlow(CaptureStatus(listenerState = ListenerState.CONNECTED))
@@ -76,12 +79,48 @@ class HealthViewModelTest : FunSpec({
             health = health,
             vault = vault,
             synthetic = mockk<SyntheticNotifications>(relaxed = true),
-            background = mockk<BackgroundAccess> { every { use() } returns BackgroundUse.OPTIMIZED },
+            background = mockk<BackgroundAccess> { every { use() } answers { backgroundUse } },
         )
     }
 
     beforeTest { Dispatchers.setMain(UnconfinedTestDispatcher()) }
     afterTest { Dispatchers.resetMain() }
+
+    test("a vault that does not open is shown with its retry and reset, although no vault read ever answers") {
+        val h = Harness()
+        val failure = KeyFailure.Unavailable("keystore")
+        every { h.vault.state } returns MutableStateFlow<VaultState>(VaultState.Locked(failure))
+        every { h.sources.observeSources() } returns MutableSharedFlow()
+        every { h.health.observeGaps(any()) } returns MutableSharedFlow()
+        every { h.health.observePendingJournal() } returns MutableSharedFlow()
+
+        val state = withTimeout(5_000) { h.viewModel().state.first { it.vaultFailure != null } }
+        state.vaultFailure shouldBe failure
+        state.capture.listenerState shouldBe ListenerState.CONNECTED
+        state.listenerGranted shouldBe true
+    }
+
+    test("before the vault has answered the page does not say that access is off") {
+        val h = Harness()
+        every { h.sources.observeSources() } returns MutableSharedFlow()
+        val first = h.viewModel().state.value
+        first.listenerGranted shouldBe true
+        first.capture.listenerState shouldBe ListenerState.CONNECTED
+    }
+
+    test("the battery warning goes away when the user comes back from the system settings") {
+        val h = Harness()
+        h.backgroundUse = BackgroundUse.RESTRICTED
+        val vm = h.viewModel()
+        val job = launch { vm.state.collect { } }
+        vm.state.first { it.backgroundUse == BackgroundUse.RESTRICTED }
+
+        h.backgroundUse = BackgroundUse.UNRESTRICTED
+        vm.refresh()
+
+        withTimeout(5_000) { vm.state.first { it.backgroundUse == BackgroundUse.UNRESTRICTED } }
+        job.cancel()
+    }
 
     test("a settlement rollback is surfaced, named after the app, and classified as a settlement") {
         val h = Harness()
