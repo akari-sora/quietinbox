@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Inbox
 import androidx.compose.material.icons.filled.Insights
@@ -18,6 +19,7 @@ import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Sensors
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -30,8 +32,11 @@ import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneSt
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -178,7 +183,7 @@ fun MainNavigation() {
                         selected = currentTop == item.route,
                         onClick = { goTop(item.route) },
                         icon = { Icon(if (currentTop == item.route) item.selectedIcon else item.icon, contentDescription = null) },
-                        label = { Text(stringResource(item.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        label = { NavigationLabel(item.label) },
                     )
                 }
             }
@@ -194,7 +199,7 @@ fun MainNavigation() {
                             selected = currentTop == item.route,
                             onClick = { goTop(item.route) },
                             icon = { Icon(if (currentTop == item.route) item.selectedIcon else item.icon, contentDescription = null) },
-                            label = { Text(stringResource(item.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            label = { NavigationLabel(item.label) },
                         )
                     }
                 }
@@ -202,3 +207,23 @@ fun MainNavigation() {
         }
     }
 }
+
+/**
+ * One line that shrinks before it is cut: "Configurações" and "Einstellungen" are wider than a fifth
+ * of a phone. The smallest size is in dp, so that a large font setting cannot push it out again; the
+ * full name is always what a screen reader says.
+ */
+@Composable
+private fun NavigationLabel(label: Int) {
+    val size = LocalTextStyle.current.fontSize
+    val smallest = with(LocalDensity.current) { SMALLEST_LABEL.toSp() }
+    Text(
+        stringResource(label),
+        maxLines = 1,
+        softWrap = false,
+        overflow = TextOverflow.Ellipsis,
+        autoSize = TextAutoSize.StepBased(minFontSize = minOf(smallest.value, size.value).sp, maxFontSize = size, stepSize = 0.5.sp),
+    )
+}
+
+private val SMALLEST_LABEL = 9.dp
