@@ -21,7 +21,7 @@
 | 帶品質標籤的收件匣／對話 UI | 完成 | 實機截圖 |
 | 搜尋（CJK 二元組 + 拉丁三元組、參數化、keyset 分頁、驗證到頁面填滿） | 完成 | 真機 `VaultRoundTripTest`（開會 / hel）與 `SearchPagingTest`（250 筆假陽性候選、可續的游標）；實機 UI |
 | 冷啟動 fail closed：來源政策未知前不讀任何通知 | 完成 | `CaptureCoordinatorTest`（原封保留、金庫打不開時以 `COLD_START` 缺口丟棄）；AVD 冷啟動後的合成擷取 |
-| 搜尋與對話頁面的鎖定／開啟中金庫 | 完成 | `SearchViewModelTest`（13，其中 2 項是鎖定與開啟中的金庫）、`ConversationViewModelTest`（1）；未在裝置上演練（AVD 無法隨時把金庫鎖上） |
+| 搜尋與對話頁面的鎖定／開啟中金庫 | 完成 | `SearchViewModelTest`（16，其中 2 項是鎖定與開啟中的金庫）、`ConversationViewModelTest`（3）；未在裝置上演練（AVD 無法隨時把金庫鎖上） |
 | 活動洞察（僅觀測：概觀、熱區圖、排行、最佳時段、好聊度、安靜率、emoji、口頭禪） | 完成 | `core:analytics` 34 個 JVM 測試加 `AnalyticsViewModelTest` 8 個（狀態規則、非主執行緒計算、鎖定／開啟中金庫）；實機 UI；每個期間最多載入 50,000 則（超過時每個分頁都顯示提示） |
 | 擷取健康頁（缺口與診斷） | 完成 | 實機 UI。擷取頁與 onboarding 顯示驗證分級；五個 adapter 都是 `SYNTHETIC_ONLY`（「僅合成測試」），不是「有版本化 adapter」。擷取頁的分級標籤在來源列下方、占滿寬度 |
 | 保留期限 TTL worker | 完成（未做 soak 測試） | `RetentionWorker`，12 小時週期。到期訊息的 id 在刪除交易內選出（`RetentionExpiredBatchTest`，5） |
@@ -39,7 +39,7 @@
 ## 未完成（計畫 v1.0 中明確不在本里程碑的項目）
 
 - **真實來源 E2E（L3）**：LINE / WhatsApp / Telegram / Instagram / Messenger 各用兩個同意的測試帳號。五個 adapter 都是 `SYNTHETIC_ONLY`；沒有從真實 App 觀測到任何東西。擷取頁與 onboarding 標的是這個分級，畫面不寫「有版本化 adapter」。見 `docs/COMPATIBILITY.md`。
-- **72 小時 soak、OEM 矩陣、API 26 lane、16 KB page-size 驗證**（計畫 §15）。本機只演練過一台實機（Samsung SM-S9280，Android 16）與一台可摺疊模擬器（API 36）。GitLab CI（`.gitlab-ci.yml`）定義了 host-gate、jvm-tests、assemble，以及 instrumented-api29／instrumented-api35（runner 標籤 `kvm`）。截至 2026-10-02 沒有帶 `kvm` 標籤的 runner，專案的 runner 也是暫停或過期的，所以這些 instrumented job 從未在 GitLab CI 執行過。`.github/workflows/ci.yml` 仍定義 API 29/35 lane、主機工具套件，以及 `tools/check-instrumented.sh`（含 onboarding），但 GitHub repo 已回 404，無法執行。七個 instrumented 模組於 2026-10-02 在 macOS 模擬器本機跑過：API 29 與 API 35 各 162 個測試、0 失敗（`evidence/20261002-1fb9bc6/`）；這不是 CI 閘門。API 26 lane 沒有定義。
+- **72 小時 soak、OEM 矩陣、API 26 lane、16 KB page-size 驗證**（計畫 §15）。本機只演練過一台實機（Samsung SM-S9280，Android 16）與一台可摺疊模擬器（API 36）。GitLab CI（`.gitlab-ci.yml`）定義了 host-gate、jvm-tests、assemble，以及 instrumented-api29／instrumented-api35（runner 標籤 `kvm`）。截至 2026-10-02 沒有帶 `kvm` 標籤的 runner，專案的 runner 也是暫停或過期的，所以這些 instrumented job 從未在 GitLab CI 執行過。`.github/workflows/ci.yml` 仍定義 API 29/35 lane、主機工具套件，以及 `tools/check-instrumented.sh`（含 onboarding），但 GitHub repo 已回 404，無法執行。七個 instrumented 模組於 2026-10-02 在 macOS 模擬器本機跑過：API 29 與 API 35 各 162 個測試、0 失敗（`evidence/20261002-1fb9bc6/`）；0.2.0 於 2026-12-24 在 API 30 與 API 36 再跑一次，各 173 個測試、0 失敗；這不是 CI 閘門。API 26 lane 沒有定義。
 - **可重現建置比對、SBOM、F-Droid 上架**（計畫 §17）。發行簽章本身已完成：維護者用上傳金鑰簽出 APK／AAB，金鑰存放在 repo 之外；CI 沒有 release job（見 `docs/RELEASE.md`）。
 - **密碼式備份（Argon2id）**、高安全的鎖定金庫模式、遠端設定的規則更新、聯網媒體版本——依計畫皆為 P2。
 - **開啟來源 App 時重用原始通知的 `PendingIntent`**：v0.1 一律退回 launcher intent（snapshot 刻意不保留任何 `PendingIntent`）。
