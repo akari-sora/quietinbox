@@ -54,7 +54,7 @@ class PauseLeftBehindTest {
     private suspend fun pauseEnds() = holder.db().healthDao().observeGaps(100).first().map { it.endEpochMs }
 
     @Test
-    fun aPauseWithNothingAfterItStillStands() = runBlocking {
+    fun aPauseWithNothingAfterItStillStands(): Unit = runBlocking {
         pausedByOldProcess()
         // The new process connected before the question was asked: its own session proves nothing.
         health.startSession("g2", "new", 9_000)
@@ -63,7 +63,7 @@ class PauseLeftBehindTest {
     }
 
     @Test
-    fun aPauseThatAnEarlierRestartLostEndsWhereCaptureWentOn() = runBlocking {
+    fun aPauseThatAnEarlierRestartLostEndsWhereCaptureWentOn(): Unit = runBlocking {
         pausedByOldProcess()
         health.startSession("g2", "between", 7_000)
         health.pauseLeftBehind("new") shouldBe false
@@ -71,7 +71,7 @@ class PauseLeftBehindTest {
     }
 
     @Test
-    fun aReconnectInsideThePausingProcessDidNotEndThePause() = runBlocking {
+    fun aReconnectInsideThePausingProcessDidNotEndThePause(): Unit = runBlocking {
         pausedByOldProcess()
         health.startSession("g2", "old", 6_000)
         health.pauseLeftBehind("new") shouldBe true
@@ -79,7 +79,7 @@ class PauseLeftBehindTest {
     }
 
     @Test
-    fun withoutAPauseThereIsNothingToRestore() = runBlocking {
+    fun withoutAPauseThereIsNothingToRestore(): Unit = runBlocking {
         health.startSession("g1", "old", 1_000)
         health.pauseLeftBehind("new") shouldBe false
     }
