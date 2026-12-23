@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shown by Android in its list of apps with notification access. -->
+    <string name="quietinbox_listener_label">Bản lưu thông báo QuietInbox</string>
+
+    <!-- The made-up conversation behind "Send test notification". -->
+    <string name="test_channel_name">Thông báo thử</string>
+    <string name="test_channel_description">Chỉ dùng để thử trong QuietInbox. Không bao giờ chứa tin nhắn thật.</string>
+    <string name="test_group">Nhóm thử QuietInbox</string>
+    <string name="test_person_a">Liên hệ thử Lan</string>
+    <string name="test_person_b">Liên hệ thử Minh</string>
+    <string name="test_person_me">Tôi</string>
+    <string name="test_message_1">Đây là tin nhắn giả lập để thử 👋</string>
+    <string name="test_message_2">Các bản lưu nằm trong hộp thư mã hóa của bạn</string>
+    <string name="test_message_3">Đọc bản lưu không đánh dấu tin là đã đọc trong ứng dụng ✅</string>
+    <string name="test_message_repeat">Cùng một nội dung gửi hai lần thì được giữ hai lần</string>
+    <string name="test_message_emoji">Emoji cũng được đếm 😀🎉🌙</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
+<resources>
+    <string name="export_title">QuietInbox से सूचनाओं की कॉपी</string>
+    <string name="export_note">%1$s को सेव की गई। यह फ़ाइल एन्क्रिप्ट नहीं है। इसमें सिर्फ़ वही है जो सूचनाओं में था; जो ऐप ने वहां नहीं दिखाया, वह यहां नहीं है।</string>
+    <string name="export_col_time">समय</string>
+    <string name="export_col_app">ऐप</string>
+    <string name="export_col_conversation">बातचीत</string>
+    <string name="export_col_sender">भेजने वाला</string>
+    <string name="export_col_text">मैसेज</string>
+    <string name="export_col_notes">टिप्पणी</string>
+    <string name="export_sender_self">मैं</string>
+    <string name="export_sender_unknown">भेजने वाले का पता नहीं</string>
+    <string name="export_untitled">बिना नाम की बातचीत</string>
+    <string name="export_repeat">शायद दोहराया गया</string>
+    <string name="export_preview_hidden">झलक छिपी है</string>
+    <string name="export_shortened">सूचना में छोटा किया गया</string>
+    <string name="export_edited">बदला गया ×%1$d</string>
+    <string name="export_image">इमेज की कॉपी</string>
+    <string name="export_image_placeholder">सूचना में इमेज नहीं थी</string>
+    <string name="export_image_off">इमेज कॉपी करना बंद है</string>
+    <string name="export_image_failed">इमेज कॉपी नहीं हो सकी</string>
+    <string name="export_time_saved">सेव होने का समय</string>
+    <string name="export_gaps_title">शायद छूटा हुआ समय</string>
+    <string name="export_gap">शायद %1$s – %2$s के बीच कुछ छूटा है; कितना छूटा, यह पता नहीं।</string>
+    <string name="export_gap_unknown">शायद कुछ समय के मैसेज छूटे हैं; कितना समय और कितने मैसेज, यह पता नहीं।</string>
+    <string name="export_gap_open">अभी जारी है</string>
+    <string name="export_time_unknown">समय पता नहीं</string>
+</resources>

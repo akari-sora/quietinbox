@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="ambiguous_count_plural">
+        <item quantity="zero">لا تكرار محتمل</item>
+        <item quantity="one">تكرار محتمل واحد</item>
+        <item quantity="two">تكراران محتملان</item>
+        <item quantity="few">%1$d تكرارات محتملة</item>
+        <item quantity="many">%1$d تكرارًا محتملًا</item>
+        <item quantity="other">%1$d تكرار محتمل</item>
+    </plurals>
+</resources>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Strings for the extended Activity views (tabs, periods, heat map, bands, chattiness, quiet rate,
+  catchphrases). Every label describes *observed* messages: what a source app put in a notification
+  and QuietInbox copied. Nothing here may claim a reply, a read receipt or a true message total.
+  Keys must stay in sync with every values-*/strings_analytics.xml (tools/check-strings.py).
+-->
+<resources>
+    <string name="analytics_tab_overview">Tổng quan</string>
+    <string name="analytics_tab_rankings">Xếp hạng</string>
+    <string name="analytics_tab_best_time">Giờ nhiều tin</string>
+    <string name="analytics_tab_chattiness">Mỗi ngày</string>
+    <string name="analytics_tab_quiet">Ngày vắng</string>
+
+    <string name="analytics_sub_overview">Chỉ tính tin nhắn thấy trong thông báo, trong khoảng thời gian bạn chọn.</string>
+    <string name="analytics_sub_rankings">Chỉ tính tin nhắn thấy trong thông báo. Đây không phải bảng xếp hạng ai trả lời ai.</string>
+    <string name="analytics_sub_best_time">Chỉ tính tin nhắn thấy trong thông báo: những giờ cuộc trò chuyện xuất hiện.</string>
+    <string name="analytics_sub_chattiness">Chỉ tính tin nhắn thấy trong thông báo, theo từng ngày có tin.</string>
+    <string name="analytics_sub_quiet">Chỉ tính tin nhắn thấy trong thông báo. Ngày vắng cũng có thể là ngày không ghi lại được gì.</string>
+
+    <string name="analytics_period_7d">7 ngày</string>
+    <string name="analytics_period_this_month">Tháng này</string>
+    <string name="analytics_period_last_month">Tháng trước</string>
+    <string name="analytics_period_3m">3 tháng</string>
+    <string name="analytics_period_all">Tất cả</string>
+    <string name="analytics_period_custom">Tùy chọn</string>
+    <string name="analytics_period_pick">Chọn khoảng ngày</string>
+    <plurals name="analytics_period_days">
+        <item quantity="other">%1$d ngày</item>
+    </plurals>
+    <string name="analytics_dialog_confirm">Xong</string>
+    <string name="analytics_dialog_cancel">Hủy</string>
+
+    <string name="analytics_heatmap_title">Ngày × giờ</string>
+    <string name="analytics_heatmap_desc">Tin nhắn theo ngày và giờ: %1$s</string>
+    <string name="analytics_heatmap_less">Ít</string>
+    <string name="analytics_heatmap_more">Nhiều</string>
+    <string name="analytics_heatmap_row_desc">%1$s: %2$s</string>
+
+    <string name="analytics_band_morning">Sáng %1$d–%2$d</string>
+    <string name="analytics_band_leisure">Trưa %1$d–%2$d</string>
+    <string name="analytics_band_afternoon">Chiều %1$d–%2$d</string>
+    <string name="analytics_band_evening">Tối %1$d–%2$d</string>
+    <string name="analytics_band_night">Đêm %1$d–%2$d</string>
+    <string name="analytics_band_distribution_title">Tin nhắn đến lúc nào</string>
+    <string name="analytics_band_desc">Tin nhắn theo buổi trong ngày: %1$s</string>
+    <string name="analytics_band_dominant">%1$s · %2$d%% của %3$d tin nhắn</string>
+
+    <string name="analytics_board_all">Mọi ngày</string>
+    <string name="analytics_board_weekdays">Ngày thường</string>
+    <string name="analytics_board_weekends">Cuối tuần</string>
+    <string name="analytics_observed_count">tin nhắn: %1$d</string>
+
+    <string name="analytics_chattiness_title">Tin nhắn mỗi ngày có tin</string>
+    <string name="analytics_chattiness_value">%1$s mỗi ngày có tin</string>
+    <string name="analytics_chattiness_days">ngày có tin: %1$d · tin nhắn: %2$d</string>
+    <string name="analytics_chattiness_formula">Số tin nhắn chia cho số ngày có ít nhất một tin. Không tính những ngày không có tin.</string>
+
+    <string name="analytics_quiet_title">Những ngày không có tin nhắn</string>
+    <string name="analytics_quiet_value">vắng %1$d%%</string>
+    <string name="analytics_quiet_days">ngày vắng: %1$d/%2$d</string>
+    <plurals name="analytics_quiet_streak">
+        <item quantity="other">vắng lâu nhất: %1$d ngày</item>
+    </plurals>
+    <string name="analytics_quiet_formula">Số ngày không có tin nhắn chia cho tổng số ngày trong khoảng này, kể cả những ngày trước khi cuộc trò chuyện xuất hiện lần đầu. Ngày vắng cũng có thể là do ứng dụng không gửi thông báo.</string>
+
+    <string name="analytics_catchphrase_title">Cụm từ hay lặp lại</string>
+    <string name="analytics_catchphrase_note">Những từ và cụm từ mà một người gửi dùng ít nhất hai lần. Tin nhắn của chính bạn không bao giờ bị quét.</string>
+    <string name="analytics_catchphrase_sender">%1$s · tin nhắn: %2$d</string>
+
+    <string name="analytics_empty_messages_title">Chưa đủ tin nhắn</string>
+    <string name="analytics_empty_messages_body">Mục này cần nhiều tin nhắn hơn trong khoảng thời gian bạn chọn. QuietInbox chỉ đếm những gì có trong thông báo.</string>
+    <string name="analytics_capped">Khoảng này có hơn %1$d tin nhắn; chỉ tính %1$d tin mới nhất.</string>
+    <string name="analytics_degraded">Không đọc được một phần của kho. Báo cáo này có thể chưa đầy đủ.</string>
+</resources>

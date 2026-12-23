@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
+<resources>
+    <string name="export_title">Копии уведомлений из QuietInbox</string>
+    <string name="export_note">Сохранено: %1$s. Этот файл не зашифрован. В нём только то, что было в уведомлениях; того, что приложения там не показали, здесь нет.</string>
+    <string name="export_col_time">Время</string>
+    <string name="export_col_app">Приложение</string>
+    <string name="export_col_conversation">Чат</string>
+    <string name="export_col_sender">Отправитель</string>
+    <string name="export_col_text">Сообщение</string>
+    <string name="export_col_notes">Примечания</string>
+    <string name="export_sender_self">Я</string>
+    <string name="export_sender_unknown">Неизвестный отправитель</string>
+    <string name="export_untitled">Чат без названия</string>
+    <string name="export_repeat">возможный повтор</string>
+    <string name="export_preview_hidden">текст скрыт</string>
+    <string name="export_shortened">сокращено в уведомлении</string>
+    <string name="export_edited">изменено ×%1$d</string>
+    <string name="export_image">Копия изображения</string>
+    <string name="export_image_placeholder">изображения не было в уведомлении</string>
+    <string name="export_image_off">копирование изображений выключено</string>
+    <string name="export_image_failed">не удалось скопировать изображение</string>
+    <string name="export_time_saved">время сохранения</string>
+    <string name="export_gaps_title">Возможные пропуски</string>
+    <string name="export_gap">Возможен пропуск %1$s – %2$s; сколько сообщений потеряно, неизвестно.</string>
+    <string name="export_gap_unknown">Возможен пропуск неизвестной длины; сколько сообщений потеряно, неизвестно.</string>
+    <string name="export_gap_open">продолжается</string>
+    <string name="export_time_unknown">время неизвестно</string>
+</resources>

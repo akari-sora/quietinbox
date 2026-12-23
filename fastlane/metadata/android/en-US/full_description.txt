@@ -1,27 +1,29 @@
-QuietInbox keeps a private, encrypted copy of what your messaging apps post to the notification shade, so you can read it later without opening the chat — and without the other side ever seeing a read receipt.
+QuietInbox keeps a private, encrypted copy of the messages your chat apps show in notifications. You can read them later without opening the chat, and nobody sees a read receipt.
 
-WHAT IT DOES
-• Saves the text of notifications from the apps you choose (LINE, WhatsApp, Telegram, Instagram, Messenger or any other messaging app) into an encrypted vault on this phone.
-• Groups copies by conversation, with the sender, the source time and the time the copy was made.
-• Full-text search in Chinese, Japanese, Korean and English, activity insights (heat map, rankings, best time, quiet days, emoji and catchphrases), and encrypted backup with a recovery key.
-• Honest labels: when a sender is inferred, a preview was hidden, or a message may be a repeat, the copy says so.
+WHAT YOU CAN DO
+• Choose the apps: LINE, WhatsApp, Telegram, Instagram, Messenger or any other app that sends notifications.
+• Read the copies by conversation, with the sender and the time.
+• Search all copies, one conversation or a range of dates.
+• See when messages arrive: by hour, by day, by conversation.
+• Make an encrypted backup with a recovery key, or export a readable web page or table.
+• Use it in 15 languages, light or dark, on phones and tablets.
 
 FOUR PROMISES
-1. Nothing leaves this phone. The app has no INTERNET permission at all — you can verify it in any permission viewer. No analytics, no ads, no crash reporting.
-2. Reading a copy never marks the source as read and never replies. QuietInbox never touches the original notification.
-3. Only what a source app puts in a notification can be captured. Gaps are shown, never hidden.
-4. Everything is stored with SQLCipher (AES-256) under a key that exists only on this device and is protected by the Android Keystore.
+1. Nothing leaves your device. The app has no internet permission, and you can check that yourself. No ads, no analytics, no subscription.
+2. Reading a copy never marks a message as read and never sends a reply.
+3. Gaps are shown, not hidden. The inbox tells you whether notifications are being saved.
+4. Everything is encrypted (SQLCipher, AES-256). The key is made on your device and protected by the Android Keystore.
 
 HOW IT WORKS
-QuietInbox uses Android's standard notification access (Notification Listener). You grant it once in system settings; the app then keeps copies only for the sources you enable, for as long as you choose (1–365 days). You can pause capture, delete a message or a whole conversation, or wipe everything including the keys.
+You allow notification access once in the system settings. QuietInbox then saves copies only from the apps you choose, for 1 to 365 days. You can pause, delete single messages or whole conversations, or erase everything with its keys. If your phone closes apps in the background, QuietInbox shows the steps that prevent it.
 
-LIMITS, STATED PLAINLY
-• If a source app does not post a notification (muted chat, Do Not Disturb, "hide content" settings, or a chat that is open on screen at the time), there is nothing to copy.
-• Long conversations are captured as the last few messages shown in the notification; older history is not available.
-• Images are copied only when the source app exposes them in the notification and you turn "Copy images" on.
-• The per-app handling for LINE, WhatsApp, Telegram, Instagram and Messenger is tested against synthetic notifications, not verified against the real apps.
+GOOD TO KNOW
+• If an app sends no notification (a muted chat, hidden content, a chat that is open on the screen), there is nothing to save.
+• Only what the notification shows can be saved. Older messages, and messages from before you installed QuietInbox, cannot be recovered.
+• Images are copied only if the notification contains them and you switch this on.
+• Support for LINE, WhatsApp, Telegram, Instagram and Messenger is tested with made-up messages, not with the real apps.
 
 OPEN SOURCE
-QuietInbox is free software under the GPL-3.0-or-later licence. The source code and a free build are on GitLab (gitlab.com/aa22396584/quietinbox). Buying it on Google Play gives you automatic updates and supports development; the features are identical.
+QuietInbox is free software (GPL-3.0-or-later). The source code and a free build are at gitlab.com/aa22396584/quietinbox. Buying it on Google Play gives you automatic updates and supports the work; the features are the same.
 
-Notification access is used solely to create your own local copies. QuietInbox does not read messages from other apps' storage and has no way to send data anywhere.
+QuietInbox is not connected with the messaging apps named here.

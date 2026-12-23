@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Strings for the extended Activity views (tabs, periods, heat map, bands, chattiness, quiet rate,
+  catchphrases). Every label describes *observed* messages: what a source app put in a notification
+  and QuietInbox copied. Nothing here may claim a reply, a read receipt or a true message total.
+  Keys must stay in sync with every values-*/strings_analytics.xml (tools/check-strings.py).
+-->
+<resources>
+    <string name="analytics_tab_overview">ภาพรวม</string>
+    <string name="analytics_tab_rankings">อันดับ</string>
+    <string name="analytics_tab_best_time">ช่วงที่คึกคัก</string>
+    <string name="analytics_tab_chattiness">ต่อวัน</string>
+    <string name="analytics_tab_quiet">วันที่เงียบ</string>
+
+    <string name="analytics_sub_overview">เฉพาะข้อความที่เห็นในการแจ้งเตือน ในระยะเวลาที่คุณเลือก</string>
+    <string name="analytics_sub_rankings">เฉพาะข้อความที่เห็นในการแจ้งเตือน ไม่ใช่อันดับว่าใครตอบใคร</string>
+    <string name="analytics_sub_best_time">เฉพาะข้อความที่เห็นในการแจ้งเตือน: ชั่วโมงที่มีการสนทนาปรากฏ</string>
+    <string name="analytics_sub_chattiness">เฉพาะข้อความที่เห็นในการแจ้งเตือน ต่อวันที่มีข้อความ</string>
+    <string name="analytics_sub_quiet">เฉพาะข้อความที่เห็นในการแจ้งเตือน วันที่เงียบอาจหมายความว่าไม่ได้บันทึกอะไรไว้ก็ได้</string>
+
+    <string name="analytics_period_7d">7 วัน</string>
+    <string name="analytics_period_this_month">เดือนนี้</string>
+    <string name="analytics_period_last_month">เดือนที่แล้ว</string>
+    <string name="analytics_period_3m">3 เดือน</string>
+    <string name="analytics_period_all">ทั้งหมด</string>
+    <string name="analytics_period_custom">กำหนดเอง</string>
+    <string name="analytics_period_pick">เลือกช่วงวันที่</string>
+    <plurals name="analytics_period_days">
+        <item quantity="other">%1$d วัน</item>
+    </plurals>
+    <string name="analytics_dialog_confirm">เสร็จ</string>
+    <string name="analytics_dialog_cancel">ยกเลิก</string>
+
+    <string name="analytics_heatmap_title">วัน × ชั่วโมง</string>
+    <string name="analytics_heatmap_desc">ข้อความตามวันและชั่วโมง: %1$s</string>
+    <string name="analytics_heatmap_less">น้อย</string>
+    <string name="analytics_heatmap_more">มาก</string>
+    <string name="analytics_heatmap_row_desc">%1$s: %2$s</string>
+
+    <string name="analytics_band_morning">เช้า %1$d–%2$d</string>
+    <string name="analytics_band_leisure">เที่ยง %1$d–%2$d</string>
+    <string name="analytics_band_afternoon">บ่าย %1$d–%2$d</string>
+    <string name="analytics_band_evening">เย็น %1$d–%2$d</string>
+    <string name="analytics_band_night">กลางคืน %1$d–%2$d</string>
+    <string name="analytics_band_distribution_title">ข้อความมาเมื่อใด</string>
+    <string name="analytics_band_desc">ข้อความตามช่วงของวัน: %1$s</string>
+    <string name="analytics_band_dominant">%1$s · %2$d%% จาก %3$d ข้อความ</string>
+
+    <string name="analytics_board_all">ทุกวัน</string>
+    <string name="analytics_board_weekdays">วันธรรมดา</string>
+    <string name="analytics_board_weekends">วันหยุดสุดสัปดาห์</string>
+    <string name="analytics_observed_count">ข้อความ: %1$d</string>
+
+    <string name="analytics_chattiness_title">ข้อความต่อวันที่มีข้อความ</string>
+    <string name="analytics_chattiness_value">%1$s ต่อวันที่มีข้อความ</string>
+    <string name="analytics_chattiness_days">วันที่มีข้อความ: %1$d · ข้อความ: %2$d</string>
+    <string name="analytics_chattiness_formula">จำนวนข้อความหารด้วยจำนวนวันที่มีอย่างน้อยหนึ่งข้อความ ไม่นับวันที่ไม่มีข้อความ</string>
+
+    <string name="analytics_quiet_title">วันที่ไม่มีข้อความ</string>
+    <string name="analytics_quiet_value">เงียบ %1$d%%</string>
+    <string name="analytics_quiet_days">วันที่เงียบ: %1$d จาก %2$d</string>
+    <plurals name="analytics_quiet_streak">
+        <item quantity="other">เงียบนานที่สุด: %1$d วัน</item>
+    </plurals>
+    <string name="analytics_quiet_formula">จำนวนวันที่ไม่มีข้อความหารด้วยจำนวนวันทั้งหมดในระยะเวลานั้น รวมวันก่อนที่การสนทนาจะปรากฏครั้งแรก วันที่เงียบอาจหมายความว่าแอปไม่ได้ส่งการแจ้งเตือนก็ได้</string>
+
+    <string name="analytics_catchphrase_title">คำที่ใช้บ่อย</string>
+    <string name="analytics_catchphrase_note">คำและวลีที่ผู้ส่งใช้อย่างน้อยสองครั้ง ข้อความของคุณเองจะไม่ถูกตรวจ</string>
+    <string name="analytics_catchphrase_sender">%1$s · ข้อความ: %2$d</string>
+
+    <string name="analytics_empty_messages_title">ข้อความยังไม่พอ</string>
+    <string name="analytics_empty_messages_body">หน้านี้ต้องมีข้อความในระยะเวลาที่เลือกมากกว่านี้ QuietInbox นับเฉพาะสิ่งที่อยู่ในการแจ้งเตือน</string>
+    <string name="analytics_capped">ระยะเวลานี้มีมากกว่า %1$d ข้อความ จึงนับเฉพาะ %1$d ข้อความล่าสุด</string>
+    <string name="analytics_degraded">อ่านคลังนิรภัยบางส่วนไม่ได้ รายงานนี้อาจไม่สมบูรณ์</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
+<resources>
+    <string name="export_title">Bản lưu thông báo từ QuietInbox</string>
+    <string name="export_note">Lưu lúc %1$s. Tệp này không được mã hóa. Tệp chỉ có những gì từng nằm trong thông báo; những gì ứng dụng không hiện ở đó thì không có ở đây.</string>
+    <string name="export_col_time">Thời gian</string>
+    <string name="export_col_app">Ứng dụng</string>
+    <string name="export_col_conversation">Cuộc trò chuyện</string>
+    <string name="export_col_sender">Người gửi</string>
+    <string name="export_col_text">Tin nhắn</string>
+    <string name="export_col_notes">Ghi chú</string>
+    <string name="export_sender_self">Tôi</string>
+    <string name="export_sender_unknown">Không rõ người gửi</string>
+    <string name="export_untitled">Cuộc trò chuyện không tên</string>
+    <string name="export_repeat">có thể trùng</string>
+    <string name="export_preview_hidden">nội dung xem trước bị ẩn</string>
+    <string name="export_shortened">bị rút ngắn trong thông báo</string>
+    <string name="export_edited">đã sửa ×%1$d</string>
+    <string name="export_image">Bản sao ảnh</string>
+    <string name="export_image_placeholder">thông báo không kèm ảnh</string>
+    <string name="export_image_off">đã tắt sao chép ảnh</string>
+    <string name="export_image_failed">không sao chép được ảnh</string>
+    <string name="export_time_saved">giờ lưu</string>
+    <string name="export_gaps_title">Những lúc có thể bị gián đoạn</string>
+    <string name="export_gap">Có thể bị gián đoạn %1$s – %2$s; không rõ thiếu bao nhiêu.</string>
+    <string name="export_gap_unknown">Có thể có một lúc gián đoạn không rõ bao lâu; cũng không rõ thiếu bao nhiêu.</string>
+    <string name="export_gap_open">đang diễn ra</string>
+    <string name="export_time_unknown">không rõ thời gian</string>
+</resources>

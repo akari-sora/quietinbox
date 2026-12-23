@@ -1,0 +1,29 @@
+O QuietInbox guarda uma cópia privada e criptografada das mensagens que seus apps de conversa mostram nas notificações. Você pode ler depois sem abrir a conversa, e ninguém vê a confirmação de leitura.
+
+O QUE VOCÊ PODE FAZER
+• Escolher os apps: LINE, WhatsApp, Telegram, Instagram, Messenger ou qualquer outro que envie notificações.
+• Ler as cópias por conversa, com remetente e horário.
+• Buscar em todas as cópias, em uma conversa ou em um intervalo de datas.
+• Ver quando as mensagens chegam: por hora, por dia e por conversa.
+• Fazer um backup criptografado com chave de recuperação, ou exportar uma página da web ou tabela legível.
+• Usar em 15 idiomas, com tema claro ou escuro, no celular e no tablet.
+
+QUATRO PROMESSAS
+1. Nada sai do seu dispositivo. O app não tem permissão de internet, e você pode conferir isso. Sem anúncios, sem análise de uso, sem assinatura.
+2. Ler uma cópia nunca marca a mensagem como lida e nunca envia resposta.
+3. As lacunas são mostradas, não escondidas. A caixa de entrada diz se as notificações estão sendo salvas.
+4. Tudo é criptografado (SQLCipher, AES-256). A chave é criada no seu dispositivo e protegida pelo Android Keystore.
+
+COMO FUNCIONA
+Você permite o acesso às notificações uma vez nas configurações do sistema. Depois disso, o QuietInbox salva cópias só dos apps que você escolher, por 1 a 365 dias. Você pode pausar, excluir uma mensagem ou uma conversa inteira, ou apagar tudo junto com as chaves. Se o seu celular fecha apps em segundo plano, o QuietInbox mostra os passos para evitar isso.
+
+BOM SABER
+• Se um app não envia notificação (conversa silenciada, conteúdo oculto ou conversa aberta na tela), não há nada para salvar.
+• Só dá para salvar o que a notificação mostra. Mensagens antigas ou anteriores à instalação do QuietInbox não podem ser recuperadas.
+• Imagens só são copiadas se estiverem na notificação e se você ativar isso.
+• O suporte a LINE, WhatsApp, Telegram, Instagram e Messenger foi testado com mensagens inventadas, não com os apps reais.
+
+CÓDIGO ABERTO
+O QuietInbox é software livre (GPL-3.0-or-later). O código-fonte e uma versão gratuita estão em gitlab.com/aa22396584/quietinbox. Comprar no Google Play dá atualizações automáticas e apoia o trabalho; os recursos são os mesmos.
+
+O QuietInbox não tem ligação com os apps de mensagens citados aqui.

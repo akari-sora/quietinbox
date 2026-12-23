@@ -1,0 +1,29 @@
+QuietInbox giữ một bản lưu riêng tư và được mã hóa của những tin nhắn mà ứng dụng chat hiện trong thông báo. Bạn có thể đọc sau mà không cần mở cuộc trò chuyện, và không ai thấy dấu đã xem.
+
+BẠN CÓ THỂ LÀM GÌ
+• Chọn ứng dụng: LINE, WhatsApp, Telegram, Instagram, Messenger hoặc bất kỳ ứng dụng nào có gửi thông báo.
+• Đọc bản lưu theo từng cuộc trò chuyện, kèm người gửi và thời gian.
+• Tìm trong mọi bản lưu, trong một cuộc trò chuyện hoặc trong một khoảng ngày.
+• Xem tin nhắn đến lúc nào: theo giờ, theo ngày, theo cuộc trò chuyện.
+• Tạo bản sao lưu mã hóa với khóa khôi phục, hoặc xuất thành trang web hay bảng dễ đọc.
+• Dùng bằng 15 ngôn ngữ, giao diện sáng hoặc tối, trên điện thoại và máy tính bảng.
+
+BỐN LỜI HỨA
+1. Không có gì rời khỏi thiết bị của bạn. Ứng dụng không có quyền internet, bạn có thể tự kiểm tra. Không quảng cáo, không phân tích, không thu phí định kỳ.
+2. Đọc bản lưu không bao giờ đánh dấu tin nhắn là đã đọc và không bao giờ gửi trả lời.
+3. Những lúc gián đoạn được hiện rõ, không bị giấu. Hộp thư cho biết thông báo có đang được lưu hay không.
+4. Mọi thứ đều được mã hóa (SQLCipher, AES-256). Khóa được tạo trên thiết bị của bạn và được Android Keystore bảo vệ.
+
+CÁCH HOẠT ĐỘNG
+Bạn cho phép truy cập thông báo một lần trong cài đặt hệ thống. Sau đó QuietInbox chỉ lưu từ những ứng dụng bạn chọn, trong 1 đến 365 ngày. Bạn có thể tạm dừng, xóa từng tin nhắn hoặc cả cuộc trò chuyện, hoặc xóa mọi thứ cùng với khóa. Nếu điện thoại đóng ứng dụng chạy nền, QuietInbox chỉ cho bạn các bước để tránh điều đó.
+
+NÊN BIẾT
+• Nếu ứng dụng không gửi thông báo (cuộc trò chuyện bị tắt tiếng, nội dung bị ẩn, hoặc đang mở trên màn hình) thì không có gì để lưu.
+• Chỉ lưu được những gì hiện trong thông báo. Không thể lấy lại tin nhắn cũ hay tin nhắn trước khi cài QuietInbox.
+• Ảnh chỉ được sao chép khi thông báo có ảnh và bạn đã bật tính năng này.
+• Việc hỗ trợ LINE, WhatsApp, Telegram, Instagram và Messenger được thử bằng tin nhắn giả lập, chưa thử với ứng dụng thật.
+
+MÃ NGUỒN MỞ
+QuietInbox là phần mềm tự do (GPL-3.0-or-later). Mã nguồn và bản miễn phí có tại gitlab.com/aa22396584/quietinbox. Mua trên Google Play giúp bạn được cập nhật tự động và ủng hộ việc phát triển; các tính năng như nhau.
+
+QuietInbox không liên quan đến các ứng dụng nhắn tin được nêu ở đây.

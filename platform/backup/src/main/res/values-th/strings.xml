@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
+<resources>
+    <string name="export_title">สำเนาการแจ้งเตือนจาก QuietInbox</string>
+    <string name="export_note">บันทึกเมื่อ %1$s ไฟล์นี้ไม่ได้เข้ารหัส มีเฉพาะสิ่งที่อยู่ในการแจ้งเตือน สิ่งที่แอปไม่ได้แสดงในนั้นจะไม่มีที่นี่</string>
+    <string name="export_col_time">เวลา</string>
+    <string name="export_col_app">แอป</string>
+    <string name="export_col_conversation">การสนทนา</string>
+    <string name="export_col_sender">ผู้ส่ง</string>
+    <string name="export_col_text">ข้อความ</string>
+    <string name="export_col_notes">หมายเหตุ</string>
+    <string name="export_sender_self">ฉัน</string>
+    <string name="export_sender_unknown">ไม่ทราบผู้ส่ง</string>
+    <string name="export_untitled">การสนทนาไม่มีชื่อ</string>
+    <string name="export_repeat">อาจซ้ำ</string>
+    <string name="export_preview_hidden">ตัวอย่างข้อความถูกซ่อน</string>
+    <string name="export_shortened">ถูกตัดให้สั้นในการแจ้งเตือน</string>
+    <string name="export_edited">แก้ไข ×%1$d</string>
+    <string name="export_image">สำเนารูปภาพ</string>
+    <string name="export_image_placeholder">การแจ้งเตือนไม่มีรูปภาพ</string>
+    <string name="export_image_off">ปิดการคัดลอกรูปภาพอยู่</string>
+    <string name="export_image_failed">คัดลอกรูปภาพไม่ได้</string>
+    <string name="export_time_saved">เวลาที่บันทึก</string>
+    <string name="export_gaps_title">ช่วงที่อาจขาดหาย</string>
+    <string name="export_gap">อาจขาดช่วง %1$s – %2$s โดยไม่ทราบว่าขาดไปเท่าใด</string>
+    <string name="export_gap_unknown">อาจมีช่วงที่ขาดหายโดยไม่ทราบความยาว และไม่ทราบว่าขาดไปเท่าใด</string>
+    <string name="export_gap_open">ยังดำเนินอยู่</string>
+    <string name="export_time_unknown">ไม่ทราบเวลา</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
+<resources>
+    <string name="export_title">Benachrichtigungskopien aus QuietInbox</string>
+    <string name="export_note">Gespeichert am %1$s. Diese Datei ist nicht verschlüsselt. Sie enthält nur, was in Benachrichtigungen stand; was die Apps dort nicht gezeigt haben, fehlt hier.</string>
+    <string name="export_col_time">Zeit</string>
+    <string name="export_col_app">App</string>
+    <string name="export_col_conversation">Unterhaltung</string>
+    <string name="export_col_sender">Absender</string>
+    <string name="export_col_text">Nachricht</string>
+    <string name="export_col_notes">Hinweise</string>
+    <string name="export_sender_self">Ich</string>
+    <string name="export_sender_unknown">Unbekannter Absender</string>
+    <string name="export_untitled">Unterhaltung ohne Namen</string>
+    <string name="export_repeat">mögliche Wiederholung</string>
+    <string name="export_preview_hidden">Vorschau ausgeblendet</string>
+    <string name="export_shortened">in der Benachrichtigung gekürzt</string>
+    <string name="export_edited">bearbeitet ×%1$d</string>
+    <string name="export_image">Kopie eines Bildes</string>
+    <string name="export_image_placeholder">Bild nicht in der Benachrichtigung</string>
+    <string name="export_image_off">Bildkopien sind aus</string>
+    <string name="export_image_failed">Bild konnte nicht kopiert werden</string>
+    <string name="export_time_saved">Zeit der Speicherung</string>
+    <string name="export_gaps_title">Mögliche Lücken</string>
+    <string name="export_gap">Mögliche Lücke %1$s – %2$s; wie viel fehlt, ist unbekannt.</string>
+    <string name="export_gap_unknown">Möglicherweise gibt es eine Lücke unbekannter Länge; wie viel fehlt, ist unbekannt.</string>
+    <string name="export_gap_open">dauert an</string>
+    <string name="export_time_unknown">Zeit unbekannt</string>
+</resources>

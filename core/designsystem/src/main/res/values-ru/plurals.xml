@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="ambiguous_count_plural">
+        <item quantity="one">%1$d возможный повтор</item>
+        <item quantity="few">%1$d возможных повтора</item>
+        <item quantity="many">%1$d возможных повторов</item>
+        <item quantity="other">%1$d возможного повтора</item>
+    </plurals>
+</resources>

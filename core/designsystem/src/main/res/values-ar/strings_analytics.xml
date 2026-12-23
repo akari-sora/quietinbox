@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Strings for the extended Activity views (tabs, periods, heat map, bands, chattiness, quiet rate,
+  catchphrases). Every label describes *observed* messages: what a source app put in a notification
+  and QuietInbox copied. Nothing here may claim a reply, a read receipt or a true message total.
+  Keys must stay in sync with every values-*/strings_analytics.xml (tools/check-strings.py).
+-->
+<resources>
+    <string name="analytics_tab_overview">نظرة عامة</string>
+    <string name="analytics_tab_rankings">الترتيب</string>
+    <string name="analytics_tab_best_time">أفضل وقت</string>
+    <string name="analytics_tab_chattiness">في اليوم</string>
+    <string name="analytics_tab_quiet">الأيام الهادئة</string>
+
+    <string name="analytics_sub_overview">فقط الرسائل التي ظهرت في الإشعارات خلال الفترة التي اخترتها.</string>
+    <string name="analytics_sub_rankings">فقط الرسائل التي ظهرت في الإشعارات. ليس هذا ترتيبًا لمن ردّ على من.</string>
+    <string name="analytics_sub_best_time">فقط الرسائل التي ظهرت في الإشعارات: الساعات التي ظهرت فيها محادثة.</string>
+    <string name="analytics_sub_chattiness">فقط الرسائل التي ظهرت في الإشعارات، لكل يوم فيه رسائل.</string>
+    <string name="analytics_sub_quiet">فقط الرسائل التي ظهرت في الإشعارات. قد يعني اليوم الهادئ أيضًا أنه لم يُلتقط شيء.</string>
+
+    <string name="analytics_period_7d">7 أيام</string>
+    <string name="analytics_period_this_month">هذا الشهر</string>
+    <string name="analytics_period_last_month">الشهر الماضي</string>
+    <string name="analytics_period_3m">3 أشهر</string>
+    <string name="analytics_period_all">كل الفترة</string>
+    <string name="analytics_period_custom">فترة مخصصة</string>
+    <string name="analytics_period_pick">اختر نطاق التواريخ</string>
+    <plurals name="analytics_period_days">
+        <item quantity="zero">0 يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%1$d أيام</item>
+        <item quantity="many">%1$d يومًا</item>
+        <item quantity="other">%1$d يوم</item>
+    </plurals>
+    <string name="analytics_dialog_confirm">تم</string>
+    <string name="analytics_dialog_cancel">إلغاء</string>
+
+    <string name="analytics_heatmap_title">اليوم × الساعة</string>
+    <string name="analytics_heatmap_desc">الرسائل حسب اليوم والساعة: %1$s</string>
+    <string name="analytics_heatmap_less">أقل</string>
+    <string name="analytics_heatmap_more">أكثر</string>
+    <string name="analytics_heatmap_row_desc">%1$s: %2$s</string>
+
+    <string name="analytics_band_morning">الصباح %1$d–%2$d</string>
+    <string name="analytics_band_leisure">الظهيرة %1$d–%2$d</string>
+    <string name="analytics_band_afternoon">العصر %1$d–%2$d</string>
+    <string name="analytics_band_evening">المساء %1$d–%2$d</string>
+    <string name="analytics_band_night">الليل %1$d–%2$d</string>
+    <string name="analytics_band_distribution_title">متى ظهرت الرسائل</string>
+    <string name="analytics_band_desc">الرسائل حسب أوقات اليوم: %1$s</string>
+    <string name="analytics_band_dominant">%1$s · %2$d%% من الرسائل (%3$d)</string>
+
+    <string name="analytics_board_all">كل الأيام</string>
+    <string name="analytics_board_weekdays">أيام العمل</string>
+    <string name="analytics_board_weekends">عطلة الأسبوع</string>
+    <string name="analytics_observed_count">الرسائل: %1$d</string>
+
+    <string name="analytics_chattiness_title">الرسائل في كل يوم نشط</string>
+    <string name="analytics_chattiness_value">%1$s في كل يوم نشط</string>
+    <string name="analytics_chattiness_days">أيام فيها رسائل: %1$d · الرسائل: %2$d</string>
+    <string name="analytics_chattiness_formula">عدد الرسائل مقسومًا على عدد الأيام التي فيها رسالة واحدة على الأقل. لا تُحسب الأيام بلا رسائل.</string>
+
+    <string name="analytics_quiet_title">أيام بلا رسائل</string>
+    <string name="analytics_quiet_value">هادئة %1$d%%</string>
+    <string name="analytics_quiet_days">الأيام الهادئة: %1$d من %2$d</string>
+    <plurals name="analytics_quiet_streak">
+        <item quantity="zero">أطول هدوء: 0 يوم</item>
+        <item quantity="one">أطول هدوء: يوم واحد</item>
+        <item quantity="two">أطول هدوء: يومان</item>
+        <item quantity="few">أطول هدوء: %1$d أيام</item>
+        <item quantity="many">أطول هدوء: %1$d يومًا</item>
+        <item quantity="other">أطول هدوء: %1$d يوم</item>
+    </plurals>
+    <string name="analytics_quiet_formula">عدد الأيام بلا رسائل مقسومًا على كل أيام الفترة، بما فيها الأيام السابقة لأول ظهور للمحادثة. قد يعني اليوم الهادئ أيضًا أن التطبيق لم ينشر إشعارًا.</string>
+
+    <string name="analytics_catchphrase_title">عبارات متكررة</string>
+    <string name="analytics_catchphrase_note">كلمات وعبارات استخدمها المرسل مرتين على الأقل. لا تُفحص رسائلك أنت أبدًا.</string>
+    <string name="analytics_catchphrase_sender">%1$s · الرسائل: %2$d</string>
+
+    <string name="analytics_empty_messages_title">لا توجد رسائل كافية بعد</string>
+    <string name="analytics_empty_messages_body">تحتاج هذه الصفحة إلى رسائل أكثر في الفترة التي اخترتها. لا يحسب QuietInbox إلا ما كان في الإشعارات.</string>
+    <string name="analytics_capped">في هذه الفترة أكثر من %1$d رسالة؛ لا تُحسب إلا أحدث %1$d.</string>
+    <string name="analytics_degraded">تعذّرت قراءة جزء من الخزنة. قد يكون هذا التقرير غير مكتمل.</string>
+</resources>

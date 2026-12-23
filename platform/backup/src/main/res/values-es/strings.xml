@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The words inside a readable export (web page or table). Labels that also appear on screen use the same words there. -->
+<resources>
+    <string name="export_title">Copias de notificaciones de QuietInbox</string>
+    <string name="export_note">Guardado el %1$s. Este archivo no está cifrado. Contiene solo lo que había en las notificaciones; lo que las apps no mostraron allí no está aquí.</string>
+    <string name="export_col_time">Hora</string>
+    <string name="export_col_app">App</string>
+    <string name="export_col_conversation">Conversación</string>
+    <string name="export_col_sender">Remitente</string>
+    <string name="export_col_text">Mensaje</string>
+    <string name="export_col_notes">Notas</string>
+    <string name="export_sender_self">Yo</string>
+    <string name="export_sender_unknown">Remitente desconocido</string>
+    <string name="export_untitled">Conversación sin nombre</string>
+    <string name="export_repeat">posible repetición</string>
+    <string name="export_preview_hidden">vista previa oculta</string>
+    <string name="export_shortened">recortado en la notificación</string>
+    <string name="export_edited">editado ×%1$d</string>
+    <string name="export_image">Copia de una imagen</string>
+    <string name="export_image_placeholder">la notificación no traía la imagen</string>
+    <string name="export_image_off">copia de imágenes desactivada</string>
+    <string name="export_image_failed">no se pudo copiar la imagen</string>
+    <string name="export_time_saved">hora de guardado</string>
+    <string name="export_gaps_title">Posibles huecos</string>
+    <string name="export_gap">Posible hueco %1$s – %2$s; no se sabe cuánto falta.</string>
+    <string name="export_gap_unknown">Puede haber un hueco de duración desconocida; no se sabe cuánto falta.</string>
+    <string name="export_gap_open">en curso</string>
+    <string name="export_time_unknown">hora desconocida</string>
+</resources>

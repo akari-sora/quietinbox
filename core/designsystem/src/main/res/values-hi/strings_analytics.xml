@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Strings for the extended Activity views (tabs, periods, heat map, bands, chattiness, quiet rate,
+  catchphrases). Every label describes *observed* messages: what a source app put in a notification
+  and QuietInbox copied. Nothing here may claim a reply, a read receipt or a true message total.
+  Keys must stay in sync with every values-*/strings_analytics.xml (tools/check-strings.py).
+-->
+<resources>
+    <string name="analytics_tab_overview">सारांश</string>
+    <string name="analytics_tab_rankings">रैंकिंग</string>
+    <string name="analytics_tab_best_time">सबसे अच्छा समय</string>
+    <string name="analytics_tab_chattiness">हर दिन</string>
+    <string name="analytics_tab_quiet">शांत दिन</string>
+
+    <string name="analytics_sub_overview">सिर्फ़ सूचनाओं में दिखे मैसेज, आपकी चुनी हुई अवधि में।</string>
+    <string name="analytics_sub_rankings">सिर्फ़ सूचनाओं में दिखे मैसेज। यह इसकी रैंकिंग नहीं है कि किसने किसे जवाब दिया।</string>
+    <string name="analytics_sub_best_time">सिर्फ़ सूचनाओं में दिखे मैसेज: वे घंटे जब कोई बातचीत दिखी।</string>
+    <string name="analytics_sub_chattiness">सिर्फ़ सूचनाओं में दिखे मैसेज, हर उस दिन के लिए जब कोई मैसेज था।</string>
+    <string name="analytics_sub_quiet">सिर्फ़ सूचनाओं में दिखे मैसेज। शांत दिन का मतलब यह भी हो सकता है कि कुछ कैप्चर नहीं हुआ।</string>
+
+    <string name="analytics_period_7d">7 दिन</string>
+    <string name="analytics_period_this_month">इस महीने</string>
+    <string name="analytics_period_last_month">पिछले महीने</string>
+    <string name="analytics_period_3m">3 महीने</string>
+    <string name="analytics_period_all">पूरा समय</string>
+    <string name="analytics_period_custom">अपनी पसंद से</string>
+    <string name="analytics_period_pick">तारीखें चुनें</string>
+    <plurals name="analytics_period_days">
+        <item quantity="one">%1$d दिन</item>
+        <item quantity="other">%1$d दिन</item>
+    </plurals>
+    <string name="analytics_dialog_confirm">हो गया</string>
+    <string name="analytics_dialog_cancel">रद्द करें</string>
+
+    <string name="analytics_heatmap_title">दिन × घंटा</string>
+    <string name="analytics_heatmap_desc">दिन और घंटे के हिसाब से मैसेज: %1$s</string>
+    <string name="analytics_heatmap_less">कम</string>
+    <string name="analytics_heatmap_more">ज़्यादा</string>
+    <string name="analytics_heatmap_row_desc">%1$s: %2$s</string>
+
+    <string name="analytics_band_morning">सुबह %1$d–%2$d</string>
+    <string name="analytics_band_leisure">दोपहर %1$d–%2$d</string>
+    <string name="analytics_band_afternoon">तीसरा पहर %1$d–%2$d</string>
+    <string name="analytics_band_evening">शाम %1$d–%2$d</string>
+    <string name="analytics_band_night">रात %1$d–%2$d</string>
+    <string name="analytics_band_distribution_title">मैसेज कब आए</string>
+    <string name="analytics_band_desc">दिन के पहर के हिसाब से मैसेज: %1$s</string>
+    <string name="analytics_band_dominant">%1$s · %3$d मैसेज में से %2$d%%</string>
+
+    <string name="analytics_board_all">सभी दिन</string>
+    <string name="analytics_board_weekdays">काम के दिन</string>
+    <string name="analytics_board_weekends">सप्ताहांत</string>
+    <string name="analytics_observed_count">मैसेज: %1$d</string>
+
+    <string name="analytics_chattiness_title">हर सक्रिय दिन के मैसेज</string>
+    <string name="analytics_chattiness_value">हर सक्रिय दिन %1$s</string>
+    <string name="analytics_chattiness_days">मैसेज वाले दिन: %1$d · मैसेज: %2$d</string>
+    <string name="analytics_chattiness_formula">मैसेज की संख्या को उन दिनों से भाग दिया गया जिनमें कम से कम एक मैसेज था। बिना मैसेज वाले दिन नहीं गिने जाते।</string>
+
+    <string name="analytics_quiet_title">बिना मैसेज वाले दिन</string>
+    <string name="analytics_quiet_value">%1$d%% शांत</string>
+    <string name="analytics_quiet_days">शांत दिन: %2$d में से %1$d</string>
+    <plurals name="analytics_quiet_streak">
+        <item quantity="one">सबसे लंबी शांति: %1$d दिन</item>
+        <item quantity="other">सबसे लंबी शांति: %1$d दिन</item>
+    </plurals>
+    <string name="analytics_quiet_formula">बिना मैसेज वाले दिनों को अवधि के सभी दिनों से भाग दिया गया, जिनमें बातचीत के पहली बार दिखने से पहले के दिन भी शामिल हैं। शांत दिन का मतलब यह भी हो सकता है कि ऐप ने कोई सूचना नहीं दिखाई।</string>
+
+    <string name="analytics_catchphrase_title">बार-बार आने वाले शब्द</string>
+    <string name="analytics_catchphrase_note">वे शब्द और वाक्यांश जो भेजने वाले ने कम से कम दो बार इस्तेमाल किए। आपके अपने मैसेज कभी नहीं जांचे जाते।</string>
+    <string name="analytics_catchphrase_sender">%1$s · मैसेज: %2$d</string>
+
+    <string name="analytics_empty_messages_title">अभी काफ़ी मैसेज नहीं हैं</string>
+    <string name="analytics_empty_messages_body">इसके लिए आपकी चुनी हुई अवधि में और मैसेज चाहिए। QuietInbox सिर्फ़ वही गिनता है जो सूचनाओं में था।</string>
+    <string name="analytics_capped">इस अवधि में %1$d से ज़्यादा मैसेज हैं; सिर्फ़ सबसे नए %1$d गिने गए हैं।</string>
+    <string name="analytics_degraded">तिजोरी का कुछ हिस्सा पढ़ा नहीं जा सका। यह रिपोर्ट अधूरी हो सकती है।</string>
+</resources>

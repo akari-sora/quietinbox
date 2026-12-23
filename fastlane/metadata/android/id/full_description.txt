@@ -1,0 +1,29 @@
+QuietInbox menyimpan salinan pribadi dan terenkripsi dari pesan yang ditampilkan aplikasi chat di notifikasi. Anda bisa membacanya nanti tanpa membuka percakapan, dan tidak ada tanda sudah dibaca yang terkirim.
+
+YANG BISA ANDA LAKUKAN
+• Pilih aplikasinya: LINE, WhatsApp, Telegram, Instagram, Messenger, atau aplikasi lain yang mengirim notifikasi.
+• Baca salinan per percakapan, lengkap dengan pengirim dan waktunya.
+• Cari di semua salinan, di satu percakapan, atau dalam rentang tanggal.
+• Lihat kapan pesan datang: per jam, per hari, per percakapan.
+• Buat cadangan terenkripsi dengan kunci pemulihan, atau ekspor halaman web atau tabel yang bisa dibaca.
+• Tersedia dalam 15 bahasa, tema terang atau gelap, di ponsel dan tablet.
+
+EMPAT JANJI
+1. Tidak ada yang keluar dari perangkat Anda. Aplikasi ini tidak punya izin internet, dan Anda bisa memeriksanya sendiri. Tanpa iklan, tanpa analitik, tanpa langganan.
+2. Membaca salinan tidak pernah menandai pesan sebagai dibaca dan tidak pernah mengirim balasan.
+3. Celah ditunjukkan, bukan disembunyikan. Kotak masuk memberi tahu apakah notifikasi sedang disimpan.
+4. Semuanya dienkripsi (SQLCipher, AES-256). Kuncinya dibuat di perangkat Anda dan dilindungi Android Keystore.
+
+CARA KERJANYA
+Anda mengizinkan akses notifikasi sekali di setelan sistem. Setelah itu QuietInbox hanya menyimpan salinan dari aplikasi yang Anda pilih, selama 1 sampai 365 hari. Anda bisa menjeda, menghapus satu pesan atau seluruh percakapan, atau menghapus semuanya beserta kuncinya. Jika ponsel Anda menutup aplikasi di latar belakang, QuietInbox menunjukkan langkah untuk mencegahnya.
+
+PERLU DIKETAHUI
+• Jika aplikasi tidak mengirim notifikasi (percakapan dibisukan, isi disembunyikan, atau percakapan sedang terbuka di layar), tidak ada yang bisa disimpan.
+• Hanya yang tampil di notifikasi yang bisa disimpan. Pesan lama dan pesan sebelum QuietInbox dipasang tidak bisa dipulihkan.
+• Gambar hanya disalin jika ada di notifikasi dan Anda mengaktifkannya.
+• Dukungan untuk LINE, WhatsApp, Telegram, Instagram, dan Messenger diuji dengan pesan buatan, bukan dengan aplikasi aslinya.
+
+SUMBER TERBUKA
+QuietInbox adalah perangkat lunak bebas (GPL-3.0-or-later). Kode sumber dan versi gratisnya ada di gitlab.com/aa22396584/quietinbox. Membelinya di Google Play memberi Anda pembaruan otomatis dan mendukung pengembangannya; fiturnya sama.
+
+QuietInbox tidak terkait dengan aplikasi pesan yang disebut di sini.

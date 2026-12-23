@@ -1,0 +1,29 @@
+QuietInbox bewahrt eine private, verschlüsselte Kopie der Nachrichten auf, die deine Chat-Apps in Benachrichtigungen zeigen. Du kannst sie später lesen, ohne den Chat zu öffnen, und niemand sieht eine Lesebestätigung.
+
+DAS KANNST DU TUN
+• Apps auswählen: LINE, WhatsApp, Telegram, Instagram, Messenger oder jede andere App, die Benachrichtigungen sendet.
+• Kopien nach Unterhaltung lesen, mit Absender und Uhrzeit.
+• In allen Kopien, in einer Unterhaltung oder in einem Zeitraum suchen.
+• Sehen, wann Nachrichten kommen: nach Stunde, Tag und Unterhaltung.
+• Eine verschlüsselte Sicherung mit Wiederherstellungsschlüssel anlegen oder eine lesbare Webseite oder Tabelle exportieren.
+• In 15 Sprachen nutzen, hell oder dunkel, auf Smartphones und Tablets.
+
+VIER VERSPRECHEN
+1. Nichts verlässt dein Gerät. Die App hat keine Internetberechtigung, und das kannst du selbst prüfen. Keine Werbung, keine Analyse, kein Abo.
+2. Eine Kopie zu lesen markiert nie eine Nachricht als gelesen und sendet nie eine Antwort.
+3. Lücken werden gezeigt, nicht versteckt. Der Eingang sagt dir, ob Benachrichtigungen gespeichert werden.
+4. Alles ist verschlüsselt (SQLCipher, AES-256). Der Schlüssel entsteht auf deinem Gerät und wird vom Android Keystore geschützt.
+
+SO FUNKTIONIERT ES
+Du erlaubst den Benachrichtigungszugriff einmal in den Systemeinstellungen. Danach speichert QuietInbox nur Kopien aus den Apps, die du auswählst, für 1 bis 365 Tage. Du kannst pausieren, einzelne Nachrichten oder ganze Unterhaltungen löschen oder alles samt Schlüsseln entfernen. Wenn dein Smartphone Apps im Hintergrund schließt, zeigt dir QuietInbox, wie du das verhinderst.
+
+GUT ZU WISSEN
+• Sendet eine App keine Benachrichtigung (stummer Chat, ausgeblendeter Inhalt oder ein gerade geöffneter Chat), gibt es nichts zu speichern.
+• Gespeichert werden kann nur, was die Benachrichtigung zeigt. Ältere Nachrichten und solche von vor der Installation lassen sich nicht zurückholen.
+• Bilder werden nur kopiert, wenn sie in der Benachrichtigung stehen und du das einschaltest.
+• Die Unterstützung für LINE, WhatsApp, Telegram, Instagram und Messenger ist mit erfundenen Nachrichten getestet, nicht mit den echten Apps.
+
+OPEN SOURCE
+QuietInbox ist freie Software (GPL-3.0-or-later). Quellcode und eine kostenlose Version gibt es unter gitlab.com/aa22396584/quietinbox. Der Kauf bei Google Play bringt dir automatische Updates und unterstützt die Arbeit; die Funktionen sind dieselben.
+
+QuietInbox steht in keiner Verbindung zu den hier genannten Messenger-Apps.

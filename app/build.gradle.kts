@@ -47,8 +47,8 @@ android {
         minSdk = 26
         // Baseline target per plan §4; an API 37 compatibility lane is tracked in docs/COMPATIBILITY.md.
         targetSdk = 36
-        versionCode = 9
-        versionName = "0.1.5"
+        versionCode = 10
+        versionName = "0.2.0"
         testInstrumentationRunner = "dev.quietinbox.HiltTestRunner"
     }
 
@@ -73,7 +73,7 @@ android {
     androidResources {
         // The BCP-47 qualifiers select the app's own catalogues; the region qualifiers keep the AndroidX
         // (material3 pickers, content descriptions) Chinese resources, which ship as zh-rCN / zh-rTW / zh-rHK.
-        localeFilters += listOf("en", "b+zh+Hant", "b+zh+Hans", "zh-rTW", "zh-rCN", "zh-rHK", "ja", "ko")
+        localeFilters += listOf("en", "in", "de", "es", "fr", "pt-rBR", "vi", "ru", "ar", "hi", "th", "b+zh+Hant", "b+zh+Hans", "zh-rTW", "zh-rCN", "zh-rHK", "ja", "ko")
     }
 
     compileOptions {

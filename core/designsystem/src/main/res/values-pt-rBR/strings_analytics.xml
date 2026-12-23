@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Strings for the extended Activity views (tabs, periods, heat map, bands, chattiness, quiet rate,
+  catchphrases). Every label describes *observed* messages: what a source app put in a notification
+  and QuietInbox copied. Nothing here may claim a reply, a read receipt or a true message total.
+  Keys must stay in sync with every values-*/strings_analytics.xml (tools/check-strings.py).
+-->
+<resources>
+    <string name="analytics_tab_overview">Visão geral</string>
+    <string name="analytics_tab_rankings">Ranking</string>
+    <string name="analytics_tab_best_time">Melhor horário</string>
+    <string name="analytics_tab_chattiness">Por dia</string>
+    <string name="analytics_tab_quiet">Dias quietos</string>
+
+    <string name="analytics_sub_overview">Só mensagens vistas em notificações, no período que você escolheu.</string>
+    <string name="analytics_sub_rankings">Só mensagens vistas em notificações. Não é um ranking de quem respondeu a quem.</string>
+    <string name="analytics_sub_best_time">Só mensagens vistas em notificações: as horas em que uma conversa apareceu.</string>
+    <string name="analytics_sub_chattiness">Só mensagens vistas em notificações, por dia em que houve alguma.</string>
+    <string name="analytics_sub_quiet">Só mensagens vistas em notificações. Um dia quieto também pode significar que nada foi registrado.</string>
+
+    <string name="analytics_period_7d">7 dias</string>
+    <string name="analytics_period_this_month">Este mês</string>
+    <string name="analytics_period_last_month">Mês passado</string>
+    <string name="analytics_period_3m">3 meses</string>
+    <string name="analytics_period_all">Tudo</string>
+    <string name="analytics_period_custom">Personalizado</string>
+    <string name="analytics_period_pick">Escolha um intervalo de datas</string>
+    <plurals name="analytics_period_days">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="many">%1$d dias</item>
+        <item quantity="other">%1$d dias</item>
+    </plurals>
+    <string name="analytics_dialog_confirm">Pronto</string>
+    <string name="analytics_dialog_cancel">Cancelar</string>
+
+    <string name="analytics_heatmap_title">Dia × hora</string>
+    <string name="analytics_heatmap_desc">Mensagens por dia e hora: %1$s</string>
+    <string name="analytics_heatmap_less">Menos</string>
+    <string name="analytics_heatmap_more">Mais</string>
+    <string name="analytics_heatmap_row_desc">%1$s: %2$s</string>
+
+    <string name="analytics_band_morning">Manhã %1$d–%2$d</string>
+    <string name="analytics_band_leisure">Meio do dia %1$d–%2$d</string>
+    <string name="analytics_band_afternoon">Tarde %1$d–%2$d</string>
+    <string name="analytics_band_evening">Fim da tarde %1$d–%2$d</string>
+    <string name="analytics_band_night">Noite %1$d–%2$d</string>
+    <string name="analytics_band_distribution_title">Quando as mensagens apareceram</string>
+    <string name="analytics_band_desc">Mensagens por período do dia: %1$s</string>
+    <string name="analytics_band_dominant">%1$s · %2$d%% de %3$d mensagens</string>
+
+    <string name="analytics_board_all">Todos os dias</string>
+    <string name="analytics_board_weekdays">Dias úteis</string>
+    <string name="analytics_board_weekends">Fins de semana</string>
+    <string name="analytics_observed_count">mensagens: %1$d</string>
+
+    <string name="analytics_chattiness_title">Mensagens por dia ativo</string>
+    <string name="analytics_chattiness_value">%1$s por dia ativo</string>
+    <string name="analytics_chattiness_days">dias com mensagens: %1$d · mensagens: %2$d</string>
+    <string name="analytics_chattiness_formula">Mensagens divididas pelos dias em que houve pelo menos uma. Dias sem mensagens não contam.</string>
+
+    <string name="analytics_quiet_title">Dias sem mensagens</string>
+    <string name="analytics_quiet_value">%1$d%% quietos</string>
+    <string name="analytics_quiet_days">dias quietos: %1$d de %2$d</string>
+    <plurals name="analytics_quiet_streak">
+        <item quantity="one">maior sequência quieta: %1$d dia</item>
+        <item quantity="many">maior sequência quieta: %1$d dias</item>
+        <item quantity="other">maior sequência quieta: %1$d dias</item>
+    </plurals>
+    <string name="analytics_quiet_formula">Dias sem mensagens divididos por todos os dias do período, inclusive os anteriores à primeira vez que a conversa apareceu. Um dia quieto também pode significar que o app não publicou nenhuma notificação.</string>
+
+    <string name="analytics_catchphrase_title">Frases repetidas</string>
+    <string name="analytics_catchphrase_note">Palavras e frases que um remetente usou pelo menos duas vezes. Suas próprias mensagens nunca são analisadas.</string>
+    <string name="analytics_catchphrase_sender">%1$s · mensagens: %2$d</string>
+
+    <string name="analytics_empty_messages_title">Ainda não há mensagens suficientes</string>
+    <string name="analytics_empty_messages_body">Esta tela precisa de mais mensagens no período que você escolheu. O QuietInbox só conta o que estava nas notificações.</string>
+    <string name="analytics_capped">Este período tem mais de %1$d mensagens; só as %1$d mais recentes são contadas.</string>
+    <string name="analytics_degraded">Não foi possível ler parte do cofre. Este relatório pode estar incompleto.</string>
+</resources>

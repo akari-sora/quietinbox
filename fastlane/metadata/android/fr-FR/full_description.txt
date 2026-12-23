@@ -1,0 +1,29 @@
+QuietInbox garde une copie privée et chiffrée des messages que vos applis de discussion affichent dans les notifications. Vous pouvez les lire plus tard sans ouvrir la discussion, et personne ne voit d’accusé de lecture.
+
+CE QUE VOUS POUVEZ FAIRE
+• Choisir les applis : LINE, WhatsApp, Telegram, Instagram, Messenger ou toute autre appli qui envoie des notifications.
+• Lire les copies par conversation, avec l’expéditeur et l’heure.
+• Rechercher dans toutes les copies, dans une conversation ou entre deux dates.
+• Voir quand les messages arrivent : par heure, par jour, par conversation.
+• Créer une sauvegarde chiffrée avec une clé de récupération, ou exporter une page web ou un tableau lisible.
+• L’utiliser en 15 langues, en clair ou en sombre, sur téléphone et tablette.
+
+QUATRE PROMESSES
+1. Rien ne quitte votre appareil. L’appli n’a pas l’autorisation d’accéder à Internet, et vous pouvez le vérifier. Pas de publicité, pas de mesure d’audience, pas d’abonnement.
+2. Lire une copie ne marque jamais un message comme lu et n’envoie jamais de réponse.
+3. Les interruptions sont montrées, pas cachées. La boîte de réception indique si les notifications sont enregistrées.
+4. Tout est chiffré (SQLCipher, AES-256). La clé est créée sur votre appareil et protégée par Android Keystore.
+
+COMMENT ÇA MARCHE
+Vous autorisez l’accès aux notifications une fois dans les paramètres du système. QuietInbox enregistre ensuite des copies des seules applis que vous choisissez, pendant 1 à 365 jours. Vous pouvez mettre en pause, supprimer un message ou une conversation, ou tout effacer avec les clés. Si votre téléphone ferme les applis en arrière-plan, QuietInbox vous montre comment l’éviter.
+
+BON À SAVOIR
+• Si une appli n’envoie pas de notification (discussion en sourdine, contenu masqué ou discussion ouverte à l’écran), il n’y a rien à enregistrer.
+• Seul ce que montre la notification peut être enregistré. Les anciens messages, ou ceux d’avant l’installation de QuietInbox, ne peuvent pas être récupérés.
+• Les images ne sont copiées que si la notification les contient et si vous l’activez.
+• La prise en charge de LINE, WhatsApp, Telegram, Instagram et Messenger est testée avec des messages inventés, pas avec les vraies applis.
+
+OPEN SOURCE
+QuietInbox est un logiciel libre (GPL-3.0-or-later). Le code source et une version gratuite se trouvent sur gitlab.com/aa22396584/quietinbox. L’acheter sur Google Play vous donne les mises à jour automatiques et soutient le travail ; les fonctions sont les mêmes.
+
+QuietInbox n’est pas lié aux applis de messagerie citées ici.

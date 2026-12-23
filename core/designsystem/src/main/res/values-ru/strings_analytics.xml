@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Strings for the extended Activity views (tabs, periods, heat map, bands, chattiness, quiet rate,
+  catchphrases). Every label describes *observed* messages: what a source app put in a notification
+  and QuietInbox copied. Nothing here may claim a reply, a read receipt or a true message total.
+  Keys must stay in sync with every values-*/strings_analytics.xml (tools/check-strings.py).
+-->
+<resources>
+    <string name="analytics_tab_overview">Обзор</string>
+    <string name="analytics_tab_rankings">Рейтинг</string>
+    <string name="analytics_tab_best_time">Лучшее время</string>
+    <string name="analytics_tab_chattiness">За день</string>
+    <string name="analytics_tab_quiet">Тихие дни</string>
+
+    <string name="analytics_sub_overview">Только сообщения из уведомлений за выбранный период.</string>
+    <string name="analytics_sub_rankings">Только сообщения из уведомлений. Это не рейтинг того, кто кому ответил.</string>
+    <string name="analytics_sub_best_time">Только сообщения из уведомлений: часы, когда появлялся чат.</string>
+    <string name="analytics_sub_chattiness">Только сообщения из уведомлений, в расчёте на день, когда они были.</string>
+    <string name="analytics_sub_quiet">Только сообщения из уведомлений. Тихий день может также означать, что ничего не записалось.</string>
+
+    <string name="analytics_period_7d">7 дней</string>
+    <string name="analytics_period_this_month">Этот месяц</string>
+    <string name="analytics_period_last_month">Прошлый месяц</string>
+    <string name="analytics_period_3m">3 месяца</string>
+    <string name="analytics_period_all">Всё время</string>
+    <string name="analytics_period_custom">Свой период</string>
+    <string name="analytics_period_pick">Выберите период</string>
+    <plurals name="analytics_period_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <string name="analytics_dialog_confirm">Готово</string>
+    <string name="analytics_dialog_cancel">Отмена</string>
+
+    <string name="analytics_heatmap_title">День × час</string>
+    <string name="analytics_heatmap_desc">Сообщения по дням и часам: %1$s</string>
+    <string name="analytics_heatmap_less">Меньше</string>
+    <string name="analytics_heatmap_more">Больше</string>
+    <string name="analytics_heatmap_row_desc">%1$s: %2$s</string>
+
+    <string name="analytics_band_morning">Утро %1$d–%2$d</string>
+    <string name="analytics_band_leisure">Полдень %1$d–%2$d</string>
+    <string name="analytics_band_afternoon">День %1$d–%2$d</string>
+    <string name="analytics_band_evening">Вечер %1$d–%2$d</string>
+    <string name="analytics_band_night">Ночь %1$d–%2$d</string>
+    <string name="analytics_band_distribution_title">Когда появлялись сообщения</string>
+    <string name="analytics_band_desc">Сообщения по времени суток: %1$s</string>
+    <string name="analytics_band_dominant">%1$s · %2$d %% (всего сообщений: %3$d)</string>
+
+    <string name="analytics_board_all">Все дни</string>
+    <string name="analytics_board_weekdays">Будни</string>
+    <string name="analytics_board_weekends">Выходные</string>
+    <string name="analytics_observed_count">сообщения: %1$d</string>
+
+    <string name="analytics_chattiness_title">Сообщений за активный день</string>
+    <string name="analytics_chattiness_value">%1$s за активный день</string>
+    <string name="analytics_chattiness_days">дни с сообщениями: %1$d · сообщения: %2$d</string>
+    <string name="analytics_chattiness_formula">Число сообщений, делённое на число дней, когда было хотя бы одно. Дни без сообщений не считаются.</string>
+
+    <string name="analytics_quiet_title">Дни без сообщений</string>
+    <string name="analytics_quiet_value">тихих дней: %1$d %%</string>
+    <string name="analytics_quiet_days">тихие дни: %1$d из %2$d</string>
+    <plurals name="analytics_quiet_streak">
+        <item quantity="one">самое долгое затишье: %1$d день</item>
+        <item quantity="few">самое долгое затишье: %1$d дня</item>
+        <item quantity="many">самое долгое затишье: %1$d дней</item>
+        <item quantity="other">самое долгое затишье: %1$d дня</item>
+    </plurals>
+    <string name="analytics_quiet_formula">Дни без сообщений, делённые на все дни периода, включая дни до первого появления чата. Тихий день может также означать, что приложение не прислало уведомлений.</string>
+
+    <string name="analytics_catchphrase_title">Частые выражения</string>
+    <string name="analytics_catchphrase_note">Слова и выражения, которые отправитель использовал не меньше двух раз. Ваши собственные сообщения никогда не анализируются.</string>
+    <string name="analytics_catchphrase_sender">%1$s · сообщения: %2$d</string>
+
+    <string name="analytics_empty_messages_title">Пока мало сообщений</string>
+    <string name="analytics_empty_messages_body">Здесь нужно больше сообщений за выбранный период. QuietInbox считает только то, что было в уведомлениях.</string>
+    <string name="analytics_capped">За этот период больше %1$d сообщений; учтены только последние %1$d.</string>
+    <string name="analytics_degraded">Часть хранилища не удалось прочитать. Отчёт может быть неполным.</string>
+</resources>
