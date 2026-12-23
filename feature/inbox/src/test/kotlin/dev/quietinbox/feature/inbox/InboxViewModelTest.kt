@@ -69,8 +69,9 @@ class InboxViewModelTest : FunSpec({
     }
 
     test("a row headed by a name does not repeat it before the message") {
-        previewLine("Rani", "Rani", "sampai jumpa") shouldBe "sampai jumpa"
-        previewLine("Keluarga", "Rani", "sampai jumpa") shouldBe "Rani: sampai jumpa"
+        previewLine("Rani", "Rani", "sampai jumpa") shouldBe "\u2068sampai jumpa\u2069"
+        // Each part is isolated, or the full stop of an English message ends up in front of it in Arabic.
+        previewLine("العائلة", "Rani", "See you.") shouldBe "\u2068Rani\u2069: \u2068See you.\u2069"
         previewLine(null, null, null) shouldBe ""
     }
 })

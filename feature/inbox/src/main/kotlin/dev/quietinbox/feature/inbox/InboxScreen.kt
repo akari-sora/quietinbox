@@ -76,6 +76,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -465,7 +466,7 @@ private fun ConversationRow(
                     }
                     Text(
                         title,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Content),
                         fontWeight = if (conversation.hasUnviewed) FontWeight.Bold else FontWeight.Medium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -537,6 +538,15 @@ private fun ConversationRow(
 /** `UserHandle.hashCode()` of the device owner; anything else is a work (or secondary) profile. */
 private const val PRIMARY_PROFILE = "user:0"
 
-/** The last message, with its sender unless the row is already headed by that name. */
-internal fun previewLine(title: String?, sender: String?, body: String?): String =
-    if (sender == null || sender == title) body.orEmpty() else "$sender: ${body.orEmpty()}"
+/**
+ * The last message, with its sender unless the row is already headed by that name. Name and message
+ * keep their own direction: an English message in an Arabic inbox (or the other way round) otherwise
+ * has its full stop at the wrong end.
+ */
+internal fun previewLine(title: String?, sender: String?, body: String?): String {
+    val message = isolated(body.orEmpty())
+    return if (sender == null || sender == title) message else "${isolated(sender)}: $message"
+}
+
+/** First-strong isolate: the text takes its direction from itself and does not disturb its neighbours. */
+private fun isolated(text: String): String = if (text.isEmpty()) text else "\u2068$text\u2069"
