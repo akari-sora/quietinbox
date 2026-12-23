@@ -200,7 +200,7 @@
     <string name="health_accepted">acceptées</string>
     <string name="health_overflow">perdues, file pleine</string>
     <string name="health_dropped">ignorées après la fin de l’accès</string>
-    <string name="health_pending_journal">en attente d’enregistrement</string>
+    <string name="health_pending_journal">à enregistrer</string>
     <string name="health_vault_locked">Le coffre chiffré est verrouillé, car sa clé est inutilisable. Rien de nouveau n’est enregistré.</string>
     <string name="health_degraded_overflow">Trop de notifications sont arrivées en même temps ; certaines n’ont pas été enregistrées. On ignore combien.</string>
     <string name="health_degraded_error">La capture s’est arrêtée après une erreur. On ignore combien de messages ont été manqués.</string>
