@@ -51,7 +51,7 @@ when the guard is removed.
 - `core/model` contracts and limits · `core/parser` StandardParser + registry · `parsers/apps` five
   app adapters (all `SYNTHETIC_ONLY`, no real-app fixtures) · `core/identity` · `core/reconcile`
   window alignment / dedup (plan §7.2; the six examples are literal tests) · `core/analytics` ·
-  `core/designsystem` theme, components, all strings (en, zh-Hant, zh-Hans, ja, ko; parity checked in CI) · `core/testing`.
+  `core/designsystem` theme, components, all strings (15 languages, `docs/LANGUAGES.md`; parity checked in CI) · `core/testing`.
 - `platform/capture` NotificationListenerService + `CaptureCoordinator` (bounded queue, generation
   commit fence, journal-first, replay) · `platform/storage` Room + SQLCipher, repositories, retention
   worker, settings · `platform/crypto` Keystore-wrapped key files (`Os.fsync`), recovery key codec ·
@@ -89,11 +89,14 @@ when the guard is removed.
 - Dates, times and numbers in the UI are formatted with the composition's locale (`currentLocale()` in
   `Formatting.kt`), never `Locale.getDefault()`: a per-app language does not update the process default
   while the process lives, and the listener keeps it alive.
-- Strings: every user-facing string exists in all five catalogues — `values` (en), `values-b+zh+Hant`,
-  `values-b+zh+Hans`, `values-ja`, `values-ko` — with the same names, placeholders and plurals;
-  `python3 tools/check-strings.py` (also in CI) fails on any gap. A new language also goes into
-  `localeFilters` (app/build.gradle.kts), `app/res/xml/locales_config.xml`, `fastlane/metadata/android/<locale>/`,
-  `fastlane/whatsnew/`, and `tools/demo-screenshots.sh`.
+- Strings: every user-facing string exists in all 15 catalogues of `core/designsystem` (and of
+  `platform/capture` and `platform/backup`, which write text without a screen), with the same names and
+  placeholders and exactly the plural forms the language uses. `python3 tools/check-strings.py` (also in
+  CI) fails on any gap, on a language missing from `AppLanguage.CHOICES`, `locales_config.xml` or
+  `localeFilters`, on a label too long for its place, and on a store text over Play's limits. Words,
+  tone and how to add a language: `docs/LANGUAGES.md`.
+- The per-app language below Android 13 is the app's own (`AppLanguage`): text written without an
+  activity (notifications, the readable export) must come from `AppLanguage.localized(context)`.
 - Lint is a hard gate in every module (`abortOnError = true`, no baseline): fix the finding, do not
   suppress it. `MissingPermission` needs the `checkSelfPermission` call in the *same method* as the
   guarded call, and the library manifest must declare the permission it uses.
@@ -103,9 +106,9 @@ when the guard is removed.
 
 Debug builds only: Settings → Developer → "Load demo data", or
 `adb shell am broadcast -a dev.quietinbox.debug.DEMO --es op seed -n dev.quietinbox.app.debug/dev.quietinbox.debug.DemoReceiver`
-(`--es op clear` removes it; `--es lang ja-JP` names the demo's language, otherwise the app's configuration decides). Everything seeded is fictional (`demo.quietinbox.*` sources); `DemoLocalisation` swaps the Chinese names,
-titles and bodies for zh-Hans / ja / ko equivalents when the app runs in one of those languages.
-`tools/demo-screenshots.sh <serial> <en-US|zh-TW|zh-CN|ja-JP|ko-KR> <out-dir>` installs, seeds and captures every screen;
+(`--es op clear` removes it; `--es lang ja-JP` names the demo's language, otherwise the app's configuration decides). Everything seeded is fictional (`demo.quietinbox.*` sources); `DemoLocalisation` and
+`DemoWords` swap the Chinese names, titles and bodies for the app's language; English keeps the authored text.
+`tools/demo-screenshots.sh <serial> <store-locale> <out-dir>` (`FONT_SCALE=2.0` for large text) installs, seeds and captures every screen;
 store copies live in `fastlane/metadata/android/<locale>/images/`, reference copies in `docs/screenshots/`.
 Use the project's own AVDs (`QuietInbox_Phone`, `Foldable_Test`); never a phone with real notifications.
 
@@ -138,10 +141,9 @@ adb shell pm grant dev.quietinbox.app.debug android.permission.POST_NOTIFICATION
 adb shell cmd notification post -S messaging -t "Title" tag "body"
 ```
 
-Schema 4 is amended in place while it is unreleased, so a debug vault created under an earlier
-version of it fails Room's identity-hash check on the next launch. Start any device walkthrough with
-`adb -s <emulator> shell pm clear dev.quietinbox.app.debug`; a user's phone is never in this
-position, because no released build ships schema 4.
+Schema 4 shipped with 0.1.4: any change to a table now needs a migration and a new schema version. A
+debug vault made while schema 4 was still being amended fails Room's identity-hash check; start a
+device walkthrough with `adb -s <emulator> shell pm clear dev.quietinbox.app.debug`.
 
 Onboarding enables installed sources; on a real phone the reconnect resync will copy the user's own
 notifications into the debug vault. Use an emulator for screenshots. On foldable AVDs strip the

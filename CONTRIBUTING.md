@@ -28,9 +28,9 @@ Thanks for helping. A few rules keep this project honest and its users safe.
 
 ## Style
 - Kotlin official style, 120 columns, trailing commas.
-- Every user-visible string in all five catalogues — `values` (en), `values-b+zh+Hant`, `values-b+zh+Hans`,
-  `values-ja`, `values-ko` — with the same names, placeholders and plurals; `python3 tools/check-strings.py`
-  (also a CI gate) must pass.
+- Every user-visible string in all 15 catalogues, with the same names and placeholders and the plural forms
+  of the language; `python3 tools/check-strings.py` (also a CI gate) must pass. The words to use, and how to
+  correct one, are in [docs/LANGUAGES.md](docs/LANGUAGES.md).
 - Colour is never the only signal for a state; add text + icon.
 
 ## Maintainer

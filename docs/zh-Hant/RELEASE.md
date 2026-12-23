@@ -34,7 +34,7 @@ CI 是 `.gitlab-ci.yml`，跑在專案自己的 runner（標籤 `grok-box`、`on
 - Upload keystore 由維護者保管，repo 裡沒有 keystore。`QUIETINBOX_KEYSTORE_*` 這些 GitHub Actions
   secrets 已無法使用。
 - Play Console 已建立付費 App；商店文案與圖片放在 `fastlane/metadata/android/`
-  （en-US、zh-TW、zh-CN、ja-JP、ko-KR）。商店文案與圖片用 `gplay` 從這些檔案同步（步驟 5），
+  （15 種語言，見 `docs/zh-Hant/LANGUAGES.md`）。商店文案與圖片用 `gplay` 從這些檔案同步（步驟 5），
   新的商店語言也是這樣建立。
 - 隱私權政策：<https://pages.stickerstudio.xyz/quietinbox-privacy.html>。Play 商店頁連的就是這個網址
   （2026-10-13 確認）。它由 `aa22396584/ImL1s.github.io` repo 用 Vercel CLI 部署，要改內容請改那邊的

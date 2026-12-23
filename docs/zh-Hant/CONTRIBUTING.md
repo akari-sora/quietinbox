@@ -26,9 +26,8 @@
 
 ## 風格
 - Kotlin 官方風格、120 欄寬、結尾逗號。
-- 每一個使用者可見的字串都要放進全部五份目錄——`values`（英文）、`values-b+zh+Hant`、`values-b+zh+Hans`、
-  `values-ja`、`values-ko`——名稱、佔位符與 plurals 都要一致；`python3 tools/check-strings.py`（同時也是 CI
-  的關卡）必須通過。
+- 每一個使用者可見的字串都要放進全部 15 份目錄，名稱與佔位符相同，複數形依該語言的規則；
+  `python3 tools/check-strings.py`（也是 CI 關卡）必須通過。用語與修正方式見 [LANGUAGES.md](LANGUAGES.md)。
 - 顏色絕不是狀態的唯一訊號；請加上文字 + 圖示。
 
 ## 維護者

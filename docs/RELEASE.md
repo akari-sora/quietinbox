@@ -34,7 +34,7 @@ GitLab shared runners are disabled). Jobs: `host-gate` (`python3 tools/check-str
 - The upload keystore lives with the maintainer; no keystore is in the repo. The `QUIETINBOX_KEYSTORE_*`
   GitHub Actions secrets are unusable.
 - Play Console app created (paid), listing texts and graphics live in `fastlane/metadata/android/`
-  (en-US, zh-TW, zh-CN, ja-JP, ko-KR). Listing texts and images are synced from those files with
+  (15 languages, see `docs/LANGUAGES.md`). Listing texts and images are synced from those files with
   `gplay` (step 5), which also creates a new listing language.
 - Privacy policy: <https://pages.stickerstudio.xyz/quietinbox-privacy.html>. The Play listing links
   this URL (checked 2026-10-13). It is published from the `aa22396584/ImL1s.github.io` repo by a

@@ -4,6 +4,45 @@ All notable changes to this project are documented here. The format follows Keep
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-24
+
+### Added
+- **Ten languages**: Indonesian (asked for in a review), Vietnamese, Thai, Spanish, Brazilian
+  Portuguese, German, French, Russian, Hindi and Arabic, with the store listing of each. Arabic runs
+  from right to left. Words, plurals and lengths are in `docs/LANGUAGES.md`; `tools/check-strings.py`
+  fails the build when a language is incomplete, uses the wrong plural forms, is missing from one of
+  the four lists it has to be in, or when a store text is over Google Play's limits.
+- **Language in Settings**, by its own name, on every Android version. Before Android 13 the system has
+  no such setting, and before this release the app did not either.
+- **An export people can read**: all conversations or a single one, as a web page or a table. The
+  encrypted backup stays what it is: only QuietInbox opens it. The screen and the page itself say that
+  this file is not encrypted. Gaps, possible repeats and hidden previews are named in it.
+- **Search between two dates, and inside one conversation** (GitLab #27).
+- **"Saving notifications · last copy: 5 min ago" on the inbox**, and a notice with a button when no
+  app is chosen. Both used to need a look at the Capture page.
+- **How to keep the phone from stopping QuietInbox**, with the steps of the phone's maker, on the
+  Capture page and at first start, and whether Android restricts it now.
+- Pin and archive from the open conversation.
+
+### Changed
+- **Plainer words in all five existing languages.** "Durable commits", "observations" and "projection"
+  were our words, not the reader's.
+- **One time under a message.** Almost every copy is saved within the minute, and the same clock time
+  stood there twice. The second one appears when it says something else.
+- A gap is shown as day and time, without this year. In the inbox list a message no longer repeats the
+  name its row is already headed by.
+- The search ignores accents and vowel marks, and finds Thai by any two letters. The index of an
+  existing vault is rebuilt once, in the background.
+- With large text the five labels of the bar keep one size, and a notice puts its button underneath.
+
+### Fixed
+- **Android's own notice that it hid a text was only recognised in English.** In every other language
+  "sensitive notification content hidden" was stored as if somebody had written it. The sentence is
+  quoted from Android's string resources in 19 forms.
+- **"99999999999 new messages" lost the notification.** The count did not fit and the parser threw.
+- **A gap that ended on another day showed only the time it ended**, so three days read as one hour.
+- An app list that could not be read is not reported as "no app chosen".
+
 ## [0.1.5] — 2026-10-02
 
 ### Fixed

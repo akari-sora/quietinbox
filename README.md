@@ -25,7 +25,7 @@
   <img src="docs/screenshots/phone/zh-TW/5_capture.png" width="180" alt="擷取健康">
 </p>
 
-<p align="center"><sub>示範資料全屬虛構；另有簡體中文、日文與韓文介面（<a href="docs/screenshots/phone/">docs/screenshots/phone/</a>）。</sub></p>
+<p align="center"><sub>示範資料全屬虛構；介面共有 15 種語言（<a href="docs/LANGUAGES.md">清單與用語</a>；截圖見 <a href="docs/screenshots/phone/">docs/screenshots/phone/</a>）。</sub></p>
 
 ### 取得方式
 
@@ -76,7 +76,7 @@
 :platform:capture          NotificationListenerService → 有界 snapshot → 佇列 → journal → parse → identity → reconcile → commit
 :platform:media            content:// 與通知 bitmap 的限額加密複製
 :platform:backup           Tink Streaming AEAD 容器、manifest／EOF／計數驗證、原子合併還原
-:core:designsystem         Material 3 Expressive 主題、共用元件、en / zh-Hant / zh-Hans / ja / ko 字串
+:core:designsystem         Material 3 Expressive 主題、共用元件、15 種語言的字串
 :feature:*                 onboarding / inbox / conversation / search / health / settings / analytics
 ```
 
@@ -111,6 +111,7 @@ adb shell cmd notification post -S messaging -t "Alice" tag "hello from shell"
 - [docs/SCOPE.md](docs/SCOPE.md)（[中文](docs/zh-Hant/SCOPE.md)） — 完成了什麼、沒完成什麼
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)（[中文](docs/zh-Hant/ARCHITECTURE.md)） — 模組與資料流
 - [docs/adr/](docs/adr/)（[中文](docs/zh-Hant/adr/)） — 架構決策紀錄
+- [docs/LANGUAGES.md](docs/LANGUAGES.md)（[中文](docs/zh-Hant/LANGUAGES.md)） — 15 種語言、用語、如何修正或新增
 - [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)（[中文](docs/zh-Hant/COMPATIBILITY.md)） — 來源相容矩陣
 - [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md)（[中文](docs/zh-Hant/TEST_MATRIX.md)） — 測試層與現況
 - [docs/RELEASE.md](docs/RELEASE.md)（[中文](docs/zh-Hant/RELEASE.md)） — 發布流程
@@ -132,7 +133,7 @@ adb shell cmd notification post -S messaging -t "Alice" tag "hello from shell"
   <img src="docs/screenshots/phone/en-US/5_capture.png" width="180" alt="Capture health">
 </p>
 
-<p align="center"><sub>Every conversation shown is fictional demo data; the same screens in zh-Hant, zh-Hans, ja and ko are under <a href="docs/screenshots/phone/">docs/screenshots/phone/</a>.</sub></p>
+<p align="center"><sub>Every conversation shown is fictional demo data; the app speaks 15 languages (<a href="docs/LANGUAGES.md">list and glossary</a>), more screens are under <a href="docs/screenshots/phone/">docs/screenshots/phone/</a>.</sub></p>
 
 ### Get it
 
@@ -183,7 +184,7 @@ QuietInbox reads what the messaging apps you explicitly enable post to the notif
 :platform:capture          NotificationListenerService → bounded snapshot → queue → journal → parse → identity → reconcile → commit
 :platform:media            quota-bounded encrypted copies of content:// and notification bitmaps
 :platform:backup           Tink streaming AEAD container, manifest / EOF / count verification, atomic merge restore
-:core:designsystem         Material 3 Expressive theme, shared components, en / zh-Hant / zh-Hans / ja / ko strings
+:core:designsystem         Material 3 Expressive theme, shared components, strings in 15 languages
 :feature:*                 onboarding / inbox / conversation / search / health / settings / analytics
 ```
 
@@ -204,7 +205,7 @@ Manual capture check without a second app: grant the listener with `adb shell cm
 
 ### Documentation
 
-[docs/SCOPE.md](docs/SCOPE.md) (what is done and what is not) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/adr/](docs/adr/) · [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) · [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md) · [docs/RELEASE.md](docs/RELEASE.md) · [docs/reviews/](docs/reviews/) (verbatim independent review reports) · [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md). Traditional Chinese versions live under [docs/zh-Hant/](docs/zh-Hant/).
+[docs/SCOPE.md](docs/SCOPE.md) (what is done and what is not) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/adr/](docs/adr/) · [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) · [docs/LANGUAGES.md](docs/LANGUAGES.md) · [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md) · [docs/RELEASE.md](docs/RELEASE.md) · [docs/reviews/](docs/reviews/) (verbatim independent review reports) · [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md). Traditional Chinese versions live under [docs/zh-Hant/](docs/zh-Hant/).
 
 ### Licence
 
