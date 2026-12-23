@@ -55,7 +55,7 @@
 | 收件匣 | 來源篩選、釘選／封存、本機已查看、身分與重複標籤、健康橫幅、刪除（含防重播 suppression） |
 | 對話 | 氣泡、發送者、來源時間 vs 擷取時間、修訂／觀測次數、媒體結果、選取刪除、開啟來源 App（需確認） |
 | 搜尋 | 加密 n-gram 索引：CJK 子字串（中／日／韓）、拉丁詞／3-gram、日期與來源篩選、參數化＋分頁 |
-| 活動洞察 | 只計已觀測資料：概觀（樣本、時段長條、週×時熱力圖、Emoji 與口頭禪）、排行榜（全部／平日／週末）、最佳時段、好聊度、安靜率；期間 7 天／本月／上月／3 個月／全部／自訂，全部免費 |
+| 活動洞察 | 只計已觀測資料：概觀（樣本、時段長條、週×時熱力圖、Emoji 與口頭禪）、排行榜（全部／平日／週末）、活躍時段、好聊度、安靜率；期間 7 天／本月／上月／3 個月／全部／自訂，全部免費 |
 | 擷取健康 | 連線狀態、暫停、管線計數、來源啟用／暫停／移除、中斷區間、無正文診斷摘要 |
 | 設定 | 主題／動態色彩／減少動畫、App 鎖、禁止截圖、保存期限、媒體複製揭示、自己的提醒、復原金鑰、加密備份匯出／還原、刪除所有資料、已知限制、授權 |
 | Demo 模式（僅 debug） | 一鍵載入完全虛構的示範資料，用來截圖與走過所有功能而不暴露真實通知；`tools/demo-screenshots.sh` 自動截圖 |
@@ -163,7 +163,7 @@ QuietInbox reads what the messaging apps you explicitly enable post to the notif
 | Inbox | source filters, pin/archive, local "viewed", identity and repeat labels, health banner, delete with anti-replay suppression |
 | Conversation | bubbles, sender, source time vs capture time, revision/observation counts, media result, select-to-delete, open source app (confirmed) |
 | Search | encrypted n-gram index: CJK substrings, Latin words/3-grams, date and source filters, parameterised and paged |
-| Activity insights | observed data only: overview (sample, by-hour bars, weekday×hour heat map, emoji and catchphrases), rankings (all/weekdays/weekends), best time, chattiness, quiet rate; periods 7 days/this month/last month/3 months/all/custom, all free |
+| Activity insights | observed data only: overview (sample, by-hour bars, weekday×hour heat map, emoji and catchphrases), rankings (all/weekdays/weekends), busy hours, chattiness, quiet rate; periods 7 days/this month/last month/3 months/all/custom, all free |
 | Capture health | connection state, pause, pipeline counters, enable/pause/remove sources, gap intervals, body-free diagnostics |
 | Settings | theme/dynamic colour/reduced motion, app lock, screenshot blocking, retention, media-copy disclosure, own reminders, recovery key, encrypted backup export/restore, delete everything, limitations, licences |
 | Demo mode (debug only) | one tap loads fully fictional data to screenshot and exercise every feature without exposing real notifications; `tools/demo-screenshots.sh` captures every screen |

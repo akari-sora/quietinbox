@@ -153,5 +153,5 @@ brand palette by default and optional dynamic colour. Navigation 3 back stack; f
 deliberately different: the default pane directive allows two panes only from expanded, so between
 600dp and 839dp the rail is up but the conversation is alone and keeps its back arrow.
 Every quality state renders text + icon (colour is never the only signal). The activity screen is
-five tabs (overview, rankings, best time, chattiness, quiet rate) over one shared period selector,
+five tabs (overview, rankings, busy hours, chattiness, quiet rate) over one shared period selector,
 each computed by pure functions in `core:analytics` and each labelled as observed messages only.

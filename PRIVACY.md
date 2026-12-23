@@ -25,8 +25,9 @@ QuietInbox is designed so that your message copies never leave your device unles
 - Non-sensitive preferences in DataStore.
 
 ## What leaves the device
-- Only an encrypted backup you export to a location you choose (which may be a cloud folder),
-  readable only with your recovery key; or content you explicitly share or copy.
+- Only what you export to a location you choose (which may be a cloud folder): an encrypted backup,
+  readable only with your recovery key, or a readable copy (web page or table), which is **not
+  encrypted** and can be read by anyone who gets the file; or content you explicitly share or copy.
 
 ## Retention
 - Copies expire after the retention period you set (default 30 days). Deletion removes rows and

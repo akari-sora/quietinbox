@@ -41,7 +41,7 @@ One idea, one word, in every screen and in the store text.
 | | Capture (page) | Inbox | (saved) copy | vault | recovery key | gap | possible repeat | notification access |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | id | Pencatatan | Kotak masuk | salinan | brankas | kunci pemulihan | celah | mungkin ganda | akses notifikasi |
-| vi | Ghi lại | Hộp thư | bản lưu | kho | khóa khôi phục | gián đoạn | có thể trùng | quyền truy cập thông báo |
+| vi | Trạng thái ghi | Hộp thư | bản lưu | kho | khóa khôi phục | gián đoạn | có thể trùng | quyền truy cập thông báo |
 | th | การบันทึก | กล่องข้อความ | สำเนา | คลังนิรภัย | กุญแจกู้คืน | ช่วงที่ขาดหาย | อาจซ้ำ | การเข้าถึงการแจ้งเตือน |
 | es | Registro | Bandeja de entrada; in the bar "Bandeja" | copia | almacén cifrado | clave de recuperación | hueco | posible repetición | acceso a las notificaciones |
 | pt-BR | Registro | Caixa de entrada; in the bar "Entrada" | cópia | cofre | chave de recuperação | lacuna | possível repetição | acesso às notificações |
