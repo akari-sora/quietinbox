@@ -7,7 +7,8 @@ import java.security.MessageDigest
  *
  * Format: Crockford Base32 (no I, L, O, U), 52 data characters plus 4 checksum characters
  * (first 20 bits of SHA-256), rendered in 14 groups of 4 separated by dashes. Decoding is
- * case-insensitive and tolerant of the common confusables (`O`→`0`, `I`/`L`→`1`).
+ * case-insensitive, tolerant of the common confusables (`O`→`0`, `I`/`L`→`1`) and of the digits an
+ * Arabic, Persian or Hindi keyboard types; the direction marks a paste can carry are ignored.
  */
 object RecoveryKeyCodec {
     private const val ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
@@ -28,7 +29,7 @@ object RecoveryKeyCodec {
      * alphabet never contains those letters, so the fold is lossless.
      */
     fun decode(text: String): ByteArray? {
-        val cleaned = text.uppercase()
+        val cleaned = text.map { if (it.isDigit()) '0' + Character.digit(it, 10) else it }.joinToString("").uppercase()
             .replace("O", "0").replace("I", "1").replace("L", "1")
             .filter { it in ALPHABET }
         if (cleaned.length != DATA_CHARS + CHECK_CHARS) return null

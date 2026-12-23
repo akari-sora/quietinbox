@@ -23,6 +23,19 @@ class RecoveryKeyCodecTest {
         RecoveryKeyCodec.decode(text)?.toList() shouldBe key.toList()
     }
 
+    /** An Arabic keyboard types ٠١٢٣, and text copied from a right-to-left page carries direction marks. */
+    @Test
+    fun acceptsTheDigitsAndMarksOfARightToLeftKeyboard() {
+        repeat(200) {
+            val key = ByteArray(32).also { SecureRandom().nextBytes(it) }
+            val text = RecoveryKeyCodec.encode(key)
+            for (zero in listOf('\u0660', '\u06F0', '\u0966')) {
+                val typed = "\u200F" + text.map { if (it in '0'..'9') zero + (it - '0') else it }.joinToString("") + "\u200E"
+                RecoveryKeyCodec.decode(typed)?.toList() shouldBe key.toList()
+            }
+        }
+    }
+
     @Test
     fun rejectsTypos() {
         val key = ByteArray(32) { it.toByte() }

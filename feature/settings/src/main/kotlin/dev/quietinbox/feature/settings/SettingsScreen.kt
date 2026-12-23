@@ -72,7 +72,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -277,12 +276,7 @@ fun SettingsScreen(
                             Text(stringResource(R.string.backup_recovery_key_desc))
                             if (state.recoveryKey != null) {
                                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest), shape = MaterialTheme.shapes.medium) {
-                                    Text(
-                                        state.recoveryKey!!.ifBlank { "—" },
-                                        fontFamily = FontFamily.Monospace,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        modifier = Modifier.padding(12.dp),
-                                    )
+                                    RecoveryKeyText(state.recoveryKey!!.ifBlank { "—" }, Modifier.padding(12.dp))
                                 }
                                 Text(stringResource(R.string.backup_key_warning), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                                 // The toggle that lifts FLAG_SECURE is on this same screen, and a
@@ -427,7 +421,7 @@ fun SettingsScreen(
             text = {
                 DialogBody {
                     Text(stringResource(R.string.backup_import_key_prompt))
-                    OutlinedTextField(value = key, onValueChange = { key = it }, minLines = 3, textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace))
+                    RecoveryKeyField(value = key, onValueChange = { key = it })
                 }
             },
             confirmButton = { TextButton(onClick = { viewModel.import(uri, key); importDialog = null }, enabled = key.isNotBlank()) { Text(stringResource(R.string.action_restore)) } },
