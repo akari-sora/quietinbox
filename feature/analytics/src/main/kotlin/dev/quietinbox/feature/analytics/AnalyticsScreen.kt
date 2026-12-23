@@ -37,9 +37,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -97,6 +99,7 @@ fun AnalyticsScreen(
     var pickerOpen by rememberSaveable { mutableStateOf(false) }
     val tab = tabs[selectedTab.coerceIn(0, tabs.lastIndex)]
     val report = state.report
+    val collapsed by remember(scrollBehavior) { derivedStateOf { scrollBehavior.state.collapsedFraction > 0.5f } }
 
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -116,7 +119,7 @@ fun AnalyticsScreen(
                                 report.previewRestrictedCount,
                             ),
                             style = MaterialTheme.typography.bodySmall,
-                            maxLines = 4,
+                            maxLines = if (collapsed) 1 else 6,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }

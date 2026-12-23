@@ -16,6 +16,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -31,6 +32,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -85,6 +87,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -95,6 +98,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -113,6 +117,7 @@ import dev.quietinbox.core.designsystem.components.mediaLabel
 import dev.quietinbox.core.designsystem.components.originLabel
 import dev.quietinbox.core.designsystem.components.readableExportText
 import dev.quietinbox.core.designsystem.components.rememberReadableExport
+import dev.quietinbox.core.designsystem.components.textWidth
 import dev.quietinbox.core.designsystem.components.truncationLabel
 import dev.quietinbox.core.designsystem.theme.QualityColors
 import dev.quietinbox.core.designsystem.theme.asWritten
@@ -210,24 +215,11 @@ fun ConversationScreen(
                     }
                 },
                 title = {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        if (conversation != null) MonogramAvatar(conversation.title, conversation.identityKey, size = 36.dp)
-                        Column {
-                            Text(
-                                conversation?.title ?: stringResource(R.string.analytics_unknown_conversation),
-                                style = MaterialTheme.typography.titleMedium,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                stringResource(R.string.conv_source, state.sourceLabel),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
+                    ConversationTitle(
+                        title = conversation?.title ?: stringResource(R.string.analytics_unknown_conversation),
+                        source = stringResource(R.string.conv_source, state.sourceLabel),
+                        identityKey = conversation?.identityKey,
+                    )
                 },
                 actions = {
                     if (conversation != null) {
@@ -441,6 +433,43 @@ private fun ConversationMenu(conversation: Conversation, onPin: () -> Unit, onAr
         }
     }
 }
+
+/**
+ * Who this conversation is with. With large text the bar has room for about half a name, so the
+ * letters of the avatar go first, and then the name shrinks, but not below its size at the usual
+ * font setting.
+ */
+@Composable
+internal fun ConversationTitle(title: String, source: String, identityKey: String?) {
+    val style = MaterialTheme.typography.titleMedium
+    val density = LocalDensity.current
+    val usualSize = with(density) { style.fontSize.value.dp.toSp() }
+    val titleWidth = textWidth(title, style)
+    BoxWithConstraints {
+        val showAvatar = density.fontScale < 1.3f || titleWidth + AVATAR_AND_GAP <= maxWidth
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (identityKey != null && showAvatar) MonogramAvatar(title, identityKey, size = 36.dp)
+            Column {
+                Text(
+                    title,
+                    style = style,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    autoSize = if (usualSize < style.fontSize) TextAutoSize.StepBased(minFontSize = usualSize, maxFontSize = style.fontSize, stepSize = 0.5.sp) else null,
+                )
+                Text(
+                    source,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+private val AVATAR_AND_GAP = 46.dp
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

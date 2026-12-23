@@ -53,6 +53,8 @@ All notable changes to this project are documented here. The format follows Keep
   and German: "Hide" beside the recovery key stood as one syllable per line; after a failed test at first
   start "Next" was not on the screen at all at font size 1.3, in English too; "Restore" left its own title
   48dp. Buttons that do not fit go underneath, the theme becomes chips, a long app name keeps its row.
+- With large text the name at the top of a conversation is whole ("Mia Lest…" before), a long name in the
+  inbox list takes two lines, and the lines under the page titles are not cut.
 - With large text a dialog scrolls, and a line shows when there is more. "Type DELETE" could be cut off.
   Long words get a hyphen where the language puts one; the text of a copy never does.
 - Before Android 13 text was laid out for the language of the device, not the one chosen in the app.

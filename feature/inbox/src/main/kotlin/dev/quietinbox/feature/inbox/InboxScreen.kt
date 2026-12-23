@@ -62,6 +62,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -72,6 +73,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -134,6 +136,7 @@ fun InboxScreen(
 
     var pendingDelete by remember { mutableStateOf<Conversation?>(null) }
     val gapText = gapSummary(state)
+    val collapsed by remember(scrollBehavior) { derivedStateOf { scrollBehavior.state.collapsedFraction > 0.5f } }
 
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -143,7 +146,8 @@ fun InboxScreen(
                 subtitle = {
                     Text(
                         summaryLine(state),
-                        maxLines = 2,
+                        // Three with the largest text; the collapsed bar has room for one under its title.
+                        maxLines = if (collapsed) 1 else 3,
                         overflow = TextOverflow.Ellipsis,
                         style = MaterialTheme.typography.bodySmall,
                     )
@@ -473,7 +477,8 @@ private fun ConversationRow(
                         title,
                         style = MaterialTheme.typography.titleMedium.asWritten(),
                         fontWeight = if (conversation.hasUnviewed) FontWeight.Bold else FontWeight.Medium,
-                        maxLines = 1,
+                        // Large text leaves room for a first name; the rest of it is on the next line.
+                        maxLines = if (LocalDensity.current.fontScale >= 1.3f) 2 else 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
                     )
