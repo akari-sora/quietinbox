@@ -404,7 +404,7 @@
     <string name="about_limitations_body">• QuietInbox が見られるのは、アプリが通知として出した内容だけです。画面で開いているチャットは通知を出さないことがあり、何件抜けたかは誰にも分かりません。\n• プレビューが隠されている場合は、代わりの文だけを保存します。\n• アプリが固定の識別子を渡さない場合、同じ名前の連絡先は別々に扱います。\n• 識別子も時刻もない同じ内容のメッセージには「重複の可能性」と付けます。\n• LINE、WhatsApp、Telegram、Instagram、Messenger への対応は、架空のメッセージでのみテストしています。</string>
     <string name="about_privacy">プライバシー ポリシー</string>
     <string name="about_licenses">オープンソースライセンス</string>
-    <string name="about_licenses_body">QuietInbox は GPL-3.0-or-later で提供されています。サードパーティ コンポーネント: AndroidX（Apache-2.0）、Kotlin（Apache-2.0）、Dagger/Hilt（Apache-2.0）、SQLCipher for Android（BSD）、Tink（Apache-2.0）、kotlinx ライブラリ（Apache-2.0）。</string>
+    <string name="about_licenses_body">QuietInbox は GPL-3.0-or-later で提供されています。</string>
     <string name="about_source">ソースコードと問題報告: gitlab.com/aa22396584/quietinbox</string>
 
     <!-- Onboarding -->

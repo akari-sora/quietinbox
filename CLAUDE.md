@@ -130,7 +130,8 @@ Actions secrets are unusable. The privacy policy is
 deploy. Its text has one source, `feature/settings/src/main/res/raw*/privacy.md`, which is also what the
 app shows under About: change it there and run `python3 tools/release-texts.py`, which writes
 `PRIVACY.md`, `docs/zh-Hant/PRIVACY.md`, `docs/quietinbox-privacy.html` (the web page) and
-`fastlane/release-notes.json`; `tools/check-strings.py` fails when they differ. The Codeberg copy at `iml1s.codeberg.page` is stale (its source links go to GitHub, which
+`fastlane/release-notes.json`, and copies `NOTICE` to `feature/settings/src/main/res/raw/notice.txt`, which the
+app shows as its licence page; `tools/check-strings.py` fails when they differ. The Codeberg copy at `iml1s.codeberg.page` is stale (its source links go to GitHub, which
 returns 404). After touching dependencies, regenerate
 `gradle/verification-metadata.xml` from a cold `GRADLE_USER_HOME` (recipe in `docs/RELEASE.md`);
 CI fails on any unlisted artifact. Play edition is paid, the free edition is the same binary

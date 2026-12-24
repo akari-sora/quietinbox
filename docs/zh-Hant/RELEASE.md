@@ -46,8 +46,9 @@ CI 是 `.gitlab-ci.yml`，跑在專案自己的 runner（這個專案已停用 G
 ## 發布一個版本
 
 1. 在 `app/build.gradle.kts` 提高 `versionCode` / `versionName`；在 `CHANGELOG.md` 新增版本段落，並新增
-   `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`（≤ 500 字元）。接著跑 `python3 tools/release-texts.py`，
-   產生 `fastlane/release-notes.json` 與隱私權政策的各份副本；沒跑的話 `tools/check-strings.py` 會失敗。
+   `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`（≤ 500 字元）。新增或更換的函式庫要寫進 `NOTICE`。接著跑
+   `python3 tools/release-texts.py`，產生 `fastlane/release-notes.json`、隱私權政策的各份副本，以及 App「關於」裡顯示的
+   `NOTICE` 副本；沒跑的話 `tools/check-strings.py` 會失敗。
    App 如果多讀取、多保存或多輸出了什麼，要先改政策內容與日期。
 2. 本機跑閘門：`./gradlew test :app:assembleRelease && tools/check-permissions.sh app/build/outputs/apk/release/app-release.apk`，
    把 release APK 裝到裝置上，走過 changelog 裡每一條使用者可見的流程。

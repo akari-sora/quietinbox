@@ -418,7 +418,7 @@
     <string name="about_limitations_body">• QuietInbox sees only what an app posts as a notification. A chat that is open on the screen may post nothing, and nobody can say how much was missed.\n• If a preview is hidden, only a placeholder is saved.\n• Contacts with the same name are kept apart when the app gives no fixed identifier.\n• Identical messages without identifier or time are marked as possible repeats.\n• LINE, WhatsApp, Telegram, Instagram and Messenger support is tested with made-up messages only.</string>
     <string name="about_privacy">Privacy policy</string>
     <string name="about_licenses">Open-source licences</string>
-    <string name="about_licenses_body">QuietInbox is licensed under GPL-3.0-or-later. Third-party components: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), kotlinx libraries (Apache-2.0).</string>
+    <string name="about_licenses_body">QuietInbox is licensed under GPL-3.0-or-later.</string>
     <string name="about_source">Source code and issues: gitlab.com/aa22396584/quietinbox</string>
 
     <!-- Developer (debug builds only) -->

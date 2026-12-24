@@ -38,6 +38,8 @@ All notable changes to this project are documented here. The format follows Keep
 - Pin and archive from the open conversation.
 - **The privacy policy inside the app**, under About, without a connection. The web page, `PRIVACY.md` and the
   app have one source (`tools/release-texts.py`), and the policy names the readable export, which is not encrypted.
+- **All libraries of the app with their licence texts**, under About, also without a connection. The page named six
+  and held no text.
 
 ### Changed
 - **Plainer words in all five existing languages.** "Durable commits", "observations" and "projection"
@@ -82,7 +84,8 @@ All notable changes to this project are documented here. The format follows Keep
   itself. The page no longer blames the key for a full disk, and "Start over" asks for the typed word there too.
 - **"12%", "13%" and a running call were stored as messages from a person** when their app has no adapter of its own;
   and with one of the five adapters a sentence such as "Backup the photos please" was dropped, because it begins
-  like a notice. Structure decides now, and wording only adds a mark.
+  like a notice. Structure decides now: what stands in a chat is saved whatever its words are. The app does not
+  say on the message that it reads like a notice of the app, "Missed voice call" for example.
 - **A notification that only says "3 new messages" left no trace** when its app has no adapter of its own.
   It is stored as a summary now, so the inbox can say that messages are missing. A sentence somebody typed
   that merely ends like such a notice is no longer marked as a hidden preview.
@@ -133,7 +136,7 @@ All notable changes to this project are documented here. The format follows Keep
 - No new library and no new permission; the tables of the database did not change since 0.1.4.
 - The privacy policy, its web page and the release notes of the stores are written from one source
   (`tools/release-texts.py`), and `tools/check-strings.py` fails when a copy differs.
-- 446 tests run without a phone (`./gradlew test`, counted from its reports on 2026-12-24). What each group proves,
+- 449 tests run without a phone (`./gradlew test`, counted from its reports on 2026-12-24). What each group proves,
   and what only runs on an emulator, is in `docs/TEST_MATRIX.md`. The tests of `:app` run in the real application.
 - `docs/BUILDING.md` starts from an empty computer and was followed word by word on one. The README is short. Issue
   and merge request templates are where GitLab reads them (`.gitlab/`). `NOTICE` names every library in the app.

@@ -432,7 +432,7 @@
     <string name="about_limitations_body">• QuietInbox solo ve lo que una app publica como notificación. Un chat abierto en pantalla puede no publicar nada, y nadie puede saber cuánto se perdió.\n• Si la vista previa está oculta, solo se guarda el texto que la sustituye.\n• Los contactos con el mismo nombre se mantienen separados cuando la app no da un identificador fijo.\n• Los mensajes idénticos sin identificador ni hora se marcan como posible repetición.\n• La compatibilidad con LINE, WhatsApp, Telegram, Instagram y Messenger solo se ha probado con mensajes inventados.</string>
     <string name="about_privacy">Política de privacidad</string>
     <string name="about_licenses">Licencias de código abierto</string>
-    <string name="about_licenses_body">QuietInbox tiene licencia GPL-3.0-or-later. Componentes de terceros: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), bibliotecas kotlinx (Apache-2.0).</string>
+    <string name="about_licenses_body">QuietInbox tiene licencia GPL-3.0-or-later.</string>
     <string name="about_source">Código fuente y problemas: gitlab.com/aa22396584/quietinbox</string>
 
     <!-- Onboarding -->

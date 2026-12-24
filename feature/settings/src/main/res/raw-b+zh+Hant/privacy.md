@@ -60,4 +60,4 @@
 
 Email：aa22396584@gmail.com
 
-問題與回報：https://gitlab.com/aa22396584/quietinbox/-/issues
+問題與回報：https://gitlab.com/aa22396584/quietinbox/-/work_items

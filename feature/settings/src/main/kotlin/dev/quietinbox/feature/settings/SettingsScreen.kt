@@ -455,14 +455,7 @@ fun SettingsScreen(
         )
     }
     if (privacy) PrivacyPolicyDialog(onDismiss = { privacy = false })
-    if (licenses) {
-        AlertDialog(
-            onDismissRequest = { licenses = false },
-            title = { Text(stringResource(R.string.about_licenses)) },
-            text = { DialogBody { Text(stringResource(R.string.about_licenses_body)) } },
-            confirmButton = { TextButton(onClick = { licenses = false }) { Text(stringResource(R.string.action_close)) } },
-        )
-    }
+    if (licenses) LicencesDialog(onDismiss = { licenses = false })
 }
 
 /** The label follows the slider; [days] is what is set, and nothing changes before the slider is let go. */

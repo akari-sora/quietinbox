@@ -404,7 +404,7 @@
     <string name="about_limitations_body">• QuietInbox chỉ thấy những gì ứng dụng gửi dưới dạng thông báo. Cuộc trò chuyện đang mở trên màn hình có thể không gửi gì, và không ai biết đã lỡ bao nhiêu.\n• Nếu nội dung xem trước bị ẩn, chỉ có dòng thay thế được lưu.\n• Các liên hệ trùng tên được tách riêng khi ứng dụng không cho mã định danh cố định.\n• Những tin nhắn giống hệt nhau mà không có mã hoặc thời gian được đánh dấu là có thể trùng.\n• Việc hỗ trợ LINE, WhatsApp, Telegram, Instagram và Messenger mới chỉ được thử bằng tin nhắn giả lập.</string>
     <string name="about_privacy">Chính sách quyền riêng tư</string>
     <string name="about_licenses">Giấy phép nguồn mở</string>
-    <string name="about_licenses_body">QuietInbox theo giấy phép GPL-3.0-or-later. Thành phần của bên thứ ba: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), các thư viện kotlinx (Apache-2.0).</string>
+    <string name="about_licenses_body">QuietInbox theo giấy phép GPL-3.0-or-later.</string>
     <string name="about_source">Mã nguồn và báo lỗi: gitlab.com/aa22396584/quietinbox</string>
 
     <!-- Onboarding -->

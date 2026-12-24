@@ -404,7 +404,7 @@
     <string name="about_limitations_body">• QuietInbox 只看得到应用以通知发出的内容。正在屏幕上打开的聊天可能不会发通知，漏了多少没有人知道。\n• 预览被隐藏时，只会保存占位文字。\n• 如果应用没有提供固定的标识，同名联系人会分开保存。\n• 没有标识或时间的相同消息，会标为“可能重复”。\n• LINE、WhatsApp、Telegram、Instagram 和 Messenger 的支持只用虚构消息测试过。</string>
     <string name="about_privacy">隐私政策</string>
     <string name="about_licenses">开源许可</string>
-    <string name="about_licenses_body">QuietInbox 以 GPL-3.0-or-later 许可发布。第三方组件：AndroidX（Apache-2.0）、Kotlin（Apache-2.0）、Dagger/Hilt（Apache-2.0）、SQLCipher for Android（BSD）、Tink（Apache-2.0）、kotlinx 库（Apache-2.0）。</string>
+    <string name="about_licenses_body">QuietInbox 以 GPL-3.0-or-later 许可发布。</string>
     <string name="about_source">源代码与问题反馈：gitlab.com/aa22396584/quietinbox</string>
 
     <!-- Onboarding -->

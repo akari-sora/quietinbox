@@ -418,7 +418,7 @@
     <string name="about_limitations_body">• QuietInbox sieht nur, was eine App als Benachrichtigung anzeigt. Ein Chat, der gerade geöffnet ist, meldet vielleicht nichts, und niemand kann sagen, wie viel fehlt.\n• Ist eine Vorschau ausgeblendet, wird nur der Platzhalter gespeichert.\n• Kontakte mit demselben Namen bleiben getrennt, wenn die App keine feste Kennung liefert.\n• Gleiche Nachrichten ohne Kennung oder Zeit werden als mögliche Wiederholung markiert.\n• Die Unterstützung für LINE, WhatsApp, Telegram, Instagram und Messenger ist nur mit erfundenen Nachrichten getestet.</string>
     <string name="about_privacy">Datenschutzerklärung</string>
     <string name="about_licenses">Open-Source-Lizenzen</string>
-    <string name="about_licenses_body">QuietInbox steht unter der Lizenz GPL-3.0-or-later. Komponenten Dritter: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), kotlinx-Bibliotheken (Apache-2.0).</string>
+    <string name="about_licenses_body">QuietInbox steht unter der Lizenz GPL-3.0-or-later.</string>
     <string name="about_source">Quellcode und Fehlermeldungen: gitlab.com/aa22396584/quietinbox</string>
 
     <!-- Onboarding -->

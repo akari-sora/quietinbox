@@ -446,7 +446,7 @@
     <string name="about_limitations_body">• QuietInbox видит только то, что приложение показывает в уведомлении. Чат, открытый на экране, может ничего не прислать, и никто не скажет, сколько пропущено.\n• Если текст скрыт, сохраняется только заменяющая его надпись.\n• Контакты с одинаковыми именами хранятся отдельно, если приложение не даёт постоянного идентификатора.\n• Одинаковые сообщения без идентификатора и времени отмечаются как возможный повтор.\n• Поддержка LINE, WhatsApp, Telegram, Instagram и Messenger проверена только на вымышленных сообщениях.</string>
     <string name="about_privacy">Политика конфиденциальности</string>
     <string name="about_licenses">Лицензии открытого ПО</string>
-    <string name="about_licenses_body">QuietInbox распространяется по лицензии GPL-3.0-or-later. Сторонние компоненты: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), библиотеки kotlinx (Apache-2.0).</string>
+    <string name="about_licenses_body">QuietInbox распространяется по лицензии GPL-3.0-or-later.</string>
     <string name="about_source">Исходный код и сообщения об ошибках: gitlab.com/aa22396584/quietinbox</string>
 
     <!-- Onboarding -->

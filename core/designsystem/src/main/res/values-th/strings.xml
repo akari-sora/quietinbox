@@ -404,7 +404,7 @@
     <string name="about_limitations_body">• QuietInbox เห็นเฉพาะสิ่งที่แอปส่งเป็นการแจ้งเตือน แชทที่เปิดอยู่บนหน้าจออาจไม่ส่งอะไรเลย และไม่มีใครบอกได้ว่าพลาดไปเท่าใด\n• หากตัวอย่างข้อความถูกซ่อน จะบันทึกได้เพียงข้อความแทนที่\n• รายชื่อที่ชื่อเหมือนกันจะแยกจากกัน หากแอปไม่ได้ให้รหัสประจำตัวที่แน่นอน\n• ข้อความที่เหมือนกันและไม่มีรหัสหรือเวลาจะมีเครื่องหมายว่าอาจซ้ำ\n• การรองรับ LINE, WhatsApp, Telegram, Instagram และ Messenger ทดสอบด้วยข้อความสมมติเท่านั้น</string>
     <string name="about_privacy">นโยบายความเป็นส่วนตัว</string>
     <string name="about_licenses">สัญญาอนุญาตโอเพนซอร์ส</string>
-    <string name="about_licenses_body">QuietInbox ใช้สัญญาอนุญาต GPL-3.0-or-later ส่วนประกอบจากภายนอก: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), ไลบรารี kotlinx (Apache-2.0)</string>
+    <string name="about_licenses_body">QuietInbox ใช้สัญญาอนุญาต GPL-3.0-or-later</string>
     <string name="about_source">ซอร์สโค้ดและการแจ้งปัญหา: gitlab.com/aa22396584/quietinbox</string>
 
     <!-- Onboarding -->

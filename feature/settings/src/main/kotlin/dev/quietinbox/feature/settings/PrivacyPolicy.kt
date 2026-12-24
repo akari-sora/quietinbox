@@ -2,6 +2,7 @@ package dev.quietinbox.feature.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
@@ -51,19 +52,28 @@ internal fun PrivacyPolicyDialog(onDismiss: () -> Unit) {
     )
 }
 
-/** Both languages of the policy read from left to right, also in an app that is set to Arabic. */
+/**
+ * Both languages of the policy, and the notices of the libraries, read from left to right, also in an
+ * app that is set to Arabic. [intro] stands above them, in the language and direction of the app.
+ */
 @Composable
-internal fun PolicyText(lines: List<PolicyLine>) = CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-    SelectionContainer {
-        DialogBody {
-            for (line in lines) {
-                when (line.kind) {
-                    PolicyLine.Kind.TITLE -> Unit
-                    PolicyLine.Kind.HEADING -> Text(line.text, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
-                    PolicyLine.Kind.PARAGRAPH -> Text(line.text)
-                    PolicyLine.Kind.ITEM -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("•")
-                        Text(line.text)
+internal fun PolicyText(lines: List<PolicyLine>, intro: String? = null) {
+    val ofTheApp = LocalLayoutDirection.current
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        SelectionContainer {
+            DialogBody {
+                if (intro != null) {
+                    CompositionLocalProvider(LocalLayoutDirection provides ofTheApp) { Text(intro, modifier = Modifier.fillMaxWidth()) }
+                }
+                for (line in lines) {
+                    when (line.kind) {
+                        PolicyLine.Kind.TITLE -> Unit
+                        PolicyLine.Kind.HEADING -> Text(line.text, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
+                        PolicyLine.Kind.PARAGRAPH -> Text(line.text)
+                        PolicyLine.Kind.ITEM -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text("•")
+                            Text(line.text)
+                        }
                     }
                 }
             }

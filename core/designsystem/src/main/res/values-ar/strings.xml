@@ -474,7 +474,7 @@
     <string name="about_limitations_body">• لا يرى QuietInbox إلا ما ينشره التطبيق كإشعار. قد لا تنشر المحادثة المفتوحة على الشاشة شيئًا، ولا يستطيع أحد معرفة مقدار ما فات.\n• إذا كانت المعاينة مخفية فلا يُحفظ إلا النص البديل.\n• تبقى جهات الاتصال المتشابهة في الاسم منفصلة إذا لم يقدّم التطبيق معرّفًا ثابتًا.\n• الرسائل المتطابقة بلا معرّف أو وقت توضع عليها علامة تكرار محتمل.\n• دعم LINE وWhatsApp وTelegram وInstagram وMessenger اختُبر برسائل مصطنعة فقط.</string>
     <string name="about_privacy">سياسة الخصوصية</string>
     <string name="about_licenses">تراخيص المصادر المفتوحة</string>
-    <string name="about_licenses_body">يخضع QuietInbox لترخيص GPL-3.0-or-later. مكوّنات من جهات أخرى: AndroidX (Apache-2.0)، Kotlin (Apache-2.0)، Dagger/Hilt (Apache-2.0)، SQLCipher for Android (BSD)، Tink (Apache-2.0)، مكتبات kotlinx (Apache-2.0).</string>
+    <string name="about_licenses_body">يخضع QuietInbox لترخيص GPL-3.0-or-later.</string>
     <string name="about_source">الشيفرة المصدرية والمشكلات: gitlab.com/aa22396584/quietinbox</string>
 
     <!-- Onboarding -->

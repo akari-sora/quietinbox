@@ -404,7 +404,7 @@
     <string name="about_limitations_body">• QuietInbox hanya melihat apa yang dikirim aplikasi sebagai notifikasi. Percakapan yang sedang terbuka di layar mungkin tidak mengirim apa pun, dan tidak ada yang tahu berapa banyak yang terlewat.\n• Jika pratinjau disembunyikan, hanya penggantinya yang tersimpan.\n• Kontak dengan nama yang sama dipisahkan jika aplikasinya tidak memberi pengenal tetap.\n• Pesan yang sama persis tanpa pengenal atau waktu ditandai mungkin ganda.\n• Dukungan untuk LINE, WhatsApp, Telegram, Instagram, dan Messenger hanya diuji dengan pesan buatan.</string>
     <string name="about_privacy">Kebijakan privasi</string>
     <string name="about_licenses">Lisensi sumber terbuka</string>
-    <string name="about_licenses_body">QuietInbox berlisensi GPL-3.0-or-later. Komponen pihak ketiga: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), pustaka kotlinx (Apache-2.0).</string>
+    <string name="about_licenses_body">QuietInbox berlisensi GPL-3.0-or-later.</string>
     <string name="about_source">Kode sumber dan laporan masalah: gitlab.com/aa22396584/quietinbox</string>
 
     <!-- Onboarding -->

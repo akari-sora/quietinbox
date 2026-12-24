@@ -63,4 +63,4 @@ Developer: Yushang Lung (CB Studio)
 
 Email: aa22396584@gmail.com
 
-Questions and problems: https://gitlab.com/aa22396584/quietinbox/-/issues
+Questions and problems: https://gitlab.com/aa22396584/quietinbox/-/work_items

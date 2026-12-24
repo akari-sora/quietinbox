@@ -3,7 +3,19 @@
 > 繁體中文：[docs/zh-Hant/PLAN-0.3.0.md](zh-Hant/PLAN-0.3.0.md)
 
 Written 2026-12-24 from the audit that led to the repairs in 0.2.0. In order of effect for effort. Nothing
-here is promised or started. Every item fits schema 4.
+here is promised or started. Every item of 0.3.0 fits schema 4.
+
+## Before it, in 0.2.1
+
+- **An index on `summary_observation.eventId`.** The lookup of an earlier summary reads the whole table
+  (`HealthDao.summary` in `Daos.kt`). It needs schema 5 with a migration: Room compares the indexes of a table with
+  the declared ones after every migration, so an index made without one would stop the next upgrade.
+- **A Stop button for the readable export.** The backup has one. Leaving the page does not stop the export since
+  0.2.0, so nothing does, and into a slow cloud folder it can run for long.
+- **The warnings of the parser by their names in the diagnostics.** Every one of them reads "Something in a
+  notification had to be shortened" there, also a message that only sounds like a notice of the app.
+
+## 0.3.0
 
 | | What | Why | It works when |
 | --- | --- | --- | --- |

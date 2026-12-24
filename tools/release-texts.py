@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Writes every copy of a text that has one source.
 
-    python3 tools/release-texts.py                  # after changing the policy or a changelog
+    python3 tools/release-texts.py                  # after changing the policy, NOTICE or a changelog
     python3 tools/release-texts.py --whatsnew DIR   # the notes as whatsnew-<locale> files, for the Play upload action
 
+The licence page of the app shows NOTICE, from the copy in `feature/settings/src/main/res/raw/notice.txt`.
 The privacy policy is `feature/settings/src/main/res/raw*/privacy.md`, the file the app itself shows.
 From it come PRIVACY.md, docs/zh-Hant/PRIVACY.md and docs/quietinbox-privacy.html, the page that is
 published at pages.stickerstudio.xyz. The release notes are `changelogs/<versionCode>.txt` of each
@@ -97,6 +98,7 @@ def generated(root=ROOT):
             mark="<!-- Written by tools/release-texts.py in the QuietInbox project. Change it there. -->",
             sections="\n".join(section(language, text) for language, text in policy.items()),
         ),
+        "feature/settings/src/main/res/raw/notice.txt": (root / "NOTICE").read_text(encoding="utf-8"),
         "fastlane/release-notes.json": json.dumps(notes, ensure_ascii=False, indent=2) + "\n",
     }
 

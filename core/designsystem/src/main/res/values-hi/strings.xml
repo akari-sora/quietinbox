@@ -418,7 +418,7 @@
     <string name="about_limitations_body">• QuietInbox सिर्फ़ वही देखता है जो ऐप सूचना के रूप में दिखाता है। स्क्रीन पर खुली चैट शायद कोई सूचना न भेजे, और कितना छूटा, यह कोई नहीं बता सकता।\n• अगर झलक छिपी है, तो सिर्फ़ उसकी जगह लिखा टेक्स्ट सेव होता है।\n• अगर ऐप पक्की पहचान नहीं देता, तो एक ही नाम वाले संपर्क अलग-अलग रखे जाते हैं।\n• बिना पहचान या समय वाले एक जैसे मैसेज पर ‘शायद दोहराया गया’ का निशान लगता है।\n• LINE, WhatsApp, Telegram, Instagram और Messenger के लिए सुविधा सिर्फ़ बनावटी मैसेज से जांची गई है।</string>
     <string name="about_privacy">निजता नीति</string>
     <string name="about_licenses">ओपन सोर्स लाइसेंस</string>
-    <string name="about_licenses_body">QuietInbox का लाइसेंस GPL-3.0-or-later है। दूसरों के बनाए हिस्से: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), kotlinx लाइब्रेरी (Apache-2.0)।</string>
+    <string name="about_licenses_body">QuietInbox का लाइसेंस GPL-3.0-or-later है।</string>
     <string name="about_source">सोर्स कोड और समस्याएं: gitlab.com/aa22396584/quietinbox</string>
 
     <!-- Onboarding -->

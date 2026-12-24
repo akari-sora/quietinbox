@@ -49,8 +49,8 @@ no pipeline). Jobs: `host-gate` (`python3 tools/check-strings.py`, then
 
 1. Bump `versionCode` / `versionName` in `app/build.gradle.kts`; add the version section to
    `CHANGELOG.md` and a `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`
-   (≤ 500 chars). A new or changed library goes into `NOTICE`. Then `python3 tools/release-texts.py` writes `fastlane/release-notes.json` and the
-   copies of the privacy policy; `tools/check-strings.py` fails until it has run. When the app reads,
+   (≤ 500 chars). A new or changed library goes into `NOTICE`. Then `python3 tools/release-texts.py` writes `fastlane/release-notes.json`, the
+   copies of the privacy policy and the copy of `NOTICE` that the app shows under About; `tools/check-strings.py` fails until it has run. When the app reads,
    keeps or lets out anything new, the policy and its date change first.
 2. Run the gate locally: `./gradlew test :app:assembleRelease && tools/check-permissions.sh app/build/outputs/apk/release/app-release.apk`,
    install the release APK on a device and walk every user-facing flow in the changelog.

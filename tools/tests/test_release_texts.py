@@ -25,7 +25,7 @@ class ReleaseTextsTest(unittest.TestCase):
     def setUp(self) -> None:
         self.root = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.root)
-        sources = [*release_texts.POLICY.values(), "app/build.gradle.kts"]
+        sources = [*release_texts.POLICY.values(), "NOTICE", "app/build.gradle.kts"]
         sources += [str(p.relative_to(ROOT)) for p in (ROOT / "fastlane/metadata/android").glob("*/changelogs/*.txt")]
         for path in [*sources, *release_texts.generated()]:
             (self.root / path).parent.mkdir(parents=True, exist_ok=True)
@@ -52,6 +52,10 @@ class ReleaseTextsTest(unittest.TestCase):
             self.change(path, old, "x")
             self.assertEqual([path], [e.split(":")[0] for e in check_strings.copy_errors(self.root)])
             (self.root / path).write_text(before, encoding="utf-8")
+
+    def test_a_library_that_is_only_in_the_notice_of_the_repository_fails(self) -> None:
+        self.change("NOTICE", "- Dagger and Hilt", "- Dagger and Hilt\n- Another library")
+        self.assertEqual(["feature/settings/src/main/res/raw/notice.txt"], [e.split(":")[0] for e in check_strings.copy_errors(self.root)])
 
     def test_a_point_that_is_missing_in_one_language_fails(self) -> None:
         source = release_texts.POLICY["zh-Hant"]
