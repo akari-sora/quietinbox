@@ -11,17 +11,17 @@
 | 授權 onboarding | 完成 | SM-S9280 / Android 16 實機走過（畫面：範圍 → 來源 → 授權 → 測試 → 預覽）。來源步驟會顯示每個已安裝選項的驗證分級 |
 | 合成測試通知發送器（L2） | 完成 | `SyntheticNotifications`；實機擷取 3/3 則訊息 |
 | NotificationListenerService 擷取、有界 snapshot | 完成 | `platform:capture`；callback 執行緒上沒有 DB／網路／解碼 |
-| 多訊息 parser（MessagingStyle / Inbox / BigText / summary） | 完成 | `core:parser` 13 個 JVM 測試 |
+| 多訊息 parser（MessagingStyle / Inbox / BigText / summary） | 完成 | `core:parser` 22 個 JVM 測試 |
 | 不跨串流合併的身分判定 | 完成 | `core:identity` 5 個 JVM 測試 |
-| 去重（`AMBIGUOUS_REPEAT`、revision、過期視窗處理、resync 視為重貼） | 完成 | `core:reconcile` 22 個 JVM 測試，含兩個 1,000 次迭代的 property test（§7.2 的六個例子加上關閉視窗的歧義重複都是字面測試案例） |
+| 去重（`AMBIGUOUS_REPEAT`、revision、過期視窗處理、resync 視為重貼） | 完成 | `core:reconcile` 26 個 JVM 測試，含兩個 1,000 次迭代的 property test（§7.2 的六個例子加上關閉視窗的歧義重複都是字面測試案例） |
 | 加密金庫（Room + SQLCipher、每次安裝隨機金鑰、Keystore 包裝） | 完成 | 真機測試 `VaultRoundTripTest` + `MigrationTest`（1→2、2→3、3→4）+ `KeystoreWrapperTest`（序列化的 KEK 建立）；`KeystoreWrapper` 設定 `setUserAuthenticationRequired(false)` |
-| Journal-first commit；撤權／暫停／來源變更／維護時的 commit 圍籬 | 完成 | `CaptureCoordinator`：等鎖前與鎖內各一次 admission 圍籬、寫入前的 commit 圍籬；來源政策變更在鎖內；`CaptureCoordinatorTest`（85）。已接受事件的 PARSE 或 DECODE 失敗會在終結 journal 寫入的同一個交易裡記一筆有界缺口（`GapReason.PARSE_FAILED`、`GapReason.PAYLOAD_UNREADABLE`）（GitLab #30，原追蹤單的 #33）；`JournalLossTransactionTest`（50） |
+| Journal-first commit；撤權／暫停／來源變更／維護時的 commit 圍籬 | 完成 | `CaptureCoordinator`：等鎖前與鎖內各一次 admission 圍籬、寫入前的 commit 圍籬；來源政策變更在鎖內；`CaptureCoordinatorTest`（93；暫停在重新啟動與更新後仍然有效）。已接受事件的 PARSE 或 DECODE 失敗會在終結 journal 寫入的同一個交易裡記一筆有界缺口（`GapReason.PARSE_FAILED`、`GapReason.PAYLOAD_UNREADABLE`）（GitLab #30，原追蹤單的 #33）；`JournalLossTransactionTest`（50） |
 | 「刪除全部」是經驗證的獨佔維護執行；cipher 快取綁定金鑰 epoch | 完成 | `VaultMaintenance`、`VaultRepository.deleteEverything` → `ResetResult`；`VaultMaintenanceTest`（5）、真機 `DeletionGraphTest`；AVD 上實際走過重設 |
 | 刪除圖與讀取時到期（journal payload 清空、媒體列／檔案隨訊息刪除、投影重算、到期副本隱藏） | 完成 | `DeletionGraphTest`（17） |
 | 帶品質標籤的收件匣／對話 UI | 完成 | 實機截圖 |
 | 搜尋（CJK 二元組 + 拉丁三元組、參數化、keyset 分頁、驗證到頁面填滿） | 完成 | 真機 `VaultRoundTripTest`（開會 / hel）與 `SearchPagingTest`（250 筆假陽性候選、可續的游標）；實機 UI |
 | 冷啟動 fail closed：來源政策未知前不讀任何通知 | 完成 | `CaptureCoordinatorTest`（原封保留、金庫打不開時以 `COLD_START` 缺口丟棄）；AVD 冷啟動後的合成擷取 |
-| 搜尋與對話頁面的鎖定／開啟中金庫 | 完成 | `SearchViewModelTest`（16，其中 2 項是鎖定與開啟中的金庫）、`ConversationViewModelTest`（3）；未在裝置上演練（AVD 無法隨時把金庫鎖上） |
+| 搜尋與對話頁面的鎖定／開啟中金庫 | 完成 | `SearchViewModelTest`（16，其中 2 項是鎖定與開啟中的金庫）、`ConversationViewModelTest`（3）；這兩頁未在裝置上演練。收件匣與擷取頁已在 API 30 模擬器上以損壞的金鑰檔看過：提示、重試與重新開始（`HealthViewModelTest`、真機測試 `InboxListTest` 2 個） |
 | 活動洞察（僅觀測：概觀、熱區圖、排行、活躍時段、好聊度、安靜率、emoji、口頭禪） | 完成 | `core:analytics` 34 個 JVM 測試加 `AnalyticsViewModelTest` 8 個（狀態規則、非主執行緒計算、鎖定／開啟中金庫）；實機 UI；每個期間最多載入 50,000 則（超過時每個分頁都顯示提示） |
 | 擷取健康頁（缺口與診斷） | 完成 | 實機 UI。擷取頁與 onboarding 顯示驗證分級；五個 adapter 都是 `SYNTHETIC_ONLY`（「僅合成測試」），不是「有版本化 adapter」。擷取頁的分級標籤在來源列下方、占滿寬度 |
 | 保留期限 TTL worker | 完成（未做 soak 測試） | `RetentionWorker`，12 小時週期。到期訊息的 id 在刪除交易內選出（`RetentionExpiredBatchTest`，5） |
@@ -32,7 +32,7 @@
 | 示範模式（僅 debug 版） | 完成 | `DemoDataRepository` 位於 `platform:storage` 的 `debug` source set，藏在 `DemoData` 介面後；release 綁定 no-op，其 dex 不含任何示範類別或文字（以 `strings` 檢查 `classes.dex`）；真機 `DemoDataTest` |
 | 沒有 INTERNET 權限 | 完成 | debug APK 的 `aapt2 dump permissions`；CI 的 `tools/check-permissions.sh` |
 | 在地化：15 種語言（UI 字串、每個 Android 版本都能選語言、通知、可閱讀的匯出、商店文案） | 完成；0.2.0 新增的十種語言尚無外部母語者審過 | `docs/LANGUAGES.md`；`core/designsystem/res/values*`、`AppLanguage`、`app/res/xml/locales_config.xml`、`fastlane/metadata/android/*`；CI 的 `tools/check-strings.py` 檢查名稱、佔位符、複數形、長度、四處語言清單與商店字數；示範金庫也有每種語言（`DemoLocalisation`、`DemoWords`，debug source set）；每種語言的主要畫面都在 API 36 模擬器看過 |
-| 可閱讀的匯出（網頁或表格，全部或單一對話） | 完成（模擬器） | `ReadableExportService`、`ReadableWriterTest`（6 個 JVM 測試）、真機測試 `ReadableExportServiceTest`（3 個） |
+| 可閱讀的匯出（網頁或表格，全部或單一對話） | 完成（模擬器） | `ReadableExportService`、`ReadableWriterTest`（10 個 JVM 測試）、真機測試 `ReadableExportServiceTest`（5 個：包含匯出到一半離開頁面） |
 | 發行：付費 Google Play + 免費 GitLab Releases，同一個二進位（ADR-0006） | 完成（Play：0.1.4 於 2026-09-08 上傳 production；GitLab：0.1.4） | `versionCode` 8 / 0.1.4 是 GitLab release `v0.1.4`（2026-09-26 手動建立；簽章 APK 放在 generic package registry）。在那之前它是 GitHub release `v0.1.4`（tag 在 `72fffb2`，簽章 APK、壓縮後的 R8 mapping + `SHA256SUMS.txt`），也是 2026-09-08 以 `release.yml` `workflow_dispatch` 上傳的 Play production（run 34159710460，`track=production`，`status: completed`，edit `11532890483479106515`；AAB sha256 `6fc3a46d…` 與 GitHub 產物相同）。Google 對 production 上架的審查在此環境無法獨立確認。該 job 不上傳 mapping。`versionCode` 7 / 0.1.3（三處文案修正、第 26–28 輪審查）是 GitHub release `v0.1.3`（tag 在 `d3cd83f`），也是 2026-09-07 以 `gplay` 用同一份 CI 建置的 AAB 發布的 Play production 版本（取代了仍在審查中的 0.1.2；Google 當天核准並上架，含 zh-CN / ja-JP / ko-KR 商店語言，172 個國家／地區）（單一 edit：bundle sha256 `f5aa8a6d…`、五語商店文案、重新上傳全部 49 張截圖、更新說明，以及 R8 mapping——這是第一個帶 mapping 的版本，所以 0.1.2 的 Play Vitals 堆疊仍是混淆的）。`versionCode` 6 / 0.1.2（新增三種語言、第 13–25 輪審查）是 `v0.1.2`（tag 在 `f6afecd`）。`versionCode` 5 / 0.1.1（審計修正，issue #1–#16）只在 GitHub 發行（`v0.1.1`，tag 在 `c6b6645`）；`versionCode` 4 / 0.1.0 是第一次送 Play（付費、172 個國家、無 INTERNET 權限、無 Play Billing）。GitHub releases 已隨 GitHub 帳號消失（404），`release.yml` 也無法再執行：GitLab release 改為手動建立（見 `docs/RELEASE.md`）；商店文案與圖片放在 `fastlane/metadata/android/`，截圖參考版在 `docs/screenshots/` |
 | 自適應版面（600dp 起 rail、840dp 起 list-detail） | 完成（模擬器） | Foldable_Test AVD（API 36，2076×2152，851dp）：`NavigationRail` + `ListDetailSceneStrategy` 讓收件匣與對話並排；手機（411dp）顯示底部列；600–839dp 這一段——有 rail、但只有一欄——以手機 AVD 加 `wm size` 在 720dp 驗證，該處對話頁必須保留返回鍵 |
 
