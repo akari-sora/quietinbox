@@ -115,7 +115,6 @@ fun InboxScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    var settingsMissing by remember { mutableStateOf(false) }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     LifecycleResumeEffect(Unit) {
@@ -135,7 +134,6 @@ fun InboxScreen(
     }
 
     var pendingDelete by remember { mutableStateOf<Conversation?>(null) }
-    val gapText = gapSummary(state)
     val collapsed by remember(scrollBehavior) { derivedStateOf { scrollBehavior.state.collapsedFraction > 0.5f } }
 
     Scaffold(
@@ -161,101 +159,21 @@ fun InboxScreen(
             LoadingScreen(Modifier.padding(padding))
             return@Scaffold
         }
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+        InboxList(
+            state = state,
             contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 96.dp),
-        ) {
-            item(key = "banner") { HealthBanner(state, onOpenHealth) }
-            // The gap sentence used to share the two-line subtitle with the counts, so the part that
-            // says a window was missed was the part the ellipsis ate. It gets its own banner.
-            if (gapText != null) {
-                item(key = "gap") {
-                    NoticeBanner(
-                        text = gapText,
-                        icon = Icons.Outlined.Timeline,
-                        action = { TextButton(onClick = onOpenHealth) { Text(stringResource(R.string.nav_health)) } },
-                    )
-                }
-            }
-            if (state.counts.summaries > 0) {
-                item(key = "summaries") {
-                    NoticeBanner(
-                        text = pluralStringResource(R.plurals.inbox_banner_summaries, state.counts.summaries, state.counts.summaries),
-                        icon = Icons.Outlined.Inbox,
-                    )
-                }
-            }
-            item(key = "filters") {
-                SourceFilters(
-                    packages = state.availablePackages,
-                    selected = state.filter.packages,
-                    archived = state.filter.archived,
-                    unviewed = state.filter.unviewed,
-                    onToggle = viewModel::togglePackage,
-                    onAll = viewModel::clearPackages,
-                    onArchived = viewModel::setArchived,
-                    onUnviewed = viewModel::setUnviewedOnly,
-                )
-            }
-            if (state.conversations.isEmpty()) {
-                item(key = "empty") {
-                    // "Nothing captured yet" is only true when nothing is filtered. A vault full of
-                    // read conversations must not be told it has never captured anything, and the
-                    // send-a-test prompt makes no sense when a filter is what emptied the list.
-                    val noSources = state.listenerGranted && state.activeSources == 0 && !state.onlyPausedSources
-                    val filtered = state.filter.archived || state.filter.unviewed || state.filter.packages.isNotEmpty()
-                    EmptyState(
-                        title = stringResource(
-                            when {
-                                state.filter.archived -> R.string.inbox_empty_archived_title
-                                state.filter.unviewed -> R.string.inbox_empty_unviewed_title
-                                state.filter.packages.isNotEmpty() -> R.string.inbox_empty_filtered_title
-                                noSources -> R.string.inbox_no_sources_title
-                                else -> R.string.inbox_empty_title
-                            },
-                        ),
-                        body = if (filtered) "" else stringResource(if (noSources) R.string.inbox_no_sources_body else R.string.inbox_empty_body),
-                        icon = Icons.Outlined.Inbox,
-                        actions = {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                if (!state.listenerGranted && !filtered) {
-                                    if (settingsMissing) {
-                                        Text(stringResource(R.string.listener_settings_manual), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-                                    }
-                                    Button(onClick = { settingsMissing = !viewModel.openListenerSettings(context) }) {
-                                        Icon(Icons.Outlined.LockOpen, contentDescription = null)
-                                        Spacer(Modifier.width(8.dp))
-                                        Text(stringResource(R.string.inbox_grant_access))
-                                    }
-                                }
-                                if (noSources && !filtered) {
-                                    Button(onClick = onOpenHealth) { Text(stringResource(R.string.inbox_choose_sources)) }
-                                }
-                                if (!filtered) {
-                                    FilledTonalButton(onClick = sendTest, enabled = state.listenerGranted) {
-                                        Icon(Icons.AutoMirrored.Outlined.Send, contentDescription = null)
-                                        Spacer(Modifier.width(8.dp))
-                                        Text(stringResource(R.string.inbox_send_test))
-                                    }
-                                }
-                            }
-                        },
-                    )
-                }
-            } else {
-                items(state.conversations, key = { it.id }) { c ->
-                    ConversationRow(
-                        conversation = c,
-                        onClick = { onOpenConversation(c.id) },
-                        onPin = { viewModel.setPinned(c.id, !c.pinned) },
-                        onArchive = { viewModel.setArchivedConversation(c.id, !c.archived) },
-                        onDelete = { pendingDelete = c },
-                        modifier = Modifier.animateItem(),
-                    )
-                    HorizontalDivider(modifier = Modifier.padding(start = 84.dp, end = 16.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                }
-            }
-        }
+            onOpenConversation = onOpenConversation,
+            onOpenHealth = onOpenHealth,
+            onTogglePackage = viewModel::togglePackage,
+            onAll = viewModel::clearPackages,
+            onArchived = viewModel::setArchived,
+            onUnviewed = viewModel::setUnviewedOnly,
+            onPin = { viewModel.setPinned(it.id, !it.pinned) },
+            onArchive = { viewModel.setArchivedConversation(it.id, !it.archived) },
+            onDelete = { pendingDelete = it },
+            openListenerSettings = { viewModel.openListenerSettings(context) },
+            sendTest = sendTest,
+        )
     }
 
     pendingDelete?.let { c ->
@@ -273,8 +191,130 @@ fun InboxScreen(
     }
 }
 
+/** What is under the title: the notices, the filters, and the conversations or why there are none. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun summaryLine(state: InboxUiState): String {
+internal fun InboxList(
+    state: InboxUiState,
+    contentPadding: PaddingValues,
+    onOpenConversation: (Long) -> Unit,
+    onOpenHealth: () -> Unit,
+    onTogglePackage: (String) -> Unit,
+    onAll: () -> Unit,
+    onArchived: (Boolean) -> Unit,
+    onUnviewed: (Boolean) -> Unit,
+    onPin: (Conversation) -> Unit,
+    onArchive: (Conversation) -> Unit,
+    onDelete: (Conversation) -> Unit,
+    openListenerSettings: () -> Boolean,
+    sendTest: () -> Unit,
+) {
+    var settingsMissing by remember { mutableStateOf(false) }
+    val gapText = gapSummary(state)
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = contentPadding,
+    ) {
+        item(key = "banner") { HealthBanner(state, onOpenHealth) }
+        // The gap sentence used to share the two-line subtitle with the counts, so the part that
+        // says a window was missed was the part the ellipsis ate. It gets its own banner.
+        if (gapText != null) {
+            item(key = "gap") {
+                NoticeBanner(
+                    text = gapText,
+                    icon = Icons.Outlined.Timeline,
+                    action = { TextButton(onClick = onOpenHealth) { Text(stringResource(R.string.nav_health)) } },
+                )
+            }
+        }
+        if (state.counts.summaries > 0) {
+            item(key = "summaries") {
+                NoticeBanner(
+                    text = pluralStringResource(R.plurals.inbox_banner_summaries, state.counts.summaries, state.counts.summaries),
+                    icon = Icons.Outlined.Inbox,
+                )
+            }
+        }
+        // Nothing is known about the copies while the vault is closed: "Nothing captured yet" or a
+        // choice of filters would say that they are gone. The banner leads to Retry and Start over.
+        if (state.vaultLocked) return@LazyColumn
+        item(key = "filters") {
+            SourceFilters(
+                packages = state.availablePackages,
+                selected = state.filter.packages,
+                archived = state.filter.archived,
+                unviewed = state.filter.unviewed,
+                onToggle = onTogglePackage,
+                onAll = onAll,
+                onArchived = onArchived,
+                onUnviewed = onUnviewed,
+            )
+        }
+        if (state.conversations.isEmpty()) {
+            item(key = "empty") {
+                // "Nothing captured yet" is only true when nothing is filtered. A vault full of
+                // read conversations must not be told it has never captured anything, and the
+                // send-a-test prompt makes no sense when a filter is what emptied the list.
+                val noSources = state.listenerGranted && state.activeSources == 0 && !state.onlyPausedSources
+                val filtered = state.filter.archived || state.filter.unviewed || state.filter.packages.isNotEmpty()
+                EmptyState(
+                    title = stringResource(
+                        when {
+                            state.filter.archived -> R.string.inbox_empty_archived_title
+                            state.filter.unviewed -> R.string.inbox_empty_unviewed_title
+                            state.filter.packages.isNotEmpty() -> R.string.inbox_empty_filtered_title
+                            noSources -> R.string.inbox_no_sources_title
+                            else -> R.string.inbox_empty_title
+                        },
+                    ),
+                    body = if (filtered) "" else stringResource(if (noSources) R.string.inbox_no_sources_body else R.string.inbox_empty_body),
+                    icon = Icons.Outlined.Inbox,
+                    actions = {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (!state.listenerGranted && !filtered) {
+                                if (settingsMissing) {
+                                    Text(stringResource(R.string.listener_settings_manual), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                                }
+                                Button(onClick = { settingsMissing = !openListenerSettings() }) {
+                                    Icon(Icons.Outlined.LockOpen, contentDescription = null)
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(stringResource(R.string.inbox_grant_access))
+                                }
+                            }
+                            if (noSources && !filtered) {
+                                Button(onClick = onOpenHealth) { Text(stringResource(R.string.inbox_choose_sources)) }
+                            }
+                            if (!filtered) {
+                                FilledTonalButton(onClick = sendTest, enabled = state.listenerGranted) {
+                                    Icon(Icons.AutoMirrored.Outlined.Send, contentDescription = null)
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(stringResource(R.string.inbox_send_test))
+                                }
+                            }
+                        }
+                    },
+                )
+            }
+        } else {
+            items(state.conversations, key = { it.id }) { c ->
+                ConversationRow(
+                    conversation = c,
+                    onClick = { onOpenConversation(c.id) },
+                    onPin = { onPin(c) },
+                    onArchive = { onArchive(c) },
+                    onDelete = { onDelete(c) },
+                    modifier = Modifier.animateItem(),
+                )
+                HorizontalDivider(modifier = Modifier.padding(start = 84.dp, end = 16.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            }
+        }
+    }
+}
+
+@Composable
+internal fun summaryLine(state: InboxUiState): String {
+    // "0 messages saved" would be false: they are there and cannot be read.
+    if (state.vaultLocked) return stringResource(R.string.vault_locked_title)
     // Two plurals, not one string with two counts: English needs "1 message" and "1 observation"
     // singular, and the sentence about uncertain identity is dropped entirely when there is none of it
     // rather than read "plus 0 observations".
