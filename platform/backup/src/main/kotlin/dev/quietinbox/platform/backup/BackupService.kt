@@ -49,6 +49,7 @@ import java.io.FileOutputStream
 import java.io.InputStream
 import java.io.OutputStream
 import java.security.SecureRandom
+import java.util.Collections
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CountDownLatch
@@ -141,6 +142,7 @@ class BackupService @Inject constructor(
     private val importStreams = ConcurrentHashMap<Long, OnceClose>()
     private val exportStreams = ConcurrentHashMap<Long, OnceClose>()
     private val liveExports = ConcurrentHashMap<Long, BackupOp>()
+    private val pendingDeletes = Collections.synchronizedSet(HashSet<Uri>())
     private val importIo = Any()
     private val exportIo = Any()
 
@@ -230,13 +232,24 @@ class BackupService @Inject constructor(
      * before, which is what the system picker creates; about any other the user is told.
      */
     private suspend fun exportOrTidyUp(target: Uri, appVersion: String): BackupResult {
+        if (target in pendingDeletes) return BackupResult.Failed(BackupResult.Reason.IO, "write slot")
         val wasEmpty = askProvider { isEmpty(target) }
         val op = newExport()
         val result = export(op, target, appVersion)
         if (result !is BackupResult.Failed) return result
         return withContext(NonCancellable) {
             val closed = withTimeoutOrNull(CLOSE_WAIT_MS) { op.writer?.join(); true } ?: false
-            result.copy(fileLeft = if (wasEmpty && closed) !askProvider { deleteDocument(target) } else op.touched)
+            if (!wasEmpty || !closed) return@withContext result.copy(fileLeft = op.touched)
+            // Reserve before dispatch. A timeout ends our wait, but only the provider can end the deletion.
+            pendingDeletes.add(target)
+            val deleted = askProvider {
+                try {
+                    deleteDocument(target)
+                } finally {
+                    pendingDeletes.remove(target)
+                }
+            }
+            result.copy(fileLeft = !deleted)
         }
     }
 

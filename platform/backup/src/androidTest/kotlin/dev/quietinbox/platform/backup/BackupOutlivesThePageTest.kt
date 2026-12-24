@@ -30,6 +30,7 @@ import dev.quietinbox.platform.storage.settings.SettingsRepository
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -266,6 +267,51 @@ class BackupOutlivesThePageTest {
         withTimeout(20_000) { done.await() }
         result().shouldBeInstanceOf<BackupResult.Failed>().fileLeft shouldBe true
         messages() shouldBe 0
+    }
+
+    @Test
+    fun aLateDeletionBlocksOnlyItsOwnDocumentUntilItFinishes(): Unit = runBlocking {
+        val uri = Uri.fromFile(target)
+        val other = File(context.cacheDir, "other.qibk")
+        val deleted = CompletableDeferred<Boolean>()
+        target.createNewFile()
+        service.isEmpty = { it == uri && target.length() == 0L }
+        service.openOutput = { null }
+        service.deleteDocument = {
+            neverAnswers()
+            target.delete().also { removed -> deleted.complete(removed) }
+        }
+        try {
+            vm.export(uri)
+            withTimeout(20_000) { asked.await() }
+            result().shouldBeInstanceOf<BackupResult.Failed>().fileLeft shouldBe true
+            service.openOutput = { FileOutputStream(if (it == uri) target else other) }
+            vm.export(uri)
+            result().shouldBeInstanceOf<BackupResult.Failed>().run {
+                reason shouldBe BackupResult.Reason.IO
+                detail shouldBe "write slot"
+            }
+            target.length() shouldBe 0L
+            vm.export(Uri.fromFile(other))
+            result().shouldBeInstanceOf<BackupResult.Ok>()
+            hanging.countDown()
+            withTimeout(5_000) {
+                deleted.await() shouldBe true
+                // The provider signals just before returning to the service.
+                do {
+                    vm.export(uri)
+                    val retry = result()
+                    if (retry is BackupResult.Ok) break
+                    retry.shouldBeInstanceOf<BackupResult.Failed>().detail shouldBe "write slot"
+                    delay(10)
+                } while (true)
+            }
+            (target.length() > 0L) shouldBe true
+            (other.length() > 0L) shouldBe true
+        } finally {
+            hanging.countDown()
+            other.delete()
+        }
     }
 
     @Test
