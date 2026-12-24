@@ -41,6 +41,15 @@ class VaultProblemTest : FunSpec({
         }
     }
 
+    test("a new try that finds a reset at work is the last one") {
+        runTest {
+            var tries = 0
+            openUntilReady(RETRY_AFTER_MS, again = { tries++; VaultState.Opening }) { passing }
+            tries shouldBe 1
+            currentTime shouldBe 5_000L
+        }
+    }
+
     test("every failure is told apart by what the user can do about it") {
         KeyFailure.Invalidated.problem shouldBe VaultProblem.KEY_INVALID
         KeyFailure.Tampered.problem shouldBe VaultProblem.KEY_UNREADABLE

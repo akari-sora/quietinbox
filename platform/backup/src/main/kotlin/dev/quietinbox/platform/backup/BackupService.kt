@@ -31,6 +31,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -202,6 +203,8 @@ class BackupService @Inject constructor(
         const val STAGED_SUFFIX = ".qibk"
         /** How long a stopped export waits for its document to close before it answers. */
         const val CLOSE_WAIT_MS = 5_000L
+        /** How long the provider of the user's document may take to answer a question about it. */
+        const val ANSWER_WAIT_MS = 5_000L
     }
 
     private class BackupAborted : RuntimeException()
@@ -227,18 +230,29 @@ class BackupService @Inject constructor(
      * before, which is what the system picker creates; about any other the user is told.
      */
     private suspend fun exportOrTidyUp(target: Uri, appVersion: String): BackupResult {
-        val wasEmpty = isEmpty(target)
+        val wasEmpty = askProvider { isEmpty(target) }
         val op = newExport()
         val result = export(op, target, appVersion)
         if (result !is BackupResult.Failed) return result
         return withContext(NonCancellable) {
             val closed = withTimeoutOrNull(CLOSE_WAIT_MS) { op.writer?.join(); true } ?: false
-            result.copy(fileLeft = if (wasEmpty && closed) !deleteDocument(target) else op.touched)
+            result.copy(fileLeft = if (wasEmpty && closed) !askProvider { deleteDocument(target) } else op.touched)
         }
     }
 
     /**
-     * For "Delete all data": stops what runs, waits for its end and removes what it had staged.
+     * A cloud folder may never answer, and the call blocks: it cannot be cancelled, only left behind.
+     * No answer counts as no. "Delete all data" waits for the end of an export, so nothing in one may
+     * wait without a limit.
+     */
+    private suspend fun askProvider(question: () -> Boolean): Boolean {
+        val answer = exportWrites.async { question() }
+        return withTimeoutOrNull(ANSWER_WAIT_MS) { answer.await() } ?: false
+    }
+
+    /**
+     * For "Delete all data": stops what runs, waits for its end and removes what it had staged. A folder
+     * that hangs holds this up for [CLOSE_WAIT_MS] and [ANSWER_WAIT_MS] at most.
      * True when no staged file is left.
      */
     suspend fun stopAndForget(): Boolean {

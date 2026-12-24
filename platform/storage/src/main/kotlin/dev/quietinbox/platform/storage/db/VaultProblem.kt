@@ -41,12 +41,12 @@ val VaultState.mayPass: Boolean get() = this is VaultState.Locked && failure is 
 /** Four more tries within 75 seconds, and no timer after that: the next ones are the listener's and the daily sweep's. */
 internal val RETRY_AFTER_MS = listOf(5_000L, 10_000L, 20_000L, 40_000L)
 
-/** [open] at once, and again after each of the [waits] while what stopped it may pass. */
-internal suspend fun openUntilReady(waits: List<Long>, open: suspend () -> VaultState) {
+/** [open] at once, and once more ([again]) after each of the [waits] while what stopped it may pass. */
+internal suspend fun openUntilReady(waits: List<Long>, again: (suspend () -> VaultState)? = null, open: suspend () -> VaultState) {
     var state = open()
     for (wait in waits) {
         if (!state.mayPass) return
         delay(wait)
-        state = open()
+        state = (again ?: open)()
     }
 }

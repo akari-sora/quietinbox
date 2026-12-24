@@ -16,12 +16,14 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 
 /** The vault opens again by itself, on a real encrypted file. */
 @RunWith(AndroidJUnit4::class)
@@ -58,6 +60,40 @@ class VaultRetryTest {
         tries.get() shouldBe 6
         delay(300)
         tries.get() shouldBe 6
+    }
+
+    /**
+     * A reset that is held open between deleting the files and destroying the keys, while the timer goes
+     * on. A vault opened there has the old key: after the next start nobody can read it.
+     */
+    @Test
+    fun aTimedRetryThatFallsIntoAResetOpensNothing(): Unit = runBlocking { duringAReset { } }
+
+    @Test
+    fun neitherDoesATapOrTheListener(): Unit = runBlocking {
+        duringAReset(emptyList()) {
+            it.retryIfLocked()
+            it.retryIfItMayPass()
+        }
+    }
+
+    private suspend fun duringAReset(waits: List<Long> = List(20) { 100L }, meanwhile: suspend (DatabaseHolder) -> Unit) {
+        val answer = AtomicReference<KeyResult<ByteArray>>(failed)
+        val holder = DatabaseHolder(context, { answer.get() }, waits)
+        withTimeout(20_000) { holder.state.filterIsInstance<VaultState.Locked>().first() }
+        holder.closeAndDeleteFiles() shouldBe true
+        // The key store answers again, and the old key is still there.
+        answer.set(KeyResult.Ok(key))
+        meanwhile(holder)
+        withTimeoutOrNull(2_000) { holder.state.first { it !is VaultState.Opening } } shouldBe null
+        context.getDatabasePath(QuietInboxDatabase.FILE_NAME).exists() shouldBe false
+
+        val fresh = ByteArray(32) { 9 }
+        answer.set(KeyResult.Ok(fresh))
+        holder.retry()
+        holder.db().close()
+        val nextStart = DatabaseHolder(context, { KeyResult.Ok(fresh) }, emptyList())
+        withTimeout(20_000) { nextStart.db() }.close()
     }
 
     @Test

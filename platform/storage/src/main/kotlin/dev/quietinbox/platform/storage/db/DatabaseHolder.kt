@@ -70,7 +70,7 @@ class DatabaseHolder internal constructor(
     val state: StateFlow<VaultState> = _state
 
     init {
-        scope.launch { openUntilReady(retryAfterMs) { open() } }
+        scope.launch { openUntilReady(retryAfterMs, again = { open { it.mayPass } }) { open() } }
     }
 
     /** Suspends until the vault is ready; throws [VaultUnavailableException] when locked. */
@@ -90,14 +90,19 @@ class DatabaseHolder internal constructor(
     fun <T> flowWithDb(block: (QuietInboxDatabase) -> Flow<T>): Flow<T> =
         _state.flatMapLatest { s -> if (s is VaultState.Ready) block(s.db) else emptyFlow() }
 
-    /** Try to open again (after the user fixed a Keystore problem, or after a restore). */
+    /** Opens whatever the state is. Only for who owns the vault at this moment: a reset, after it made new keys. */
     suspend fun retry() {
         open()
     }
 
+    /** Try to open again, after the user fixed a Keystore problem. */
+    suspend fun retryIfLocked() {
+        open { it is VaultState.Locked }
+    }
+
     /** One more try, only when what stopped the last one may have passed. */
     suspend fun retryIfItMayPass() {
-        if (_state.value.mayPass) open()
+        open { it.mayPass }
     }
 
     fun vaultExists(): Boolean = context.getDatabasePath(QuietInboxDatabase.FILE_NAME).exists()
@@ -121,9 +126,14 @@ class DatabaseHolder internal constructor(
         }
     }
 
-    private suspend fun open(): VaultState = withContext(Dispatchers.IO) {
+    /**
+     * [wanted] is asked under the lock. A reset leaves the state at [VaultState.Opening] between deleting
+     * the files and destroying the keys; a retry that opened there would make a new vault with the old
+     * key, and nothing written to it could be read after the next start.
+     */
+    private suspend fun open(wanted: (VaultState) -> Boolean = { true }): VaultState = withContext(Dispatchers.IO) {
         mutex.withLock {
-            if (_state.value is VaultState.Ready) return@withLock _state.value
+            if (_state.value is VaultState.Ready || !wanted(_state.value)) return@withLock _state.value
             when (val key = databaseKey()) {
                 is KeyResult.Failed -> _state.value = VaultState.Locked(key.failure)
                 is KeyResult.Ok -> {

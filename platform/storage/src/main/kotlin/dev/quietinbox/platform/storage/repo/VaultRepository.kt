@@ -29,7 +29,7 @@ class VaultRepository @Inject constructor(
 ) {
     val state: StateFlow<VaultState> get() = holder.state
 
-    suspend fun retryOpen() = holder.retry()
+    suspend fun retryOpen() = holder.retryIfLocked()
 
     /** Without a tap: once when the listener connects. Does nothing for a failure that stays. */
     suspend fun retryIfItMayPass() = holder.retryIfItMayPass()

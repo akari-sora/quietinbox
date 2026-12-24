@@ -68,6 +68,10 @@ class BackupOutlivesThePageTest {
     private val slow = CountDownLatch(1)
     private val writing = CompletableDeferred<Unit>()
 
+    /** A cloud folder that was asked something and does not answer until the test has ended. */
+    private val hanging = CountDownLatch(1)
+    private val asked = CompletableDeferred<Unit>()
+
     @Before
     fun setUp(): Unit = runBlocking {
         wipe()
@@ -87,6 +91,7 @@ class BackupOutlivesThePageTest {
     @After
     fun tearDown(): Unit = runBlocking {
         slow.countDown()
+        hanging.countDown()
         service.abort()
         holder.closeAndDeleteFiles()
         wipe()
@@ -129,6 +134,11 @@ class BackupOutlivesThePageTest {
         val id = IdentityResolver().resolve(snapshot, batch)
         val reconciled = Reconciler().reconcile(snapshot.notificationKey, batch.messages, ingest.checkpoint(id.streamKey), lookupById = { null })
         ingest.commit(snapshot, batch, id, reconciled, "gen", null, mediaAllowed = false)
+    }
+
+    private fun neverAnswers(): Boolean {
+        asked.complete(Unit)
+        return hanging.await(60, TimeUnit.SECONDS)
     }
 
     private suspend fun messages() = holder.db().messageDao().exportPage(0L, 10, System.currentTimeMillis()).size
@@ -217,6 +227,36 @@ class BackupOutlivesThePageTest {
         withTimeout(20_000) { done.await() }
         result().shouldBeInstanceOf<BackupResult.Failed>().reason shouldBe BackupResult.Reason.EXPORT_ABORTED
         stagedFiles() shouldBe emptyList()
+        messages() shouldBe 0
+    }
+
+    @Test
+    fun deletingAllDataDoesNotWaitForAFolderThatDoesNotSayWhetherTheDocumentIsEmpty(): Unit = runBlocking {
+        saveOne()
+        service.isEmpty = { neverAnswers() }
+        vm.export(Uri.fromFile(target))
+        withTimeout(20_000) { asked.await() }
+        val done = CompletableDeferred<Unit>()
+        vm.deleteEverything { done.complete(Unit) }
+        withTimeout(20_000) { done.await() }
+        result().shouldBeInstanceOf<BackupResult.Failed>().reason shouldBe BackupResult.Reason.EXPORT_ABORTED
+        messages() shouldBe 0
+    }
+
+    @Test
+    fun deletingAllDataDoesNotWaitForAFolderThatDoesNotDeleteTheIncompleteDocument(): Unit = runBlocking {
+        saveOne()
+        slowTarget()
+        service.isEmpty = { true }
+        service.deleteDocument = { neverAnswers() }
+        vm.export(Uri.fromFile(target))
+        withTimeout(20_000) { writing.await() }
+        val done = CompletableDeferred<Unit>()
+        vm.deleteEverything { done.complete(Unit) }
+        slow.countDown()
+        withTimeout(20_000) { asked.await() }
+        withTimeout(20_000) { done.await() }
+        result().shouldBeInstanceOf<BackupResult.Failed>().fileLeft shouldBe true
         messages() shouldBe 0
     }
 
