@@ -3,4 +3,5 @@
 • Pasos para que tu teléfono no cierre QuietInbox
 • Busca en una conversación o entre dos fechas; las tildes ya no importan
 • Exporta una copia legible como página web o tabla
+• Corregido: el bloqueo de la app en Android 9 y 10, las copias de seguridad que este cortaba y avisos falsos de mensajes no guardados
 • Textos más sencillos

@@ -1,62 +1,62 @@
 [
   {
-    "language": "en-US",
-    "text": "• Indonesian and nine more languages, and a language choice inside the app\n• The inbox shows whether notifications are being saved\n• Steps that keep your phone from closing QuietInbox\n• Search one conversation or a range of dates; accents no longer matter, and Thai and Hindi work\n• Export a readable copy as a web page or table\n• Plainer wording everywhere"
-  },
-  {
-    "language": "zh-TW",
-    "text": "• 新增印尼文等十種語言，也能在 App 內選語言\n• 收件匣會顯示通知是不是正在儲存\n• 教你怎麼避免手機關閉靜讀\n• 可以只搜尋一個對話或某段日期\n• 可以匯出看得懂的網頁或表格\n• 文字更白話"
-  },
-  {
-    "language": "zh-CN",
-    "text": "• 新增印尼语等十种语言，也能在应用内选语言\n• 收件箱会显示通知是不是正在保存\n• 教你怎么避免手机关闭静读\n• 可以只搜索一个对话或某段日期\n• 可以导出看得懂的网页或表格\n• 文字更直白"
-  },
-  {
-    "language": "ja-JP",
-    "text": "• インドネシア語など 10 言語を追加し、アプリ内で言語を選べるようになりました\n• 通知を保存中かどうかを受信トレイに表示\n• 端末が QuietInbox を閉じないようにする手順を案内\n• 1 つの会話の中や期間を指定して検索\n• 読めるコピーをウェブページか表で書き出し\n• 言葉づかいを分かりやすく"
-  },
-  {
-    "language": "ko-KR",
-    "text": "• 인도네시아어 등 10개 언어 추가, 앱 안에서 언어 선택\n• 알림이 저장되고 있는지 알림함에 표시\n• 휴대전화가 QuietInbox를 닫지 않게 하는 방법 안내\n• 한 대화 안에서 또는 날짜 범위로 검색\n• 읽을 수 있는 사본을 웹페이지나 표로 내보내기\n• 더 쉬운 문구"
-  },
-  {
-    "language": "id",
-    "text": "• Bahasa Indonesia dan sembilan bahasa lain, plus pilihan bahasa di dalam aplikasi\n• Kotak masuk menunjukkan apakah notifikasi sedang disimpan\n• Langkah agar ponsel tidak menutup QuietInbox\n• Cari di satu percakapan atau dalam rentang tanggal\n• Ekspor salinan yang bisa dibaca sebagai halaman web atau tabel\n• Kata-kata yang lebih sederhana"
-  },
-  {
-    "language": "vi",
-    "text": "• Thêm tiếng Việt và chín ngôn ngữ khác, chọn được ngôn ngữ ngay trong ứng dụng\n• Hộp thư cho biết thông báo có đang được lưu hay không\n• Các bước để điện thoại không đóng QuietInbox\n• Tìm trong một cuộc trò chuyện hoặc khoảng ngày; không cần gõ dấu\n• Xuất thành trang web hoặc bảng dễ đọc\n• Lời lẽ dễ hiểu hơn"
-  },
-  {
-    "language": "th",
-    "text": "• เพิ่มภาษาไทยและอีกเก้าภาษา เลือกภาษาในแอปได้\n• กล่องข้อความบอกว่ากำลังบันทึกการแจ้งเตือนอยู่หรือไม่\n• ขั้นตอนป้องกันไม่ให้โทรศัพท์ปิด QuietInbox\n• ค้นหาในการสนทนาเดียวหรือตามช่วงวันที่ และค้นหาภาษาไทยได้ทุกส่วนของข้อความ\n• ส่งออกสำเนาที่อ่านได้เป็นหน้าเว็บหรือตาราง\n• ใช้คำที่เข้าใจง่ายขึ้น"
-  },
-  {
-    "language": "es-ES",
-    "text": "• Español y nueve idiomas más, con elección de idioma dentro de la app\n• La bandeja muestra si se están guardando las notificaciones\n• Pasos para que tu teléfono no cierre QuietInbox\n• Busca en una conversación o entre dos fechas; las tildes ya no importan\n• Exporta una copia legible como página web o tabla\n• Textos más sencillos"
-  },
-  {
-    "language": "pt-BR",
-    "text": "• Português e mais nove idiomas, com escolha de idioma dentro do app\n• A caixa de entrada mostra se as notificações estão sendo salvas\n• Passos para o celular não fechar o QuietInbox\n• Busque em uma conversa ou em um intervalo de datas; acentos não importam mais\n• Exporte uma cópia legível como página da web ou tabela\n• Textos mais simples"
+    "language": "ar",
+    "text": "• العربية وتسع لغات أخرى، مع اختيار اللغة داخل التطبيق\n• يبيّن الوارد هل يجري حفظ الإشعارات\n• خطوات تمنع هاتفك من إغلاق QuietInbox\n• البحث في محادثة واحدة أو بين تاريخين؛ ولم يعد التشكيل مهمًا\n• تصدير نسخة قابلة للقراءة كصفحة ويب أو جدول\n• إصلاح: قفل التطبيق على Android 9 و10، والنسخ الاحتياطية التي كان يقطعها، وتنبيهات خاطئة عن رسائل لم تُحفظ\n• عبارات أبسط"
   },
   {
     "language": "de-DE",
-    "text": "• Deutsch und neun weitere Sprachen, dazu die Sprachwahl in der App\n• Der Eingang zeigt, ob Benachrichtigungen gespeichert werden\n• Schritte, damit dein Smartphone QuietInbox nicht schließt\n• Suche in einer Unterhaltung oder einem Zeitraum; Akzente sind jetzt egal\n• Lesbare Kopie als Webseite oder Tabelle exportieren\n• Einfachere Texte"
+    "text": "• Deutsch und neun weitere Sprachen, dazu die Sprachwahl in der App\n• Der Eingang zeigt, ob Benachrichtigungen gespeichert werden\n• Schritte, damit dein Smartphone QuietInbox nicht schließt\n• Suche in einer Unterhaltung oder einem Zeitraum; Akzente sind jetzt egal\n• Lesbare Kopie als Webseite oder Tabelle exportieren\n• Behoben: die App-Sperre unter Android 9 und 10, dadurch abgebrochene Sicherungen und falsche Hinweise auf fehlende Nachrichten\n• Einfachere Texte"
+  },
+  {
+    "language": "en-US",
+    "text": "• Indonesian and nine more languages, and a language choice inside the app\n• The inbox shows whether notifications are being saved\n• Steps that keep your phone from closing QuietInbox\n• Search one conversation or a range of dates; accents no longer matter, and Thai and Hindi work\n• Export a readable copy as a web page or table\n• Fixed: the app lock on Android 9 and 10, backups cut off by it, and false “not saved” notices\n• Plainer wording everywhere"
+  },
+  {
+    "language": "es-ES",
+    "text": "• Español y nueve idiomas más, con elección de idioma dentro de la app\n• La bandeja muestra si se están guardando las notificaciones\n• Pasos para que tu teléfono no cierre QuietInbox\n• Busca en una conversación o entre dos fechas; las tildes ya no importan\n• Exporta una copia legible como página web o tabla\n• Corregido: el bloqueo de la app en Android 9 y 10, las copias de seguridad que este cortaba y avisos falsos de mensajes no guardados\n• Textos más sencillos"
   },
   {
     "language": "fr-FR",
-    "text": "• Français et neuf autres langues, avec le choix de la langue dans l’appli\n• La boîte de réception indique si les notifications sont enregistrées\n• Les étapes pour que votre téléphone ne ferme pas QuietInbox\n• Recherche dans une conversation ou entre deux dates ; les accents ne comptent plus\n• Export d’une copie lisible en page web ou en tableau\n• Des textes plus simples"
-  },
-  {
-    "language": "ru-RU",
-    "text": "• Русский и ещё девять языков, выбор языка прямо в приложении\n• Во входящих видно, сохраняются ли уведомления\n• Шаги, чтобы телефон не закрывал QuietInbox\n• Поиск в одном чате или за выбранные даты\n• Экспорт читаемой копии: веб-страница или таблица\n• Более простые тексты"
+    "text": "• Français et neuf autres langues, avec le choix de la langue dans l’appli\n• La boîte de réception indique si les notifications sont enregistrées\n• Les étapes pour que votre téléphone ne ferme pas QuietInbox\n• Recherche dans une conversation ou entre deux dates ; les accents ne comptent plus\n• Export d’une copie lisible en page web ou en tableau\n• Corrigé : verrouillage de l’appli (Android 9 et 10), sauvegardes qu’il interrompait, faux avis de messages non enregistrés\n• Des textes plus simples"
   },
   {
     "language": "hi-IN",
-    "text": "• हिन्दी और नौ दूसरी भाषाएं, ऐप के अंदर भाषा चुनने की सुविधा\n• इनबॉक्स दिखाता है कि सूचनाएं सेव हो रही हैं या नहीं\n• फ़ोन को QuietInbox बंद करने से रोकने के तरीके\n• एक बातचीत में या चुनी हुई तारीखों में खोजें; हिन्दी में भी खोज सकते हैं\n• पढ़ने लायक कॉपी वेब पेज या टेबल के रूप में एक्सपोर्ट करें\n• आसान शब्द"
+    "text": "• हिन्दी और नौ दूसरी भाषाएं, ऐप के अंदर भाषा चुनने की सुविधा\n• इनबॉक्स दिखाता है कि सूचनाएं सेव हो रही हैं या नहीं\n• फ़ोन को QuietInbox बंद करने से रोकने के तरीके\n• एक बातचीत में या चुनी हुई तारीखों में खोजें; हिन्दी में भी खोज सकते हैं\n• पढ़ने लायक कॉपी वेब पेज या टेबल के रूप में एक्सपोर्ट करें\n• ठीक किया गया: Android 9 और 10 पर ऐप लॉक, उससे रुक जाने वाले बैकअप और मैसेज सेव न होने की गलत सूचनाएं\n• आसान शब्द"
   },
   {
-    "language": "ar",
-    "text": "• العربية وتسع لغات أخرى، مع اختيار اللغة داخل التطبيق\n• يبيّن الوارد هل يجري حفظ الإشعارات\n• خطوات تمنع هاتفك من إغلاق QuietInbox\n• البحث في محادثة واحدة أو بين تاريخين؛ ولم يعد التشكيل مهمًا\n• تصدير نسخة قابلة للقراءة كصفحة ويب أو جدول\n• عبارات أبسط"
+    "language": "id",
+    "text": "• Bahasa Indonesia dan sembilan bahasa lain, plus pilihan bahasa di dalam aplikasi\n• Kotak masuk menunjukkan apakah notifikasi sedang disimpan\n• Langkah agar ponsel tidak menutup QuietInbox\n• Cari di satu percakapan atau dalam rentang tanggal\n• Ekspor salinan yang bisa dibaca sebagai halaman web atau tabel\n• Diperbaiki: kunci aplikasi di Android 9 dan 10, cadangan yang terputus karenanya, dan pemberitahuan keliru tentang pesan yang tidak tersimpan\n• Kata-kata yang lebih sederhana"
+  },
+  {
+    "language": "ja-JP",
+    "text": "• インドネシア語など 10 言語を追加し、アプリ内で言語を選べるようになりました\n• 通知を保存中かどうかを受信トレイに表示\n• 端末が QuietInbox を閉じないようにする手順を案内\n• 1 つの会話の中や期間を指定して検索\n• 読めるコピーをウェブページか表で書き出し\n• 修正: Android 9 と 10 のアプリのロック、ロックによるバックアップの中断、誤った「保存されていません」の表示\n• 言葉づかいを分かりやすく"
+  },
+  {
+    "language": "ko-KR",
+    "text": "• 인도네시아어 등 10개 언어 추가, 앱 안에서 언어 선택\n• 알림이 저장되고 있는지 알림함에 표시\n• 휴대전화가 QuietInbox를 닫지 않게 하는 방법 안내\n• 한 대화 안에서 또는 날짜 범위로 검색\n• 읽을 수 있는 사본을 웹페이지나 표로 내보내기\n• 수정: Android 9와 10의 앱 잠금, 잠금 때문에 끊기던 백업, 잘못된 ‘저장되지 않음’ 안내\n• 더 쉬운 문구"
+  },
+  {
+    "language": "pt-BR",
+    "text": "• Português e mais nove idiomas, com escolha de idioma dentro do app\n• A caixa de entrada mostra se as notificações estão sendo salvas\n• Passos para o celular não fechar o QuietInbox\n• Busque em uma conversa ou em um intervalo de datas; acentos não importam mais\n• Exporte uma cópia legível como página da web ou tabela\n• Corrigido: o bloqueio do app no Android 9 e 10, os backups que ele interrompia e avisos falsos de mensagens não salvas\n• Textos mais simples"
+  },
+  {
+    "language": "ru-RU",
+    "text": "• Русский и ещё девять языков, выбор языка прямо в приложении\n• Во входящих видно, сохраняются ли уведомления\n• Шаги, чтобы телефон не закрывал QuietInbox\n• Поиск в одном чате или за выбранные даты\n• Экспорт читаемой копии: веб-страница или таблица\n• Исправлено: блокировка приложения в Android 9 и 10, прерванные из-за неё резервные копии и ложные сообщения о несохранённом\n• Более простые тексты"
+  },
+  {
+    "language": "th",
+    "text": "• เพิ่มภาษาไทยและอีกเก้าภาษา เลือกภาษาในแอปได้\n• กล่องข้อความบอกว่ากำลังบันทึกการแจ้งเตือนอยู่หรือไม่\n• ขั้นตอนป้องกันไม่ให้โทรศัพท์ปิด QuietInbox\n• ค้นหาในการสนทนาเดียวหรือตามช่วงวันที่ และค้นหาภาษาไทยได้ทุกส่วนของข้อความ\n• ส่งออกสำเนาที่อ่านได้เป็นหน้าเว็บหรือตาราง\n• แก้ไข: การล็อกแอปบน Android 9 และ 10 การสำรองข้อมูลที่ถูกการล็อกตัดกลางคัน และคำเตือนที่ผิดว่าไม่ได้บันทึก\n• ใช้คำที่เข้าใจง่ายขึ้น"
+  },
+  {
+    "language": "vi",
+    "text": "• Thêm tiếng Việt và chín ngôn ngữ khác, chọn được ngôn ngữ ngay trong ứng dụng\n• Hộp thư cho biết thông báo có đang được lưu hay không\n• Các bước để điện thoại không đóng QuietInbox\n• Tìm trong một cuộc trò chuyện hoặc khoảng ngày; không cần gõ dấu\n• Xuất thành trang web hoặc bảng dễ đọc\n• Đã sửa: khóa ứng dụng trên Android 9 và 10, bản sao lưu bị khóa làm gián đoạn, và thông báo sai về tin nhắn chưa được lưu\n• Lời lẽ dễ hiểu hơn"
+  },
+  {
+    "language": "zh-CN",
+    "text": "• 新增印尼语等十种语言，也能在应用内选语言\n• 收件箱会显示通知是不是正在保存\n• 教你怎么避免手机关闭静读\n• 可以只搜索一个对话或某段日期\n• 可以导出看得懂的网页或表格\n• 修复：Android 9 和 10 的应用锁、备份被锁定中断，以及不实的“没有保存”提示\n• 文字更直白"
+  },
+  {
+    "language": "zh-TW",
+    "text": "• 新增印尼文等十種語言，也能在 App 內選語言\n• 收件匣會顯示通知是不是正在儲存\n• 教你怎麼避免手機關閉靜讀\n• 可以只搜尋一個對話或某段日期\n• 可以匯出看得懂的網頁或表格\n• 修正：Android 9 和 10 的 App 鎖定、備份被鎖定中斷，以及不實的「沒有保存」提示\n• 文字更白話"
   }
 ]

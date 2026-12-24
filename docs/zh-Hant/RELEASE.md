@@ -37,14 +37,18 @@ CI 是 `.gitlab-ci.yml`，跑在專案自己的 runner（標籤 `grok-box`、`on
   （15 種語言，見 `docs/zh-Hant/LANGUAGES.md`）。商店文案與圖片用 `gplay` 從這些檔案同步（步驟 5），
   新的商店語言也是這樣建立。
 - 隱私權政策：<https://pages.stickerstudio.xyz/quietinbox-privacy.html>。Play 商店頁連的就是這個網址
-  （2026-10-13 確認）。它由 `aa22396584/ImL1s.github.io` repo 用 Vercel CLI 部署，要改內容請改那邊的
+  （2026-10-13 確認）。它由 `aa22396584/ImL1s.github.io` repo 用 Vercel CLI 部署。不要直接改那邊的網頁：
+  內容就是 App「設定 > 關於」顯示的那一份（`feature/settings/src/main/res/raw*/privacy.md`）。
+  `python3 tools/release-texts.py` 會由它產生 `docs/quietinbox-privacy.html`，用來取代那個 repo 裡的
   `quietinbox-privacy.html`。舊網址 `https://iml1s.github.io/quietinbox-privacy.html` 回 404；
   Codeberg 副本 `https://iml1s.codeberg.page/quietinbox-privacy.html` 已過時（原始碼連結指向 GitHub）。
 
 ## 發布一個版本
 
 1. 在 `app/build.gradle.kts` 提高 `versionCode` / `versionName`；在 `CHANGELOG.md` 新增版本段落，並新增
-   `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`（≤ 500 字元）與 `fastlane/whatsnew/whatsnew-<locale>`。
+   `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`（≤ 500 字元）。接著跑 `python3 tools/release-texts.py`，
+   產生 `fastlane/release-notes.json` 與隱私權政策的各份副本；沒跑的話 `tools/check-strings.py` 會失敗。
+   App 如果多讀取、多保存或多輸出了什麼，要先改政策內容與日期。
 2. 本機跑閘門：`./gradlew test :app:assembleRelease && tools/check-permissions.sh app/build/outputs/apk/release/app-release.apk`，
    把 release APK 裝到裝置上，走過 changelog 裡每一條使用者可見的流程。
    每次安裝都必須包含全部 15 種語言，因為 Android 13 以前，App 內的語言選擇沒辦法再下載語言
@@ -52,6 +56,8 @@ CI 是 `.gitlab-ci.yml`，跑在專案自己的 runner（標籤 `grok-box`、`on
    用 `bundletool build-apks --bundle … --device-spec …` 模擬只設定一種語言的裝置，再對每個 APK 跑
    `aapt2 dump configurations`。
 3. 獨立審查（名單見 `docs/reviews/README.md`）；修正；再審。
+   政策網頁要在它所描述的版本交給任何人**之前**先發布，並實際打開看一次。再以未登入的狀態，把商店文案和
+   「設定 > 關於」裡的每個網址都打開一次：商店頁曾經連到一個回 404 的 repository。
 4. GitLab release 由維護者手動建立。沒有 release job，所以 `v*` tag 不會發布 release，也不會碰 Play。
    用 upload key 在本機建簽章 APK，上傳到 generic package registry，再建 release 並掛上該資產連結。
    `v0.1.4` 於 2026-09-26 建立；簽章 APK 連結是

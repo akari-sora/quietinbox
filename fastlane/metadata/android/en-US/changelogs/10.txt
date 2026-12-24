@@ -3,4 +3,5 @@
 • Steps that keep your phone from closing QuietInbox
 • Search one conversation or a range of dates; accents no longer matter, and Thai and Hindi work
 • Export a readable copy as a web page or table
+• Fixed: the app lock on Android 9 and 10, backups cut off by it, and false “not saved” notices
 • Plainer wording everywhere

@@ -3,4 +3,5 @@
 • Les étapes pour que votre téléphone ne ferme pas QuietInbox
 • Recherche dans une conversation ou entre deux dates ; les accents ne comptent plus
 • Export d’une copie lisible en page web ou en tableau
+• Corrigé : verrouillage de l’appli (Android 9 et 10), sauvegardes qu’il interrompait, faux avis de messages non enregistrés
 • Des textes plus simples

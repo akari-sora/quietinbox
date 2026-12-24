@@ -132,11 +132,13 @@ jobs:
         with:
           name: release-${{ needs.build.outputs.version }}
           path: dist
-      # Same commit as the bundle: `fastlane/whatsnew` is read from here.
+      # Same commit as the bundle: the release notes are read from here.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.build.outputs.sha }}
           path: src
+      - name: Release notes of this version
+        run: python3 src/tools/release-texts.py --whatsnew whatsnew
       - name: Upload AAB
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
         with:
@@ -145,4 +147,4 @@ jobs:
           releaseFiles: dist/quietinbox-${{ needs.build.outputs.version }}.aab
           track: ${{ inputs.track || 'internal' }}
           status: completed
-          whatsNewDirectory: src/fastlane/whatsnew
+          whatsNewDirectory: whatsnew

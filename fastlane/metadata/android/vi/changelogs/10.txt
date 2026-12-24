@@ -3,4 +3,5 @@
 • Các bước để điện thoại không đóng QuietInbox
 • Tìm trong một cuộc trò chuyện hoặc khoảng ngày; không cần gõ dấu
 • Xuất thành trang web hoặc bảng dễ đọc
+• Đã sửa: khóa ứng dụng trên Android 9 và 10, bản sao lưu bị khóa làm gián đoạn, và thông báo sai về tin nhắn chưa được lưu
 • Lời lẽ dễ hiểu hơn

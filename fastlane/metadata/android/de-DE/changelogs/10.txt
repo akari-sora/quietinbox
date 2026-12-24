@@ -3,4 +3,5 @@
 • Schritte, damit dein Smartphone QuietInbox nicht schließt
 • Suche in einer Unterhaltung oder einem Zeitraum; Akzente sind jetzt egal
 • Lesbare Kopie als Webseite oder Tabelle exportieren
+• Behoben: die App-Sperre unter Android 9 und 10, dadurch abgebrochene Sicherungen und falsche Hinweise auf fehlende Nachrichten
 • Einfachere Texte

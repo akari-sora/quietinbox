@@ -38,7 +38,9 @@ GitLab shared runners are disabled). Jobs: `host-gate` (`python3 tools/check-str
   `gplay` (step 5), which also creates a new listing language.
 - Privacy policy: <https://pages.stickerstudio.xyz/quietinbox-privacy.html>. The Play listing links
   this URL (checked 2026-10-13). It is published from the `aa22396584/ImL1s.github.io` repo by a
-  Vercel CLI deploy; edit `quietinbox-privacy.html` there. The old URL
+  Vercel CLI deploy. Do not edit the page there: its text is the one the app shows under Settings >
+  About (`feature/settings/src/main/res/raw*/privacy.md`). `python3 tools/release-texts.py` writes
+  `docs/quietinbox-privacy.html` from it, which replaces `quietinbox-privacy.html` in that repo. The old URL
   `https://iml1s.github.io/quietinbox-privacy.html` returns 404, and the Codeberg copy
   `https://iml1s.codeberg.page/quietinbox-privacy.html` is stale (its source links go to GitHub).
 
@@ -46,7 +48,9 @@ GitLab shared runners are disabled). Jobs: `host-gate` (`python3 tools/check-str
 
 1. Bump `versionCode` / `versionName` in `app/build.gradle.kts`; add the version section to
    `CHANGELOG.md` and a `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`
-   (≤ 500 chars) plus `fastlane/whatsnew/whatsnew-<locale>`.
+   (≤ 500 chars). Then `python3 tools/release-texts.py` writes `fastlane/release-notes.json` and the
+   copies of the privacy policy; `tools/check-strings.py` fails until it has run. When the app reads,
+   keeps or lets out anything new, the policy and its date change first.
 2. Run the gate locally: `./gradlew test :app:assembleRelease && tools/check-permissions.sh app/build/outputs/apk/release/app-release.apk`,
    install the release APK on a device and walk every user-facing flow in the changelog.
    Every install must contain all 15 languages, because the choice inside the app cannot download one
@@ -54,6 +58,9 @@ GitLab shared runners are disabled). Jobs: `host-gate` (`python3 tools/check-str
    To see what a phone gets: `bundletool build-apks --bundle … --device-spec …` for a device with one
    language, then `aapt2 dump configurations` on each APK of the set.
 3. Independent review (`docs/reviews/README.md` roster); fix; re-review.
+   Publish the policy page **before** the version it describes goes to anybody, and open it once.
+   Then open every address in the listing texts and under Settings > About, signed out: the listing
+   once pointed at a repository that answers 404.
 4. The maintainer makes the GitLab release by hand. There is no release job, so a `v*` tag does not
    publish a release and does not touch Play. Build the signed APK locally with the upload key,
    upload it to the generic package registry, and create the release with that asset link. `v0.1.4`

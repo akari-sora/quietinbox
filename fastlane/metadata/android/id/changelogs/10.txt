@@ -3,4 +3,5 @@
 • Langkah agar ponsel tidak menutup QuietInbox
 • Cari di satu percakapan atau dalam rentang tanggal
 • Ekspor salinan yang bisa dibaca sebagai halaman web atau tabel
+• Diperbaiki: kunci aplikasi di Android 9 dan 10, cadangan yang terputus karenanya, dan pemberitahuan keliru tentang pesan yang tidak tersimpan
 • Kata-kata yang lebih sederhana

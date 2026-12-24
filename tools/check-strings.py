@@ -5,6 +5,7 @@ with the same format placeholders, and every plurals must have exactly the CLDR 
 uses. Labels in tight places (bottom bar, tabs, chips) have a length limit. The languages must be the
 same everywhere: each module's catalogues, `AppLanguage.CHOICES`, `locales_config.xml` and
 `localeFilters`, and the bundle must not split them. Store texts under fastlane/ must exist for each of them and fit Google Play's limits.
+The copies that `tools/release-texts.py` writes (privacy policy, release notes) must match their source.
 
 The owner's GitHub accounts 404. Catalogues must not name github.com/aa22396584 or github.com/ImL1s,
 and `about_source` (when present) must name the canonical GitLab project.
@@ -15,6 +16,7 @@ and `about_source` (when present) must name the canonical GitLab project.
 Exit 1 on any mismatch. Identical (untranslated) values are reported as warnings, not failures,
 because a few strings (app name, file-name pattern, weekday abbreviations) are legitimately shared.
 """
+import importlib.util
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -142,6 +144,22 @@ def store_errors(offered):
     return errors
 
 
+def copy_errors(root=ROOT):
+    """The policy in the app, on the web and in the project is one text, and the notes for Google Play are this version's."""
+    spec = importlib.util.spec_from_file_location("release_texts", Path(__file__).resolve().parent / "release-texts.py")
+    release_texts = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(release_texts)
+    errors = []
+    for path, text in release_texts.generated(root).items():
+        file = root / path
+        if not file.is_file() or file.read_text(encoding="utf-8") != text:
+            errors.append(f"{path}: differs from its source, run python3 tools/release-texts.py")
+    english, chinese = ([kind for kind, _ in release_texts.blocks((root / p).read_text(encoding="utf-8"))] for p in release_texts.POLICY.values())
+    if english != chinese:
+        errors.append("privacy.md: the English and the Chinese text do not have the same headings, paragraphs and list items")
+    return errors
+
+
 def main() -> int:
     show = "--locales" in sys.argv
     failures, warnings = [], []
@@ -196,6 +214,7 @@ def main() -> int:
     failures.extend(errors)
     failures.extend(bundle_errors())
     failures.extend(store_errors(offered))
+    failures.extend(copy_errors())
     for w in warnings:
         print(f"warning: {w}")
     for e in failures:
