@@ -1,1 +1,6 @@
-0.1.4 records the losses it used to hide. Dropped messages, shortened text, a save that failed after retries, and the time you paused or stopped an app are now gaps or labels. Search no longer calls the first page a total, and a hit opens at that message. On a medium-width screen the conversation keeps a back arrow. Media copies time out instead of hanging Delete everything or Restore; a restore that lost files says so. A refused source change is a dialog, not a silent no-op.
+• Indonesian and nine more languages, and a language choice inside the app
+• The inbox shows whether notifications are being saved
+• Steps that keep your phone from closing QuietInbox
+• Search one conversation or a range of dates; accents no longer matter, and Thai and Hindi work
+• Export a readable copy as a web page or table
+• Plainer wording everywhere
