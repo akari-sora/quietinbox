@@ -1,18 +1,15 @@
 package dev.quietinbox.ui
 
-import android.content.Context
-import androidx.biometric.BiometricManager
-import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
-import androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL
+import android.os.Build
+import android.os.SystemClock
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
-import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.quietinbox.platform.storage.settings.ScreenLock
 import dev.quietinbox.platform.storage.settings.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -24,77 +21,42 @@ import javax.inject.Singleton
  */
 @Singleton
 class LockController @Inject constructor(
-    @ApplicationContext private val context: Context,
+    private val screenLock: ScreenLock,
     private val settings: SettingsRepository,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    /** null until the lock setting is known; the UI shows nothing sensitive before that. */
-    private val _locked = MutableStateFlow<Boolean?>(null)
-    val locked: StateFlow<Boolean?> = _locked
-
-    @Volatile
-    private var enabled = false
-
-    @Volatile
-    private var backgroundedAt: Long = 0L
+    private val state = LockState()
+    val locked: StateFlow<Boolean?> = state.locked
 
     init {
-        scope.launch {
-            settings.settings.collect { s ->
-                val was = enabled
-                enabled = s.uiLockEnabled
-                when {
-                    !enabled -> _locked.value = false
-                    _locked.value == null -> _locked.value = true // cold start with the lock on
-                    !was -> backgroundedAt = 0L
-                }
-            }
-        }
+        scope.launch { settings.settings.collect { state.settingRead(it.uiLockEnabled) } }
     }
 
-    fun canAuthenticate(): Boolean =
-        BiometricManager.from(context).canAuthenticate(BIOMETRIC_STRONG or DEVICE_CREDENTIAL) == BiometricManager.BIOMETRIC_SUCCESS
+    fun onForeground() = state.returned(SystemClock.elapsedRealtime())
 
-    fun onForeground() {
-        if (!enabled) return
-        val away = System.currentTimeMillis() - backgroundedAt
-        if (backgroundedAt == 0L || away > GRACE_MS) _locked.value = true
-    }
-
-    fun onBackground() {
-        backgroundedAt = System.currentTimeMillis()
-    }
-
-    fun unlock() {
-        _locked.value = false
-    }
+    fun onBackground() = state.left(SystemClock.elapsedRealtime())
 
     fun prompt(activity: FragmentActivity, title: String) {
-        if (!canAuthenticate()) {
-            // No credential set up: the lock cannot work, so do not trap the user.
-            _locked.value = false
+        if (!screenLock.isSet()) {
+            // The phone itself is open to everybody: there is nothing to ask for, and the copies
+            // must not become unreachable. Settings says so below the switch. Every other reason
+            // why Android cannot ask leaves the app locked.
+            state.unlocked(SystemClock.elapsedRealtime())
             return
         }
-        val executor = ContextCompat.getMainExecutor(activity)
         val prompt = BiometricPrompt(
             activity,
-            executor,
+            ContextCompat.getMainExecutor(activity),
             object : BiometricPrompt.AuthenticationCallback() {
-                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                    _locked.value = false
-                }
+                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) =
+                    state.unlocked(SystemClock.elapsedRealtime())
             },
         )
         val info = BiometricPrompt.PromptInfo.Builder()
             .setTitle(title)
-            .setAllowedAuthenticators(BIOMETRIC_STRONG or DEVICE_CREDENTIAL)
+            .setAllowedAuthenticators(LockState.authenticators(Build.VERSION.SDK_INT))
             .setConfirmationRequired(false)
             .build()
         prompt.authenticate(info)
-    }
-
-    companion object {
-        /** Returning within this window does not re-lock (e.g. after a share sheet). */
-        private const val GRACE_MS = 15_000L
     }
 }

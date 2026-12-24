@@ -36,6 +36,7 @@ import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +50,8 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -64,6 +67,10 @@ import dev.quietinbox.feature.health.HealthScreen
 import dev.quietinbox.feature.inbox.InboxScreen
 import dev.quietinbox.feature.search.SearchScreen
 import dev.quietinbox.feature.settings.SettingsScreen
+import dev.quietinbox.feature.settings.backupResultText
+import dev.quietinbox.feature.settings.backupRunningText
+import dev.quietinbox.feature.settings.hasToBeRead
+import dev.quietinbox.platform.backup.BackupState
 import dev.quietinbox.platform.backup.ReadableExportResult
 import dev.quietinbox.platform.backup.ReadableExportState
 import kotlinx.serialization.Serializable
@@ -93,6 +100,22 @@ private val topLevel = listOf(
 )
 
 /**
+ * Where the user is: the back stack, and what each page on it saved and loaded. Locking the app
+ * takes the pages off the screen; whoever remembers this above the lock finds the open
+ * conversation, the search and a chosen restore file again afterwards.
+ */
+@Stable
+class Pages internal constructor(val backStack: NavBackStack<NavKey>, val keepers: List<NavEntryDecorator<NavKey>>)
+
+@Composable
+fun rememberPages(): Pages {
+    val backStack = rememberNavBackStack(InboxRoute)
+    val saved = rememberSaveableStateHolderNavEntryDecorator<NavKey>()
+    val viewModels = rememberViewModelStoreNavEntryDecorator<NavKey>()
+    return remember(backStack, saved, viewModels) { Pages(backStack, listOf(saved, viewModels)) }
+}
+
+/**
  * Navigation 3 back stack with a bottom bar on compact windows, a wide rail from medium windows up,
  * and a list-detail scene so the inbox and a conversation sit side by side on tablets and unfolded
  * devices (plan section 12).
@@ -107,8 +130,8 @@ private val topLevel = listOf(
  * the rail (FT-02).
  */
 @Composable
-fun MainNavigation(export: ReadableExportState, onExportResultShown: () -> Unit) {
-    val backStack = rememberNavBackStack(InboxRoute)
+fun MainNavigation(pages: Pages, export: ReadableExportState, onExportResultShown: () -> Unit, backup: BackupState, onBackupResultShown: () -> Unit) {
+    val backStack = pages.backStack
     val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
     val railLayout = windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND)
     val twoPane = windowSizeClass.isWidthAtLeastBreakpoint(WindowSizeClass.WIDTH_DP_EXPANDED_LOWER_BOUND)
@@ -133,10 +156,7 @@ fun MainNavigation(export: ReadableExportState, onExportResultShown: () -> Unit)
             backStack = backStack,
             modifier = modifier,
             onBack = { backStack.removeLastOrNull() },
-            entryDecorators = listOf(
-                rememberSaveableStateHolderNavEntryDecorator(),
-                rememberViewModelStoreNavEntryDecorator(),
-            ),
+            entryDecorators = pages.keepers,
             sceneStrategies = listOf(listDetail),
             entryProvider = entryProvider {
                 entry<InboxRoute>(
@@ -190,11 +210,13 @@ fun MainNavigation(export: ReadableExportState, onExportResultShown: () -> Unit)
     }
 
     val bottomBar = !railLayout && showChrome
-    val exportMessage: @Composable BoxScope.() -> Unit = {
-        ReadableExportMessage(
+    val fileMessage: @Composable BoxScope.() -> Unit = {
+        FileMessage(
             export = export,
-            onResultShown = onExportResultShown,
-            // On its own page the export says that it runs; there only the result is news.
+            onExportResultShown = onExportResultShown,
+            backup = backup,
+            onBackupResultShown = onBackupResultShown,
+            // On the page they are started from both say that they run; there only the result is news.
             showRunning = current !is SettingsRoute,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
@@ -219,14 +241,14 @@ fun MainNavigation(export: ReadableExportState, onExportResultShown: () -> Unit)
             }
             Box(Modifier.weight(1f)) {
                 display(Modifier.fillMaxSize())
-                exportMessage()
+                fileMessage()
             }
         }
     } else {
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f)) {
                 display(Modifier.fillMaxSize())
-                exportMessage()
+                fileMessage()
             }
             if (bottomBar) {
                 BoxWithConstraints {
@@ -248,23 +270,42 @@ fun MainNavigation(export: ReadableExportState, onExportResultShown: () -> Unit)
 }
 
 /**
- * The readable export goes on when its page is left, so this is where it is said that it runs and
- * how it ended: over every page, and again after unlocking when the app was locked meanwhile.
+ * A backup, a restore and a readable export go on when their page is left, so this is where it is
+ * said that one runs and how it ended: over every page, and again after unlocking when the app was
+ * locked meanwhile. Only one of them runs at a time.
  */
 @Composable
-private fun ReadableExportMessage(export: ReadableExportState, onResultShown: () -> Unit, showRunning: Boolean, modifier: Modifier = Modifier) {
+private fun FileMessage(
+    export: ReadableExportState,
+    onExportResultShown: () -> Unit,
+    backup: BackupState,
+    onBackupResultShown: () -> Unit,
+    showRunning: Boolean,
+    modifier: Modifier = Modifier,
+) {
     val snackbar = remember { SnackbarHostState() }
-    val result = export.result
+    val backupResult = backup.result
+    val exportResult = export.result
+    val running = backup.running
+    val ended = backupResult ?: exportResult
     val text = when {
-        result != null -> readableExportText((result as? ReadableExportResult.Done)?.messages)
-        export.running && showRunning -> stringResource(R.string.readable_export_running)
+        backupResult != null -> backupResultText(backupResult)
+        exportResult != null -> readableExportText((exportResult as? ReadableExportResult.Done)?.messages)
+        !showRunning -> null
+        running != null -> backupRunningText(running)
+        export.running -> stringResource(R.string.readable_export_running)
         else -> null
     }
-    LaunchedEffect(result, text) {
+    val hasToBeRead = backupResult?.hasToBeRead ?: (exportResult is ReadableExportResult.Failed)
+    LaunchedEffect(ended, text) {
         if (text == null) return@LaunchedEffect
-        // While it runs the line stays; the result replaces it and leaves by itself.
-        snackbar.showSnackbar(text, duration = if (result == null) SnackbarDuration.Indefinite else SnackbarDuration.Long)
-        if (result != null) onResultShown()
+        // While it runs the line stays; the result replaces it. "Done" leaves by itself.
+        val stays = ended == null || hasToBeRead
+        snackbar.showSnackbar(text, withDismissAction = ended != null && hasToBeRead, duration = if (stays) SnackbarDuration.Indefinite else SnackbarDuration.Long)
+        when {
+            backupResult != null -> onBackupResultShown()
+            exportResult != null -> onExportResultShown()
+        }
     }
     SnackbarHost(snackbar, modifier)
 }

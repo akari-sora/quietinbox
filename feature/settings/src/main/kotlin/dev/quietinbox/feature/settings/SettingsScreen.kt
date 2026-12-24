@@ -42,7 +42,6 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -57,6 +56,7 @@ import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -69,13 +69,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.quietinbox.core.designsystem.R
+import dev.quietinbox.core.designsystem.components.DeleteVaultDialog
 import dev.quietinbox.core.designsystem.components.DialogBody
 import dev.quietinbox.core.designsystem.components.SectionHeader
 import dev.quietinbox.core.designsystem.components.TimeFormat
@@ -83,10 +89,11 @@ import dev.quietinbox.core.designsystem.components.currentLocale
 import dev.quietinbox.core.designsystem.components.numberText
 import dev.quietinbox.core.designsystem.components.rememberReadableExport
 import dev.quietinbox.core.designsystem.components.textWidth
-import dev.quietinbox.platform.backup.BackupResult
+import dev.quietinbox.platform.backup.BackupOperation
 import dev.quietinbox.platform.storage.settings.AppLanguage
 import dev.quietinbox.platform.storage.settings.ThemeMode
 import java.time.LocalDate
+import kotlin.math.roundToInt
 
 @Composable
 fun SettingsScreen(
@@ -98,12 +105,19 @@ fun SettingsScreen(
     val s = state.settings
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val snackbar = remember { SnackbarHostState() }
+    val context = LocalContext.current
+    LifecycleResumeEffect(Unit) {
+        viewModel.refresh()
+        onPauseOrDispose { }
+    }
     var mediaDisclosure by remember { mutableStateOf(false) }
     var deleteDialog by remember { mutableStateOf(false) }
-    var importDialog by remember { mutableStateOf<android.net.Uri?>(null) }
+    // Outlives the app lock, which more than 15 seconds in the file picker is enough for. The typed key does not.
+    var importDialog by rememberSaveable { mutableStateOf<android.net.Uri?>(null) }
     var timeDialog by remember { mutableStateOf(false) }
     var limitations by remember { mutableStateOf(false) }
     var licenses by remember { mutableStateOf(false) }
+    var privacy by rememberSaveable { mutableStateOf(false) }
 
     val fileName = stringResource(R.string.backup_file_name, LocalDate.now().toString())
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { uri ->
@@ -113,19 +127,15 @@ fun SettingsScreen(
         if (uri != null) importDialog = uri
     }
 
-    val resultText = backupResultText(state.lastBackup)
-    LaunchedEffect(state.lastBackup) {
-        if (state.lastBackup != null && resultText != null) {
-            snackbar.showSnackbar(resultText)
-            viewModel.clearBackupResult()
-        }
-    }
-
     val htmlFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/html")) { uri -> if (uri != null) viewModel.exportReadable(uri, html = true) }
     val csvFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri -> if (uri != null) viewModel.exportReadable(uri, html = false) }
     val openReadable = rememberReadableExport(htmlFile::launch, csvFile::launch)
 
     val activity = LocalActivity.current
+    DisposableEffect(Unit) {
+        // The view model outlives the app lock; the key it shows must not.
+        onDispose { if (activity?.isChangingConfigurations != true) viewModel.hideRecoveryKey() }
+    }
     var languageDialog by rememberSaveable { mutableStateOf(false) }
     // Read again after the dialog: from Android 13 on the system may also change it in its own settings.
     val language = remember(languageDialog, LocalConfiguration.current) { activity?.let(AppLanguage::current) }
@@ -196,27 +206,21 @@ fun SettingsScreen(
             item { ToggleRow(stringResource(R.string.reduce_motion), stringResource(R.string.reduce_motion_desc), s.reduceMotion, viewModel::setReduceMotion) }
 
             item { SectionHeader(stringResource(R.string.section_privacy)) }
-            item { ToggleRow(stringResource(R.string.ui_lock), stringResource(R.string.ui_lock_desc), s.uiLockEnabled, viewModel::setUiLock) }
+            item {
+                ToggleRow(
+                    stringResource(R.string.ui_lock),
+                    stringResource(R.string.ui_lock_desc),
+                    s.uiLockEnabled,
+                    viewModel::setUiLock,
+                    warning = if (s.uiLockEnabled && !state.screenLockSet) stringResource(R.string.ui_lock_not_working) else null,
+                )
+            }
             item { ToggleRow(stringResource(R.string.screenshot_protection), stringResource(R.string.screenshot_protection_desc), s.screenshotProtection, viewModel::setScreenshotProtection) }
 
             item { SectionHeader(stringResource(R.string.section_retention)) }
             item {
                 Column(Modifier.padding(horizontal = 20.dp)) {
-                    Text(pluralStringResource(R.plurals.retention_days, s.retentionDays, s.retentionDays), style = MaterialTheme.typography.bodyLarge)
-                    var sliderValue by remember(s.retentionDays) { mutableStateOf(s.retentionDays.toFloat()) }
-                    Slider(
-                        value = sliderValue,
-                        onValueChange = { sliderValue = it },
-                        onValueChangeFinished = { viewModel.setRetentionDays(sliderValue.toInt()) },
-                        valueRange = 1f..365f,
-                        steps = 0,
-                    )
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        for (preset in listOf(7, 30, 90, 365)) {
-                            FilterChip(selected = s.retentionDays == preset, onClick = { viewModel.setRetentionDays(preset) }, label = { Text(numberText(preset)) })
-                        }
-                    }
-                    Text(stringResource(R.string.retention_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
+                    RetentionChoice(s.retentionDays, state.retentionSettled, state.outliving, viewModel::setRetentionDays)
                     Text(pluralStringResource(R.plurals.journal_ttl, s.journalTtlHours, s.journalTtlHours), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 12.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         for (preset in listOf(6, 24, 72)) {
@@ -228,9 +232,12 @@ fun SettingsScreen(
 
             item { SectionHeader(stringResource(R.string.section_media)) }
             item {
-                ToggleRow(stringResource(R.string.media_copy), stringResource(R.string.media_copy_desc), s.mediaCopyEnabled) { enabled ->
-                    if (enabled && !s.mediaDisclosureAccepted) mediaDisclosure = true else viewModel.setMediaCopy(enabled)
-                }
+                ToggleRow(
+                    stringResource(R.string.media_copy),
+                    stringResource(R.string.media_copy_desc),
+                    s.mediaCopyEnabled,
+                    onChange = { enabled -> if (enabled && !s.mediaDisclosureAccepted) mediaDisclosure = true else viewModel.setMediaCopy(enabled) },
+                )
             }
 
             item { SectionHeader(stringResource(R.string.section_reminders)) }
@@ -349,6 +356,7 @@ fun SettingsScreen(
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                 )
                 ActionItem(Icons.Outlined.Info, stringResource(R.string.about_limitations), stringResource(R.string.action_show), onAction = { limitations = true })
+                ActionItem(Icons.Outlined.Info, stringResource(R.string.about_privacy), stringResource(R.string.action_show), onAction = { privacy = true })
                 ActionItem(Icons.Outlined.Info, stringResource(R.string.about_licenses), stringResource(R.string.action_show), onAction = { licenses = true })
                 Text(stringResource(R.string.about_source), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
             }
@@ -376,6 +384,24 @@ fun SettingsScreen(
         }
     }
 
+    if (state.screenLockMissing) {
+        AlertDialog(
+            onDismissRequest = viewModel::dismissScreenLockMissing,
+            title = { Text(stringResource(R.string.ui_lock)) },
+            text = { DialogBody { Text(stringResource(R.string.ui_lock_needs_screen_lock)) } },
+            confirmButton = { TextButton(onClick = { viewModel.dismissScreenLockMissing(); viewModel.openScreenLockSettings(context) }) { Text(stringResource(R.string.ob_access_button)) } },
+            dismissButton = { TextButton(onClick = viewModel::dismissScreenLockMissing) { Text(stringResource(R.string.action_cancel)) } },
+        )
+    }
+    state.retentionQuestion?.let { question ->
+        AlertDialog(
+            onDismissRequest = { viewModel.answerRetention(agreed = false) },
+            title = { Text(pluralStringResource(R.plurals.retention_ask_title, question.copies, question.copies)) },
+            text = { DialogBody { Text(pluralStringResource(R.plurals.retention_ask_body, question.days, question.days)) } },
+            confirmButton = { TextButton(onClick = { viewModel.answerRetention(agreed = true) }) { Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error) } },
+            dismissButton = { TextButton(onClick = { viewModel.answerRetention(agreed = false) }) { Text(stringResource(R.string.action_cancel)) } },
+        )
+    }
     if (mediaDisclosure) {
         AlertDialog(
             onDismissRequest = { mediaDisclosure = false },
@@ -386,22 +412,14 @@ fun SettingsScreen(
         )
     }
     if (deleteDialog) {
-        var typed by remember { mutableStateOf("") }
-        AlertDialog(
-            onDismissRequest = { deleteDialog = false },
-            title = { Text(stringResource(R.string.delete_everything_confirm_title)) },
-            text = {
-                DialogBody {
-                    Text(stringResource(R.string.delete_everything_confirm_body))
-                    OutlinedTextField(value = typed, onValueChange = { typed = it }, singleLine = true)
-                }
+        DeleteVaultDialog(
+            title = stringResource(R.string.delete_everything_confirm_title),
+            body = stringResource(R.string.delete_everything_desc),
+            onDismiss = { deleteDialog = false },
+            onDelete = {
+                deleteDialog = false
+                viewModel.deleteEverything(onDeletedEverything)
             },
-            confirmButton = {
-                TextButton(onClick = { deleteDialog = false; viewModel.deleteEverything(onDeletedEverything) }, enabled = typed == "DELETE") {
-                    Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error)
-                }
-            },
-            dismissButton = { TextButton(onClick = { deleteDialog = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
     importDialog?.let { uri ->
@@ -436,6 +454,7 @@ fun SettingsScreen(
             confirmButton = { TextButton(onClick = { limitations = false }) { Text(stringResource(R.string.action_close)) } },
         )
     }
+    if (privacy) PrivacyPolicyDialog(onDismiss = { privacy = false })
     if (licenses) {
         AlertDialog(
             onDismissRequest = { licenses = false },
@@ -444,6 +463,39 @@ fun SettingsScreen(
             confirmButton = { TextButton(onClick = { licenses = false }) { Text(stringResource(R.string.action_close)) } },
         )
     }
+}
+
+/** The label follows the slider; [days] is what is set, and nothing changes before the slider is let go. */
+@Composable
+internal fun RetentionChoice(days: Int, settled: Int, outliving: Int, onChoose: (Int) -> Unit) {
+    var chosen by remember(days, settled) { mutableStateOf(days) }
+    val name = stringResource(R.string.section_retention)
+    val label = pluralStringResource(R.plurals.retention_days, chosen, chosen)
+    Text(label, style = MaterialTheme.typography.bodyLarge)
+    Slider(
+        value = chosen.toFloat(),
+        onValueChange = { chosen = it.roundToInt() },
+        onValueChangeFinished = { if (chosen != days) onChoose(chosen) },
+        valueRange = 1f..365f,
+        steps = 0,
+        // Without these a screen reader says "8 per cent".
+        modifier = Modifier.semantics {
+            contentDescription = name
+            stateDescription = label
+        },
+    )
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        for (preset in listOf(7, 30, 90, 365)) {
+            FilterChip(selected = days == preset, onClick = { if (preset != days) onChoose(preset) }, label = { Text(numberText(preset)) })
+        }
+    }
+    if (outliving > 0) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(pluralStringResource(R.plurals.retention_outlive, outliving, outliving), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+            TextButton(onClick = { onChoose(days) }) { Text(stringResource(R.string.retention_delete_now)) }
+        }
+    }
+    Text(stringResource(R.string.retention_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp))
 }
 
 @Composable
@@ -518,38 +570,20 @@ private fun ActionItem(
 private val LONGEST_ACTION_BESIDE = 72.dp
 
 @Composable
-private fun ToggleRow(title: String, description: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+private fun ToggleRow(title: String, description: String, checked: Boolean, onChange: (Boolean) -> Unit, warning: String? = null) {
     ListItem(
         // The whole row is the control: a larger target, and a screen reader says the name with the state.
         modifier = Modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onChange),
         headlineContent = { Text(title) },
-        supportingContent = { Text(description, style = MaterialTheme.typography.bodySmall) },
+        supportingContent = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(description, style = MaterialTheme.typography.bodySmall)
+                if (warning != null) Text(warning, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            }
+        },
         trailingContent = { Switch(checked = checked, onCheckedChange = null) },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
     )
-}
-
-@Composable
-private fun backupResultText(result: BackupResult?): String? = when (result) {
-    null -> null
-    is BackupResult.Ok -> stringResource(R.string.backup_result_ok, result.counts.conversations, result.counts.messages, result.counts.media) +
-        (if (result.skippedMedia > 0) " " + pluralStringResource(R.plurals.backup_result_partial_media, result.skippedMedia, result.skippedMedia) else "") +
-        (if (result.mediaNotRestored > 0) " " + pluralStringResource(R.plurals.restore_result_partial_media, result.mediaNotRestored, result.mediaNotRestored) else "")
-    is BackupResult.Failed -> when (result.reason) {
-        BackupResult.Reason.NO_RECOVERY_KEY, BackupResult.Reason.KEY_UNAVAILABLE -> stringResource(R.string.backup_failed_no_key)
-        BackupResult.Reason.WRONG_KEY_OR_TAMPERED -> stringResource(R.string.backup_failed_key)
-        BackupResult.Reason.CORRUPT -> stringResource(R.string.backup_failed_corrupt)
-        BackupResult.Reason.TRUNCATED -> stringResource(R.string.backup_failed_truncated)
-        BackupResult.Reason.IO, BackupResult.Reason.BAD_HEADER -> stringResource(R.string.backup_failed_io)
-        BackupResult.Reason.UNSUPPORTED_VERSION -> stringResource(R.string.backup_failed_version)
-        BackupResult.Reason.COUNT_MISMATCH -> stringResource(R.string.backup_failed_counts)
-        BackupResult.Reason.TOO_LARGE -> stringResource(R.string.backup_failed_too_large)
-        BackupResult.Reason.VAULT_UNAVAILABLE -> stringResource(R.string.backup_failed_vault)
-        BackupResult.Reason.MAINTENANCE -> stringResource(R.string.backup_failed_maintenance)
-        BackupResult.Reason.LOW_SPACE -> stringResource(R.string.backup_failed_low_space)
-        BackupResult.Reason.ABORTED -> stringResource(R.string.backup_stopped)
-        BackupResult.Reason.EXPORT_ABORTED -> stringResource(R.string.backup_export_stopped)
-    }
 }
 
 @Composable

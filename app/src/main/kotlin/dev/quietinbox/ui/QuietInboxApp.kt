@@ -38,6 +38,8 @@ import dev.quietinbox.core.designsystem.components.LoadingScreen
 import dev.quietinbox.core.designsystem.theme.QuietInboxTheme
 import dev.quietinbox.core.designsystem.theme.QuietThemeMode
 import dev.quietinbox.feature.onboarding.OnboardingScreen
+import dev.quietinbox.platform.backup.BackupService
+import dev.quietinbox.platform.backup.BackupState
 import dev.quietinbox.platform.backup.ReadableExportService
 import dev.quietinbox.platform.backup.ReadableExportState
 import dev.quietinbox.platform.storage.settings.AppSettings
@@ -54,9 +56,13 @@ class AppViewModel @Inject constructor(
     settings: SettingsRepository,
     val lock: LockController,
     private val readable: ReadableExportService,
+    private val backups: BackupService,
 ) : ViewModel() {
     val export: StateFlow<ReadableExportState> = readable.state
     fun exportResultShown() = readable.resultShown()
+
+    val backup: StateFlow<BackupState> = backups.state
+    fun backupResultShown() = backups.resultShown()
 
     val settings: StateFlow<AppSettings?> = settings.settings.map { it }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -92,21 +98,34 @@ fun QuietInboxApp(activity: FragmentActivity, viewModel: AppViewModel = hiltView
         reduceMotion = s?.reduceMotion ?: false,
     ) {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            val unlock = { viewModel.lock.prompt(activity, activity.getString(R.string.lock_prompt_title)) }
             when {
-                s == null || locked == null -> LoadingScreen()
-                locked == true -> LockScreen(onUnlock = { viewModel.lock.prompt(activity, activity.getString(R.string.lock_prompt_title)) }, canAuthenticate = viewModel.lock.canAuthenticate())
-                !s.onboardingCompleted -> OnboardingScreen(onFinished = {})
+                s == null -> LoadingScreen()
+                !s.onboardingCompleted -> BehindLock(locked, unlock) { OnboardingScreen(onFinished = {}) }
                 else -> {
-                    val export by viewModel.export.collectAsStateWithLifecycle()
-                    MainNavigation(export, viewModel::exportResultShown)
+                    // Above the lock: it takes every page off the screen, but not the place the user was at.
+                    val pages = rememberPages()
+                    BehindLock(locked, unlock) {
+                        val export by viewModel.export.collectAsStateWithLifecycle()
+                        val backup by viewModel.backup.collectAsStateWithLifecycle()
+                        MainNavigation(pages, export, viewModel::exportResultShown, backup, viewModel::backupResultShown)
+                    }
                 }
             }
         }
     }
 }
 
+/** Composes [content] only while the app is open: what is locked is not in the view tree at all. */
 @Composable
-private fun LockScreen(onUnlock: () -> Unit, canAuthenticate: Boolean) {
+internal fun BehindLock(locked: Boolean?, onUnlock: () -> Unit, content: @Composable () -> Unit) = when (locked) {
+    null -> LoadingScreen()
+    true -> LockScreen(onUnlock)
+    false -> content()
+}
+
+@Composable
+private fun LockScreen(onUnlock: () -> Unit) {
     LaunchedEffect(Unit) { onUnlock() }
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp), modifier = Modifier.padding(32.dp)) {
@@ -115,7 +134,6 @@ private fun LockScreen(onUnlock: () -> Unit, canAuthenticate: Boolean) {
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Outlined.Lock, null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(48.dp)) }
             Text(stringResource(R.string.lock_title), style = MaterialTheme.typography.headlineSmall)
-            if (!canAuthenticate) Text(stringResource(R.string.lock_unavailable), style = MaterialTheme.typography.bodyMedium)
             Button(onClick = onUnlock) { Text(stringResource(R.string.lock_button)) }
         }
     }
