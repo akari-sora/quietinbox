@@ -68,6 +68,9 @@ class BackupOutlivesThePageTest {
     private val slow = CountDownLatch(1)
     private val writing = CompletableDeferred<Unit>()
 
+    /** An export that is stopped closes its document, also while the last write to it still hangs. */
+    private val stopped = CompletableDeferred<Unit>()
+
     /** A cloud folder that was asked something and does not answer until the test has ended. */
     private val hanging = CountDownLatch(1)
     private val asked = CompletableDeferred<Unit>()
@@ -155,7 +158,10 @@ class BackupOutlivesThePageTest {
                     writing.complete(Unit)
                     if (!slow.await(20, TimeUnit.SECONDS)) throw java.io.IOException("the test never went on")
                 }
-                override fun close() = file.close()
+                override fun close() {
+                    file.close()
+                    stopped.complete(Unit)
+                }
             }
         }
     }
@@ -253,6 +259,8 @@ class BackupOutlivesThePageTest {
         withTimeout(20_000) { writing.await() }
         val done = CompletableDeferred<Unit>()
         vm.deleteEverything { done.complete(Unit) }
+        // Not before the export was stopped: it would come to its end, and nothing would be left to delete.
+        withTimeout(20_000) { stopped.await() }
         slow.countDown()
         withTimeout(20_000) { asked.await() }
         withTimeout(20_000) { done.await() }

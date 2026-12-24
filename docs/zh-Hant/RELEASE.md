@@ -80,7 +80,7 @@ CI 是 `.gitlab-ci.yml`，跑在專案自己的 runner（這個專案已停用 G
 
 ### 0.2.0（versionCode 10）的檔案
 
-2026-12-24 由 `113c3d9f94de58dbb8a708165619de15c3ff33a1` 建置（兩個檔案裡都有記錄；之後的 commit 只改文件，
+2026-12-24 由 `113c3d9f94de58dbb8a708165619de15c3ff33a1` 建置（兩個檔案裡都有記錄；之後的 commit 只改文件和一個測試，
 所以歷史要保留這個 commit，不要 squash）。在另一台機器上以沒有金鑰的方式建置，再在維護者的 Mac 上用上述 upload key 簽章
 （APK 用 `apksigner`，bundle 用 `jarsigner`）；`tools/check-permissions.sh` 檢查的是簽章後的 APK。
 Bundle 裡也有自己的對照表（`BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map`）。

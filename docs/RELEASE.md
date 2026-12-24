@@ -86,7 +86,7 @@ no pipeline). Jobs: `host-gate` (`python3 tools/check-strings.py`, then
 
 ### The files of 0.2.0 (versionCode 10)
 
-Built on 2026-12-24 from `113c3d9f94de58dbb8a708165619de15c3ff33a1` (recorded in both files; the commits after it change documents only,
+Built on 2026-12-24 from `113c3d9f94de58dbb8a708165619de15c3ff33a1` (recorded in both files; the commits after it change documents and one test only,
 so keep it in the history: no squash). Built without a key on another machine and signed with the upload key above
 on the maintainer's Mac (`apksigner` for the APK, `jarsigner` for the bundle); `tools/check-permissions.sh` ran on the signed APK.
 The bundle also holds its own mapping (`BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map`).
