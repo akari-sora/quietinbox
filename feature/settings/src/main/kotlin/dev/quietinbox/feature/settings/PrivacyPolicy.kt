@@ -8,12 +8,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.quietinbox.core.designsystem.components.DialogBody
 import dev.quietinbox.core.designsystem.R as Shared
@@ -43,23 +46,27 @@ internal fun PrivacyPolicyDialog(onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Shared.string.about_privacy)) },
-        text = {
-            SelectionContainer {
-                DialogBody {
-                    for (line in lines) {
-                        when (line.kind) {
-                            PolicyLine.Kind.TITLE -> Unit
-                            PolicyLine.Kind.HEADING -> Text(line.text, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
-                            PolicyLine.Kind.PARAGRAPH -> Text(line.text)
-                            PolicyLine.Kind.ITEM -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("•")
-                                Text(line.text)
-                            }
-                        }
+        text = { PolicyText(lines) },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(Shared.string.action_close)) } },
+    )
+}
+
+/** Both languages of the policy read from left to right, also in an app that is set to Arabic. */
+@Composable
+internal fun PolicyText(lines: List<PolicyLine>) = CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+    SelectionContainer {
+        DialogBody {
+            for (line in lines) {
+                when (line.kind) {
+                    PolicyLine.Kind.TITLE -> Unit
+                    PolicyLine.Kind.HEADING -> Text(line.text, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
+                    PolicyLine.Kind.PARAGRAPH -> Text(line.text)
+                    PolicyLine.Kind.ITEM -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("•")
+                        Text(line.text)
                     }
                 }
             }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(Shared.string.action_close)) } },
-    )
+        }
+    }
 }
