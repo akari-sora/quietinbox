@@ -313,8 +313,9 @@ internal fun InboxList(
 
 @Composable
 internal fun summaryLine(state: InboxUiState): String {
-    // "0 messages saved" would be false: they are there and cannot be read.
+    // "0 messages saved" would be false: they are there and cannot be read, or not yet.
     if (state.vaultLocked) return stringResource(R.string.vault_locked_title)
+    if (state.loading) return ""
     // Two plurals, not one string with two counts: English needs "1 message" and "1 observation"
     // singular, and the sentence about uncertain identity is dropped entirely when there is none of it
     // rather than read "plus 0 observations".

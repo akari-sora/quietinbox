@@ -42,6 +42,13 @@ class InboxListTest {
         assertEquals(0, count(res.getString(R.string.inbox_send_test)))
     }
 
+    /** Seen after a restart of the phone: for as long as a full vault took to open, the title said that nothing is saved. */
+    @Test
+    fun aVaultThatIsStillOpeningIsNotCalledEmpty(): Unit {
+        rule.setContent { QuietInboxTheme { Text(summaryLine(InboxUiState())) } }
+        assertEquals(0, count(res.getQuantityString(R.plurals.inbox_summary_saved, 0, 0)))
+    }
+
     @Test
     fun anOpenVaultWithoutCopiesIsCalledEmpty(): Unit {
         show(InboxUiState(loading = false, listenerGranted = true, activeSources = 1))

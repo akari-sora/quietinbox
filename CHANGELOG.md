@@ -47,6 +47,7 @@ All notable changes to this project are documented here. The format follows Keep
   only. It is stored now. A pause left behind by 0.1.5 leaves an open gap in the vault and is taken over.
 - **A vault that cannot be opened left the inbox and the Capture page loading for ever**, without a way to
   "Try again" or "Reset". Both pages say it now. A vault that takes no writes is no longer called connected.
+- While a large vault was still opening, the inbox said "0 messages saved" for a moment.
 - **The recovery key was drawn in another order in Arabic**, so a key copied by hand could not be typed in
   again. It is left to right everywhere, breaks only between its groups, and digits of any script are read.
 - **A notification that only says "3 new messages" left no trace** when its app has no adapter of its own.
