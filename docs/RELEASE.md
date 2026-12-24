@@ -12,14 +12,14 @@ QuietInbox ships the **same binary** in two places (see ADR-0006):
 The two installs cannot update over each other because Play re-signs the store copy; users pick one.
 
 Development home, issues and merge requests: `https://gitlab.com/aa22396584/quietinbox` (`origin`).
-Mirror: `https://codeberg.org/ImL1s/quietinbox`. `https://github.com/ImL1s/quietinbox`,
+Mirror: `https://codeberg.org/ImL1s/quietinbox` (behind: on 2026-12-24 it had no tag after `v0.1.4`). `https://github.com/ImL1s/quietinbox`,
 `https://github.com/aa22396584/quietinbox` and `https://github.com/aa22396584` return HTTP 404, so
 `.github/workflows/ci.yml` and `release.yml` cannot run. Leave `.github/` in the tree:
 `tools/tests/test_compatibility_docs.py` reads `.github/ISSUE_TEMPLATE/compatibility_report.yml`
 and `.github/workflows/ci.yml`.
 
-CI is `.gitlab-ci.yml`, on the project's own runners (tags `grok-box`, `ondemand`, `quietinbox`;
-GitLab shared runners are disabled). Jobs: `host-gate` (`python3 tools/check-strings.py`, then
+CI is `.gitlab-ci.yml`, on the project's own runners (GitLab shared runners are disabled, so a fork gets
+no pipeline). Jobs: `host-gate` (`python3 tools/check-strings.py`, then
 `python3 -m unittest discover -s tools/tests -p 'test_*.py' -v`), `jvm-tests` (`./gradlew test`),
 `assemble` (also `tools/check-strings.py`; then `:app:assembleDebug`, `:app:assembleRelease`,
 `:app:lintDebug`, and `tools/check-permissions.sh` on `app-release-unsigned.apk`),
@@ -28,9 +28,10 @@ GitLab shared runners are disabled). Jobs: `host-gate` (`python3 tools/check-str
 
 ## One-time setup (done for this repository)
 
-- Upload keystore generated outside the repo (`~/.android/keystores/quietinbox-upload.jks`, RSA-4096,
-  alias `quietinbox-upload`, SHA-256 `A8:2B:DD:BE:0B:E7:87:5E:06:7C:02:90:14:8B:58:46:DA:E6:DE:FB:B0:67:A5:B4:C8:CF:B0:B9:80:BE:DF:29`).
-  `keystore.properties` (gitignored) points the Gradle `release` signing config at it.
+- Upload keystore generated outside the repo (RSA-4096, certificate SHA-256
+  `A8:2B:DD:BE:0B:E7:87:5E:06:7C:02:90:14:8B:58:46:DA:E6:DE:FB:B0:67:A5:B4:C8:CF:B0:B9:80:BE:DF:29`).
+  The maintainer's `keystore.properties` (gitignored) holds its place and alias and points the Gradle `release`
+  signing config at it.
 - The upload keystore lives with the maintainer; no keystore is in the repo. The `QUIETINBOX_KEYSTORE_*`
   GitHub Actions secrets are unusable.
 - Play Console app created (paid), listing texts and graphics live in `fastlane/metadata/android/`
@@ -48,7 +49,7 @@ GitLab shared runners are disabled). Jobs: `host-gate` (`python3 tools/check-str
 
 1. Bump `versionCode` / `versionName` in `app/build.gradle.kts`; add the version section to
    `CHANGELOG.md` and a `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`
-   (≤ 500 chars). Then `python3 tools/release-texts.py` writes `fastlane/release-notes.json` and the
+   (≤ 500 chars). A new or changed library goes into `NOTICE`. Then `python3 tools/release-texts.py` writes `fastlane/release-notes.json` and the
    copies of the privacy policy; `tools/check-strings.py` fails until it has run. When the app reads,
    keeps or lets out anything new, the policy and its date change first.
 2. Run the gate locally: `./gradlew test :app:assembleRelease && tools/check-permissions.sh app/build/outputs/apk/release/app-release.apk`,
@@ -63,7 +64,8 @@ GitLab shared runners are disabled). Jobs: `host-gate` (`python3 tools/check-str
    once pointed at a repository that answers 404.
 4. The maintainer makes the GitLab release by hand. There is no release job, so a `v*` tag does not
    publish a release and does not touch Play. Build the signed APK locally with the upload key,
-   upload it to the generic package registry, and create the release with that asset link. `v0.1.4`
+   upload it to the generic package registry, and create the release with that asset link. The release text
+   names the SHA-256 of the file, and `NOTICE` is linked next to it. `v0.1.4`
    was created on 2026-09-26; the signed APK link is
    `https://gitlab.com/api/v4/projects/aa22396584%2Fquietinbox/packages/generic/quietinbox/0.1.4/quietinbox-0.1.4-release.apk`,
    plus a Google Play link. Latest:

@@ -17,12 +17,10 @@
 
 ## 工作流程
 1. Fork 並從 `main` 開分支。
-2. `./gradlew test`——或 CI 實際跑的那一組：
-   `./gradlew :core:model:test :core:parser:test :core:identity:test :core:reconcile:test :core:analytics:test :parsers:apps:test :platform:crypto:testDebugUnitTest :platform:storage:testDebugUnitTest :platform:backup:testDebugUnitTest :platform:capture:testDebugUnitTest :feature:analytics:testDebugUnitTest :feature:search:testDebugUnitTest :feature:conversation:testDebugUnitTest :app:testDebugUnitTest`
-3. `./gradlew :app:assembleDebug && tools/check-permissions.sh app/build/outputs/apk/debug/app-debug.apk`
-4. 儲存、加密或備份相關的變更：在裝置上執行 CI 會跑的那三套
-   `ANDROID_SERIAL=<模擬器> ./gradlew :platform:storage:connectedDebugAndroidTest :platform:crypto:connectedDebugAndroidTest :platform:backup:connectedDebugAndroidTest :feature:conversation:connectedDebugAndroidTest`。
-5. 在 GitLab（`https://gitlab.com/aa22396584/quietinbox`）開一個填好檢查清單的 merge request。加密、schema 以及身分／去重的變更需要第二位審查者，並且要更新 ADR。
+2. 依照 [BUILDING.md](BUILDING.md) 建置與測試。它從一台空的電腦開始，也列出送出修改前要跑的檢查。
+   fork 不會有 pipeline，所以以你電腦上的結果為準。
+3. 動到儲存、金鑰、備份或畫面時，還要在模擬器上跑測試（同一份指南的第 6 步）。
+4. 在 [GitLab](https://gitlab.com/aa22396584/quietinbox/-/merge_requests) 開一個填好檢查清單的 merge request。加密、schema 以及身分／去重的變更需要第二位審查者，並且要更新 ADR。
 
 ## 風格
 - Kotlin 官方風格、120 欄寬、結尾逗號。
@@ -31,5 +29,5 @@
 - 顏色絕不是狀態的唯一訊號；請加上文字 + 圖示。
 
 ## 維護者
-暫定維護者：<aa22396584@gmail.com>（安全問題請見 `SECURITY.md`）。App 以 `dev.quietinbox.app` 發行
+聯絡方式：<aa22396584@gmail.com>（安全問題請見 [SECURITY.md](SECURITY.md)）。App 以 `dev.quietinbox.app` 發行
 （Gradle namespace 為 `dev.quietinbox`）並已在 Google Play 上架，套件 id 已固定；名稱本身尚未做過商標清查。

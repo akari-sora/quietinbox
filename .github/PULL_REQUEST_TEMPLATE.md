@@ -7,7 +7,7 @@
 - [ ] No `INTERNET` permission or SDK that merges one (`tools/check-permissions.sh` passes) / 沒有 `INTERNET` 權限，也沒有會合併進該權限的 SDK（`tools/check-permissions.sh` 通過）
 - [ ] Never acts on a source notification (no reply / dismiss / mark-read / `PendingIntent`) / 絕不對來源通知採取動作（不回覆／不清除／不標已讀／不觸發 `PendingIntent`）
 - [ ] No real-app notification captures, decompiled sources or vendor assets added / 沒有加入真實 App 的通知擷取、反編譯原始碼或廠商素材
-- [ ] Strings added to all five catalogues (`values/`, `values-b+zh+Hant/`, `values-b+zh+Hans/`, `values-ja/`, `values-ko/`) — `python3 tools/check-strings.py` passes; docs in both languages where they exist / 字串已加進全部五份目錄，`python3 tools/check-strings.py` 通過；已有雙語版本的文件要兩邊都改
+- [ ] Strings added to all 15 catalogues (`docs/LANGUAGES.md`) — `python3 tools/check-strings.py` passes; docs in both languages where they exist / 字串已加進全部 15 份目錄，`python3 tools/check-strings.py` 通過；已有雙語版本的文件要兩邊都改
 
 ## Evidence / 證據
 

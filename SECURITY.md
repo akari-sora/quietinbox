@@ -10,7 +10,7 @@ Please do **not** open a public issue for security problems. Report privately th
   <https://gitlab.com/aa22396584/quietinbox/-/issues/new?issue[confidential]=true>
 - Email: <aa22396584@gmail.com> with the subject prefix `[quietinbox security]`.
 
-You will get an acknowledgement within 7 days. Include reproduction steps and the QuietInbox commit.
+You will get an acknowledgement within 7 days. Include the steps that show the problem and the QuietInbox version or commit.
 Never include real private messages, notification dumps or recovery keys in a report.
 
 ## Threat model (summary of plan §9–§11)

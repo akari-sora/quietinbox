@@ -6,6 +6,18 @@ All notable changes to this project are documented here. The format follows Keep
 
 ## [0.2.0] — 2026-12-24
 
+### Before you update
+
+- **From 0.1.4 or 0.1.5 of GitLab:** install 0.2.0 over it. Copies, settings and keys stay; the tables of the
+  database are the same (schema 4). A copy from Google Play is signed differently and is updated by Google Play only.
+- **Make a new backup afterwards, and read how it ended.** A backup of an earlier version may have been cut off or
+  be too large to be restored, although the app said "Done" (see below).
+- **"Lock the app" on Android 9 and 10** asks for the screen lock now. Up to 0.1.5 it did nothing there.
+- **"Keep copies":** a longer period reaches the copies already saved at the first start. Copies kept longer than
+  you had set are not deleted unasked: Settings counts them and offers "Delete now".
+- The search index is built again once, in the background. With 20,000 messages this took 21 seconds on an
+  emulator (`docs/TEST_MATRIX.md`, L4).
+
 ### Added
 - **Ten languages**: Indonesian (asked for in a review), Vietnamese, Thai, Spanish, Brazilian
   Portuguese, German, French, Russian, Hindi and Arabic, with the store listing of each. Arabic runs
@@ -44,53 +56,59 @@ All notable changes to this project are documented here. The format follows Keep
   number tiles go from three to two to one per row, and the letters stay inside their avatar.
 - One chat has one avatar colour on every page. The badge of the app no longer covers the second letter.
 
-### Fixed
+### Fixed: privacy
 - **"Lock the app" did nothing on Android 9 and 10**, not even with a PIN set: the kind of question QuietInbox
   asked for does not exist there, and every "cannot ask" opened the app. It opens without asking only when the
   phone has no screen lock; then the switch cannot be turned on, and a warning stands under it when the screen
   lock is removed later. Setting the phone's clock back no longer skips the lock, and a long time on the PIN
   page is not answered with a second question. Found by an audit; affects every version up to 0.1.5.
-- **The app lock and a tap on another tab cut off a running backup or restore**, unseen, and left an incomplete
-  file. More than 15 seconds in the file picker was enough. Both go on now, every page shows how they ended, and
-  after unlocking the open conversation, the search and the chosen file are still there.
+- **"Pause capture" ended by itself** when the app was updated or the phone restarted: it was kept in memory
+  only. It is stored now. A pause left behind by 0.1.5 leaves an open gap in the vault and is taken over.
 - **"Keep copies for N days" did not apply to copies already saved.** From 30 to 365 days they were still deleted
   after 30; from 365 to 7 they stayed for up to a year, which the privacy policy denied. A longer period applies at
   once; a shorter one says how many copies it deletes and asks first. After this update, copies kept too long
   are counted in Settings with "Delete now"; nothing is deleted unasked.
+- "Delete all data" could be cut off by leaving Settings while it ran.
+
+### Fixed: copies and backups that were lost, cut off or stored wrongly
+- **The app lock and a tap on another tab cut off a running backup or restore**, unseen, and left an incomplete
+  file. More than 15 seconds in the file picker was enough. Both go on now, every page shows how they ended, and
+  after unlocking the open conversation, the search and the chosen file are still there.
+- **A backup too large to be restored was reported as "Done"** (from about 23,000 messages). The file is still
+  written, and the result says that this version cannot restore it. A restore that runs out of memory says so too.
+- **The recovery key was drawn in another order in Arabic**, so a key copied by hand could not be typed in
+  again. It is left to right everywhere, breaks only between its groups, and digits of any script are read.
+- **One failed opening of the vault stopped saving until somebody tapped Retry.** What may pass is tried again by
+  itself. The page no longer blames the key for a full disk, and "Start over" asks for the typed word there too.
+- **"12%", "13%" and a running call were stored as messages from a person** when their app has no adapter of its own;
+  and with one of the five adapters a sentence such as "Backup the photos please" was dropped, because it begins
+  like a notice. Structure decides now, and wording only adds a mark.
+- **A notification that only says "3 new messages" left no trace** when its app has no adapter of its own.
+  It is stored as a summary now, so the inbox can say that messages are missing. A sentence somebody typed
+  that merely ends like such a notice is no longer marked as a hidden preview.
+- **"99999999999 new messages" lost the notification.** The count did not fit and the parser threw.
+- **A message deleted or replaced in the middle of a chat stored the messages after it a second time.**
+- **Android's own notice that it hid a text was only recognised in English.** In every other language
+  "sensitive notification content hidden" was stored as if somebody had written it. The sentence is
+  quoted from Android's string resources in 19 forms.
+
+### Fixed: the app said something that was not true
 - **The inbox said that saved messages had not been saved.** The extra notification Android wants for a group was
   counted as a loss each time. Only a summary that no saved message explains counts now, and what 0.1.4 stored of
   them counts for nothing.
 - **A single restart showed as several gaps**, one more at every reconnection, and hid the real one.
-- **A backup too large to be restored was reported as "Done"** (from about 23,000 messages). The file is still
-  written, and the result says that this version cannot restore it. A restore that runs out of memory says so too.
-- **"12%", "13%" and a running call were stored as messages from a person** when their app has no adapter of its own;
-  and with one of the five adapters a sentence such as "Backup the photos please" was dropped, because it begins
-  like a notice. Structure decides now, and wording only adds a mark.
-- **One failed opening of the vault stopped saving until somebody tapped Retry.** What may pass is tried again by
-  itself. The page no longer blames the key for a full disk, and "Start over" asks for the typed word there too.
-- "Delete all data" could be cut off by leaving Settings while it ran.
-- **"Pause capture" ended by itself** when the app was updated or the phone restarted: it was kept in memory
-  only. It is stored now. A pause left behind by 0.1.5 leaves an open gap in the vault and is taken over.
 - **A vault that cannot be opened left the inbox and the Capture page loading for ever**, without a way to
   "Try again" or "Reset". Both pages say it now. A vault that takes no writes is no longer called connected.
 - While a large vault was still opening, the inbox said "0 messages saved" for a moment.
-- **The recovery key was drawn in another order in Arabic**, so a key copied by hand could not be typed in
-  again. It is left to right everywhere, breaks only between its groups, and digits of any script are read.
-- **A notification that only says "3 new messages" left no trace** when its app has no adapter of its own.
-  It is stored as a summary now, so the inbox can say that messages are missing. A sentence somebody typed
-  that merely ends like such a notice is no longer marked as a hidden preview.
-- **A message deleted or replaced in the middle of a chat stored the messages after it a second time.**
-- In Arabic the bars of the charts stood over the wrong hour and day.
+- **A gap that ended on another day showed only the time it ended**, so three days read as one hour.
+- An app list that could not be read is not reported as "no app chosen".
 - The delete dialogs said "while their notification is still showing", which reads as if copies come back
   afterwards. They do not. Ten languages had copied the sentence.
 - The last page of the first start said that the encrypted backup can be turned on. There is no automatic
   backup: it says so now.
-- **Android's own notice that it hid a text was only recognised in English.** In every other language
-  "sensitive notification content hidden" was stored as if somebody had written it. The sentence is
-  quoted from Android's string resources in 19 forms.
-- **"99999999999 new messages" lost the notification.** The count did not fit and the parser threw.
-- **A gap that ended on another day showed only the time it ended**, so three days read as one hour.
-- An app list that could not be read is not reported as "no app chosen".
+- In Arabic the bars of the charts stood over the wrong hour and day.
+
+### Fixed: reading and using the app
 - A message in the inbox list keeps its own direction: an English one in an Arabic inbox had its full
   stop in front of it.
 - **A screen reader said only "on" or "not checked" for a switch**, without the name of what it switches:
@@ -110,6 +128,16 @@ All notable changes to this project are documented here. The format follows Keep
   screenshot tool had once seen fast typing arrive in the wrong order ("metinge").
 - The steps for a restricted setting name the buttons as Android names them. Compared with the strings of
   the Settings app in the API 36 image on 2026-12-24; the Traditional Chinese text named another button.
+
+### Inside
+- No new library and no new permission; the tables of the database did not change since 0.1.4.
+- The privacy policy, its web page and the release notes of the stores are written from one source
+  (`tools/release-texts.py`), and `tools/check-strings.py` fails when a copy differs.
+- 446 tests run without a phone (`./gradlew test`, counted from its reports on 2026-12-24). What each group proves,
+  and what only runs on an emulator, is in `docs/TEST_MATRIX.md`. The tests of `:app` run in the real application.
+- `docs/BUILDING.md` starts from an empty computer and was followed word by word on one. The README is short. Issue
+  and merge request templates are where GitLab reads them (`.gitlab/`). `NOTICE` names every library in the app.
+- The checks in `tools/` run on Python 3.9, which macOS brings.
 
 ## [0.1.5] — 2026-10-02
 

@@ -4,6 +4,9 @@
 
 Date: 2026-09-06 · Status: accepted
 
+Since 2026-09-26 the free build is on GitLab Releases; where this record says GitHub, read GitLab. The
+decision is the same.
+
 ## Context
 
 The plan asks for a store build with "some" revenue and a fully open build. The obvious pattern

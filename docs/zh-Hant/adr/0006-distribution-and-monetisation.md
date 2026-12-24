@@ -4,6 +4,8 @@
 
 日期：2026-09-06 · 狀態：accepted
 
+自 2026-09-26 起，免費版放在 GitLab Releases；本文寫 GitHub 的地方請讀作 GitLab。決定本身沒有改變。
+
 ## 背景
 
 計畫要求商店版要有「一點」收入、同時有完全開放的版本。最直覺的做法（免費 App + 應用內「Pro」解鎖）需要 Google Play Billing

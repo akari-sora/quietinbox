@@ -20,6 +20,20 @@ app ──► feature:* ──► core:designsystem ──► core:model
 持有計畫要求「不需裝置即可測試」的每一個演算法（解析、身分、去重、統計、正規化）。`platform:*` 模組包裝
 Android API；`feature:*` 模組是 Compose UI + Hilt ViewModel；`app` 串接導覽與 DI。
 
+| 模組 | 內容 |
+| --- | --- |
+| `app` | 導覽、App 鎖、提醒、相依注入 |
+| `core:model` | 其他模組共用的資料型別與上限 |
+| `core:parser`、`parsers:apps` | 把通知變成訊息；`parsers:apps` 是五個 App 的 adapter |
+| `core:identity`、`core:reconcile` | 訊息屬於哪個對話，以及是不是已經存過 |
+| `core:analytics` | 活動頁的統計 |
+| `core:designsystem` | 主題、共用元件、所有語言的字串 |
+| `core:testing` | 測試用的虛構通知 |
+| `platform:capture` | 通知監聽服務，以及下面的管線 |
+| `platform:storage`、`platform:crypto` | 加密資料庫、設定、到期刪除；金鑰 |
+| `platform:media`、`platform:backup` | 圖片的加密副本；加密備份與可閱讀的匯出 |
+| `feature:*` | 每頁一個模組：onboarding、inbox、conversation、search、analytics、health（記錄頁）、settings |
+
 ## 擷取管線（計畫 §5）
 
 ```

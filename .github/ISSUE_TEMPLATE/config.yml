@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: GitLab (development home) / GitLab（開發主倉）
-    url: https://gitlab.com/aa22396584/quietinbox/-/issues
+    url: https://gitlab.com/aa22396584/quietinbox/-/work_items
     about: Open issues and merge requests on GitLab. 請在 GitLab 開 issue 與 merge request。
   - name: Security report / 安全性回報
     url: https://gitlab.com/aa22396584/quietinbox/-/blob/main/SECURITY.md

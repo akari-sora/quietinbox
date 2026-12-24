@@ -18,12 +18,10 @@ Thanks for helping. A few rules keep this project honest and its users safe.
 
 ## Workflow
 1. Fork and branch from `main`.
-2. `./gradlew test` — or the exact set CI runs:
-   `./gradlew :core:model:test :core:parser:test :core:identity:test :core:reconcile:test :core:analytics:test :parsers:apps:test :platform:crypto:testDebugUnitTest :platform:storage:testDebugUnitTest :platform:backup:testDebugUnitTest :platform:capture:testDebugUnitTest :feature:analytics:testDebugUnitTest :feature:search:testDebugUnitTest :feature:conversation:testDebugUnitTest :app:testDebugUnitTest`
-3. `./gradlew :app:assembleDebug && tools/check-permissions.sh app/build/outputs/apk/debug/app-debug.apk`
-4. For storage, crypto or backup changes, on a device — the three suites CI runs:
-   `ANDROID_SERIAL=<emulator> ./gradlew :platform:storage:connectedDebugAndroidTest :platform:crypto:connectedDebugAndroidTest :platform:backup:connectedDebugAndroidTest :feature:conversation:connectedDebugAndroidTest`
-5. Open a merge request on GitLab (`https://gitlab.com/aa22396584/quietinbox`) with the checklist
+2. Build and test as in [docs/BUILDING.md](docs/BUILDING.md). It starts from an empty computer and names the
+   checks to run before you send a change. A fork gets no pipeline, so their result on your computer counts.
+3. A change of storage, keys, backup or a screen also needs the tests on an emulator (same guide, step 6).
+4. Open a merge request on [GitLab](https://gitlab.com/aa22396584/quietinbox/-/merge_requests) with the checklist
    filled in. Crypto, schema and identity/dedup changes need a second reviewer and an ADR update.
 
 ## Style
@@ -34,6 +32,6 @@ Thanks for helping. A few rules keep this project honest and its users safe.
 - Colour is never the only signal for a state; add text + icon.
 
 ## Maintainer
-Provisional maintainer: the maintainer at <aa22396584@gmail.com> (security issues: see `SECURITY.md`).
+Contact: <aa22396584@gmail.com> (security problems: see [SECURITY.md](SECURITY.md)).
 The app ships as `dev.quietinbox.app` (Gradle namespace `dev.quietinbox`) and is published on Google Play,
 so the package id is fixed; the name itself has not been through a trademark clearance.

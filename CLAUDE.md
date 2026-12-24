@@ -58,7 +58,7 @@ when the guard is removed.
   worker, settings · `platform/crypto` Keystore-wrapped key files (`Os.fsync`), recovery key codec ·
   `platform/media` · `platform/backup` Tink streaming AEAD container.
 - `feature/*` one module per screen (ViewModel + Compose) · `app` navigation, lock, DI, reminders.
-- `docs/` SCOPE (what is done vs. not), ARCHITECTURE, COMPATIBILITY, TEST_MATRIX, ADRs, `reviews/`
+- `docs/` BUILDING (from an empty computer; keep it true), SCOPE (what is done vs. not), ARCHITECTURE, COMPATIBILITY, TEST_MATRIX, ADRs, `reviews/`
   (every independent review round, verbatim).
 
 ## Working rules

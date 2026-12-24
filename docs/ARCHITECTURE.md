@@ -21,6 +21,20 @@ the JVM under Kotest, and hold every algorithm the plan requires to be testable 
 (parsing, identity, deduplication, statistics, normalisation). `platform:*` modules wrap Android
 APIs; `feature:*` modules are Compose UI + Hilt ViewModels; `app` wires navigation and DI.
 
+| Module | What it holds |
+| --- | --- |
+| `app` | Navigation, app lock, reminders, dependency injection |
+| `core:model` | Data types and limits shared by all others |
+| `core:parser`, `parsers:apps` | From a notification to messages; `parsers:apps` has the five app adapters |
+| `core:identity`, `core:reconcile` | Which conversation a message belongs to, and whether it was there before |
+| `core:analytics` | The counts of the Activity page |
+| `core:designsystem` | Theme, shared components, the strings of all languages |
+| `core:testing` | Made-up notifications for tests |
+| `platform:capture` | The notification listener and the pipeline below |
+| `platform:storage`, `platform:crypto` | Encrypted database, settings, deletion after the set time; keys |
+| `platform:media`, `platform:backup` | Encrypted copies of images; encrypted backup and readable export |
+| `feature:*` | One module per page: onboarding, inbox, conversation, search, analytics, health (the Capture page), settings |
+
 ## Capture pipeline (plan §5)
 
 ```

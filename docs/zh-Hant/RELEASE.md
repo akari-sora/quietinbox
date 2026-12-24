@@ -12,14 +12,14 @@
 Play 會重新簽章商店版本，所以兩種安裝無法互相更新；使用者擇一即可。
 
 開發主倉、issue 與 merge request：`https://gitlab.com/aa22396584/quietinbox`（`origin`）。
-鏡像：`https://codeberg.org/ImL1s/quietinbox`。`https://github.com/ImL1s/quietinbox`、
+鏡像：`https://codeberg.org/ImL1s/quietinbox`（落後：2026-12-24 時沒有 `v0.1.4` 之後的 tag）。`https://github.com/ImL1s/quietinbox`、
 `https://github.com/aa22396584/quietinbox` 與 `https://github.com/aa22396584` 都回 HTTP 404，
 所以 `.github/workflows/ci.yml` 與 `release.yml` 不會再跑。`.github/` 留在 repo 裡：
 `tools/tests/test_compatibility_docs.py` 會讀 `.github/ISSUE_TEMPLATE/compatibility_report.yml`
 與 `.github/workflows/ci.yml`。
 
-CI 是 `.gitlab-ci.yml`，跑在專案自己的 runner（標籤 `grok-box`、`ondemand`、`quietinbox`；
-這個專案已停用 GitLab shared runners）。job：`host-gate`（`python3 tools/check-strings.py`，接著
+CI 是 `.gitlab-ci.yml`，跑在專案自己的 runner（這個專案已停用 GitLab shared runners，
+所以 fork 不會有 pipeline）。job：`host-gate`（`python3 tools/check-strings.py`，接著
 `python3 -m unittest discover -s tools/tests -p 'test_*.py' -v`）、`jvm-tests`（`./gradlew test`）、
 `assemble`（另外跑 `tools/check-strings.py`；然後 `:app:assembleDebug`、`:app:assembleRelease`、
 `:app:lintDebug`，以及對 `app-release-unsigned.apk` 跑 `tools/check-permissions.sh`）、
@@ -28,7 +28,7 @@ CI 是 `.gitlab-ci.yml`，跑在專案自己的 runner（標籤 `grok-box`、`on
 
 ## 一次性設定（本 repo 已完成）
 
-- Upload keystore 產生在 repo 之外（`~/.android/keystores/quietinbox-upload.jks`，RSA-4096，alias `quietinbox-upload`，
+- Upload keystore 產生在 repo 之外（RSA-4096；位置與 alias 寫在維護者的 `keystore.properties`；憑證
   SHA-256 `A8:2B:DD:BE:0B:E7:87:5E:06:7C:02:90:14:8B:58:46:DA:E6:DE:FB:B0:67:A5:B4:C8:CF:B0:B9:80:BE:DF:29`）。
   `keystore.properties`（已 gitignore）讓 Gradle 的 `release` signing config 指向它。
 - Upload keystore 由維護者保管，repo 裡沒有 keystore。`QUIETINBOX_KEYSTORE_*` 這些 GitHub Actions
@@ -60,6 +60,7 @@ CI 是 `.gitlab-ci.yml`，跑在專案自己的 runner（標籤 `grok-box`、`on
    「設定 > 關於」裡的每個網址都打開一次：商店頁曾經連到一個回 404 的 repository。
 4. GitLab release 由維護者手動建立。沒有 release job，所以 `v*` tag 不會發布 release，也不會碰 Play。
    用 upload key 在本機建簽章 APK，上傳到 generic package registry，再建 release 並掛上該資產連結。
+   發布文要寫出檔案的 SHA-256，並附上 `NOTICE` 的連結。
    `v0.1.4` 於 2026-09-26 建立；簽章 APK 連結是
    `https://gitlab.com/api/v4/projects/aa22396584%2Fquietinbox/packages/generic/quietinbox/0.1.4/quietinbox-0.1.4-release.apk`，
    另外連到 Google Play。最新版：

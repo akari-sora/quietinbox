@@ -19,6 +19,8 @@ Usage:
   python3 tools/check-instrumented.py <module-dir>...
 """
 
+from __future__ import annotations
+
 import pathlib
 import sys
 import xml.etree.ElementTree as ET

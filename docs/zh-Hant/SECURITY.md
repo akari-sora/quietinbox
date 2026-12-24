@@ -10,7 +10,7 @@
   <https://gitlab.com/aa22396584/quietinbox/-/issues/new?issue[confidential]=true>
 - Email：<aa22396584@gmail.com>，主旨前綴 `[quietinbox security]`。
 
-你會在 7 天內收到確認回覆。請附上重現步驟與 QuietInbox commit。
+你會在 7 天內收到確認回覆。請附上重現步驟，以及 QuietInbox 的版本或 commit。
 報告中絕不可包含真實的私人訊息、通知傾印或復原金鑰。
 
 ## 威脅模型（計畫 §9–§11 摘要）

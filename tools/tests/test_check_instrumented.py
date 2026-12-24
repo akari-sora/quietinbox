@@ -19,6 +19,8 @@ Verifies that the instrumented test gate fails closed against:
 - UTF-8 with BOM encodings
 """
 
+from __future__ import annotations
+
 import os
 import pathlib
 import subprocess
