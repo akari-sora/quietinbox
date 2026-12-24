@@ -7,13 +7,18 @@
 
 | 來源 | Package | Adapter | Adapter 版本 | 狀態 | QuietInbox commit | 來源 versionCode | OS／裝置 | 證據 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| LINE | `jp.naver.line.android` | `line` | 0.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `parsers/apps/src/test/.../LineParserTest.kt` |
-| WhatsApp | `com.whatsapp` | `whatsapp` | 0.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `WhatsAppParserTest.kt` |
-| Telegram | `org.telegram.messenger` | `telegram` | 0.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `TelegramParserTest.kt` |
-| Instagram | `com.instagram.android` | `instagram` | 0.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `InstagramParserTest.kt` |
-| Messenger | `com.facebook.orca` | `messenger` | 0.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `MessengerParserTest.kt` |
-| 其他任何 App | — | `standard` | 1.1.0 | SYNTHETIC_ONLY | HEAD | — | — | `core/parser/src/test/.../StandardParserTest.kt` |
+| LINE | `jp.naver.line.android` | `line` | 0.3.0 | SYNTHETIC_ONLY | HEAD | — | — | `parsers/apps/src/test/.../LineParserTest.kt` |
+| WhatsApp | `com.whatsapp` | `whatsapp` | 0.3.0 | SYNTHETIC_ONLY | HEAD | — | — | `WhatsAppParserTest.kt` |
+| Telegram | `org.telegram.messenger` | `telegram` | 0.3.0 | SYNTHETIC_ONLY | HEAD | — | — | `TelegramParserTest.kt` |
+| Instagram | `com.instagram.android` | `instagram` | 0.3.0 | SYNTHETIC_ONLY | HEAD | — | — | `InstagramParserTest.kt` |
+| Messenger | `com.facebook.orca` | `messenger` | 0.3.0 | SYNTHETIC_ONLY | HEAD | — | — | `MessengerParserTest.kt` |
+| 其他任何 App | — | `standard` | 1.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `core/parser/src/test/.../StandardParserTest.kt` |
 | QuietInbox 合成發布器 | `dev.quietinbox.app.debug` | `standard` | 1.0.0 | REAL_DEVICE_PASSED | afa7818 | 1 | Android 16／Samsung SM-S9280 | 引導流程步驟 4 擷取到 3/3 則訊息（2026-09-06） |
+
+這些版本改了「什麼算訊息」的判斷（都在 QuietInbox 0.2.0）。沒有訊息項目，而且是進行中、類別為 `call`，
+或用了 Android 通話範本的通知，在任何 App 都不算訊息；以前上傳進度會變成某人傳來的「12%」，再來一則
+「13%」。其餘一律保留。只是看起來像系統通知的文字（「Missed call」、「Backup the photos please」）會存成
+訊息並附上警告；以前各 App 的轉接器會直接丟掉。
 
 上表保留為 adapter 層級的合成涵蓋摘要。歷史上的合成發布器觀察早於真實來源流程，不能作為任何來源 App 的證據。
 

@@ -35,7 +35,7 @@ class LineParserTest : FunSpec({
         batch.contentStatus shouldBe ContentStatus.FULL_STRUCTURED
         batch.conversation.shouldNotBeNull().key shouldBe ConversationKey.ShortcutId("sc-line-1")
         batch.parserId shouldBe "line"
-        batch.parserVersion shouldBe "0.2.0"
+        batch.parserVersion shouldBe "0.3.0"
     }
 
     test("LINE specific hidden preview wording is flagged where the standard parser sees plain text") {

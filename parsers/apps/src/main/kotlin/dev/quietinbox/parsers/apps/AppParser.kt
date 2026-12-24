@@ -27,7 +27,7 @@ abstract class AppParser : StandardParser() {
 
     abstract override val id: String
     abstract override val packages: Set<String>
-    override val version: String = "0.2.0"
+    override val version: String = "0.3.0"
 
     /** Templates this adapter models; anything else falls back to the standard behaviour. */
     protected open val supportedTemplates: Set<NotificationTemplate> = setOf(
@@ -44,21 +44,22 @@ abstract class AppParser : StandardParser() {
     /** Body endings such as `sent you a message`, where only the sender name varies. */
     protected open val placeholderSuffixes: Set<String> = emptySet()
 
+    /** What the app calls itself in the title of a notification that is about no conversation. */
+    protected open val ownNames: Set<String> = emptySet()
+
     /** Whole bodies/titles that are app status notices rather than messages. */
     protected open val noticePhrases: Set<String> = emptySet()
 
-    /** Body/title prefixes that mark progress notices, e.g. `backing up`. */
+    /** Body beginnings that mark progress notices, e.g. `backing up`, under one of the [ownNames] or no title. */
     protected open val noticePrefixes: Set<String> = emptySet()
 
     final override fun parse(snapshot: NotificationSnapshot): ParsedBatch {
         val shape = snapshot.shape
         if (shape.isGroupSummary) return super.parse(snapshot)
 
-        val structured = shape.messages.isNotEmpty() ||
-            shape.historicMessages.isNotEmpty() ||
-            shape.textLines.isNotEmpty()
+        val structured = hasItems(shape)
 
-        if (isSystemNotice(shape)) {
+        if (isOngoingOrCall(shape) || isOwnNotice(shape)) {
             // Structured items are never discarded: only a notice *without* items yields zero
             // messages; otherwise the batch is parsed normally and merely flagged.
             if (!structured) return noticeBatch(snapshot)
@@ -77,21 +78,16 @@ abstract class AppParser : StandardParser() {
         return super.parse(snapshot)
     }
 
-    /** Ongoing/call notifications plus the adapter's own status wording. */
-    protected open fun isSystemNotice(shape: NotificationShape): Boolean {
-        if (shape.isOngoing) return true
-        if (shape.category == "call") return true
-        if (shape.template == NotificationTemplate.CALL) return true
-        val body = pickBody(shape)
-        if (body != null && (TextHeuristics.looksLikeSystemNotice(body) || matchesNotice(body))) return true
-        val title = shape.title?.value
-        return title != null && matchesNotice(title)
-    }
-
-    protected fun matchesNotice(text: String): Boolean {
-        val t = foldForMatch(text)
-        if (t.isEmpty()) return false
-        return t in noticePhrases || noticePrefixes.any { t.startsWith(it) }
+    /**
+     * The app's own status wording. What merely begins like it is a notice only when nobody is named:
+     * "Backup the photos please" under a person's name is a message, and so is every one in a group
+     * called "Backup team". Wording shared by all apps is flagged by the standard parser, never dropped.
+     */
+    private fun isOwnNotice(shape: NotificationShape): Boolean {
+        val body = pickBody(shape)?.let(::foldForMatch).orEmpty()
+        val title = shape.title?.value?.let(::foldForMatch).orEmpty()
+        if (body in noticePhrases || title in noticePhrases) return true
+        return (title.isEmpty() || title in ownNames) && noticePrefixes.any { body.startsWith(it) }
     }
 
     /**
@@ -163,23 +159,5 @@ abstract class AppParser : StandardParser() {
         val parts = split(only.body) ?: return base
         warnings += ParseWarning.SENDER_SPLIT_HEURISTIC
         return listOf(only.copy(body = parts.second, sender = SenderCandidate(displayName = parts.first)))
-    }
-
-    private fun noticeBatch(snapshot: NotificationSnapshot): ParsedBatch {
-        val shape = snapshot.shape
-        val warnings = LinkedHashSet<ParseWarning>()
-        if (shape.truncated.isNotEmpty()) warnings += ParseWarning.TRUNCATED_INPUT
-        warnings += ParseWarning.POSSIBLE_SYSTEM_NOTICE
-        val hasText = shape.title != null || shape.text != null || shape.bigText != null
-        return ParsedBatch(
-            conversation = null,
-            messages = emptyList(),
-            summary = null,
-            contentStatus = if (hasText) ContentStatus.NOTIFICATION_TEXT else ContentStatus.EMPTY,
-            identityEvidence = emptyList(),
-            warnings = warnings,
-            parserId = id,
-            parserVersion = version,
-        )
     }
 }

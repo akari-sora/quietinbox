@@ -6,11 +6,11 @@ Five versioned adapters for the sources listed in `KnownSources`, plus the share
 
 | Adapter | `id` | Package | Version |
 | --- | --- | --- | --- |
-| `LineParser` | `line` | `jp.naver.line.android` | `0.2.0` |
-| `WhatsAppParser` | `whatsapp` | `com.whatsapp` | `0.2.0` |
-| `TelegramParser` | `telegram` | `org.telegram.messenger` | `0.2.0` |
-| `InstagramParser` | `instagram` | `com.instagram.android` | `0.2.0` |
-| `MessengerParser` | `messenger` | `com.facebook.orca` | `0.2.0` |
+| `LineParser` | `line` | `jp.naver.line.android` | `0.3.0` |
+| `WhatsAppParser` | `whatsapp` | `com.whatsapp` | `0.3.0` |
+| `TelegramParser` | `telegram` | `org.telegram.messenger` | `0.3.0` |
+| `InstagramParser` | `instagram` | `com.instagram.android` | `0.3.0` |
+| `MessengerParser` | `messenger` | `com.facebook.orca` | `0.3.0` |
 
 `AppParsers.all()` returns them in that order. `ParserRegistry(AppParsers.all())`
 routes each package to its adapter and everything else to `StandardParser`.
@@ -73,17 +73,20 @@ Only fields already present in `NotificationShape` are read: `messages`,
 Applied in this order, before any app-specific behaviour:
 
 1. **Group summaries** (`isGroupSummary`) go straight to `StandardParser`.
-2. **System notices** — `isOngoing`, `category == "call"`, `template == CALL`, the
-   shared `TextHeuristics.looksLikeSystemNotice` rules applied to the body, or one
-   of the adapter's own notice phrases/prefixes applied to the body or title.
+2. **System notices** — `isOngoing`, `category == "call"`, `template == CALL` (these three are
+   `StandardParser`'s own rule, so an app without an adapter gets them too), one of the adapter's
+   own whole notice phrases as the body or title, or one of its own beginnings as the body when the
+   title is empty or the app's own name (`ownNames`).
    * If the notification carries **no** structured items, the batch has zero
      messages, `ParseWarning.POSSIBLE_SYSTEM_NOTICE`, no conversation and no
      identity evidence. `contentStatus` is `NOTIFICATION_TEXT` when any text was
      present, otherwise `EMPTY`.
    * If it **does** carry `MessagingStyle` messages or inbox lines, they are parsed
      normally and only the warning is added. Structured content is never discarded.
-   * Generic notice wording is matched against the body only. Titles are matched
-     against the adapter's own phrases only, so a contact name cannot silence a chat.
+   * Wording all apps share (`TextHeuristics.looksLikeSystemNotice`: "Missed call", "Backup …")
+     never drops anything. The message is kept with `POSSIBLE_SYSTEM_NOTICE`: "Backup the photos
+     please" is a sentence people write. The same holds for an adapter's beginnings under a name,
+     so neither a contact nor a group called "Backup team" can silence a chat.
 3. **Bare summary lines** — a body that `TextHeuristics.parseSummary` recognises,
    in a notification with no `messages`, `historicMessages` or `textLines`, becomes
    a populated `SummaryObservation` with `ContentStatus.SUMMARY_ONLY` and zero

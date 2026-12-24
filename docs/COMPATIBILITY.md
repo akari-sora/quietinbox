@@ -7,13 +7,19 @@ A new source-app version never inherits an older row's status.
 
 | Source | Package | Adapter | Adapter version | Status | QuietInbox commit | Source versionCode | OS / device | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| LINE | `jp.naver.line.android` | `line` | 0.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `parsers/apps/src/test/.../LineParserTest.kt` |
-| WhatsApp | `com.whatsapp` | `whatsapp` | 0.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `WhatsAppParserTest.kt` |
-| Telegram | `org.telegram.messenger` | `telegram` | 0.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `TelegramParserTest.kt` |
-| Instagram | `com.instagram.android` | `instagram` | 0.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `InstagramParserTest.kt` |
-| Messenger | `com.facebook.orca` | `messenger` | 0.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `MessengerParserTest.kt` |
-| Any other app | — | `standard` | 1.1.0 | SYNTHETIC_ONLY | HEAD | — | — | `core/parser/src/test/.../StandardParserTest.kt` |
+| LINE | `jp.naver.line.android` | `line` | 0.3.0 | SYNTHETIC_ONLY | HEAD | — | — | `parsers/apps/src/test/.../LineParserTest.kt` |
+| WhatsApp | `com.whatsapp` | `whatsapp` | 0.3.0 | SYNTHETIC_ONLY | HEAD | — | — | `WhatsAppParserTest.kt` |
+| Telegram | `org.telegram.messenger` | `telegram` | 0.3.0 | SYNTHETIC_ONLY | HEAD | — | — | `TelegramParserTest.kt` |
+| Instagram | `com.instagram.android` | `instagram` | 0.3.0 | SYNTHETIC_ONLY | HEAD | — | — | `InstagramParserTest.kt` |
+| Messenger | `com.facebook.orca` | `messenger` | 0.3.0 | SYNTHETIC_ONLY | HEAD | — | — | `MessengerParserTest.kt` |
+| Any other app | — | `standard` | 1.2.0 | SYNTHETIC_ONLY | HEAD | — | — | `core/parser/src/test/.../StandardParserTest.kt` |
 | QuietInbox synthetic publisher | `dev.quietinbox.app.debug` | `standard` | 1.0.0 | REAL_DEVICE_PASSED | afa7818 | 1 | Android 16 / Samsung SM-S9280 | Onboarding step 4 captured 3/3 messages (2026-09-06) |
+
+What the parsers take for a message changed with these versions (all in QuietInbox 0.2.0). A
+notification without items that is ongoing, of the category `call` or in Android's call template is
+no message, in any app: an upload used to become "12%" and then "13%" from a person. Everything
+else is kept. Text that merely looks like a notice ("Missed call", "Backup the photos please") is a
+message with a warning; the adapters used to drop it.
 
 The table above remains the adapter-level synthetic coverage summary. Its historical synthetic-
 publisher observation predates the real-source protocols and is not evidence for any source app.

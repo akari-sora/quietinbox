@@ -32,6 +32,8 @@ class WhatsAppParser : AppParser() {
         "you have unread messages",
     )
 
+    override val ownNames: Set<String> = setOf("whatsapp")
+
     override val noticePhrases: Set<String> = LocalizedPhrases.checkingForMessages + setOf(
         "whatsapp web is currently active",
         "whatsapp web 目前已啟用",

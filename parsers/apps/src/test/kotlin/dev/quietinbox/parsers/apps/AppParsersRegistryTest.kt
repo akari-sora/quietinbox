@@ -4,9 +4,12 @@ import dev.quietinbox.core.model.Confidence
 import dev.quietinbox.core.model.IdentityEvidenceKind
 import dev.quietinbox.core.model.KnownSources
 import dev.quietinbox.core.model.NotificationShape
+import dev.quietinbox.core.model.ParseWarning
 import dev.quietinbox.core.parser.ParserRegistry
 import dev.quietinbox.core.testing.Fixtures
+import io.kotest.assertions.withClue
 import io.kotest.core.spec.style.FunSpec
+import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
 
@@ -33,12 +36,34 @@ class AppParsersRegistryTest : FunSpec({
         registry.parserFor(Fixtures.snapshot(shape, packageName = "com.example.chat")).id shouldBe "standard"
     }
 
-    test("all() exposes the five adapters at version 0.2.0 and each declares one package") {
+    test("all() exposes the five adapters at version 0.3.0 and each declares one package") {
         val all = AppParsers.all()
         all shouldHaveSize 5
         all.map { it.id } shouldBe routes.map { it.second }
-        all.all { it.version == "0.2.0" } shouldBe true
+        all.all { it.version == "0.3.0" } shouldBe true
         all.all { it.packages.size == 1 } shouldBe true
+    }
+
+    test("no adapter drops what a person typed because it looks like a notice") {
+        AppParsers.all().forEach { parser ->
+            val packageName = parser.packages.first()
+            for (text in listOf("Backup the photos please", "Missed call", "Syncing our calendars later?", "正在備份照片，等等給你")) {
+                withClue("${parser.id}: $text") {
+                    val batch = parser.parse(Fixtures.snapshot(Fixtures.base("Ann", text), packageName = packageName))
+                    batch.messages.map { it.body } shouldBe listOf(text)
+                    batch.warnings shouldContain ParseWarning.POSSIBLE_SYSTEM_NOTICE
+                }
+            }
+        }
+    }
+
+    test("a chat whose name begins like a notice keeps its messages") {
+        val names = mapOf(KnownSources.WHATSAPP to "Backup team", KnownSources.TELEGRAM to "Uploading crew")
+        for ((packageName, name) in names) {
+            val batch = registry.parserFor(Fixtures.snapshot(Fixtures.base(name, "hello"), packageName = packageName))
+                .parse(Fixtures.snapshot(Fixtures.base(name, "hello"), packageName = packageName))
+            batch.messages.map { it.body } shouldBe listOf("hello")
+        }
     }
 
     test("no adapter ever claims a source message id or a verified chat id") {

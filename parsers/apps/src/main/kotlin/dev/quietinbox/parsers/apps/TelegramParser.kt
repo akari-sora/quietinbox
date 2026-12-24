@@ -24,6 +24,8 @@ class TelegramParser : AppParser() {
         "訊息內容已隱藏",
     )
 
+    override val ownNames: Set<String> = setOf("telegram")
+
     override val noticePhrases: Set<String> = setOf(
         "sending",
         "connecting",

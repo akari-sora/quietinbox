@@ -52,7 +52,7 @@ object SourceEvidenceResolver {
             cohort = SourceCohort(
                 packageName = KnownSources.LINE,
                 adapterId = "line",
-                adapterVersion = "0.2.0",
+                adapterVersion = "0.3.0",
             ),
             evidenceSummary = "parsers/apps/.../LineParserTest.kt",
         ),
@@ -62,7 +62,7 @@ object SourceEvidenceResolver {
             cohort = SourceCohort(
                 packageName = KnownSources.WHATSAPP,
                 adapterId = "whatsapp",
-                adapterVersion = "0.2.0",
+                adapterVersion = "0.3.0",
             ),
             evidenceSummary = "parsers/apps/.../WhatsAppParserTest.kt",
         ),
@@ -72,7 +72,7 @@ object SourceEvidenceResolver {
             cohort = SourceCohort(
                 packageName = KnownSources.TELEGRAM,
                 adapterId = "telegram",
-                adapterVersion = "0.2.0",
+                adapterVersion = "0.3.0",
             ),
             evidenceSummary = "parsers/apps/.../TelegramParserTest.kt",
         ),
@@ -82,7 +82,7 @@ object SourceEvidenceResolver {
             cohort = SourceCohort(
                 packageName = KnownSources.INSTAGRAM,
                 adapterId = "instagram",
-                adapterVersion = "0.2.0",
+                adapterVersion = "0.3.0",
             ),
             evidenceSummary = "parsers/apps/.../InstagramParserTest.kt",
         ),
@@ -92,7 +92,7 @@ object SourceEvidenceResolver {
             cohort = SourceCohort(
                 packageName = KnownSources.MESSENGER,
                 adapterId = "messenger",
-                adapterVersion = "0.2.0",
+                adapterVersion = "0.3.0",
             ),
             evidenceSummary = "parsers/apps/.../MessengerParserTest.kt",
         ),

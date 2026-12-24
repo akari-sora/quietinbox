@@ -26,10 +26,13 @@ import dev.quietinbox.core.model.TimestampQuality
  * `BigTextStyle` / base → a single candidate, group summaries → [SummaryObservation].
  *
  * It never claims a source message id (none is public) and never merges conversations.
+ *
+ * A notification without items that is ongoing or about a call is no message ("12%", then "13%").
+ * That is decided by what Android says about it, never by wording: people type "Missed call" too.
  */
 open class StandardParser : NotificationParser {
     override val id: String = "standard"
-    override val version: String = "1.1.0"
+    override val version: String = "1.2.0"
     override val packages: Set<String> = emptySet()
 
     override fun parse(snapshot: NotificationSnapshot): ParsedBatch {
@@ -38,7 +41,11 @@ open class StandardParser : NotificationParser {
         if (shape.truncated.isNotEmpty()) warnings += ParseWarning.TRUNCATED_INPUT
 
         if (shape.isGroupSummary) return summaryBatch(snapshot, warnings)
-        if (shape.messages.isEmpty() && shape.historicMessages.isEmpty() && shape.textLines.isEmpty()) {
+        if (isOngoingOrCall(shape)) {
+            if (!hasItems(shape)) return noticeBatch(snapshot)
+            warnings += ParseWarning.POSSIBLE_SYSTEM_NOTICE
+        }
+        if (!hasItems(shape)) {
             val body = pickBody(shape)
             // Only a number of messages: stored as that, so that the inbox can say what is missing.
             TextHeuristics.parseSummary(body)?.let { return countBatch(snapshot, body.orEmpty(), it, warnings) }
@@ -82,6 +89,32 @@ open class StandardParser : NotificationParser {
      * split by, so the two cannot disagree about which body they looked at.
      */
     protected open fun wholeMessagesLost(shape: NotificationShape, messages: List<MessageCandidate>): Boolean = false
+
+    protected fun hasItems(shape: NotificationShape): Boolean =
+        shape.messages.isNotEmpty() || shape.historicMessages.isNotEmpty() || shape.textLines.isNotEmpty()
+
+    /** Calls, uploads, players: a notification that stands for something running, by Android's own marks. */
+    protected fun isOngoingOrCall(shape: NotificationShape): Boolean =
+        shape.isOngoing || shape.category == "call" || shape.template == NotificationTemplate.CALL
+
+    /** A status notice: nothing in it is stored as a message. */
+    protected fun noticeBatch(snapshot: NotificationSnapshot): ParsedBatch {
+        val shape = snapshot.shape
+        val warnings = LinkedHashSet<ParseWarning>()
+        if (shape.truncated.isNotEmpty()) warnings += ParseWarning.TRUNCATED_INPUT
+        warnings += ParseWarning.POSSIBLE_SYSTEM_NOTICE
+        val hasText = shape.title != null || shape.text != null || shape.bigText != null
+        return ParsedBatch(
+            conversation = null,
+            messages = emptyList(),
+            summary = null,
+            contentStatus = if (hasText) ContentStatus.NOTIFICATION_TEXT else ContentStatus.EMPTY,
+            identityEvidence = emptyList(),
+            warnings = warnings,
+            parserId = id,
+            parserVersion = version,
+        )
+    }
 
     protected open fun summaryBatch(snapshot: NotificationSnapshot, warnings: MutableSet<ParseWarning>): ParsedBatch {
         val shape = snapshot.shape
@@ -231,7 +264,7 @@ open class StandardParser : NotificationParser {
         val shape = snapshot.shape
         val bounded = pickBodyBounded(shape) ?: return emptyList()
         val body = bounded.value
-        if (TextHeuristics.looksLikeSystemNotice(body) || TextHeuristics.looksLikeSystemNotice(shape.title?.value) || shape.isOngoing) {
+        if (TextHeuristics.looksLikeSystemNotice(body) || TextHeuristics.looksLikeSystemNotice(shape.title?.value)) {
             warnings += ParseWarning.POSSIBLE_SYSTEM_NOTICE
         }
         val (ts, quality) = timestamp(null, snapshot)

@@ -2,6 +2,7 @@ package dev.quietinbox.core.parser
 
 import dev.quietinbox.core.model.ContentStatus
 import dev.quietinbox.core.model.MessageKind
+import dev.quietinbox.core.model.NotificationTemplate
 import dev.quietinbox.core.model.ParseWarning
 import dev.quietinbox.core.model.TimestampQuality
 import dev.quietinbox.core.model.NotificationSnapshot
@@ -123,8 +124,37 @@ class StandardParserTest : FunSpec({
         batch.contentStatus shouldBe ContentStatus.EMPTY
     }
 
-    test("system notice is flagged") {
-        val batch = parser.parse(Fixtures.snapshot(Fixtures.base("Alice", "Missed call")))
+    test("wording that looks like a notice is flagged and kept: people type it too") {
+        for (text in listOf("Missed call", "Backup the photos please", "正在備份照片，等等給你")) {
+            val batch = parser.parse(Fixtures.snapshot(Fixtures.base("Alice", text)))
+            batch.messages.map { it.body } shouldBe listOf(text)
+            batch.warnings shouldContain ParseWarning.POSSIBLE_SYSTEM_NOTICE
+        }
+    }
+
+    test("a running progress or call notification is no message") {
+        val notices = listOf(
+            Fixtures.base("Uploading", "12%", isOngoing = true),
+            Fixtures.base("Uploading", "13%", isOngoing = true),
+            Fixtures.base("Alice", "Ringing", category = "call"),
+            Fixtures.base("Alice", "00:12").copy(template = NotificationTemplate.CALL),
+        )
+        for (shape in notices) {
+            val batch = parser.parse(Fixtures.snapshot(shape))
+            batch.messages.shouldBeEmpty()
+            batch.summary shouldBe null
+            batch.contentStatus shouldBe ContentStatus.NOTIFICATION_TEXT
+            batch.warnings shouldContain ParseWarning.POSSIBLE_SYSTEM_NOTICE
+        }
+    }
+
+    test("an ongoing notification with messages in it keeps them") {
+        val shape = Fixtures.messaging(conversationTitle = "Alice") {
+            message("Alice", "still here", 1_000)
+            message("Alice", "12%", 2_000)
+        }.copy(isOngoing = true)
+        val batch = parser.parse(Fixtures.snapshot(shape))
+        batch.messages.map { it.body } shouldBe listOf("still here", "12%")
         batch.warnings shouldContain ParseWarning.POSSIBLE_SYSTEM_NOTICE
     }
 
