@@ -133,8 +133,8 @@ class LockedPhone : ExternalResource() {
         const val PIN = "2580"
         const val WAIT = 15_000L
 
-        /** One second more than the app allows an absence to be. */
-        const val LONG = 16_000L
+        /** The app allows 15 seconds, and Android 16 tells it more than a second late that it was left. */
+        const val LONG = 18_000L
         const val MIA = "Mia Lin"
 
         /** The title the app gives the system's page. */
