@@ -10,6 +10,7 @@ import dev.quietinbox.core.model.NotificationSnapshot
 import dev.quietinbox.core.model.TruncationFlag
 import dev.quietinbox.core.model.ParsedBatch
 import dev.quietinbox.core.model.SearchNormalizer
+import dev.quietinbox.core.model.SummaryObservation
 import dev.quietinbox.core.model.TimestampQuality
 import dev.quietinbox.core.reconcile.Decision
 import dev.quietinbox.core.reconcile.KnownKind
@@ -31,7 +32,9 @@ import dev.quietinbox.core.model.GapPrecision
 import dev.quietinbox.core.model.GapReason
 import dev.quietinbox.platform.storage.db.GapIntervalEntity
 import dev.quietinbox.platform.storage.db.ObservationLinkEntity
+import dev.quietinbox.platform.storage.db.QuietInboxDatabase
 import dev.quietinbox.platform.storage.db.SearchTokenEntity
+import dev.quietinbox.platform.storage.db.SummaryMark
 import dev.quietinbox.platform.storage.db.SummaryObservationEntity
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
@@ -455,25 +458,16 @@ open class IngestRepository @Inject constructor(
         val db = holder.db()
         val now = snapshot.observedAtEpochMs
         return db.withTransaction {
-            var summaryRecorded = false
-            if (batch.summary != null) {
-                db.healthDao().insertSummary(
-                    SummaryObservationEntity(
-                        packageName = snapshot.source.packageName,
-                        observedAtEpochMs = now,
-                        messageCount = batch.summary?.messageCount,
-                        conversationCount = batch.summary?.conversationCount,
-                        eventId = snapshot.eventId,
-                    ),
-                )
-                summaryRecorded = true
-            }
+            val summaryRecorded = batch.summary != null
+            batch.summary?.let { recordSummary(db, snapshot, it) }
 
             if (identity == null || reconcile == null || reconcile.decisions.isEmpty()) {
                 lossOnCommit?.invoke()
                 db.journalDao().setState(snapshot.eventId, "COMMITTED", null)
                 return@withTransaction CommitOutcome(null, emptyList(), emptyList(), emptyList(), 0, summaryRecorded)
             }
+
+            db.healthDao().coverSummaries(identity.scope.packageName, identity.scope.profileKey, now - SummaryMark.NEAR_MS, now + SummaryMark.NEAR_MS)
 
             val convDao = db.conversationDao()
             val existing = convDao.find(identity.scope.packageName, identity.scope.profileKey, identity.scope.accountKey, identity.identityKey)
@@ -687,7 +681,37 @@ open class IngestRepository @Inject constructor(
         }
     }
 
-    private suspend fun indexTokens(db: dev.quietinbox.platform.storage.db.QuietInboxDatabase, messageId: Long, body: String) {
+    /**
+     * One row for each bare count, and one for each group summary however often it is posted: see
+     * [SummaryMark]. A summary that was explained once is posted again whenever one of its chats is
+     * dismissed, so only a number that grew can mean messages nobody saw. A loss stays where it was
+     * first noticed.
+     */
+    private suspend fun recordSummary(db: QuietInboxDatabase, snapshot: NotificationSnapshot, summary: SummaryObservation) {
+        val dao = db.healthDao()
+        val source = snapshot.source
+        val now = snapshot.observedAtEpochMs
+        fun row(eventId: String) = SummaryObservationEntity(
+            packageName = source.packageName,
+            observedAtEpochMs = now,
+            messageCount = summary.messageCount,
+            conversationCount = summary.conversationCount,
+            eventId = eventId,
+        )
+        if (!snapshot.shape.isGroupSummary) {
+            dao.insertSummary(row(SummaryMark.COUNT + snapshot.eventId))
+            return
+        }
+        val key = "${source.profileKey}#${snapshot.notificationKey}"
+        val old = dao.summary(listOf(SummaryMark.GROUP + key, SummaryMark.COVERED + key))
+        if (old != null && old.eventId.startsWith(SummaryMark.GROUP)) return
+        val grew = old == null || (old.messageCount ?: Int.MAX_VALUE) < (summary.messageCount ?: 0)
+        val covered = !grew || dao.chatReadBetween(source.packageName, source.profileKey, now - SummaryMark.NEAR_MS, now + SummaryMark.NEAR_MS)
+        val row = row((if (covered) SummaryMark.COVERED else SummaryMark.GROUP) + key)
+        if (old == null) dao.insertSummary(row) else dao.updateSummary(row.copy(id = old.id))
+    }
+
+    private suspend fun indexTokens(db: QuietInboxDatabase, messageId: Long, body: String) {
         val tokens = SearchNormalizer.tokens(SearchNormalizer.normalize(body))
         if (tokens.isEmpty()) return
         db.searchDao().insertTokens(tokens.map { SearchTokenEntity(it, messageId) })

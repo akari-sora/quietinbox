@@ -191,7 +191,7 @@
     <string name="health_overflow">満杯で保存できず</string>
     <string name="health_dropped">アクセス終了後に無視</string>
     <string name="health_pending_journal">保存待ち</string>
-    <string name="health_vault_locked">鍵を使えないため、暗号化された保管庫がロックされています。新しいものは保存されていません。</string>
+    <string name="health_vault_locked">暗号化された保管庫を開けませんでした。新しいものは保存されていません。</string>
     <string name="health_degraded_overflow">通知が一度に多く届いたため、一部を保存できませんでした。件数は分かりません。</string>
     <string name="health_degraded_error">エラーのため記録が止まりました。保存できなかった件数は分かりません。</string>
     <string name="health_sources_title">アプリ</string>
@@ -295,13 +295,25 @@
     <string name="section_privacy">プライバシーとセキュリティ</string>
     <string name="ui_lock">アプリをロック</string>
     <string name="ui_lock_desc">QuietInbox を開く前に画面ロックか指紋を求めます。記録はバックグラウンドで続きます。画面を隠すためのもので、二重の暗号化ではありません。</string>
+    <string name="ui_lock_needs_screen_lock">このデバイスには画面ロックがないため、確認に使えるものがありません。先にシステムの設定で PIN、パターン、パスワードのいずれかを設定してから、オンにしてください。</string>
+    <string name="ui_lock_not_working">このデバイスには画面ロックがなくなったため、QuietInbox は確認なしで開きます。システムの設定で画面ロックを設定してください。</string>
     <string name="screenshot_protection">スクリーンショットをブロック</string>
     <string name="screenshot_protection_desc">最近使ったアプリの一覧で内容を隠し、ほとんどの端末でスクリーンショットを防ぎます。</string>
     <string name="section_retention">コピーの保存期間</string>
     <plurals name="retention_days">
         <item quantity="other">コピーを %1$d 日間保存</item>
     </plurals>
-    <string name="retention_desc">古いコピーは、編集履歴や画像も含めてバックグラウンドで削除されます。削除したデータは、上書きされるまでストレージに残ることがあります。</string>
+    <string name="retention_desc">古いコピーは、編集履歴や画像も含めてバックグラウンドで削除されます。変更は、保存済みのコピーにも適用されます。削除したデータは、上書きされるまでストレージに残ることがあります。</string>
+    <plurals name="retention_ask_title">
+        <item quantity="other">%1$d 件のコピーを削除しますか？</item>
+    </plurals>
+    <plurals name="retention_ask_body">
+        <item quantity="other">%1$d 日より古いコピーを、編集履歴や画像も含めて今すぐ削除します。元に戻すことはできません。</item>
+    </plurals>
+    <plurals name="retention_outlive">
+        <item quantity="other">これより古い保存済みのコピーが %1$d 件あります。</item>
+    </plurals>
+    <string name="retention_delete_now">今すぐ削除</string>
     <plurals name="journal_ttl">
         <item quantity="other">未処理の通知を %1$d 時間保管</item>
     </plurals>
@@ -334,7 +346,11 @@
     <string name="backup_import_desc">バックアップ全体を確認してから、この端末のコピーに追加します。削除したコピーが戻ることがあります。復元したアプリは最初はオフなので、「記録」でオンにしてください。</string>
     <string name="backup_abort">中止</string>
     <string name="backup_stopped">中止しました。何も変更していません。</string>
+    <string name="backup_export_running">バックアップを書き出しています…</string>
+    <string name="backup_import_running">バックアップを復元しています…</string>
     <string name="backup_export_stopped">中止しました。ファイルは不完全な可能性があります。</string>
+    <string name="backup_export_stopped_clean">中止しました。バックアップは保存されていません。</string>
+    <string name="backup_export_failed">バックアップを保存できませんでした。もう一度試すか、別の場所を選んでください。</string>
     <string name="backup_import_key_prompt">バックアップを作成した端末の復旧キーを入力してください</string>
     <string name="backup_result_ok">完了しました。会話: %1$d、メッセージ: %2$d、画像: %3$d</string>
     <plurals name="backup_result_partial_media">
@@ -343,13 +359,14 @@
     <plurals name="restore_result_partial_media">
         <item quantity="other">このバックアップの画像 %1$d 枚を復元できませんでした。該当するメッセージに印を付けています。</item>
     </plurals>
+    <string name="backup_result_not_restorable">ファイルは完全ですが、大きすぎてこのバージョンの QuietInbox では復元できません。古いスマートフォンを手元に残しておいてください。</string>
     <string name="backup_failed_no_key">復旧キーがありません。</string>
     <string name="backup_failed_key">復旧キーが違うか、ファイルが変更されているか、不完全です。</string>
     <string name="backup_failed_truncated">バックアップファイルが不完全です。</string>
     <string name="backup_failed_io">ファイルを読み書きできませんでした。書き出しの途中だった場合は、そのファイルを使わず、もう一度書き出してください。</string>
     <string name="backup_failed_version">QuietInbox で読み取れないバージョンのバックアップです。</string>
     <string name="backup_failed_counts">バックアップファイルが壊れています。内容がファイル自身の一覧と一致しません。</string>
-    <string name="backup_failed_too_large">バックアップが大きすぎます。</string>
+    <string name="backup_failed_too_large">このバックアップは大きすぎて、このバージョンの QuietInbox では復元できません。何も変更していません。ファイルと古いスマートフォンを手元に残しておいてください。</string>
     <string name="backup_failed_vault">保管庫がロックされています。</string>
     <string name="backup_failed_maintenance">リセットまたは復元の実行中です。終わってからもう一度お試しください。</string>
     <string name="backup_failed_low_space">空き容量が足りず、このバックアップを復元できません。何も変更していません。</string>
@@ -385,6 +402,7 @@
     <string name="about_offline">インターネット権限なし · 利用状況の収集なし · クラッシュ報告なし</string>
     <string name="about_limitations">既知の制限</string>
     <string name="about_limitations_body">• QuietInbox が見られるのは、アプリが通知として出した内容だけです。画面で開いているチャットは通知を出さないことがあり、何件抜けたかは誰にも分かりません。\n• プレビューが隠されている場合は、代わりの文だけを保存します。\n• アプリが固定の識別子を渡さない場合、同じ名前の連絡先は別々に扱います。\n• 識別子も時刻もない同じ内容のメッセージには「重複の可能性」と付けます。\n• LINE、WhatsApp、Telegram、Instagram、Messenger への対応は、架空のメッセージでのみテストしています。</string>
+    <string name="about_privacy">プライバシー ポリシー</string>
     <string name="about_licenses">オープンソースライセンス</string>
     <string name="about_licenses_body">QuietInbox は GPL-3.0-or-later で提供されています。サードパーティ コンポーネント: AndroidX（Apache-2.0）、Kotlin（Apache-2.0）、Dagger/Hilt（Apache-2.0）、SQLCipher for Android（BSD）、Tink（Apache-2.0）、kotlinx ライブラリ（Apache-2.0）。</string>
     <string name="about_source">ソースコードと問題報告: gitlab.com/aa22396584/quietinbox</string>
@@ -431,9 +449,11 @@
     <string name="vault_reset_confirm_body">保管庫を開けないため、削除します。バックアップがあれば、後で復元できます。</string>
     <string name="vault_failure_invalidated">鍵が無効です</string>
     <string name="vault_failure_tampered">鍵ファイルを読み取れません</string>
-    <string name="vault_failure_unavailable">キーストアを利用できません: %1$s</string>
+    <string name="vault_failure_unavailable">スマートフォンのキーストアが応答しません</string>
+    <string name="vault_not_opened">保管庫を開けませんでした。何も削除していません。空き容量がない場合は、容量を空けてからもう一度お試しください。</string>
+    <string name="vault_free_space">空き容量: %1$s</string>
+    <string name="vault_not_a_database">保管庫のファイルが、このスマートフォンの鍵と合わないか、壊れています。何も削除していません。もう一度試しても、おそらく開けません。新しく始めてから、バックアップを復元できます。</string>
     <string name="lock_title">QuietInbox はロックされています</string>
     <string name="lock_button">ロック解除</string>
     <string name="lock_prompt_title">QuietInbox のロックを解除</string>
-    <string name="lock_unavailable">画面ロックが設定されていないため、アプリのロックは使えません。</string>
 </resources>

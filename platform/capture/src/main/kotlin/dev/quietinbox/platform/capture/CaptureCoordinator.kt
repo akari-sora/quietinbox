@@ -359,6 +359,7 @@ class CaptureCoordinator @Inject constructor(
         val resync = runCatching { service.activeNotifications?.toList() }.getOrNull().orEmpty()
         // One coroutine: windows must be closed before the active-notification resync is queued.
         scope.launch {
+            guarded { vault.retryIfItMayPass() }
             guarded { restorePause() }
             guarded {
                 // A pause has ended its session: one opened now would look like capture went on.

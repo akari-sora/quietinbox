@@ -216,7 +216,7 @@ class DeletionGraphTest {
         // A deletion token, a summary, a diagnostic and a pending journal row, all owned by the source.
         val scoped = db.conversationDao().get(out.conversationId!!)!!
         db.suppressionDao().upsert(dev.quietinbox.platform.storage.db.DeletionSuppressionEntity("${scoped.packageName}|${scoped.profileKey}#${scoped.identityKey}", "fp", Long.MAX_VALUE))
-        db.healthDao().insertSummary(dev.quietinbox.platform.storage.db.SummaryObservationEntity(packageName = pkg, observedAtEpochMs = 1L, messageCount = 3, conversationCount = 1, eventId = "s1"))
+        db.healthDao().insertSummary(dev.quietinbox.platform.storage.db.SummaryObservationEntity(packageName = pkg, observedAtEpochMs = 1L, messageCount = 3, conversationCount = 1, eventId = "count:s1"))
         ingest.diagnostic("PARSE_WARNINGS", "x", pkg, 1L)
         val pending = bigText("Alice", "never committed", "r-pending", "t9", pkg = pkg)
         ingest.journal(pending, "gen", 60_000) shouldBe true

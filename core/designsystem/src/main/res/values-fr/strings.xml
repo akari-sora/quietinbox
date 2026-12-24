@@ -201,7 +201,7 @@
     <string name="health_overflow">perdues, file pleine</string>
     <string name="health_dropped">ignorées après la fin de l’accès</string>
     <string name="health_pending_journal">à enregistrer</string>
-    <string name="health_vault_locked">Le coffre chiffré est verrouillé, car sa clé est inutilisable. Rien de nouveau n’est enregistré.</string>
+    <string name="health_vault_locked">Le coffre chiffré n’a pas pu être ouvert. Rien de nouveau n’est enregistré.</string>
     <string name="health_degraded_overflow">Trop de notifications sont arrivées en même temps ; certaines n’ont pas été enregistrées. On ignore combien.</string>
     <string name="health_degraded_error">La capture s’est arrêtée après une erreur. On ignore combien de messages ont été manqués.</string>
     <string name="health_sources_title">Applis</string>
@@ -305,6 +305,8 @@
     <string name="section_privacy">Confidentialité et sécurité</string>
     <string name="ui_lock">Verrouiller l’appli</string>
     <string name="ui_lock_desc">Demande le verrouillage de l’écran ou l’empreinte avant d’ouvrir QuietInbox. La capture continue en arrière-plan. Cela cache seulement l’écran ; ce n’est pas un second chiffrement.</string>
+    <string name="ui_lock_needs_screen_lock">Cet appareil n’a pas de verrouillage de l’écran : il n’y a donc rien à demander. Définissez d’abord un code, un schéma ou un mot de passe dans les paramètres du système, puis activez cette option.</string>
+    <string name="ui_lock_not_working">Cet appareil n’a plus de verrouillage de l’écran : QuietInbox s’ouvre donc sans rien demander. Définissez-en un dans les paramètres du système.</string>
     <string name="screenshot_protection">Bloquer les captures d’écran</string>
     <string name="screenshot_protection_desc">Masque le contenu dans la liste des applis récentes et empêche les captures d’écran sur la plupart des appareils.</string>
     <string name="section_retention">Durée de conservation des copies</string>
@@ -313,7 +315,23 @@
         <item quantity="many">Garder les copies %1$d jours</item>
         <item quantity="other">Garder les copies %1$d jours</item>
     </plurals>
-    <string name="retention_desc">Les copies plus anciennes sont supprimées en arrière-plan, avec leurs modifications et leurs images. Des données supprimées peuvent rester dans la mémoire de l’appareil jusqu’à ce qu’elles soient écrasées.</string>
+    <string name="retention_desc">Les copies plus anciennes sont supprimées en arrière-plan, avec leurs modifications et leurs images. Un changement vaut aussi pour les copies déjà enregistrées. Des données supprimées peuvent rester dans la mémoire de l’appareil jusqu’à ce qu’elles soient écrasées.</string>
+    <plurals name="retention_ask_title">
+        <item quantity="one">Supprimer %1$d copie ?</item>
+        <item quantity="many">Supprimer %1$d copies ?</item>
+        <item quantity="other">Supprimer %1$d copies ?</item>
+    </plurals>
+    <plurals name="retention_ask_body">
+        <item quantity="one">Les copies de plus de %1$d jour sont supprimées maintenant, avec leurs modifications et leurs images. C’est irréversible.</item>
+        <item quantity="many">Les copies de plus de %1$d jours sont supprimées maintenant, avec leurs modifications et leurs images. C’est irréversible.</item>
+        <item quantity="other">Les copies de plus de %1$d jours sont supprimées maintenant, avec leurs modifications et leurs images. C’est irréversible.</item>
+    </plurals>
+    <plurals name="retention_outlive">
+        <item quantity="one">%1$d copie enregistrée est plus ancienne.</item>
+        <item quantity="many">%1$d copies enregistrées sont plus anciennes.</item>
+        <item quantity="other">%1$d copies enregistrées sont plus anciennes.</item>
+    </plurals>
+    <string name="retention_delete_now">Supprimer maintenant</string>
     <plurals name="journal_ttl">
         <item quantity="one">Garder les notifications non traitées %1$d heure</item>
         <item quantity="many">Garder les notifications non traitées %1$d heures</item>
@@ -350,7 +368,11 @@
     <string name="backup_import_desc">Vérifie toute la sauvegarde, puis l’ajoute aux copies de cet appareil. Des copies que vous aviez supprimées peuvent revenir. Les applis restaurées sont d’abord désactivées ; activez-les dans Capture.</string>
     <string name="backup_abort">Arrêter</string>
     <string name="backup_stopped">Arrêté. Rien n’a été modifié.</string>
+    <string name="backup_export_running">Écriture de la sauvegarde…</string>
+    <string name="backup_import_running">Restauration de la sauvegarde…</string>
     <string name="backup_export_stopped">Arrêté. Le fichier est peut-être incomplet.</string>
+    <string name="backup_export_stopped_clean">Arrêté. Aucune sauvegarde n’a été enregistrée.</string>
+    <string name="backup_export_failed">La sauvegarde n’a pas pu être enregistrée. Réessayez ou choisissez un autre emplacement.</string>
     <string name="backup_import_key_prompt">Saisissez la clé de récupération de l’appareil qui a créé la sauvegarde</string>
     <string name="backup_result_ok">Terminé. Conversations : %1$d, messages : %2$d, images : %3$d.</string>
     <plurals name="backup_result_partial_media">
@@ -363,13 +385,14 @@
         <item quantity="many">%1$d images de cette sauvegarde n’ont pas pu être restaurées ; leurs messages sont signalés.</item>
         <item quantity="other">%1$d images de cette sauvegarde n’ont pas pu être restaurées ; leurs messages sont signalés.</item>
     </plurals>
+    <string name="backup_result_not_restorable">Le fichier est complet, mais trop volumineux pour être restauré par cette version de QuietInbox. Gardez l’ancien téléphone.</string>
     <string name="backup_failed_no_key">Il n’y a pas de clé de récupération.</string>
     <string name="backup_failed_key">La clé de récupération est incorrecte, ou le fichier est modifié ou incomplet.</string>
     <string name="backup_failed_truncated">Le fichier de sauvegarde est incomplet.</string>
     <string name="backup_failed_io">Le fichier n’a pas pu être lu ou écrit. Si vous étiez en train d’exporter, ne vous fiez pas à ce fichier ; recommencez l’export.</string>
     <string name="backup_failed_version">Cette sauvegarde vient d’une version que QuietInbox ne peut pas lire.</string>
     <string name="backup_failed_counts">Le fichier de sauvegarde est endommagé : son contenu ne correspond pas à sa propre liste.</string>
-    <string name="backup_failed_too_large">La sauvegarde est trop volumineuse.</string>
+    <string name="backup_failed_too_large">Cette sauvegarde est trop volumineuse pour être restaurée par cette version de QuietInbox. Rien n’a été modifié. Gardez le fichier et l’ancien téléphone.</string>
     <string name="backup_failed_vault">Le coffre est verrouillé.</string>
     <string name="backup_failed_maintenance">Une réinitialisation ou une restauration est en cours. Réessayez ensuite.</string>
     <string name="backup_failed_low_space">Il n’y a pas assez d’espace libre pour restaurer cette sauvegarde. Rien n’a été modifié.</string>
@@ -407,6 +430,7 @@
     <string name="about_offline">Aucun accès à Internet · aucune mesure d’audience · aucun rapport de plantage</string>
     <string name="about_limitations">Limites connues</string>
     <string name="about_limitations_body">• QuietInbox ne voit que ce qu’une appli publie sous forme de notification. Une discussion ouverte à l’écran peut ne rien publier, et personne ne peut dire combien a été manqué.\n• Si un aperçu est masqué, seul le texte de remplacement est enregistré.\n• Les contacts du même nom restent séparés quand l’appli ne fournit pas d’identifiant fixe.\n• Les messages identiques sans identifiant ni heure sont signalés comme doublons possibles.\n• La prise en charge de LINE, WhatsApp, Telegram, Instagram et Messenger n’a été testée qu’avec des messages inventés.</string>
+    <string name="about_privacy">Règles de confidentialité</string>
     <string name="about_licenses">Licences open source</string>
     <string name="about_licenses_body">QuietInbox est sous licence GPL-3.0-or-later. Composants tiers : AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), bibliothèques kotlinx (Apache-2.0).</string>
     <string name="about_source">Code source et problèmes : gitlab.com/aa22396584/quietinbox</string>
@@ -453,9 +477,11 @@
     <string name="vault_reset_confirm_body">Le coffre ne peut pas être ouvert et sera supprimé. Si vous avez une sauvegarde, vous pourrez la restaurer ensuite.</string>
     <string name="vault_failure_invalidated">la clé n’est plus valide</string>
     <string name="vault_failure_tampered">le fichier de clé est illisible</string>
-    <string name="vault_failure_unavailable">le stockage des clés est indisponible : %1$s</string>
+    <string name="vault_failure_unavailable">le stockage des clés du téléphone ne répond pas</string>
+    <string name="vault_not_opened">Le coffre n’a pas pu être ouvert. Rien n’a été supprimé. Si le téléphone est plein, libérez de l’espace et réessayez.</string>
+    <string name="vault_free_space">Espace libre : %1$s</string>
+    <string name="vault_not_a_database">Le fichier du coffre ne correspond pas à la clé de ce téléphone, ou il est endommagé. Rien n’a été supprimé. Réessayer ne servira sans doute à rien ; vous pouvez repartir de zéro, puis restaurer une sauvegarde.</string>
     <string name="lock_title">QuietInbox est verrouillé</string>
     <string name="lock_button">Déverrouiller</string>
     <string name="lock_prompt_title">Déverrouiller QuietInbox</string>
-    <string name="lock_unavailable">Aucun verrouillage d’écran n’est configuré : l’appli ne peut pas être verrouillée.</string>
 </resources>

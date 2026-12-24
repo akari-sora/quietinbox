@@ -294,6 +294,31 @@ data class SearchTokenEntity(
     val messageId: Long,
 )
 
+/**
+ * What a row of `summary_observation` stands for, written in front of its [SummaryObservationEntity.eventId].
+ *
+ * An app that groups its notifications has to post a summary beside its chats, so a group summary is
+ * a loss only when no chat of the same app was read around the same time. That is settled when the
+ * rows are written, from both sides, because the summary may come first; asked at the time of counting
+ * it would come out as a loss again as soon as the user deletes the chat or its copies expire.
+ *
+ * Rows without a mark are from releases up to 0.1.5, which wrote one for every post of every group
+ * summary. What they stood for is not known any more, so they are not counted.
+ */
+object SummaryMark {
+    /** The group summary of a notification key, and nothing was read beside it: a loss. */
+    const val GROUP = "group:"
+
+    /** The same with its chats: no loss. */
+    const val COVERED = "covered:"
+
+    /** A notification that is no group summary and holds nothing but a count ("3 new messages"): a loss. */
+    const val COUNT = "count:"
+
+    /** How far apart a summary and its chats may arrive. */
+    const val NEAR_MS = 60_000L
+}
+
 /** Summary-only observations ("5 new messages") that have no conversation body. */
 @Entity(tableName = "summary_observation", indices = [Index("observedAtEpochMs")])
 data class SummaryObservationEntity(
@@ -302,6 +327,7 @@ data class SummaryObservationEntity(
     val observedAtEpochMs: Long,
     val messageCount: Int?,
     val conversationCount: Int?,
+    /** A [SummaryMark] with the notification key or the event id behind it. */
     val eventId: String,
 )
 

@@ -206,7 +206,7 @@
     <string name="health_overflow">потеряно, очередь была полна</string>
     <string name="health_dropped">пропущено после отключения доступа</string>
     <string name="health_pending_journal">ждёт сохранения</string>
-    <string name="health_vault_locked">Зашифрованное хранилище заблокировано: его ключ нельзя использовать. Новое не сохраняется.</string>
+    <string name="health_vault_locked">Не удалось открыть зашифрованное хранилище. Новое не сохраняется.</string>
     <string name="health_degraded_overflow">Пришло слишком много уведомлений сразу, и часть не сохранилась. Сколько, неизвестно.</string>
     <string name="health_degraded_error">Запись остановилась из-за ошибки. Сколько сообщений пропущено, неизвестно.</string>
     <string name="health_sources_title">Приложения</string>
@@ -310,6 +310,8 @@
     <string name="section_privacy">Конфиденциальность и безопасность</string>
     <string name="ui_lock">Блокировка приложения</string>
     <string name="ui_lock_desc">Перед открытием QuietInbox запрашивает блокировку экрана или отпечаток. Запись продолжается в фоне. Блокировка лишь скрывает содержимое, но не добавляет второго слоя шифрования.</string>
+    <string name="ui_lock_needs_screen_lock">На этом устройстве нет блокировки экрана, поэтому запрашивать нечего. Сначала задайте PIN-код, графический ключ или пароль в настройках системы, а потом включите этот параметр.</string>
+    <string name="ui_lock_not_working">На этом устройстве больше нет блокировки экрана, поэтому QuietInbox открывается без запроса. Задайте её в настройках системы.</string>
     <string name="screenshot_protection">Запрет скриншотов</string>
     <string name="screenshot_protection_desc">Скрывает содержимое в списке недавних приложений и не даёт делать скриншоты на большинстве устройств.</string>
     <string name="section_retention">Сколько хранить копии</string>
@@ -319,7 +321,26 @@
         <item quantity="many">Хранить копии %1$d дней</item>
         <item quantity="other">Хранить копии %1$d дня</item>
     </plurals>
-    <string name="retention_desc">Более старые копии удаляются в фоне вместе с правками и изображениями. Удалённые данные могут оставаться в памяти устройства, пока их не перезапишут.</string>
+    <string name="retention_desc">Более старые копии удаляются в фоне вместе с правками и изображениями. Изменение срока действует и на уже сохранённые копии. Удалённые данные могут оставаться в памяти устройства, пока их не перезапишут.</string>
+    <plurals name="retention_ask_title">
+        <item quantity="one">Удалить %1$d копию?</item>
+        <item quantity="few">Удалить %1$d копии?</item>
+        <item quantity="many">Удалить %1$d копий?</item>
+        <item quantity="other">Удалить %1$d копии?</item>
+    </plurals>
+    <plurals name="retention_ask_body">
+        <item quantity="one">Копии старше %1$d дня будут удалены сейчас вместе с правками и изображениями. Отменить это нельзя.</item>
+        <item quantity="few">Копии старше %1$d дней будут удалены сейчас вместе с правками и изображениями. Отменить это нельзя.</item>
+        <item quantity="many">Копии старше %1$d дней будут удалены сейчас вместе с правками и изображениями. Отменить это нельзя.</item>
+        <item quantity="other">Копии старше %1$d дня будут удалены сейчас вместе с правками и изображениями. Отменить это нельзя.</item>
+    </plurals>
+    <plurals name="retention_outlive">
+        <item quantity="one">%1$d сохранённая копия старше этого срока.</item>
+        <item quantity="few">%1$d сохранённые копии старше этого срока.</item>
+        <item quantity="many">%1$d сохранённых копий старше этого срока.</item>
+        <item quantity="other">%1$d сохранённой копии старше этого срока.</item>
+    </plurals>
+    <string name="retention_delete_now">Удалить сейчас</string>
     <plurals name="journal_ttl">
         <item quantity="one">Хранить необработанные уведомления %1$d час</item>
         <item quantity="few">Хранить необработанные уведомления %1$d часа</item>
@@ -358,7 +379,11 @@
     <string name="backup_import_desc">Проверяет всю резервную копию и добавляет её к копиям на этом устройстве. Могут вернуться копии, которые вы удалили. Восстановленные приложения сначала выключены; включите их в разделе «Запись».</string>
     <string name="backup_abort">Остановить</string>
     <string name="backup_stopped">Остановлено. Ничего не изменено.</string>
+    <string name="backup_export_running">Резервная копия записывается…</string>
+    <string name="backup_import_running">Резервная копия восстанавливается…</string>
     <string name="backup_export_stopped">Остановлено. Файл может быть неполным.</string>
+    <string name="backup_export_stopped_clean">Остановлено. Резервная копия не сохранена.</string>
+    <string name="backup_export_failed">Не удалось сохранить резервную копию. Повторите попытку или выберите другое место.</string>
     <string name="backup_import_key_prompt">Введите ключ восстановления устройства, на котором сделана резервная копия</string>
     <string name="backup_result_ok">Готово. Чаты: %1$d, сообщения: %2$d, изображения: %3$d.</string>
     <plurals name="backup_result_partial_media">
@@ -373,13 +398,14 @@
         <item quantity="many">%1$d изображений из этой резервной копии не удалось восстановить; их сообщения отмечены.</item>
         <item quantity="other">%1$d изображения из этой резервной копии не удалось восстановить; их сообщения отмечены.</item>
     </plurals>
+    <string name="backup_result_not_restorable">Файл полный, но слишком большой: эта версия QuietInbox не сможет его восстановить. Сохраните старый телефон.</string>
     <string name="backup_failed_no_key">Ключа восстановления нет.</string>
     <string name="backup_failed_key">Ключ восстановления неверный, либо файл изменён или неполный.</string>
     <string name="backup_failed_truncated">Файл резервной копии неполный.</string>
     <string name="backup_failed_io">Не удалось прочитать или записать файл. Если вы экспортировали, не полагайтесь на этот файл; сделайте экспорт ещё раз.</string>
     <string name="backup_failed_version">Эта резервная копия сделана в версии, которую QuietInbox не может прочитать.</string>
     <string name="backup_failed_counts">Файл резервной копии повреждён: содержимое не совпадает с его же списком.</string>
-    <string name="backup_failed_too_large">Резервная копия слишком большая.</string>
+    <string name="backup_failed_too_large">Эта резервная копия слишком большая: эта версия QuietInbox не может её восстановить. Ничего не изменено. Сохраните файл и старый телефон.</string>
     <string name="backup_failed_vault">Хранилище заблокировано.</string>
     <string name="backup_failed_maintenance">Идёт сброс или восстановление. Попробуйте позже.</string>
     <string name="backup_failed_low_space">Недостаточно свободного места, чтобы восстановить эту резервную копию. Ничего не изменено.</string>
@@ -418,6 +444,7 @@
     <string name="about_offline">Без доступа к интернету · без аналитики · без отчётов о сбоях</string>
     <string name="about_limitations">Известные ограничения</string>
     <string name="about_limitations_body">• QuietInbox видит только то, что приложение показывает в уведомлении. Чат, открытый на экране, может ничего не прислать, и никто не скажет, сколько пропущено.\n• Если текст скрыт, сохраняется только заменяющая его надпись.\n• Контакты с одинаковыми именами хранятся отдельно, если приложение не даёт постоянного идентификатора.\n• Одинаковые сообщения без идентификатора и времени отмечаются как возможный повтор.\n• Поддержка LINE, WhatsApp, Telegram, Instagram и Messenger проверена только на вымышленных сообщениях.</string>
+    <string name="about_privacy">Политика конфиденциальности</string>
     <string name="about_licenses">Лицензии открытого ПО</string>
     <string name="about_licenses_body">QuietInbox распространяется по лицензии GPL-3.0-or-later. Сторонние компоненты: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), библиотеки kotlinx (Apache-2.0).</string>
     <string name="about_source">Исходный код и сообщения об ошибках: gitlab.com/aa22396584/quietinbox</string>
@@ -464,9 +491,11 @@
     <string name="vault_reset_confirm_body">Хранилище не открывается и будет удалено. Если есть резервная копия, после этого её можно восстановить.</string>
     <string name="vault_failure_invalidated">ключ больше не действует</string>
     <string name="vault_failure_tampered">файл ключа не читается</string>
-    <string name="vault_failure_unavailable">хранилище ключей недоступно: %1$s</string>
+    <string name="vault_failure_unavailable">хранилище ключей телефона не отвечает</string>
+    <string name="vault_not_opened">Не удалось открыть хранилище. Ничего не удалено. Если память телефона заполнена, освободите место и повторите попытку.</string>
+    <string name="vault_free_space">Свободно: %1$s</string>
+    <string name="vault_not_a_database">Файл хранилища не подходит к ключу на этом телефоне или повреждён. Ничего не удалено. Повторная попытка вряд ли поможет; можно начать заново, а затем восстановить резервную копию.</string>
     <string name="lock_title">QuietInbox заблокирован</string>
     <string name="lock_button">Разблокировать</string>
     <string name="lock_prompt_title">Разблокировка QuietInbox</string>
-    <string name="lock_unavailable">Блокировка экрана не настроена, поэтому заблокировать приложение нельзя.</string>
 </resources>

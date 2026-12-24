@@ -48,16 +48,21 @@ class VaultUnavailableException(val failure: KeyFailure) : IllegalStateException
 /**
  * Owns the SQLCipher-backed Room instance. The vault opens lazily on first use with the
  * per-installation database key; if the key cannot be unwrapped the vault stays [VaultState.Locked]
- * and nothing is deleted — recovery is a user decision (plan section 9).
+ * and nothing is deleted — recovery is a user decision (plan section 9). A failure that may pass is
+ * tried again a few times first, see [openUntilReady].
  */
 @Singleton
-class DatabaseHolder @Inject constructor(
-    @ApplicationContext private val context: Context,
-    private val keyMaterial: KeyMaterial,
+class DatabaseHolder internal constructor(
+    private val context: Context,
+    private val databaseKey: () -> KeyResult<ByteArray>,
+    retryAfterMs: List<Long>,
 ) {
+    @Inject
+    constructor(@ApplicationContext context: Context, keyMaterial: KeyMaterial) : this(context, { keyMaterial.database.getOrCreate() }, RETRY_AFTER_MS)
+
     /** Any failure while opening must surface as [VaultState.Locked], never as a process crash. */
     private val guard = CoroutineExceptionHandler { _, t ->
-        _state.value = VaultState.Locked(KeyFailure.Unavailable("open:${t::class.java.simpleName}"))
+        _state.value = VaultState.Locked(KeyFailure.Unavailable("$OPEN_FAILED${t::class.java.simpleName}"))
     }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + guard)
     private val mutex = Mutex()
@@ -65,7 +70,7 @@ class DatabaseHolder @Inject constructor(
     val state: StateFlow<VaultState> = _state
 
     init {
-        scope.launch { open() }
+        scope.launch { openUntilReady(retryAfterMs) { open() } }
     }
 
     /** Suspends until the vault is ready; throws [VaultUnavailableException] when locked. */
@@ -86,7 +91,14 @@ class DatabaseHolder @Inject constructor(
         _state.flatMapLatest { s -> if (s is VaultState.Ready) block(s.db) else emptyFlow() }
 
     /** Try to open again (after the user fixed a Keystore problem, or after a restore). */
-    suspend fun retry() = open()
+    suspend fun retry() {
+        open()
+    }
+
+    /** One more try, only when what stopped the last one may have passed. */
+    suspend fun retryIfItMayPass() {
+        if (_state.value.mayPass) open()
+    }
 
     fun vaultExists(): Boolean = context.getDatabasePath(QuietInboxDatabase.FILE_NAME).exists()
 
@@ -109,10 +121,10 @@ class DatabaseHolder @Inject constructor(
         }
     }
 
-    private suspend fun open() = withContext(Dispatchers.IO) {
+    private suspend fun open(): VaultState = withContext(Dispatchers.IO) {
         mutex.withLock {
-            if (_state.value is VaultState.Ready) return@withLock
-            when (val key = keyMaterial.database.getOrCreate()) {
+            if (_state.value is VaultState.Ready) return@withLock _state.value
+            when (val key = databaseKey()) {
                 is KeyResult.Failed -> _state.value = VaultState.Locked(key.failure)
                 is KeyResult.Ok -> {
                     try {
@@ -127,12 +139,13 @@ class DatabaseHolder @Inject constructor(
                         _state.value = VaultState.Ready(db)
                     } catch (t: Throwable) {
                         // UnsatisfiedLinkError (native lib), migration errors and I/O all land here.
-                        _state.value = VaultState.Locked(KeyFailure.Unavailable("open:${t::class.java.simpleName}"))
+                        _state.value = VaultState.Locked(KeyFailure.Unavailable("$OPEN_FAILED${t::class.java.simpleName}"))
                     }
                     // NOTE: the key array must stay intact — SupportOpenHelperFactory reuses it for
                     // every additional pooled connection (WAL readers). Zeroing it here breaks them.
                 }
             }
+            _state.value
         }
     }
 }

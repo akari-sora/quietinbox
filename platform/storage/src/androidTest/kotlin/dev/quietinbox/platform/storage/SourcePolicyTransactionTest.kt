@@ -141,7 +141,7 @@ class SourcePolicyTransactionTest {
         )
         db.suppressionDao().upsert(DeletionSuppressionEntity("$pkg|scope", "fp-1", 9_000_000))
         db.healthDao().insertSummary(
-            SummaryObservationEntity(packageName = pkg, observedAtEpochMs = 1_000, messageCount = 5, conversationCount = 1, eventId = "evt-sum"),
+            SummaryObservationEntity(packageName = pkg, observedAtEpochMs = 1_000, messageCount = 5, conversationCount = 1, eventId = "count:evt-sum"),
         )
         db.diagnosticsDao().insert(DiagnosticEventEntity(code = "TEST", detail = null, packageName = pkg, atEpochMs = 1_000))
         return fileName

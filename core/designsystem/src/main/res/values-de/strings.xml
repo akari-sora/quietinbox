@@ -196,7 +196,7 @@
     <string name="health_overflow">verloren, Warteschlange voll</string>
     <string name="health_dropped">nach Ende des Zugriffs ignoriert</string>
     <string name="health_pending_journal">noch zu speichern</string>
-    <string name="health_vault_locked">Der verschlüsselte Tresor ist gesperrt, weil sein Schlüssel nicht verwendet werden kann. Es wird nichts Neues gespeichert.</string>
+    <string name="health_vault_locked">Der verschlüsselte Tresor konnte nicht geöffnet werden. Es wird nichts Neues gespeichert.</string>
     <string name="health_degraded_overflow">Es kamen zu viele Benachrichtigungen auf einmal, daher wurden einige nicht gespeichert. Wie viele, ist unbekannt.</string>
     <string name="health_degraded_error">Die Erfassung wurde nach einem Fehler angehalten. Wie viele Nachrichten fehlen, ist unbekannt.</string>
     <string name="health_sources_title">Apps</string>
@@ -300,6 +300,8 @@
     <string name="section_privacy">Datenschutz und Sicherheit</string>
     <string name="ui_lock">App sperren</string>
     <string name="ui_lock_desc">Fragt nach Displaysperre oder Fingerabdruck, bevor QuietInbox sich öffnet. Die Erfassung läuft im Hintergrund weiter. Das verdeckt nur den Bildschirm; es ist keine zweite Verschlüsselung.</string>
+    <string name="ui_lock_needs_screen_lock">Dieses Gerät hat keine Displaysperre, daher gibt es nichts abzufragen. Richte zuerst in den Systemeinstellungen eine PIN, ein Muster oder ein Passwort ein und schalte das hier dann ein.</string>
+    <string name="ui_lock_not_working">Dieses Gerät hat keine Displaysperre mehr, deshalb öffnet sich QuietInbox ohne Abfrage. Richte in den Systemeinstellungen eine ein.</string>
     <string name="screenshot_protection">Screenshots blockieren</string>
     <string name="screenshot_protection_desc">Blendet Inhalte in der Liste der letzten Apps aus und verhindert Screenshots auf den meisten Geräten.</string>
     <string name="section_retention">Wie lange Kopien bleiben</string>
@@ -307,7 +309,20 @@
         <item quantity="one">Kopien %1$d Tag behalten</item>
         <item quantity="other">Kopien %1$d Tage behalten</item>
     </plurals>
-    <string name="retention_desc">Ältere Kopien werden im Hintergrund gelöscht, samt Bearbeitungen und Bildern. Gelöschte Daten können im Gerätespeicher bleiben, bis sie überschrieben werden.</string>
+    <string name="retention_desc">Ältere Kopien werden im Hintergrund gelöscht, samt Bearbeitungen und Bildern. Eine Änderung gilt auch für bereits gespeicherte Kopien. Gelöschte Daten können im Gerätespeicher bleiben, bis sie überschrieben werden.</string>
+    <plurals name="retention_ask_title">
+        <item quantity="one">%1$d Kopie löschen?</item>
+        <item quantity="other">%1$d Kopien löschen?</item>
+    </plurals>
+    <plurals name="retention_ask_body">
+        <item quantity="one">Kopien, die älter als %1$d Tag sind, werden jetzt gelöscht, samt Bearbeitungen und Bildern. Das lässt sich nicht rückgängig machen.</item>
+        <item quantity="other">Kopien, die älter als %1$d Tage sind, werden jetzt gelöscht, samt Bearbeitungen und Bildern. Das lässt sich nicht rückgängig machen.</item>
+    </plurals>
+    <plurals name="retention_outlive">
+        <item quantity="one">%1$d gespeicherte Kopie ist älter.</item>
+        <item quantity="other">%1$d gespeicherte Kopien sind älter.</item>
+    </plurals>
+    <string name="retention_delete_now">Jetzt löschen</string>
     <plurals name="journal_ttl">
         <item quantity="one">Unverarbeitete Benachrichtigungen %1$d Stunde behalten</item>
         <item quantity="other">Unverarbeitete Benachrichtigungen %1$d Stunden behalten</item>
@@ -342,7 +357,11 @@
     <string name="backup_import_desc">Prüft die ganze Sicherung und fügt sie dann den Kopien auf diesem Gerät hinzu. Dabei können Kopien zurückkommen, die du gelöscht hast. Wiederhergestellte Apps sind zunächst ausgeschaltet; schalte sie unter „Erfassung“ ein.</string>
     <string name="backup_abort">Stopp</string>
     <string name="backup_stopped">Gestoppt. Es wurde nichts geändert.</string>
+    <string name="backup_export_running">Die Sicherung wird geschrieben …</string>
+    <string name="backup_import_running">Die Sicherung wird wiederhergestellt …</string>
     <string name="backup_export_stopped">Gestoppt. Die Datei ist möglicherweise unvollständig.</string>
+    <string name="backup_export_stopped_clean">Gestoppt. Es wurde keine Sicherung gespeichert.</string>
+    <string name="backup_export_failed">Die Sicherung konnte nicht gespeichert werden. Versuche es noch einmal oder wähle einen anderen Ort.</string>
     <string name="backup_import_key_prompt">Gib den Wiederherstellungsschlüssel des Geräts ein, das die Sicherung erstellt hat</string>
     <string name="backup_result_ok">Fertig. Unterhaltungen: %1$d, Nachrichten: %2$d, Bilder: %3$d.</string>
     <plurals name="backup_result_partial_media">
@@ -353,13 +372,14 @@
         <item quantity="one">%1$d Bild aus dieser Sicherung konnte nicht wiederhergestellt werden; seine Nachricht ist markiert.</item>
         <item quantity="other">%1$d Bilder aus dieser Sicherung konnten nicht wiederhergestellt werden; ihre Nachrichten sind markiert.</item>
     </plurals>
+    <string name="backup_result_not_restorable">Die Datei ist vollständig, aber zu groß, als dass diese Version von QuietInbox sie wiederherstellen kann. Behalte das alte Telefon.</string>
     <string name="backup_failed_no_key">Es gibt keinen Wiederherstellungsschlüssel.</string>
     <string name="backup_failed_key">Der Wiederherstellungsschlüssel ist falsch, oder die Datei wurde verändert oder ist unvollständig.</string>
     <string name="backup_failed_truncated">Die Sicherungsdatei ist unvollständig.</string>
     <string name="backup_failed_io">Die Datei konnte nicht gelesen oder geschrieben werden. Falls du gerade exportiert hast, verlass dich nicht auf diese Datei; exportiere noch einmal.</string>
     <string name="backup_failed_version">Diese Sicherung stammt aus einer Version, die QuietInbox nicht lesen kann.</string>
     <string name="backup_failed_counts">Die Sicherungsdatei ist beschädigt: Ihr Inhalt passt nicht zu ihrer eigenen Liste.</string>
-    <string name="backup_failed_too_large">Die Sicherung ist zu groß.</string>
+    <string name="backup_failed_too_large">Diese Sicherung ist zu groß, als dass diese Version von QuietInbox sie wiederherstellen kann. Es wurde nichts geändert. Behalte die Datei und das alte Telefon.</string>
     <string name="backup_failed_vault">Der Tresor ist gesperrt.</string>
     <string name="backup_failed_maintenance">Es läuft gerade ein Zurücksetzen oder Wiederherstellen. Versuche es danach noch einmal.</string>
     <string name="backup_failed_low_space">Es ist nicht genug Speicherplatz frei, um diese Sicherung wiederherzustellen. Es wurde nichts geändert.</string>
@@ -396,6 +416,7 @@
     <string name="about_offline">Keine Internetberechtigung · keine Nutzungsanalyse · keine Absturzberichte</string>
     <string name="about_limitations">Bekannte Grenzen</string>
     <string name="about_limitations_body">• QuietInbox sieht nur, was eine App als Benachrichtigung anzeigt. Ein Chat, der gerade geöffnet ist, meldet vielleicht nichts, und niemand kann sagen, wie viel fehlt.\n• Ist eine Vorschau ausgeblendet, wird nur der Platzhalter gespeichert.\n• Kontakte mit demselben Namen bleiben getrennt, wenn die App keine feste Kennung liefert.\n• Gleiche Nachrichten ohne Kennung oder Zeit werden als mögliche Wiederholung markiert.\n• Die Unterstützung für LINE, WhatsApp, Telegram, Instagram und Messenger ist nur mit erfundenen Nachrichten getestet.</string>
+    <string name="about_privacy">Datenschutzerklärung</string>
     <string name="about_licenses">Open-Source-Lizenzen</string>
     <string name="about_licenses_body">QuietInbox steht unter der Lizenz GPL-3.0-or-later. Komponenten Dritter: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), kotlinx-Bibliotheken (Apache-2.0).</string>
     <string name="about_source">Quellcode und Fehlermeldungen: gitlab.com/aa22396584/quietinbox</string>
@@ -442,9 +463,11 @@
     <string name="vault_reset_confirm_body">Der Tresor lässt sich nicht öffnen und wird gelöscht. Wenn du eine Sicherung hast, kannst du sie danach wiederherstellen.</string>
     <string name="vault_failure_invalidated">der Schlüssel ist nicht mehr gültig</string>
     <string name="vault_failure_tampered">die Schlüsseldatei ist nicht lesbar</string>
-    <string name="vault_failure_unavailable">der Schlüsselspeicher ist nicht verfügbar: %1$s</string>
+    <string name="vault_failure_unavailable">der Schlüsselspeicher des Telefons antwortet nicht</string>
+    <string name="vault_not_opened">Der Tresor konnte nicht geöffnet werden. Es wurde nichts gelöscht. Wenn der Speicher voll ist, schaffe Platz und versuche es noch einmal.</string>
+    <string name="vault_free_space">Freier Speicherplatz: %1$s</string>
+    <string name="vault_not_a_database">Die Tresordatei passt nicht zum Schlüssel auf diesem Telefon oder ist beschädigt. Es wurde nichts gelöscht. Ein neuer Versuch hilft kaum; du kannst neu beginnen und danach eine Sicherung wiederherstellen.</string>
     <string name="lock_title">QuietInbox ist gesperrt</string>
     <string name="lock_button">Entsperren</string>
     <string name="lock_prompt_title">QuietInbox entsperren</string>
-    <string name="lock_unavailable">Es ist keine Displaysperre eingerichtet, daher kann die App nicht gesperrt werden.</string>
 </resources>

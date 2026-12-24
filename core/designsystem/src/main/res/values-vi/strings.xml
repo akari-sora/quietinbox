@@ -191,7 +191,7 @@
     <string name="health_overflow">bị mất vì hàng đợi đầy</string>
     <string name="health_dropped">bỏ qua sau khi mất quyền</string>
     <string name="health_pending_journal">chờ được lưu</string>
-    <string name="health_vault_locked">Kho mã hóa đang khóa vì không dùng được khóa của kho. Không có gì mới được lưu.</string>
+    <string name="health_vault_locked">Không mở được kho mã hóa. Không có gì mới được lưu.</string>
     <string name="health_degraded_overflow">Quá nhiều thông báo đến cùng lúc nên một số không được lưu. Không rõ là bao nhiêu.</string>
     <string name="health_degraded_error">Việc ghi lại đã dừng do lỗi. Không rõ đã lỡ bao nhiêu tin nhắn.</string>
     <string name="health_sources_title">Ứng dụng</string>
@@ -295,13 +295,25 @@
     <string name="section_privacy">Quyền riêng tư và bảo mật</string>
     <string name="ui_lock">Khóa ứng dụng</string>
     <string name="ui_lock_desc">Yêu cầu khóa màn hình hoặc vân tay trước khi mở QuietInbox. Việc ghi lại vẫn tiếp tục trong nền. Khóa này chỉ che màn hình, không phải lớp mã hóa thứ hai.</string>
+    <string name="ui_lock_needs_screen_lock">Thiết bị này không có khóa màn hình nên không có gì để hỏi. Trước tiên, hãy đặt mã PIN, hình mở khóa hoặc mật khẩu trong phần cài đặt của hệ thống, rồi bật mục này.</string>
+    <string name="ui_lock_not_working">Thiết bị này không còn khóa màn hình nên QuietInbox mở mà không hỏi. Hãy đặt khóa màn hình trong phần cài đặt của hệ thống.</string>
     <string name="screenshot_protection">Chặn chụp màn hình</string>
     <string name="screenshot_protection_desc">Ẩn nội dung trong danh sách ứng dụng gần đây và ngăn chụp màn hình trên hầu hết thiết bị.</string>
     <string name="section_retention">Giữ bản lưu trong bao lâu</string>
     <plurals name="retention_days">
         <item quantity="other">Giữ bản lưu trong %1$d ngày</item>
     </plurals>
-    <string name="retention_desc">Các bản lưu cũ hơn sẽ bị xóa trong nền, cùng với những lần sửa và ảnh của chúng. Dữ liệu đã xóa có thể còn trên bộ nhớ cho đến khi bị ghi đè.</string>
+    <string name="retention_desc">Các bản lưu cũ hơn sẽ bị xóa trong nền, cùng với những lần sửa và ảnh của chúng. Thay đổi cũng áp dụng cho những bản lưu đã có. Dữ liệu đã xóa có thể còn trên bộ nhớ cho đến khi bị ghi đè.</string>
+    <plurals name="retention_ask_title">
+        <item quantity="other">Xóa %1$d bản lưu?</item>
+    </plurals>
+    <plurals name="retention_ask_body">
+        <item quantity="other">Các bản lưu cũ hơn %1$d ngày sẽ bị xóa ngay, cùng với những lần sửa và ảnh của chúng. Không thể hoàn tác.</item>
+    </plurals>
+    <plurals name="retention_outlive">
+        <item quantity="other">Có %1$d bản lưu cũ hơn thời hạn này.</item>
+    </plurals>
+    <string name="retention_delete_now">Xóa ngay</string>
     <plurals name="journal_ttl">
         <item quantity="other">Giữ thông báo chưa xử lý trong %1$d giờ</item>
     </plurals>
@@ -334,7 +346,11 @@
     <string name="backup_import_desc">Kiểm tra toàn bộ bản sao lưu rồi thêm vào các bản lưu trên thiết bị này. Những bản lưu bạn đã xóa có thể xuất hiện lại. Các ứng dụng được khôi phục lúc đầu sẽ tắt; hãy bật chúng ở trang Trạng thái ghi.</string>
     <string name="backup_abort">Dừng</string>
     <string name="backup_stopped">Đã dừng. Không có gì thay đổi.</string>
+    <string name="backup_export_running">Đang ghi bản sao lưu…</string>
+    <string name="backup_import_running">Đang khôi phục bản sao lưu…</string>
     <string name="backup_export_stopped">Đã dừng. Tệp có thể chưa đầy đủ.</string>
+    <string name="backup_export_stopped_clean">Đã dừng. Chưa có bản sao lưu nào được lưu.</string>
+    <string name="backup_export_failed">Không lưu được bản sao lưu. Hãy thử lại hoặc chọn nơi khác.</string>
     <string name="backup_import_key_prompt">Nhập khóa khôi phục của thiết bị đã tạo bản sao lưu</string>
     <string name="backup_result_ok">Xong. Cuộc trò chuyện: %1$d, tin nhắn: %2$d, ảnh: %3$d.</string>
     <plurals name="backup_result_partial_media">
@@ -343,13 +359,14 @@
     <plurals name="restore_result_partial_media">
         <item quantity="other">Không khôi phục được %1$d ảnh trong bản sao lưu này; tin nhắn của chúng đã được đánh dấu.</item>
     </plurals>
+    <string name="backup_result_not_restorable">Tệp đã đầy đủ nhưng quá lớn để phiên bản QuietInbox này khôi phục. Hãy giữ lại điện thoại cũ.</string>
     <string name="backup_failed_no_key">Chưa có khóa khôi phục.</string>
     <string name="backup_failed_key">Khóa khôi phục sai, hoặc tệp đã bị sửa hay không đầy đủ.</string>
     <string name="backup_failed_truncated">Tệp sao lưu không đầy đủ.</string>
     <string name="backup_failed_io">Không đọc hoặc ghi được tệp. Nếu bạn đang xuất, đừng tin vào tệp đó; hãy xuất lại.</string>
     <string name="backup_failed_version">Bản sao lưu này thuộc phiên bản mà QuietInbox không đọc được.</string>
     <string name="backup_failed_counts">Tệp sao lưu bị hỏng: nội dung không khớp với danh sách bên trong.</string>
-    <string name="backup_failed_too_large">Bản sao lưu quá lớn.</string>
+    <string name="backup_failed_too_large">Bản sao lưu này quá lớn để phiên bản QuietInbox này khôi phục. Không có gì thay đổi. Hãy giữ lại tệp và điện thoại cũ.</string>
     <string name="backup_failed_vault">Kho đang khóa.</string>
     <string name="backup_failed_maintenance">Đang đặt lại hoặc khôi phục. Hãy thử lại khi xong.</string>
     <string name="backup_failed_low_space">Không đủ dung lượng trống để khôi phục bản sao lưu này. Không có gì thay đổi.</string>
@@ -385,6 +402,7 @@
     <string name="about_offline">Không có quyền internet · không thu thập dữ liệu sử dụng · không báo cáo sự cố</string>
     <string name="about_limitations">Các giới hạn</string>
     <string name="about_limitations_body">• QuietInbox chỉ thấy những gì ứng dụng gửi dưới dạng thông báo. Cuộc trò chuyện đang mở trên màn hình có thể không gửi gì, và không ai biết đã lỡ bao nhiêu.\n• Nếu nội dung xem trước bị ẩn, chỉ có dòng thay thế được lưu.\n• Các liên hệ trùng tên được tách riêng khi ứng dụng không cho mã định danh cố định.\n• Những tin nhắn giống hệt nhau mà không có mã hoặc thời gian được đánh dấu là có thể trùng.\n• Việc hỗ trợ LINE, WhatsApp, Telegram, Instagram và Messenger mới chỉ được thử bằng tin nhắn giả lập.</string>
+    <string name="about_privacy">Chính sách quyền riêng tư</string>
     <string name="about_licenses">Giấy phép nguồn mở</string>
     <string name="about_licenses_body">QuietInbox theo giấy phép GPL-3.0-or-later. Thành phần của bên thứ ba: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), các thư viện kotlinx (Apache-2.0).</string>
     <string name="about_source">Mã nguồn và báo lỗi: gitlab.com/aa22396584/quietinbox</string>
@@ -431,9 +449,11 @@
     <string name="vault_reset_confirm_body">Không mở được kho nên kho sẽ bị xóa. Nếu có bản sao lưu, bạn có thể khôi phục sau đó.</string>
     <string name="vault_failure_invalidated">khóa không còn hiệu lực</string>
     <string name="vault_failure_tampered">không đọc được tệp khóa</string>
-    <string name="vault_failure_unavailable">không dùng được nơi chứa khóa: %1$s</string>
+    <string name="vault_failure_unavailable">nơi chứa khóa của điện thoại không phản hồi</string>
+    <string name="vault_not_opened">Không mở được kho. Không có gì bị xóa. Nếu điện thoại đã đầy, hãy giải phóng dung lượng rồi thử lại.</string>
+    <string name="vault_free_space">Dung lượng trống: %1$s</string>
+    <string name="vault_not_a_database">Tệp của kho không khớp với khóa trên điện thoại này hoặc đã hỏng. Không có gì bị xóa. Thử lại hầu như không giúp được gì; bạn có thể bắt đầu lại rồi khôi phục một bản sao lưu.</string>
     <string name="lock_title">QuietInbox đang khóa</string>
     <string name="lock_button">Mở khóa</string>
     <string name="lock_prompt_title">Mở khóa QuietInbox</string>
-    <string name="lock_unavailable">Thiết bị chưa đặt khóa màn hình nên không khóa ứng dụng được.</string>
 </resources>

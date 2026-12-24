@@ -216,7 +216,7 @@
     <string name="health_overflow">ضاعت لامتلاء قائمة الانتظار</string>
     <string name="health_dropped">أُهملت بعد إلغاء الوصول</string>
     <string name="health_pending_journal">بانتظار الحفظ</string>
-    <string name="health_vault_locked">الخزنة المشفّرة مقفلة لأن مفتاحها غير قابل للاستخدام. لا يُحفظ شيء جديد.</string>
+    <string name="health_vault_locked">تعذّر فتح الخزنة المشفّرة. لا يُحفظ شيء جديد.</string>
     <string name="health_degraded_overflow">وصلت إشعارات كثيرة دفعة واحدة فلم يُحفظ بعضها. عددها غير معروف.</string>
     <string name="health_degraded_error">توقف الالتقاط بسبب خطأ. عدد الرسائل التي فاتت غير معروف.</string>
     <string name="health_sources_title">التطبيقات</string>
@@ -320,6 +320,8 @@
     <string name="section_privacy">الخصوصية والأمان</string>
     <string name="ui_lock">قفل التطبيق</string>
     <string name="ui_lock_desc">يطلب قفل الشاشة أو البصمة قبل فتح QuietInbox. يستمر الالتقاط في الخلفية. هذا يخفي الشاشة فقط؛ وليس تشفيرًا ثانيًا.</string>
+    <string name="ui_lock_needs_screen_lock">لا يوجد قفل للشاشة على هذا الجهاز، لذلك لا يوجد ما يُطلب. اضبط أولًا رقم تعريف شخصي أو نقشًا أو كلمة مرور في إعدادات النظام، ثم فعّل هذا الخيار.</string>
+    <string name="ui_lock_not_working">لم يعد على هذا الجهاز قفل للشاشة، لذلك يُفتح QuietInbox دون أي طلب. اضبط قفلًا في إعدادات النظام.</string>
     <string name="screenshot_protection">حظر لقطات الشاشة</string>
     <string name="screenshot_protection_desc">يخفي المحتوى في قائمة التطبيقات الأخيرة ويمنع لقطات الشاشة على معظم الأجهزة.</string>
     <string name="section_retention">مدة الاحتفاظ بالنُسخ</string>
@@ -331,7 +333,32 @@
         <item quantity="many">الاحتفاظ بالنُسخ %1$d يومًا</item>
         <item quantity="other">الاحتفاظ بالنُسخ %1$d يوم</item>
     </plurals>
-    <string name="retention_desc">تُحذف النُسخ الأقدم في الخلفية مع تعديلاتها وصورها. قد تبقى البيانات المحذوفة في ذاكرة الجهاز إلى أن يُكتب فوقها.</string>
+    <string name="retention_desc">تُحذف النُسخ الأقدم في الخلفية مع تعديلاتها وصورها. يسري أي تغيير أيضًا على النُسخ المحفوظة من قبل. قد تبقى البيانات المحذوفة في ذاكرة الجهاز إلى أن يُكتب فوقها.</string>
+    <plurals name="retention_ask_title">
+        <item quantity="zero">ألا تريد حذف أي نسخة؟</item>
+        <item quantity="one">هل تريد حذف نسخة واحدة؟</item>
+        <item quantity="two">هل تريد حذف نسختين؟</item>
+        <item quantity="few">هل تريد حذف %1$d نُسخ؟</item>
+        <item quantity="many">هل تريد حذف %1$d نسخة؟</item>
+        <item quantity="other">هل تريد حذف %1$d نسخة؟</item>
+    </plurals>
+    <plurals name="retention_ask_body">
+        <item quantity="zero">تُحذف كل النُسخ الآن مع تعديلاتها وصورها. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="one">تُحذف الآن النُسخ الأقدم من يوم واحد مع تعديلاتها وصورها. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="two">تُحذف الآن النُسخ الأقدم من يومين مع تعديلاتها وصورها. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="few">تُحذف الآن النُسخ الأقدم من %1$d أيام مع تعديلاتها وصورها. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="many">تُحذف الآن النُسخ الأقدم من %1$d يومًا مع تعديلاتها وصورها. لا يمكن التراجع عن ذلك.</item>
+        <item quantity="other">تُحذف الآن النُسخ الأقدم من %1$d يوم مع تعديلاتها وصورها. لا يمكن التراجع عن ذلك.</item>
+    </plurals>
+    <plurals name="retention_outlive">
+        <item quantity="zero">لا توجد نُسخ محفوظة أقدم من ذلك.</item>
+        <item quantity="one">توجد نسخة محفوظة واحدة أقدم من ذلك.</item>
+        <item quantity="two">توجد نسختان محفوظتان أقدم من ذلك.</item>
+        <item quantity="few">توجد %1$d نُسخ محفوظة أقدم من ذلك.</item>
+        <item quantity="many">توجد %1$d نسخة محفوظة أقدم من ذلك.</item>
+        <item quantity="other">توجد %1$d نسخة محفوظة أقدم من ذلك.</item>
+    </plurals>
+    <string name="retention_delete_now">الحذف الآن</string>
     <plurals name="journal_ttl">
         <item quantity="zero">عدم الاحتفاظ بالإشعارات غير المعالَجة</item>
         <item quantity="one">الاحتفاظ بالإشعارات غير المعالَجة ساعة واحدة</item>
@@ -374,7 +401,11 @@
     <string name="backup_import_desc">يتحقق من النسخة الاحتياطية كاملة، ثم يضيفها إلى النُسخ على هذا الجهاز. قد تعود نُسخ سبق أن حذفتها. تبدأ التطبيقات المستعادة متوقفة؛ فعّلها من صفحة الالتقاط.</string>
     <string name="backup_abort">إيقاف</string>
     <string name="backup_stopped">توقفت العملية. لم يتغير شيء.</string>
+    <string name="backup_export_running">جارٍ كتابة النسخة الاحتياطية…</string>
+    <string name="backup_import_running">جارٍ استعادة النسخة الاحتياطية…</string>
     <string name="backup_export_stopped">توقفت العملية. قد يكون الملف غير مكتمل.</string>
+    <string name="backup_export_stopped_clean">توقفت العملية. لم تُحفظ أي نسخة احتياطية.</string>
+    <string name="backup_export_failed">تعذّر حفظ النسخة الاحتياطية. حاول مرة أخرى أو اختر مكانًا آخر.</string>
     <string name="backup_import_key_prompt">أدخل مفتاح الاسترداد للجهاز الذي أنشأ النسخة الاحتياطية</string>
     <string name="backup_result_ok">اكتمل. المحادثات: %1$d، الرسائل: %2$d، الصور: %3$d.</string>
     <plurals name="backup_result_partial_media">
@@ -393,13 +424,14 @@
         <item quantity="many">تعذّرت استعادة %1$d صورة من هذه النسخة الاحتياطية؛ وُضعت علامة على رسائلها.</item>
         <item quantity="other">تعذّرت استعادة %1$d صورة من هذه النسخة الاحتياطية؛ وُضعت علامة على رسائلها.</item>
     </plurals>
+    <string name="backup_result_not_restorable">الملف مكتمل، لكنه أكبر من أن يستعيده هذا الإصدار من QuietInbox. احتفظ بالهاتف القديم.</string>
     <string name="backup_failed_no_key">لا يوجد مفتاح استرداد.</string>
     <string name="backup_failed_key">مفتاح الاسترداد غير صحيح، أو عُدّل الملف أو أنه غير مكتمل.</string>
     <string name="backup_failed_truncated">ملف النسخة الاحتياطية غير مكتمل.</string>
     <string name="backup_failed_io">تعذّرت قراءة الملف أو كتابته. إذا كنت تصدّر فلا تعتمد على ذلك الملف؛ أعد التصدير.</string>
     <string name="backup_failed_version">هذه النسخة الاحتياطية من إصدار لا يستطيع QuietInbox قراءته.</string>
     <string name="backup_failed_counts">ملف النسخة الاحتياطية تالف: محتواه لا يطابق قائمته.</string>
-    <string name="backup_failed_too_large">النسخة الاحتياطية كبيرة جدًا.</string>
+    <string name="backup_failed_too_large">هذه النسخة الاحتياطية أكبر من أن يستعيدها هذا الإصدار من QuietInbox. لم يتغير شيء. احتفظ بالملف وبالهاتف القديم.</string>
     <string name="backup_failed_vault">الخزنة مقفلة.</string>
     <string name="backup_failed_maintenance">تجري الآن إعادة ضبط أو استعادة. حاول مجددًا بعد انتهائها.</string>
     <string name="backup_failed_low_space">لا توجد مساحة خالية كافية لاستعادة هذه النسخة الاحتياطية. لم يتغير شيء.</string>
@@ -440,6 +472,7 @@
     <string name="about_offline">بلا إذن إنترنت · بلا تحليلات · بلا تقارير أعطال</string>
     <string name="about_limitations">القيود المعروفة</string>
     <string name="about_limitations_body">• لا يرى QuietInbox إلا ما ينشره التطبيق كإشعار. قد لا تنشر المحادثة المفتوحة على الشاشة شيئًا، ولا يستطيع أحد معرفة مقدار ما فات.\n• إذا كانت المعاينة مخفية فلا يُحفظ إلا النص البديل.\n• تبقى جهات الاتصال المتشابهة في الاسم منفصلة إذا لم يقدّم التطبيق معرّفًا ثابتًا.\n• الرسائل المتطابقة بلا معرّف أو وقت توضع عليها علامة تكرار محتمل.\n• دعم LINE وWhatsApp وTelegram وInstagram وMessenger اختُبر برسائل مصطنعة فقط.</string>
+    <string name="about_privacy">سياسة الخصوصية</string>
     <string name="about_licenses">تراخيص المصادر المفتوحة</string>
     <string name="about_licenses_body">يخضع QuietInbox لترخيص GPL-3.0-or-later. مكوّنات من جهات أخرى: AndroidX (Apache-2.0)، Kotlin (Apache-2.0)، Dagger/Hilt (Apache-2.0)، SQLCipher for Android (BSD)، Tink (Apache-2.0)، مكتبات kotlinx (Apache-2.0).</string>
     <string name="about_source">الشيفرة المصدرية والمشكلات: gitlab.com/aa22396584/quietinbox</string>
@@ -486,9 +519,11 @@
     <string name="vault_reset_confirm_body">لا يمكن فتح الخزنة وستُحذف. إذا كانت لديك نسخة احتياطية فيمكنك استعادتها بعد ذلك.</string>
     <string name="vault_failure_invalidated">لم يعد المفتاح صالحًا</string>
     <string name="vault_failure_tampered">ملف المفتاح غير قابل للقراءة</string>
-    <string name="vault_failure_unavailable">مخزن المفاتيح غير متاح: %1$s</string>
+    <string name="vault_failure_unavailable">مخزن المفاتيح في الهاتف لا يستجيب</string>
+    <string name="vault_not_opened">تعذّر فتح الخزنة. لم يُحذف شيء. إذا كانت ذاكرة الهاتف ممتلئة فوفّر بعض المساحة ثم حاول مرة أخرى.</string>
+    <string name="vault_free_space">المساحة الخالية: %1$s</string>
+    <string name="vault_not_a_database">ملف الخزنة لا يطابق المفتاح الموجود على هذا الهاتف، أو أنه تالف. لم يُحذف شيء. لن تفيد المحاولة مرة أخرى على الأرجح؛ يمكنك البدء من جديد ثم استعادة نسخة احتياطية.</string>
     <string name="lock_title">QuietInbox مقفل</string>
     <string name="lock_button">فتح القفل</string>
     <string name="lock_prompt_title">فتح قفل QuietInbox</string>
-    <string name="lock_unavailable">لم يُضبط قفل للشاشة، لذلك لا يمكن قفل التطبيق.</string>
 </resources>

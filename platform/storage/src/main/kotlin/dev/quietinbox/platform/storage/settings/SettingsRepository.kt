@@ -70,6 +70,7 @@ class SettingsRepository @Inject constructor(
         val recoveryAck = booleanPreferencesKey("recovery_ack")
         val reduceMotion = booleanPreferencesKey("reduce_motion")
         val capturePaused = booleanPreferencesKey("capture_paused")
+        val retentionApplied = intPreferencesKey("retention_applied")
         val searchIndexVersion = intPreferencesKey("search_index_version")
         val searchIndexCursor = longPreferencesKey("search_index_cursor")
     }
@@ -124,6 +125,10 @@ class SettingsRepository @Inject constructor(
      */
     suspend fun capturePaused(): Boolean? = context.settingsStore.data.first()[Keys.capturePaused]
     suspend fun setCapturePaused(paused: Boolean) = edit { it[Keys.capturePaused] = paused }
+
+    /** The period the saved copies were last given; null before a release that gives it to them. */
+    suspend fun retentionApplied(): Int? = context.settingsStore.data.first()[Keys.retentionApplied]
+    suspend fun setRetentionApplied(days: Int) = edit { it[Keys.retentionApplied] = days }
 
     /** The `SearchNormalizer.INDEX_VERSION` the stored tokens were written with; 1 before it was counted. */
     suspend fun searchIndexVersion(): Int = context.settingsStore.data.first()[Keys.searchIndexVersion] ?: 1

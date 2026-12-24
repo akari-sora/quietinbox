@@ -479,6 +479,14 @@ interface ConversationDao {
 internal const val NEXT_EXPIRY_AFTER =
     "SELECT MIN(expiresAtEpochMs) FROM message WHERE expiresAtEpochMs > :after"
 
+/** The copies "Keep copies for N days" is about: not those of an app with a period of its own. */
+private const val UNDER_THE_COMMON_PERIOD =
+    "conversationId IN (SELECT c.id FROM conversation c WHERE c.packageName NOT IN " +
+        "(SELECT s.packageName FROM source_configuration s WHERE s.retentionDays IS NOT NULL))"
+
+/** Where the days of a copy begin when the period gets shorter. */
+private const val KEPT_FROM = "CASE WHEN eventId LIKE 'restore:%' THEN :now ELSE observedAtEpochMs END"
+
 @Dao
 interface MessageDao {
     /** Uses the existing expiry index; invalidation also reschedules newly inserted/retimed rows. */
@@ -593,8 +601,32 @@ interface MessageDao {
     @Query("UPDATE message SET expiresAtEpochMs = observedAtEpochMs + :ttlMs WHERE conversationId IN (SELECT id FROM conversation WHERE packageName = :packageName)")
     suspend fun recomputeExpiryForPackage(packageName: String, ttlMs: Long)
 
-    @Query("UPDATE message SET expiresAtEpochMs = observedAtEpochMs + :ttlMs")
-    suspend fun recomputeExpiryAll(ttlMs: Long)
+    /**
+     * A longer period reaches the copies already saved: [ttlMs] after saving, unless they stay longer
+     * anyway. One without an expiry has none to move, and an app with a period of its own keeps it.
+     */
+    @Query(
+        "UPDATE message SET expiresAtEpochMs = observedAtEpochMs + :ttlMs " +
+            "WHERE expiresAtEpochMs < observedAtEpochMs + :ttlMs AND $UNDER_THE_COMMON_PERIOD",
+    )
+    suspend fun keepLonger(ttlMs: Long): Int
+
+    /**
+     * A shorter period, after the user agreed to what [olderThan] counted. A restored copy counts its
+     * days from now: it was saved long ago, and restoring it was the wish to have it.
+     */
+    @Query(
+        "UPDATE message SET expiresAtEpochMs = ($KEPT_FROM) + :ttlMs " +
+            "WHERE expiresAtEpochMs > ($KEPT_FROM) + :ttlMs AND $UNDER_THE_COMMON_PERIOD",
+    )
+    suspend fun keepShorter(ttlMs: Long, now: Long): Int
+
+    /** The copies that still show and that [keepShorter] with the same period would end now. */
+    @Query("SELECT COUNT(*) FROM message WHERE expiresAtEpochMs > :now AND ($KEPT_FROM) + :ttlMs <= :now AND $UNDER_THE_COMMON_PERIOD")
+    suspend fun olderThan(ttlMs: Long, now: Long): Int
+
+    @Query("SELECT COUNT(*) FROM message WHERE expiresAtEpochMs > :now AND ($KEPT_FROM) + :ttlMs <= :now AND $UNDER_THE_COMMON_PERIOD")
+    fun observeOlderThan(ttlMs: Long, now: Long): Flow<Int>
 
     @Query("SELECT COUNT(*) FROM message WHERE expiresAtEpochMs IS NULL OR expiresAtEpochMs > :now")
     fun observeCount(now: Long): Flow<Int>
@@ -786,6 +818,9 @@ interface SearchDao {
     ): List<MessageEntity>
 }
 
+/** The one place that says which summaries are losses, so the inbox and the Activity page agree. */
+private const val SUMMARY_LOST = "(eventId LIKE '${SummaryMark.GROUP}%' OR eventId LIKE '${SummaryMark.COUNT}%')"
+
 @Dao
 interface HealthDao {
     @Insert
@@ -797,7 +832,12 @@ interface HealthDao {
     @Query("SELECT * FROM capture_session ORDER BY startedAtEpochMs DESC LIMIT :limit")
     fun observeSessions(limit: Int): Flow<List<CaptureSessionEntity>>
 
-    @Query("SELECT * FROM capture_session WHERE endedAtEpochMs IS NULL AND id != :exceptId ORDER BY startedAtEpochMs DESC")
+    /**
+     * The sessions nobody has closed. One whose process died is closed without an end, because that
+     * is not known; the reason says that it was dealt with. Asked for the end alone, the same dead
+     * session made one more "restarted" gap at every reconnect, resume and restore.
+     */
+    @Query("SELECT * FROM capture_session WHERE endedAtEpochMs IS NULL AND endReason IS NULL AND id != :exceptId ORDER BY startedAtEpochMs DESC")
     suspend fun openSessionsExcept(exceptId: Long): List<CaptureSessionEntity>
 
     /** The sessions that started or ended at [since] or later, oldest first. */
@@ -834,19 +874,50 @@ interface HealthDao {
     @Query("DELETE FROM gap_interval WHERE createdAtEpochMs < :before AND endEpochMs IS NOT NULL")
     suspend fun deleteGapsBefore(before: Long): Int
 
-    @Query("DELETE FROM capture_session WHERE startedAtEpochMs < :before AND endedAtEpochMs IS NOT NULL")
+    @Query("DELETE FROM capture_session WHERE startedAtEpochMs < :before AND (endedAtEpochMs IS NOT NULL OR endReason IS NOT NULL)")
     suspend fun deleteSessionsBefore(before: Long): Int
 
     @Insert
     suspend fun insertSummary(entity: SummaryObservationEntity): Long
 
-    @Query("SELECT COUNT(*) FROM summary_observation WHERE observedAtEpochMs >= :since")
+    @Query("SELECT * FROM summary_observation WHERE eventId IN (:eventIds) LIMIT 1")
+    suspend fun summary(eventIds: List<String>): SummaryObservationEntity?
+
+    @Update
+    suspend fun updateSummary(entity: SummaryObservationEntity)
+
+    /**
+     * Whether a chat of this app and profile was read at [since] or later: its messages are here, or
+     * its notification still stands and held nothing new. [profile] is a `SourceScope.profileKey`.
+     */
+    @Query(
+        """
+        SELECT EXISTS (
+            SELECT 1 FROM message m JOIN conversation c ON c.id = m.conversationId
+            WHERE c.packageName = :packageName AND c.profileKey = :profile AND m.observedAtEpochMs BETWEEN :since AND :until
+        ) OR EXISTS (
+            SELECT 1 FROM notification_checkpoint
+            WHERE packageName = :packageName AND closed = 0 AND updatedAtEpochMs BETWEEN :since AND :until
+              AND (streamKey LIKE :packageName || '|' || :profile || '#%' OR streamKey LIKE :packageName || '|' || :profile || '|%')
+        )
+        """,
+    )
+    suspend fun chatReadBetween(packageName: String, profile: String, since: Long, until: Long): Boolean
+
+    /** The other half of [chatReadBetween]: a chat that is read now explains the summary that came before it. */
+    @Query(
+        "UPDATE summary_observation SET eventId = '${SummaryMark.COVERED}' || substr(eventId, ${SummaryMark.GROUP.length + 1}) " +
+            "WHERE packageName = :packageName AND eventId LIKE '${SummaryMark.GROUP}' || :profile || '#%' AND observedAtEpochMs BETWEEN :since AND :until",
+    )
+    suspend fun coverSummaries(packageName: String, profile: String, since: Long, until: Long): Int
+
+    @Query("SELECT COUNT(*) FROM summary_observation WHERE $SUMMARY_LOST AND observedAtEpochMs >= :since")
     suspend fun summaryCountSince(since: Long): Int
 
-    @Query("SELECT COUNT(*) FROM summary_observation WHERE observedAtEpochMs >= :since AND observedAtEpochMs <= :until")
+    @Query("SELECT COUNT(*) FROM summary_observation WHERE $SUMMARY_LOST AND observedAtEpochMs >= :since AND observedAtEpochMs <= :until")
     suspend fun summaryCountBetween(since: Long, until: Long): Int
 
-    @Query("SELECT COUNT(*) FROM summary_observation")
+    @Query("SELECT COUNT(*) FROM summary_observation WHERE $SUMMARY_LOST")
     fun observeSummaryCount(): Flow<Int>
 
     @Query("DELETE FROM summary_observation WHERE observedAtEpochMs < :before")

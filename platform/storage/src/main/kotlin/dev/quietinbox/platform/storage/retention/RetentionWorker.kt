@@ -13,9 +13,23 @@ import dagger.assisted.AssistedInject
 import dev.quietinbox.core.model.MediaState
 import dev.quietinbox.platform.storage.db.DatabaseHolder
 import dev.quietinbox.platform.storage.db.VaultMaintenance
+import dev.quietinbox.platform.storage.db.VaultState
 import dev.quietinbox.platform.storage.db.VaultUnavailableException
-import kotlinx.coroutines.CancellationException
 import dev.quietinbox.platform.storage.settings.SettingsRepository
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import java.io.File
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
@@ -52,11 +66,88 @@ class RetentionService @Inject constructor(
     private val mediaDir: MediaDirectory,
     private val maintenance: VaultMaintenance,
 ) {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
     /** Null when a maintenance run (reset, restore) is in progress; the worker retries later. */
-    suspend fun runOnce(now: Long): RetentionReport? = maintenance.work { sweep(now) }
+    suspend fun runOnce(now: Long): RetentionReport? {
+        holder.retryIfItMayPass()
+        return maintenance.work { sweep(now) }
+    }
+
+    /** Once per start of the process: see [lengthenIfNeeded]. The sweep does it too, whichever comes first. */
+    fun start() {
+        scope.launch {
+            try {
+                holder.state.filterIsInstance<VaultState.Ready>().first()
+                maintenance.work { lengthenIfNeeded() }
+            } catch (_: CancellationException) {
+                currentCoroutineContext().ensureActive()
+            } catch (_: Exception) {
+                // The next sweep begins with it, before it deletes anything.
+            }
+        }
+    }
+
+    /**
+     * How many saved copies a period of [days] would delete at once; 0 while the vault is closed.
+     * [changePeriod] with a shorter period must not run before the user has seen this number.
+     */
+    suspend fun wouldDelete(days: Int, now: Long): Int = try {
+        holder.db().messageDao().olderThan(days * DAY_MS, now)
+    } catch (_: VaultUnavailableException) {
+        0
+    }
+
+    /** The copies that are older than the period that is set: a shorter one was once chosen without telling them. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun observeOutliving(nowMs: () -> Long = System::currentTimeMillis): Flow<Int> =
+        settings.settings.map { it.retentionDays }.distinctUntilChanged().flatMapLatest { days ->
+            holder.flowWithDb { db -> db.messageDao().observeOlderThan(days * DAY_MS, nowMs()) }
+        }
+
+    /**
+     * Sets the period and gives it to the copies that are already saved. Their expiry is stamped when
+     * they are saved, so without this 365 days after 30 still deleted the old ones on day 30, and 7
+     * after 365 kept them for a year. The same period again ends the copies that outlive it.
+     *
+     * False when a reset or a restore is running; then nothing was changed. While the vault is closed
+     * only the setting is stored, and [lengthenIfNeeded] follows when it opens.
+     */
+    suspend fun changePeriod(days: Int, now: Long): Boolean = maintenance.work {
+        val db = try {
+            holder.db()
+        } catch (_: VaultUnavailableException) {
+            null
+        }
+        val longer = days > settings.current().retentionDays
+        settings.setRetentionDays(days)
+        if (db != null) {
+            if (longer) {
+                lengthenIfNeeded()
+            } else {
+                db.messageDao().keepShorter(days * DAY_MS, now)
+                settings.setRetentionApplied(days)
+                sweep(now)
+            }
+        }
+        true
+    } ?: false
+
+    /**
+     * Releases up to 0.1.5 stored a longer period and left the saved copies with the old one. This
+     * makes up for it, and for a change that was interrupted. It never shortens: that is only done
+     * when the user has said so.
+     */
+    private suspend fun lengthenIfNeeded() {
+        val days = settings.current().retentionDays
+        if (settings.retentionApplied() == days) return
+        holder.db().messageDao().keepLonger(days * DAY_MS)
+        settings.setRetentionApplied(days)
+    }
 
     private suspend fun sweep(now: Long): RetentionReport {
         val db = holder.db()
+        lengthenIfNeeded()
         val s = settings.current()
         var deletedMessages = 0
         while (true) {

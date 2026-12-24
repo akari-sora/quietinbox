@@ -191,7 +191,7 @@
     <string name="health_overflow">หายไปเพราะคิวเต็ม</string>
     <string name="health_dropped">ข้ามไปหลังปิดการเข้าถึง</string>
     <string name="health_pending_journal">รอบันทึก</string>
-    <string name="health_vault_locked">คลังนิรภัยที่เข้ารหัสถูกล็อกเพราะใช้กุญแจไม่ได้ จึงไม่มีการบันทึกรายการใหม่</string>
+    <string name="health_vault_locked">เปิดคลังนิรภัยที่เข้ารหัสไม่ได้ จึงไม่มีการบันทึกรายการใหม่</string>
     <string name="health_degraded_overflow">มีการแจ้งเตือนเข้ามาพร้อมกันมากเกินไป บางส่วนจึงไม่ถูกบันทึก ไม่ทราบจำนวน</string>
     <string name="health_degraded_error">การบันทึกหยุดลงเพราะเกิดข้อผิดพลาด ไม่ทราบว่าพลาดไปกี่ข้อความ</string>
     <string name="health_sources_title">แอป</string>
@@ -295,13 +295,25 @@
     <string name="section_privacy">ความเป็นส่วนตัวและความปลอดภัย</string>
     <string name="ui_lock">ล็อกแอป</string>
     <string name="ui_lock_desc">ขอการล็อกหน้าจอหรือลายนิ้วมือก่อนเปิด QuietInbox การบันทึกยังทำงานเบื้องหลัง ส่วนนี้เพียงบังหน้าจอ ไม่ใช่การเข้ารหัสอีกชั้น</string>
+    <string name="ui_lock_needs_screen_lock">อุปกรณ์นี้ไม่มีการล็อกหน้าจอ จึงไม่มีอะไรให้ถาม ตั้ง PIN รูปแบบ หรือรหัสผ่านในการตั้งค่าของระบบก่อน แล้วค่อยเปิดตัวเลือกนี้</string>
+    <string name="ui_lock_not_working">อุปกรณ์นี้ไม่มีการล็อกหน้าจอแล้ว QuietInbox จึงเปิดโดยไม่ถาม ตั้งการล็อกหน้าจอได้ในการตั้งค่าของระบบ</string>
     <string name="screenshot_protection">บล็อกภาพหน้าจอ</string>
     <string name="screenshot_protection_desc">ซ่อนเนื้อหาในรายการแอปล่าสุด และป้องกันการจับภาพหน้าจอในอุปกรณ์ส่วนใหญ่</string>
     <string name="section_retention">เก็บสำเนาไว้นานเท่าใด</string>
     <plurals name="retention_days">
         <item quantity="other">เก็บสำเนาไว้ %1$d วัน</item>
     </plurals>
-    <string name="retention_desc">สำเนาที่เก่ากว่านั้นจะถูกลบในเบื้องหลัง พร้อมประวัติการแก้ไขและรูปภาพ ข้อมูลที่ลบแล้วอาจยังอยู่ในหน่วยความจำจนกว่าจะถูกเขียนทับ</string>
+    <string name="retention_desc">สำเนาที่เก่ากว่านั้นจะถูกลบในเบื้องหลัง พร้อมประวัติการแก้ไขและรูปภาพ การเปลี่ยนแปลงมีผลกับสำเนาที่บันทึกไว้แล้วด้วย ข้อมูลที่ลบแล้วอาจยังอยู่ในหน่วยความจำจนกว่าจะถูกเขียนทับ</string>
+    <plurals name="retention_ask_title">
+        <item quantity="other">ลบสำเนา %1$d รายการไหม</item>
+    </plurals>
+    <plurals name="retention_ask_body">
+        <item quantity="other">สำเนาที่เก่ากว่า %1$d วันจะถูกลบทันที พร้อมประวัติการแก้ไขและรูปภาพ การลบนี้เรียกคืนไม่ได้</item>
+    </plurals>
+    <plurals name="retention_outlive">
+        <item quantity="other">มีสำเนา %1$d รายการที่เก่ากว่านี้</item>
+    </plurals>
+    <string name="retention_delete_now">ลบเลย</string>
     <plurals name="journal_ttl">
         <item quantity="other">เก็บการแจ้งเตือนที่ยังไม่ประมวลผลไว้ %1$d ชั่วโมง</item>
     </plurals>
@@ -334,7 +346,11 @@
     <string name="backup_import_desc">ตรวจสอบข้อมูลสำรองทั้งหมด แล้วเพิ่มลงในสำเนาของอุปกรณ์นี้ สำเนาที่คุณเคยลบอาจกลับมา แอปที่กู้คืนจะเริ่มต้นแบบปิดอยู่ ให้เปิดในหน้าการบันทึก</string>
     <string name="backup_abort">หยุด</string>
     <string name="backup_stopped">หยุดแล้ว ไม่มีอะไรเปลี่ยนแปลง</string>
+    <string name="backup_export_running">กำลังเขียนข้อมูลสำรอง…</string>
+    <string name="backup_import_running">กำลังกู้คืนข้อมูลสำรอง…</string>
     <string name="backup_export_stopped">หยุดแล้ว ไฟล์อาจไม่สมบูรณ์</string>
+    <string name="backup_export_stopped_clean">หยุดแล้ว ไม่มีการบันทึกข้อมูลสำรอง</string>
+    <string name="backup_export_failed">บันทึกข้อมูลสำรองไม่ได้ ลองอีกครั้งหรือเลือกที่อื่น</string>
     <string name="backup_import_key_prompt">ป้อนกุญแจกู้คืนของอุปกรณ์ที่สร้างข้อมูลสำรอง</string>
     <string name="backup_result_ok">เสร็จแล้ว การสนทนา: %1$d ข้อความ: %2$d รูปภาพ: %3$d</string>
     <plurals name="backup_result_partial_media">
@@ -343,13 +359,14 @@
     <plurals name="restore_result_partial_media">
         <item quantity="other">กู้คืนรูปภาพ %1$d รูปในข้อมูลสำรองนี้ไม่ได้ ข้อความที่เกี่ยวข้องมีเครื่องหมายไว้</item>
     </plurals>
+    <string name="backup_result_not_restorable">ไฟล์สมบูรณ์ แต่ใหญ่เกินกว่าที่ QuietInbox เวอร์ชันนี้จะกู้คืนได้ เก็บโทรศัพท์เครื่องเก่าไว้</string>
     <string name="backup_failed_no_key">ไม่มีกุญแจกู้คืน</string>
     <string name="backup_failed_key">กุญแจกู้คืนไม่ถูกต้อง หรือไฟล์ถูกแก้ไขหรือไม่สมบูรณ์</string>
     <string name="backup_failed_truncated">ไฟล์สำรองไม่สมบูรณ์</string>
     <string name="backup_failed_io">อ่านหรือเขียนไฟล์ไม่ได้ หากกำลังส่งออก อย่าใช้ไฟล์นั้น ให้ส่งออกใหม่</string>
     <string name="backup_failed_version">ข้อมูลสำรองนี้มาจากเวอร์ชันที่ QuietInbox อ่านไม่ได้</string>
     <string name="backup_failed_counts">ไฟล์สำรองเสียหาย: เนื้อหาไม่ตรงกับรายการในไฟล์เอง</string>
-    <string name="backup_failed_too_large">ข้อมูลสำรองใหญ่เกินไป</string>
+    <string name="backup_failed_too_large">ข้อมูลสำรองนี้ใหญ่เกินกว่าที่ QuietInbox เวอร์ชันนี้จะกู้คืนได้ ไม่มีอะไรเปลี่ยนแปลง เก็บไฟล์นี้และโทรศัพท์เครื่องเก่าไว้</string>
     <string name="backup_failed_vault">คลังนิรภัยถูกล็อกอยู่</string>
     <string name="backup_failed_maintenance">กำลังรีเซ็ตหรือกู้คืนอยู่ ลองอีกครั้งเมื่อเสร็จแล้ว</string>
     <string name="backup_failed_low_space">พื้นที่ว่างไม่พอสำหรับกู้คืนข้อมูลสำรองนี้ ไม่มีอะไรเปลี่ยนแปลง</string>
@@ -385,6 +402,7 @@
     <string name="about_offline">ไม่มีสิทธิ์ใช้อินเทอร์เน็ต · ไม่เก็บข้อมูลการใช้งาน · ไม่มีรายงานข้อขัดข้อง</string>
     <string name="about_limitations">ข้อจำกัดที่ทราบ</string>
     <string name="about_limitations_body">• QuietInbox เห็นเฉพาะสิ่งที่แอปส่งเป็นการแจ้งเตือน แชทที่เปิดอยู่บนหน้าจออาจไม่ส่งอะไรเลย และไม่มีใครบอกได้ว่าพลาดไปเท่าใด\n• หากตัวอย่างข้อความถูกซ่อน จะบันทึกได้เพียงข้อความแทนที่\n• รายชื่อที่ชื่อเหมือนกันจะแยกจากกัน หากแอปไม่ได้ให้รหัสประจำตัวที่แน่นอน\n• ข้อความที่เหมือนกันและไม่มีรหัสหรือเวลาจะมีเครื่องหมายว่าอาจซ้ำ\n• การรองรับ LINE, WhatsApp, Telegram, Instagram และ Messenger ทดสอบด้วยข้อความสมมติเท่านั้น</string>
+    <string name="about_privacy">นโยบายความเป็นส่วนตัว</string>
     <string name="about_licenses">สัญญาอนุญาตโอเพนซอร์ส</string>
     <string name="about_licenses_body">QuietInbox ใช้สัญญาอนุญาต GPL-3.0-or-later ส่วนประกอบจากภายนอก: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), ไลบรารี kotlinx (Apache-2.0)</string>
     <string name="about_source">ซอร์สโค้ดและการแจ้งปัญหา: gitlab.com/aa22396584/quietinbox</string>
@@ -431,9 +449,11 @@
     <string name="vault_reset_confirm_body">เปิดคลังนิรภัยไม่ได้และจะถูกลบ หากมีข้อมูลสำรอง คุณกู้คืนได้หลังจากนี้</string>
     <string name="vault_failure_invalidated">กุญแจใช้ไม่ได้แล้ว</string>
     <string name="vault_failure_tampered">อ่านไฟล์กุญแจไม่ได้</string>
-    <string name="vault_failure_unavailable">ที่เก็บกุญแจใช้งานไม่ได้: %1$s</string>
+    <string name="vault_failure_unavailable">ที่เก็บกุญแจของโทรศัพท์ไม่ตอบสนอง</string>
+    <string name="vault_not_opened">เปิดคลังนิรภัยไม่ได้ ไม่มีอะไรถูกลบ หากโทรศัพท์เต็ม ให้เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง</string>
+    <string name="vault_free_space">พื้นที่ว่าง: %1$s</string>
+    <string name="vault_not_a_database">ไฟล์คลังนิรภัยไม่ตรงกับกุญแจในโทรศัพท์นี้ หรือไฟล์เสียหาย ไม่มีอะไรถูกลบ การลองอีกครั้งคงไม่ช่วย คุณเริ่มใหม่แล้วกู้คืนข้อมูลสำรองได้</string>
     <string name="lock_title">QuietInbox ถูกล็อกอยู่</string>
     <string name="lock_button">ปลดล็อก</string>
     <string name="lock_prompt_title">ปลดล็อก QuietInbox</string>
-    <string name="lock_unavailable">ยังไม่ได้ตั้งการล็อกหน้าจอ จึงล็อกแอปไม่ได้</string>
 </resources>

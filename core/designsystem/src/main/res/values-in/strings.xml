@@ -191,7 +191,7 @@
     <string name="health_overflow">hilang, antrean penuh</string>
     <string name="health_dropped">diabaikan setelah akses dicabut</string>
     <string name="health_pending_journal">menunggu disimpan</string>
-    <string name="health_vault_locked">Brankas terenkripsi terkunci karena kuncinya tidak dapat digunakan. Tidak ada yang baru yang disimpan.</string>
+    <string name="health_vault_locked">Brankas terenkripsi tidak dapat dibuka. Tidak ada yang baru yang disimpan.</string>
     <string name="health_degraded_overflow">Terlalu banyak notifikasi datang sekaligus, jadi sebagian tidak tersimpan. Jumlahnya tidak diketahui.</string>
     <string name="health_degraded_error">Pencatatan berhenti karena ada kesalahan. Jumlah pesan yang terlewat tidak diketahui.</string>
     <string name="health_sources_title">Aplikasi</string>
@@ -295,13 +295,25 @@
     <string name="section_privacy">Privasi &amp; keamanan</string>
     <string name="ui_lock">Kunci aplikasi</string>
     <string name="ui_lock_desc">Meminta kunci layar atau sidik jari sebelum QuietInbox terbuka. Pencatatan tetap berjalan di latar belakang. Ini hanya menutup layar, bukan enkripsi tambahan.</string>
+    <string name="ui_lock_needs_screen_lock">Perangkat ini tidak punya kunci layar, jadi tidak ada yang bisa diminta. Atur PIN, pola, atau sandi di setelan sistem terlebih dahulu, lalu aktifkan ini.</string>
+    <string name="ui_lock_not_working">Perangkat ini tidak punya kunci layar lagi, jadi QuietInbox terbuka tanpa bertanya. Atur kunci layar di setelan sistem.</string>
     <string name="screenshot_protection">Blokir screenshot</string>
     <string name="screenshot_protection_desc">Menyembunyikan isi di daftar aplikasi terbaru dan mencegah screenshot di sebagian besar perangkat.</string>
     <string name="section_retention">Lama penyimpanan salinan</string>
     <plurals name="retention_days">
         <item quantity="other">Simpan salinan selama %1$d hari</item>
     </plurals>
-    <string name="retention_desc">Salinan yang lebih lama dihapus di latar belakang, termasuk riwayat edit dan gambarnya. Data yang dihapus bisa tertinggal di memori perangkat sampai tertimpa data lain.</string>
+    <string name="retention_desc">Salinan yang lebih lama dihapus di latar belakang, termasuk riwayat edit dan gambarnya. Perubahan juga berlaku untuk salinan yang sudah tersimpan. Data yang dihapus bisa tertinggal di memori perangkat sampai tertimpa data lain.</string>
+    <plurals name="retention_ask_title">
+        <item quantity="other">Hapus %1$d salinan?</item>
+    </plurals>
+    <plurals name="retention_ask_body">
+        <item quantity="other">Salinan yang lebih lama dari %1$d hari dihapus sekarang, termasuk riwayat edit dan gambarnya. Tindakan ini tidak bisa diurungkan.</item>
+    </plurals>
+    <plurals name="retention_outlive">
+        <item quantity="other">%1$d salinan tersimpan lebih lama dari ini.</item>
+    </plurals>
+    <string name="retention_delete_now">Hapus sekarang</string>
     <plurals name="journal_ttl">
         <item quantity="other">Simpan notifikasi yang belum diproses selama %1$d jam</item>
     </plurals>
@@ -334,7 +346,11 @@
     <string name="backup_import_desc">Memeriksa seluruh cadangan, lalu menambahkannya ke salinan di perangkat ini. Salinan yang pernah Anda hapus bisa muncul lagi. Aplikasi yang dipulihkan awalnya nonaktif; aktifkan di Pencatatan.</string>
     <string name="backup_abort">Hentikan</string>
     <string name="backup_stopped">Dihentikan. Tidak ada yang diubah.</string>
+    <string name="backup_export_running">Menulis cadangan…</string>
+    <string name="backup_import_running">Memulihkan cadangan…</string>
     <string name="backup_export_stopped">Dihentikan. File mungkin tidak lengkap.</string>
+    <string name="backup_export_stopped_clean">Dihentikan. Tidak ada cadangan yang disimpan.</string>
+    <string name="backup_export_failed">Cadangan tidak dapat disimpan. Coba lagi, atau pilih tempat lain.</string>
     <string name="backup_import_key_prompt">Masukkan kunci pemulihan dari perangkat yang membuat cadangan</string>
     <string name="backup_result_ok">Selesai. Percakapan: %1$d, pesan: %2$d, gambar: %3$d.</string>
     <plurals name="backup_result_partial_media">
@@ -343,13 +359,14 @@
     <plurals name="restore_result_partial_media">
         <item quantity="other">%1$d gambar di cadangan ini tidak dapat dipulihkan; pesannya ditandai.</item>
     </plurals>
+    <string name="backup_result_not_restorable">File lengkap, tetapi terlalu besar untuk dipulihkan oleh QuietInbox versi ini. Simpan ponsel lama Anda.</string>
     <string name="backup_failed_no_key">Tidak ada kunci pemulihan.</string>
     <string name="backup_failed_key">Kunci pemulihan salah, atau file sudah diubah atau tidak lengkap.</string>
     <string name="backup_failed_truncated">File cadangan tidak lengkap.</string>
     <string name="backup_failed_io">File tidak dapat dibaca atau ditulis. Jika Anda sedang mengekspor, jangan andalkan file itu; ekspor lagi.</string>
     <string name="backup_failed_version">Cadangan ini berasal dari versi yang tidak dapat dibaca QuietInbox.</string>
     <string name="backup_failed_counts">File cadangan rusak: isinya tidak cocok dengan daftarnya sendiri.</string>
-    <string name="backup_failed_too_large">Cadangan terlalu besar.</string>
+    <string name="backup_failed_too_large">Cadangan ini terlalu besar untuk dipulihkan oleh QuietInbox versi ini. Tidak ada yang diubah. Simpan file ini dan ponsel lama Anda.</string>
     <string name="backup_failed_vault">Brankas terkunci.</string>
     <string name="backup_failed_maintenance">Reset atau pemulihan sedang berjalan. Coba lagi setelah selesai.</string>
     <string name="backup_failed_low_space">Ruang kosong tidak cukup untuk memulihkan cadangan ini. Tidak ada yang diubah.</string>
@@ -385,6 +402,7 @@
     <string name="about_offline">Tanpa izin internet · tanpa analitik · tanpa laporan kerusakan</string>
     <string name="about_limitations">Keterbatasan</string>
     <string name="about_limitations_body">• QuietInbox hanya melihat apa yang dikirim aplikasi sebagai notifikasi. Percakapan yang sedang terbuka di layar mungkin tidak mengirim apa pun, dan tidak ada yang tahu berapa banyak yang terlewat.\n• Jika pratinjau disembunyikan, hanya penggantinya yang tersimpan.\n• Kontak dengan nama yang sama dipisahkan jika aplikasinya tidak memberi pengenal tetap.\n• Pesan yang sama persis tanpa pengenal atau waktu ditandai mungkin ganda.\n• Dukungan untuk LINE, WhatsApp, Telegram, Instagram, dan Messenger hanya diuji dengan pesan buatan.</string>
+    <string name="about_privacy">Kebijakan privasi</string>
     <string name="about_licenses">Lisensi sumber terbuka</string>
     <string name="about_licenses_body">QuietInbox berlisensi GPL-3.0-or-later. Komponen pihak ketiga: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), pustaka kotlinx (Apache-2.0).</string>
     <string name="about_source">Kode sumber dan laporan masalah: gitlab.com/aa22396584/quietinbox</string>
@@ -431,9 +449,11 @@
     <string name="vault_reset_confirm_body">Brankas tidak dapat dibuka dan akan dihapus. Jika punya cadangan, Anda bisa memulihkannya setelah ini.</string>
     <string name="vault_failure_invalidated">kunci tidak berlaku lagi</string>
     <string name="vault_failure_tampered">file kunci tidak dapat dibaca</string>
-    <string name="vault_failure_unavailable">penyimpanan kunci tidak tersedia: %1$s</string>
+    <string name="vault_failure_unavailable">penyimpanan kunci ponsel tidak merespons</string>
+    <string name="vault_not_opened">Brankas tidak dapat dibuka. Tidak ada yang dihapus. Jika ponsel penuh, kosongkan sebagian ruang lalu coba lagi.</string>
+    <string name="vault_free_space">Ruang kosong: %1$s</string>
+    <string name="vault_not_a_database">File brankas tidak cocok dengan kunci di ponsel ini, atau rusak. Tidak ada yang dihapus. Mencoba lagi kemungkinan besar tidak membantu; Anda bisa memulai dari awal, lalu memulihkan cadangan.</string>
     <string name="lock_title">QuietInbox terkunci</string>
     <string name="lock_button">Buka kunci</string>
     <string name="lock_prompt_title">Buka kunci QuietInbox</string>
-    <string name="lock_unavailable">Kunci layar belum diatur, jadi kunci aplikasi tidak bisa digunakan.</string>
 </resources>

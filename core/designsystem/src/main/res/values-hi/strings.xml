@@ -196,7 +196,7 @@
     <string name="health_overflow">कतार भरने से छूटीं</string>
     <string name="health_dropped">ऐक्सेस हटने के बाद छोड़ी गईं</string>
     <string name="health_pending_journal">सेव होने का इंतज़ार</string>
-    <string name="health_vault_locked">एन्क्रिप्ट की गई तिजोरी लॉक है, क्योंकि इसकी कुंजी इस्तेमाल नहीं हो पा रही। कुछ भी नया सेव नहीं हो रहा।</string>
+    <string name="health_vault_locked">एन्क्रिप्ट की गई तिजोरी नहीं खुल सकी। कुछ भी नया सेव नहीं हो रहा।</string>
     <string name="health_degraded_overflow">एक साथ बहुत सारी सूचनाएं आ गईं, इसलिए कुछ सेव नहीं हुईं। कितनी, यह पता नहीं।</string>
     <string name="health_degraded_error">गड़बड़ी की वजह से कैप्चर रुक गया। कितने मैसेज छूटे, यह पता नहीं।</string>
     <string name="health_sources_title">ऐप</string>
@@ -300,6 +300,8 @@
     <string name="section_privacy">निजता और सुरक्षा</string>
     <string name="ui_lock">ऐप लॉक करें</string>
     <string name="ui_lock_desc">QuietInbox खुलने से पहले स्क्रीन लॉक या फ़िंगरप्रिंट मांगता है। कैप्चर बैकग्राउंड में चलता रहता है। यह सिर्फ़ स्क्रीन छिपाता है; यह दूसरा एन्क्रिप्शन नहीं है।</string>
+    <string name="ui_lock_needs_screen_lock">इस डिवाइस पर स्क्रीन लॉक नहीं है, इसलिए मांगने के लिए कुछ नहीं है। पहले सिस्टम की सेटिंग में पिन, पैटर्न या पासवर्ड सेट करें, फिर इसे चालू करें।</string>
+    <string name="ui_lock_not_working">इस डिवाइस पर अब स्क्रीन लॉक नहीं है, इसलिए QuietInbox बिना कुछ मांगे खुलता है। सिस्टम की सेटिंग में स्क्रीन लॉक सेट करें।</string>
     <string name="screenshot_protection">स्क्रीनशॉट रोकें</string>
     <string name="screenshot_protection_desc">हाल ही के ऐप की सूची में सामग्री छिपाता है और ज़्यादातर डिवाइसों पर स्क्रीनशॉट लेने से रोकता है।</string>
     <string name="section_retention">कॉपी कितने समय तक रखें</string>
@@ -307,7 +309,20 @@
         <item quantity="one">कॉपी %1$d दिन तक रखें</item>
         <item quantity="other">कॉपी %1$d दिनों तक रखें</item>
     </plurals>
-    <string name="retention_desc">इससे पुरानी कॉपी, उनके बदलाव और इमेज बैकग्राउंड में मिटा दिए जाते हैं। मिटाया गया डेटा तब तक डिवाइस की मेमोरी में रह सकता है, जब तक उस पर कुछ और न लिखा जाए।</string>
+    <string name="retention_desc">इससे पुरानी कॉपी, उनके बदलाव और इमेज बैकग्राउंड में मिटा दिए जाते हैं। यहां किया गया बदलाव पहले से सेव कॉपी पर भी लागू होता है। मिटाया गया डेटा तब तक डिवाइस की मेमोरी में रह सकता है, जब तक उस पर कुछ और न लिखा जाए।</string>
+    <plurals name="retention_ask_title">
+        <item quantity="one">%1$d कॉपी मिटाएं?</item>
+        <item quantity="other">%1$d कॉपी मिटाएं?</item>
+    </plurals>
+    <plurals name="retention_ask_body">
+        <item quantity="one">%1$d दिन से पुरानी कॉपी, उनके बदलाव और इमेज अभी मिटा दिए जाएंगे। इसे पहले जैसा नहीं किया जा सकता।</item>
+        <item quantity="other">%1$d दिनों से पुरानी कॉपी, उनके बदलाव और इमेज अभी मिटा दिए जाएंगे। इसे पहले जैसा नहीं किया जा सकता।</item>
+    </plurals>
+    <plurals name="retention_outlive">
+        <item quantity="one">सेव की गई %1$d कॉपी इससे पुरानी है।</item>
+        <item quantity="other">सेव की गई %1$d कॉपी इससे पुरानी हैं।</item>
+    </plurals>
+    <string name="retention_delete_now">अभी मिटाएं</string>
     <plurals name="journal_ttl">
         <item quantity="one">प्रोसेस न हुई सूचनाएं %1$d घंटे तक रखें</item>
         <item quantity="other">प्रोसेस न हुई सूचनाएं %1$d घंटों तक रखें</item>
@@ -342,7 +357,11 @@
     <string name="backup_import_desc">पूरे बैकअप की जांच करता है, फिर उसे इस डिवाइस की कॉपी में जोड़ता है। इससे आपकी मिटाई हुई कॉपी वापस आ सकती हैं। वापस लाए गए ऐप शुरू में बंद रहते हैं; उन्हें कैप्चर पेज में चालू करें।</string>
     <string name="backup_abort">रोकें</string>
     <string name="backup_stopped">रोक दिया गया। कुछ नहीं बदला।</string>
+    <string name="backup_export_running">बैकअप लिखा जा रहा है…</string>
+    <string name="backup_import_running">बैकअप वापस लाया जा रहा है…</string>
     <string name="backup_export_stopped">रोक दिया गया। फ़ाइल अधूरी हो सकती है।</string>
+    <string name="backup_export_stopped_clean">रोक दिया गया। कोई बैकअप सेव नहीं हुआ।</string>
+    <string name="backup_export_failed">बैकअप सेव नहीं हो सका। फिर से कोशिश करें या कोई दूसरी जगह चुनें।</string>
     <string name="backup_import_key_prompt">जिस डिवाइस पर बैकअप बना था, उसकी रिकवरी कुंजी डालें</string>
     <string name="backup_result_ok">हो गया। बातचीत: %1$d, मैसेज: %2$d, इमेज: %3$d।</string>
     <plurals name="backup_result_partial_media">
@@ -353,13 +372,14 @@
         <item quantity="one">इस बैकअप की %1$d इमेज वापस नहीं लाई जा सकी; उसके मैसेज पर निशान लगा है।</item>
         <item quantity="other">इस बैकअप की %1$d इमेज वापस नहीं लाई जा सकीं; उनके मैसेज पर निशान लगा है।</item>
     </plurals>
+    <string name="backup_result_not_restorable">फ़ाइल पूरी है, लेकिन इतनी बड़ी है कि QuietInbox का यह वर्शन उसे वापस नहीं ला सकता। पुराना फ़ोन अपने पास रखें।</string>
     <string name="backup_failed_no_key">कोई रिकवरी कुंजी नहीं है।</string>
     <string name="backup_failed_key">रिकवरी कुंजी गलत है, या फ़ाइल बदली गई है या अधूरी है।</string>
     <string name="backup_failed_truncated">बैकअप फ़ाइल अधूरी है।</string>
     <string name="backup_failed_io">फ़ाइल पढ़ी या लिखी नहीं जा सकी। अगर आप एक्सपोर्ट कर रहे थे, तो उस फ़ाइल पर भरोसा न करें; दोबारा एक्सपोर्ट करें।</string>
     <string name="backup_failed_version">यह बैकअप ऐसे वर्शन का है जिसे QuietInbox नहीं पढ़ सकता।</string>
     <string name="backup_failed_counts">बैकअप फ़ाइल खराब है: इसकी सामग्री इसकी अपनी सूची से मेल नहीं खाती।</string>
-    <string name="backup_failed_too_large">बैकअप बहुत बड़ा है।</string>
+    <string name="backup_failed_too_large">यह बैकअप इतना बड़ा है कि QuietInbox का यह वर्शन इसे वापस नहीं ला सकता। कुछ नहीं बदला। फ़ाइल और पुराना फ़ोन अपने पास रखें।</string>
     <string name="backup_failed_vault">तिजोरी लॉक है।</string>
     <string name="backup_failed_maintenance">रीसेट करने या वापस लाने का काम चल रहा है। पूरा होने पर फिर से कोशिश करें।</string>
     <string name="backup_failed_low_space">यह बैकअप वापस लाने के लिए खाली जगह कम है। कुछ नहीं बदला।</string>
@@ -396,6 +416,7 @@
     <string name="about_offline">इंटरनेट की अनुमति नहीं · कोई आंकड़े नहीं भेजे जाते · क्रैश रिपोर्ट नहीं</string>
     <string name="about_limitations">मालूम सीमाएं</string>
     <string name="about_limitations_body">• QuietInbox सिर्फ़ वही देखता है जो ऐप सूचना के रूप में दिखाता है। स्क्रीन पर खुली चैट शायद कोई सूचना न भेजे, और कितना छूटा, यह कोई नहीं बता सकता।\n• अगर झलक छिपी है, तो सिर्फ़ उसकी जगह लिखा टेक्स्ट सेव होता है।\n• अगर ऐप पक्की पहचान नहीं देता, तो एक ही नाम वाले संपर्क अलग-अलग रखे जाते हैं।\n• बिना पहचान या समय वाले एक जैसे मैसेज पर ‘शायद दोहराया गया’ का निशान लगता है।\n• LINE, WhatsApp, Telegram, Instagram और Messenger के लिए सुविधा सिर्फ़ बनावटी मैसेज से जांची गई है।</string>
+    <string name="about_privacy">निजता नीति</string>
     <string name="about_licenses">ओपन सोर्स लाइसेंस</string>
     <string name="about_licenses_body">QuietInbox का लाइसेंस GPL-3.0-or-later है। दूसरों के बनाए हिस्से: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), kotlinx लाइब्रेरी (Apache-2.0)।</string>
     <string name="about_source">सोर्स कोड और समस्याएं: gitlab.com/aa22396584/quietinbox</string>
@@ -442,9 +463,11 @@
     <string name="vault_reset_confirm_body">तिजोरी नहीं खुल सकती और मिटा दी जाएगी। अगर आपके पास बैकअप है, तो उसके बाद उसे वापस ला सकते हैं।</string>
     <string name="vault_failure_invalidated">कुंजी अब मान्य नहीं है</string>
     <string name="vault_failure_tampered">कुंजी की फ़ाइल पढ़ी नहीं जा सकती</string>
-    <string name="vault_failure_unavailable">कुंजी का स्टोरेज उपलब्ध नहीं है: %1$s</string>
+    <string name="vault_failure_unavailable">फ़ोन का कुंजी स्टोरेज जवाब नहीं दे रहा</string>
+    <string name="vault_not_opened">तिजोरी नहीं खुल सकी। कुछ भी मिटाया नहीं गया। अगर फ़ोन में जगह नहीं बची है, तो थोड़ी जगह खाली करके फिर से कोशिश करें।</string>
+    <string name="vault_free_space">खाली जगह: %1$s</string>
+    <string name="vault_not_a_database">तिजोरी की फ़ाइल इस फ़ोन की कुंजी से मेल नहीं खाती या खराब है। कुछ भी मिटाया नहीं गया। दोबारा कोशिश करने से शायद ही फ़ायदा होगा; आप नए सिरे से शुरू करके बाद में बैकअप वापस ला सकते हैं।</string>
     <string name="lock_title">QuietInbox लॉक है</string>
     <string name="lock_button">अनलॉक करें</string>
     <string name="lock_prompt_title">QuietInbox अनलॉक करें</string>
-    <string name="lock_unavailable">स्क्रीन लॉक सेट नहीं है, इसलिए ऐप लॉक इस्तेमाल नहीं हो सकता।</string>
 </resources>

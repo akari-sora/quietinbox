@@ -31,6 +31,12 @@ class VaultRepository @Inject constructor(
 
     suspend fun retryOpen() = holder.retry()
 
+    /** Without a tap: once when the listener connects. Does nothing for a failure that stays. */
+    suspend fun retryIfItMayPass() = holder.retryIfItMayPass()
+
+    /** Room left where the vault lies; a full phone is one reason why it does not open. */
+    fun freeBytes(): Long = mediaDir.dir.parentFile?.usableSpace ?: 0L
+
     fun vaultExists(): Boolean = holder.vaultExists()
 
     fun keyLooksBroken(): Boolean = keyMaterial.databaseKeyLooksBroken()

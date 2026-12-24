@@ -196,7 +196,7 @@
     <string name="health_overflow">lost, queue was full</string>
     <string name="health_dropped">ignored after access ended</string>
     <string name="health_pending_journal">waiting to be saved</string>
-    <string name="health_vault_locked">The encrypted vault is locked because its key could not be used. Nothing new is being saved.</string>
+    <string name="health_vault_locked">The encrypted vault could not be opened. Nothing new is being saved.</string>
     <string name="health_degraded_overflow">Too many notifications came at once, so some were not saved. How many is unknown.</string>
     <string name="health_degraded_error">Capture stopped after an error. How many messages were missed is unknown.</string>
     <string name="health_sources_title">Apps</string>
@@ -300,6 +300,8 @@
     <string name="section_privacy">Privacy &amp; security</string>
     <string name="ui_lock">Lock the app</string>
     <string name="ui_lock_desc">Asks for your screen lock or fingerprint before QuietInbox opens. Capture goes on in the background. This hides the screen; it is not a second encryption.</string>
+    <string name="ui_lock_needs_screen_lock">This device has no screen lock, so there is nothing to ask for. Set a PIN, pattern or password in the system settings first, then turn this on.</string>
+    <string name="ui_lock_not_working">This device has no screen lock any more, so QuietInbox opens without asking. Set one in the system settings.</string>
     <string name="screenshot_protection">Block screenshots</string>
     <string name="screenshot_protection_desc">Hides the content in the list of recent apps and prevents screenshots on most devices.</string>
     <string name="section_retention">How long copies are kept</string>
@@ -307,7 +309,20 @@
         <item quantity="one">Keep copies for %1$d day</item>
         <item quantity="other">Keep copies for %1$d days</item>
     </plurals>
-    <string name="retention_desc">Older copies are deleted in the background, with their edits and images. Deleted data can stay on the storage chip until it is overwritten.</string>
+    <string name="retention_desc">Older copies are deleted in the background, with their edits and images. A change also applies to the copies already saved. Deleted data can stay on the storage chip until it is overwritten.</string>
+    <plurals name="retention_ask_title">
+        <item quantity="one">Delete %1$d copy?</item>
+        <item quantity="other">Delete %1$d copies?</item>
+    </plurals>
+    <plurals name="retention_ask_body">
+        <item quantity="one">Copies older than %1$d day are deleted now, with their edits and images. This cannot be undone.</item>
+        <item quantity="other">Copies older than %1$d days are deleted now, with their edits and images. This cannot be undone.</item>
+    </plurals>
+    <plurals name="retention_outlive">
+        <item quantity="one">%1$d saved copy is older than this.</item>
+        <item quantity="other">%1$d saved copies are older than this.</item>
+    </plurals>
+    <string name="retention_delete_now">Delete now</string>
     <plurals name="journal_ttl">
         <item quantity="one">Keep unprocessed notifications for %1$d hour</item>
         <item quantity="other">Keep unprocessed notifications for %1$d hours</item>
@@ -342,7 +357,11 @@
     <string name="backup_import_desc">Checks the whole backup, then adds it to the copies on this device. This can bring back copies you deleted. Restored apps start switched off; turn them on in Capture.</string>
     <string name="backup_abort">Stop</string>
     <string name="backup_stopped">Stopped. Nothing was changed.</string>
+    <string name="backup_export_running">Writing the backup…</string>
+    <string name="backup_import_running">Restoring the backup…</string>
     <string name="backup_export_stopped">Stopped. The file may be incomplete.</string>
+    <string name="backup_export_stopped_clean">Stopped. No backup was saved.</string>
+    <string name="backup_export_failed">The backup could not be saved. Try again, or choose another place.</string>
     <string name="backup_import_key_prompt">Enter the recovery key of the device that made the backup</string>
     <string name="backup_result_ok">Done. Conversations: %1$d, messages: %2$d, images: %3$d.</string>
     <plurals name="backup_result_partial_media">
@@ -353,13 +372,14 @@
         <item quantity="one">%1$d image in this backup could not be restored; its message is marked.</item>
         <item quantity="other">%1$d images in this backup could not be restored; their messages are marked.</item>
     </plurals>
+    <string name="backup_result_not_restorable">The file is complete, but it is too large for this version of QuietInbox to restore. Keep the old phone.</string>
     <string name="backup_failed_no_key">There is no recovery key.</string>
     <string name="backup_failed_key">Wrong recovery key, or the file was changed or is incomplete.</string>
     <string name="backup_failed_truncated">The backup file is incomplete.</string>
     <string name="backup_failed_io">The file could not be read or written. If you were exporting, do not rely on that file; export again.</string>
     <string name="backup_failed_version">This backup comes from a version QuietInbox cannot read.</string>
     <string name="backup_failed_counts">The backup file is damaged: its contents do not match its own list.</string>
-    <string name="backup_failed_too_large">The backup is too large.</string>
+    <string name="backup_failed_too_large">This backup is too large for this version of QuietInbox to restore. Nothing was changed. Keep the file and the old phone.</string>
     <string name="backup_failed_vault">The vault is locked.</string>
     <string name="backup_failed_maintenance">A reset or restore is running. Try again when it has finished.</string>
     <string name="backup_failed_low_space">Not enough free space to restore this backup. Nothing was changed.</string>
@@ -396,6 +416,7 @@
     <string name="about_offline">No internet permission · no analytics · no crash reporting</string>
     <string name="about_limitations">Known limitations</string>
     <string name="about_limitations_body">• QuietInbox sees only what an app posts as a notification. A chat that is open on the screen may post nothing, and nobody can say how much was missed.\n• If a preview is hidden, only a placeholder is saved.\n• Contacts with the same name are kept apart when the app gives no fixed identifier.\n• Identical messages without identifier or time are marked as possible repeats.\n• LINE, WhatsApp, Telegram, Instagram and Messenger support is tested with made-up messages only.</string>
+    <string name="about_privacy">Privacy policy</string>
     <string name="about_licenses">Open-source licences</string>
     <string name="about_licenses_body">QuietInbox is licensed under GPL-3.0-or-later. Third-party components: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), kotlinx libraries (Apache-2.0).</string>
     <string name="about_source">Source code and issues: gitlab.com/aa22396584/quietinbox</string>
@@ -453,9 +474,11 @@
     <string name="vault_reset_confirm_body">The vault cannot be opened and will be deleted. If you have a backup, you can restore it afterwards.</string>
     <string name="vault_failure_invalidated">key no longer valid</string>
     <string name="vault_failure_tampered">key file unreadable</string>
-    <string name="vault_failure_unavailable">key store unavailable: %1$s</string>
+    <string name="vault_failure_unavailable">the phone’s key store does not answer</string>
+    <string name="vault_not_opened">The vault could not be opened. Nothing was deleted. If the phone is full, free some space and try again.</string>
+    <string name="vault_free_space">Free space: %1$s</string>
+    <string name="vault_not_a_database">The vault file does not fit the key on this phone, or it is damaged. Nothing was deleted. Trying again will hardly help; you can start over and then restore a backup.</string>
     <string name="lock_title">QuietInbox is locked</string>
     <string name="lock_button">Unlock</string>
     <string name="lock_prompt_title">Unlock QuietInbox</string>
-    <string name="lock_unavailable">No screen lock is set up, so the app lock cannot be used.</string>
 </resources>

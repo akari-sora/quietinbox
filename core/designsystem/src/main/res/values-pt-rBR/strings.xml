@@ -201,7 +201,7 @@
     <string name="health_overflow">perdidas, fila cheia</string>
     <string name="health_dropped">ignoradas após o fim do acesso</string>
     <string name="health_pending_journal">aguardando para salvar</string>
-    <string name="health_vault_locked">O cofre criptografado está bloqueado porque a chave dele não pode ser usada. Nada novo é salvo.</string>
+    <string name="health_vault_locked">Não foi possível abrir o cofre criptografado. Nada novo está sendo salvo.</string>
     <string name="health_degraded_overflow">Chegaram notificações demais ao mesmo tempo e algumas não foram salvas. Não se sabe quantas.</string>
     <string name="health_degraded_error">O registro parou por causa de um erro. Não se sabe quantas mensagens foram perdidas.</string>
     <string name="health_sources_title">Apps</string>
@@ -305,6 +305,8 @@
     <string name="section_privacy">Privacidade e segurança</string>
     <string name="ui_lock">Bloquear o app</string>
     <string name="ui_lock_desc">Pede o bloqueio de tela ou a digital antes de abrir o QuietInbox. O registro continua em segundo plano. Isso só esconde a tela; não é uma segunda criptografia.</string>
+    <string name="ui_lock_needs_screen_lock">Este dispositivo não tem bloqueio de tela, então não há o que pedir. Primeiro defina um PIN, um padrão ou uma senha nas configurações do sistema e depois ative esta opção.</string>
+    <string name="ui_lock_not_working">Este dispositivo não tem mais bloqueio de tela, então o QuietInbox abre sem pedir nada. Defina um nas configurações do sistema.</string>
     <string name="screenshot_protection">Bloquear capturas de tela</string>
     <string name="screenshot_protection_desc">Oculta o conteúdo na lista de apps recentes e impede capturas de tela na maioria dos dispositivos.</string>
     <string name="section_retention">Por quanto tempo manter as cópias</string>
@@ -313,7 +315,23 @@
         <item quantity="many">Manter as cópias por %1$d dias</item>
         <item quantity="other">Manter as cópias por %1$d dias</item>
     </plurals>
-    <string name="retention_desc">As cópias mais antigas são excluídas em segundo plano, com as edições e imagens. Dados excluídos podem continuar na memória do dispositivo até serem sobrescritos.</string>
+    <string name="retention_desc">As cópias mais antigas são excluídas em segundo plano, com as edições e imagens. Uma mudança também vale para as cópias já salvas. Dados excluídos podem continuar na memória do dispositivo até serem sobrescritos.</string>
+    <plurals name="retention_ask_title">
+        <item quantity="one">Excluir %1$d cópia?</item>
+        <item quantity="many">Excluir %1$d cópias?</item>
+        <item quantity="other">Excluir %1$d cópias?</item>
+    </plurals>
+    <plurals name="retention_ask_body">
+        <item quantity="one">As cópias com mais de %1$d dia são excluídas agora, com as edições e imagens. Não é possível desfazer.</item>
+        <item quantity="many">As cópias com mais de %1$d dias são excluídas agora, com as edições e imagens. Não é possível desfazer.</item>
+        <item quantity="other">As cópias com mais de %1$d dias são excluídas agora, com as edições e imagens. Não é possível desfazer.</item>
+    </plurals>
+    <plurals name="retention_outlive">
+        <item quantity="one">%1$d cópia salva é mais antiga.</item>
+        <item quantity="many">%1$d cópias salvas são mais antigas.</item>
+        <item quantity="other">%1$d cópias salvas são mais antigas.</item>
+    </plurals>
+    <string name="retention_delete_now">Excluir agora</string>
     <plurals name="journal_ttl">
         <item quantity="one">Manter notificações não processadas por %1$d hora</item>
         <item quantity="many">Manter notificações não processadas por %1$d horas</item>
@@ -350,7 +368,11 @@
     <string name="backup_import_desc">Verifica todo o backup e o adiciona às cópias deste dispositivo. Cópias que você excluiu podem voltar. Os apps restaurados começam desativados; ative-os em Registro.</string>
     <string name="backup_abort">Parar</string>
     <string name="backup_stopped">Interrompido. Nada mudou.</string>
+    <string name="backup_export_running">Gravando o backup…</string>
+    <string name="backup_import_running">Restaurando o backup…</string>
     <string name="backup_export_stopped">Interrompido. O arquivo pode estar incompleto.</string>
+    <string name="backup_export_stopped_clean">Interrompido. Nenhum backup foi salvo.</string>
+    <string name="backup_export_failed">Não foi possível salvar o backup. Tente de novo ou escolha outro lugar.</string>
     <string name="backup_import_key_prompt">Digite a chave de recuperação do dispositivo que fez o backup</string>
     <string name="backup_result_ok">Pronto. Conversas: %1$d, mensagens: %2$d, imagens: %3$d.</string>
     <plurals name="backup_result_partial_media">
@@ -363,13 +385,14 @@
         <item quantity="many">%1$d imagens deste backup não puderam ser restauradas; as mensagens delas estão marcadas.</item>
         <item quantity="other">%1$d imagens deste backup não puderam ser restauradas; as mensagens delas estão marcadas.</item>
     </plurals>
+    <string name="backup_result_not_restorable">O arquivo está completo, mas é grande demais para esta versão do QuietInbox restaurar. Guarde o celular antigo.</string>
     <string name="backup_failed_no_key">Não há chave de recuperação.</string>
     <string name="backup_failed_key">A chave de recuperação está errada, ou o arquivo foi alterado ou está incompleto.</string>
     <string name="backup_failed_truncated">O arquivo de backup está incompleto.</string>
     <string name="backup_failed_io">Não foi possível ler ou gravar o arquivo. Se você estava exportando, não confie nesse arquivo; exporte de novo.</string>
     <string name="backup_failed_version">Este backup é de uma versão que o QuietInbox não consegue ler.</string>
     <string name="backup_failed_counts">O arquivo de backup está danificado: o conteúdo não bate com a própria lista dele.</string>
-    <string name="backup_failed_too_large">O backup é grande demais.</string>
+    <string name="backup_failed_too_large">Este backup é grande demais para esta versão do QuietInbox restaurar. Nada mudou. Guarde o arquivo e o celular antigo.</string>
     <string name="backup_failed_vault">O cofre está bloqueado.</string>
     <string name="backup_failed_maintenance">Uma limpeza ou restauração está em andamento. Tente de novo quando terminar.</string>
     <string name="backup_failed_low_space">Não há espaço livre suficiente para restaurar este backup. Nada mudou.</string>
@@ -407,6 +430,7 @@
     <string name="about_offline">Sem permissão de internet · sem análise de uso · sem relatórios de erros</string>
     <string name="about_limitations">Limitações conhecidas</string>
     <string name="about_limitations_body">• O QuietInbox só vê o que um app publica como notificação. Uma conversa aberta na tela pode não publicar nada, e ninguém sabe quanto se perdeu.\n• Se a prévia estiver oculta, só o texto substituto é salvo.\n• Contatos com o mesmo nome ficam separados quando o app não fornece um identificador fixo.\n• Mensagens idênticas sem identificador nem horário são marcadas como possível repetição.\n• O suporte a LINE, WhatsApp, Telegram, Instagram e Messenger foi testado só com mensagens inventadas.</string>
+    <string name="about_privacy">Política de Privacidade</string>
     <string name="about_licenses">Licenças de código aberto</string>
     <string name="about_licenses_body">O QuietInbox usa a licença GPL-3.0-or-later. Componentes de terceiros: AndroidX (Apache-2.0), Kotlin (Apache-2.0), Dagger/Hilt (Apache-2.0), SQLCipher for Android (BSD), Tink (Apache-2.0), bibliotecas kotlinx (Apache-2.0).</string>
     <string name="about_source">Código-fonte e problemas: gitlab.com/aa22396584/quietinbox</string>
@@ -453,9 +477,11 @@
     <string name="vault_reset_confirm_body">O cofre não pode ser aberto e será excluído. Se você tiver um backup, poderá restaurá-lo depois.</string>
     <string name="vault_failure_invalidated">a chave não é mais válida</string>
     <string name="vault_failure_tampered">o arquivo da chave não pode ser lido</string>
-    <string name="vault_failure_unavailable">o armazenamento de chaves não está disponível: %1$s</string>
+    <string name="vault_failure_unavailable">o armazenamento de chaves do celular não responde</string>
+    <string name="vault_not_opened">Não foi possível abrir o cofre. Nada foi excluído. Se o celular estiver cheio, libere espaço e tente de novo.</string>
+    <string name="vault_free_space">Espaço livre: %1$s</string>
+    <string name="vault_not_a_database">O arquivo do cofre não corresponde à chave deste celular ou está danificado. Nada foi excluído. Tentar de novo dificilmente vai ajudar; você pode começar do zero e depois restaurar um backup.</string>
     <string name="lock_title">O QuietInbox está bloqueado</string>
     <string name="lock_button">Desbloquear</string>
     <string name="lock_prompt_title">Desbloquear o QuietInbox</string>
-    <string name="lock_unavailable">Não há bloqueio de tela configurado, então não é possível bloquear o app.</string>
 </resources>

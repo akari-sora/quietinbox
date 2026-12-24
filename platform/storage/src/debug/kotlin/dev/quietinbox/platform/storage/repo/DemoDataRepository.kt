@@ -28,6 +28,7 @@ import dev.quietinbox.platform.storage.db.ObservationLinkEntity
 import dev.quietinbox.platform.storage.db.QuietInboxDatabase
 import dev.quietinbox.platform.storage.db.SearchTokenEntity
 import dev.quietinbox.platform.storage.db.SourceConfigurationEntity
+import dev.quietinbox.platform.storage.db.SummaryMark
 import dev.quietinbox.platform.storage.db.SummaryObservationEntity
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.Instant
@@ -332,7 +333,7 @@ class DemoDataRepository @Inject constructor(
                 observedAtEpochMs = now - 3L * DAY_MS,
                 messageCount = 5,
                 conversationCount = 2,
-                eventId = "demo-summary-1",
+                eventId = SummaryMark.COUNT + "demo-summary-1",
             ),
         )
         db.healthDao().insertSummary(
@@ -341,7 +342,7 @@ class DemoDataRepository @Inject constructor(
                 observedAtEpochMs = now - 9L * DAY_MS,
                 messageCount = 3,
                 conversationCount = 1,
-                eventId = "demo-summary-2",
+                eventId = SummaryMark.COUNT + "demo-summary-2",
             ),
         )
     }

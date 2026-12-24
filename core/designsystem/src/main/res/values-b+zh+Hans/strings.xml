@@ -191,7 +191,7 @@
     <string name="health_overflow">队列已满而丢失</string>
     <string name="health_dropped">使用权关闭后忽略</string>
     <string name="health_pending_journal">等待保存</string>
-    <string name="health_vault_locked">密钥无法使用，加密保险库已锁定，现在不会保存任何新内容。</string>
+    <string name="health_vault_locked">无法打开加密保险库，现在不会保存任何新内容。</string>
     <string name="health_degraded_overflow">一次涌入太多通知，有些没有保存，数量不明。</string>
     <string name="health_degraded_error">记录因出错而停止，漏掉多少消息不明。</string>
     <string name="health_sources_title">应用</string>
@@ -295,13 +295,25 @@
     <string name="section_privacy">隐私与安全</string>
     <string name="ui_lock">锁定应用</string>
     <string name="ui_lock_desc">打开 QuietInbox 前需要屏幕锁或指纹。记录仍在后台进行。这只是遮住画面，不是第二层加密。</string>
+    <string name="ui_lock_needs_screen_lock">这台设备没有屏幕锁，没有可以用来验证的东西。请先在系统设置中设置 PIN 码、解锁图案或密码，再开启这个选项。</string>
+    <string name="ui_lock_not_working">这台设备已经没有屏幕锁，QuietInbox 会直接打开，不再询问。请在系统设置中设置屏幕锁。</string>
     <string name="screenshot_protection">禁止截图</string>
     <string name="screenshot_protection_desc">在最近任务中隐藏内容，并在多数设备上阻止截图。</string>
     <string name="section_retention">副本保存多久</string>
     <plurals name="retention_days">
         <item quantity="other">保存副本 %1$d 天</item>
     </plurals>
-    <string name="retention_desc">较旧的副本会在后台删除，包括修改记录和图片。删除的数据可能留在存储芯片上，直到被新数据覆盖。</string>
+    <string name="retention_desc">较旧的副本会在后台删除，包括修改记录和图片。更改也适用于已经保存的副本。删除的数据可能留在存储芯片上，直到被新数据覆盖。</string>
+    <plurals name="retention_ask_title">
+        <item quantity="other">要删除 %1$d 条副本吗？</item>
+    </plurals>
+    <plurals name="retention_ask_body">
+        <item quantity="other">超过 %1$d 天的副本会立即删除，包括修改记录和图片。此操作无法撤销。</item>
+    </plurals>
+    <plurals name="retention_outlive">
+        <item quantity="other">有 %1$d 条已保存的副本超过这个期限。</item>
+    </plurals>
+    <string name="retention_delete_now">立即删除</string>
     <plurals name="journal_ttl">
         <item quantity="other">未处理的通知保留 %1$d 小时</item>
     </plurals>
@@ -334,7 +346,11 @@
     <string name="backup_import_desc">先检查整份备份，再加入这台设备的副本。你删除过的副本可能会回来。恢复的应用一开始是关闭的，请到“记录”页开启。</string>
     <string name="backup_abort">停止</string>
     <string name="backup_stopped">已停止，没有任何更改。</string>
+    <string name="backup_export_running">正在写入备份…</string>
+    <string name="backup_import_running">正在恢复备份…</string>
     <string name="backup_export_stopped">已停止，文件可能不完整。</string>
+    <string name="backup_export_stopped_clean">已停止，没有保存任何备份。</string>
+    <string name="backup_export_failed">无法保存备份。请重试，或选择其他位置。</string>
     <string name="backup_import_key_prompt">输入制作这份备份的设备的恢复密钥</string>
     <string name="backup_result_ok">完成。对话：%1$d，消息：%2$d，图片：%3$d。</string>
     <plurals name="backup_result_partial_media">
@@ -343,13 +359,14 @@
     <plurals name="restore_result_partial_media">
         <item quantity="other">这份备份中有 %1$d 张图片无法恢复，所属消息已标记。</item>
     </plurals>
+    <string name="backup_result_not_restorable">文件是完整的，但太大，这个版本的 QuietInbox 无法恢复。请留着旧手机。</string>
     <string name="backup_failed_no_key">没有恢复密钥。</string>
     <string name="backup_failed_key">恢复密钥错误，或文件被修改过、不完整。</string>
     <string name="backup_failed_truncated">备份文件不完整。</string>
     <string name="backup_failed_io">无法读取或写入文件。如果你正在导出，请不要使用那个文件，重新导出一次。</string>
     <string name="backup_failed_version">QuietInbox 无法读取这个版本的备份。</string>
     <string name="backup_failed_counts">备份文件已损坏：内容与它自己的清单不符。</string>
-    <string name="backup_failed_too_large">备份太大。</string>
+    <string name="backup_failed_too_large">这份备份太大，这个版本的 QuietInbox 无法恢复。没有任何更改。请留着这个文件和旧手机。</string>
     <string name="backup_failed_vault">保险库已锁定。</string>
     <string name="backup_failed_maintenance">正在重置或恢复，请等完成后再试一次。</string>
     <string name="backup_failed_low_space">可用空间不足，无法恢复这份备份。没有任何更改。</string>
@@ -385,6 +402,7 @@
     <string name="about_offline">没有网络权限 · 不收集使用数据 · 没有崩溃报告</string>
     <string name="about_limitations">已知限制</string>
     <string name="about_limitations_body">• QuietInbox 只看得到应用以通知发出的内容。正在屏幕上打开的聊天可能不会发通知，漏了多少没有人知道。\n• 预览被隐藏时，只会保存占位文字。\n• 如果应用没有提供固定的标识，同名联系人会分开保存。\n• 没有标识或时间的相同消息，会标为“可能重复”。\n• LINE、WhatsApp、Telegram、Instagram 和 Messenger 的支持只用虚构消息测试过。</string>
+    <string name="about_privacy">隐私政策</string>
     <string name="about_licenses">开源许可</string>
     <string name="about_licenses_body">QuietInbox 以 GPL-3.0-or-later 许可发布。第三方组件：AndroidX（Apache-2.0）、Kotlin（Apache-2.0）、Dagger/Hilt（Apache-2.0）、SQLCipher for Android（BSD）、Tink（Apache-2.0）、kotlinx 库（Apache-2.0）。</string>
     <string name="about_source">源代码与问题反馈：gitlab.com/aa22396584/quietinbox</string>
@@ -431,9 +449,11 @@
     <string name="vault_reset_confirm_body">保险库无法打开，将会删除。如果你有备份，之后可以恢复。</string>
     <string name="vault_failure_invalidated">密钥已失效</string>
     <string name="vault_failure_tampered">密钥文件无法读取</string>
-    <string name="vault_failure_unavailable">密钥库无法使用：%1$s</string>
+    <string name="vault_failure_unavailable">手机的密钥库没有响应</string>
+    <string name="vault_not_opened">无法打开保险库。没有删除任何内容。如果手机空间已满，请先清出一些空间再试一次。</string>
+    <string name="vault_free_space">可用空间：%1$s</string>
+    <string name="vault_not_a_database">保险库文件与这台手机上的密钥不符，或已经损坏。没有删除任何内容。再试一次多半没有用；你可以重新开始，然后恢复备份。</string>
     <string name="lock_title">QuietInbox 已锁定</string>
     <string name="lock_button">解锁</string>
     <string name="lock_prompt_title">解锁 QuietInbox</string>
-    <string name="lock_unavailable">尚未设置锁屏，无法使用应用锁定。</string>
 </resources>

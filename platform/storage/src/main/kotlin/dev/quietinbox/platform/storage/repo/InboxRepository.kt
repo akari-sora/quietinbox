@@ -17,12 +17,15 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.transformLatest
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -110,7 +113,7 @@ class InboxRepository @Inject constructor(
                 db.conversationDao().observeCount(),
                 db.messageDao().observeCount(t),
                 db.messageDao().observeAmbiguousCount(t),
-                db.healthDao().observeSummaryCount(),
+                db.healthDao().observeSummaryCount().risesSettled(SUMMARY_SETTLES_MS),
             ) { c, m, a, s -> InboxCounts(c, m, a, s) }
         }
     }
@@ -170,6 +173,25 @@ class InboxRepository @Inject constructor(
         }
         for (f in files) mediaDir.delete(f)
     }
+}
+
+/** Time for the chat of a group summary to arrive after it; see [risesSettled]. */
+private const val SUMMARY_SETTLES_MS = 2_000L
+
+/**
+ * Passes a fall on at once and a rise only when it lasts [waitMs]. A group summary may be stored a
+ * moment before the chat that explains it, and the inbox would flash "messages were not saved".
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+internal fun Flow<Int>.risesSettled(waitMs: Long): Flow<Int> = flow {
+    var shown: Int? = null
+    emitAll(
+        transformLatest { n ->
+            if (n > (shown ?: n)) delay(waitMs)
+            shown = n
+            emit(n)
+        }.distinctUntilChanged(),
+    )
 }
 
 /** Every file a set of blob rows owns: the blob and, when present, its thumbnail. */
