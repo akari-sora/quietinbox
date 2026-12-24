@@ -6,7 +6,9 @@ import dev.quietinbox.platform.storage.db.VaultMaintenance
 import dev.quietinbox.platform.storage.db.VaultState
 import dev.quietinbox.platform.storage.retention.MediaDirectory
 import dev.quietinbox.platform.storage.settings.SettingsRepository
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -50,20 +52,23 @@ class VaultRepository @Inject constructor(
      * can be written with the old key while it is being destroyed. Every step is verified; a
      * failure names the step instead of pretending the reset completed.
      */
-    suspend fun deleteEverything(): ResetResult = maintenance.exclusive {
-        try {
-            if (!holder.closeAndDeleteFiles()) return@exclusive ResetResult.Failed("database")
-            if (!mediaDir.deleteAll()) return@exclusive ResetResult.Failed("media")
-            // Bumps the key epoch: every cached cipher primitive (media blobs) is rebuilt from the new key.
-            keyMaterial.destroyAll()
-            if (keyMaterial.anySecretExists() || keyMaterial.keystoreKeyExists()) return@exclusive ResetResult.Failed("keys")
-            settings.clearAll()
-            holder.retry()
-            if (holder.state.value is VaultState.Ready) ResetResult.Done else ResetResult.Failed("reopen")
-        } finally {
-            // Whatever step failed, the vault must not stay "Opening" forever: every repository
-            // call would hang and the app would be dead behind one snackbar (round-10 finding).
-            if (holder.state.value !is VaultState.Ready) holder.retry()
+    suspend fun deleteEverything(): ResetResult = withContext(NonCancellable) {
+        // Leaving Health must not interrupt deletion or the suspending reopen in finally.
+        maintenance.exclusive {
+            try {
+                if (!holder.closeAndDeleteFiles()) return@exclusive ResetResult.Failed("database")
+                if (!mediaDir.deleteAll()) return@exclusive ResetResult.Failed("media")
+                // Bumps the key epoch: every cached cipher primitive (media blobs) is rebuilt from the new key.
+                keyMaterial.destroyAll()
+                if (keyMaterial.anySecretExists() || keyMaterial.keystoreKeyExists()) return@exclusive ResetResult.Failed("keys")
+                settings.clearAll()
+                holder.retry()
+                if (holder.state.value is VaultState.Ready) ResetResult.Done else ResetResult.Failed("reopen")
+            } finally {
+                // Whatever step failed, the vault must not stay "Opening" forever: every repository
+                // call would hang and the app would be dead behind one snackbar (round-10 finding).
+                if (holder.state.value !is VaultState.Ready) holder.retry()
+            }
         }
     }
 

@@ -134,7 +134,13 @@ class DatabaseHolder internal constructor(
     private suspend fun open(wanted: (VaultState) -> Boolean = { true }): VaultState = withContext(Dispatchers.IO) {
         mutex.withLock {
             if (_state.value is VaultState.Ready || !wanted(_state.value)) return@withLock _state.value
-            when (val key = databaseKey()) {
+            // A reset calls open directly, outside the startup coroutine's exception handler.
+            val key = try {
+                databaseKey()
+            } catch (e: Exception) {
+                KeyResult.Failed(KeyFailure.Unavailable("$OPEN_FAILED${e::class.java.simpleName}"))
+            }
+            when (key) {
                 is KeyResult.Failed -> _state.value = VaultState.Locked(key.failure)
                 is KeyResult.Ok -> {
                     try {
