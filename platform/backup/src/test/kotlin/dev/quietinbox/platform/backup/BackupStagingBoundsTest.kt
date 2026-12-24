@@ -27,7 +27,7 @@ class BackupStagingBoundsTest : FunSpec({
         val lines = stream(manifest(counts), media(1, "m".repeat(512)), BackupRecord.End(counts))
         val budget = lines.first().length + lines.last().length + 256L
         val error = shouldThrow<StagingException> {
-            BackupStager(json, maxStagedTextChars = budget, maxStagedMediaBytes = 0).stage(reader(lines))
+            BackupStager(json) { BackupMeter(maxStagedTextChars = budget, maxStagedMediaBytes = 0) }.stage(reader(lines))
         }
         error.reason shouldBe BackupResult.Reason.TOO_LARGE
         error.message shouldBe "text"
@@ -37,7 +37,7 @@ class BackupStagingBoundsTest : FunSpec({
         val counts = Counts(media = 3)
         val lines = stream(manifest(counts), media(1), media(2), media(3), BackupRecord.End(counts))
         val error = shouldThrow<StagingException> {
-            BackupStager(json, maxStagedTextChars = lines.sumOf { it.length.toLong() } - 1)
+            BackupStager(json) { BackupMeter(maxStagedTextChars = lines.sumOf { it.length.toLong() } - 1) }
                 .stage(reader(lines))
         }
         error.reason shouldBe BackupResult.Reason.TOO_LARGE
@@ -49,11 +49,11 @@ class BackupStagingBoundsTest : FunSpec({
         val blob = media(1, data = "AQID")
         val lines = stream(manifest(counts), blob, BackupRecord.End(counts))
         val budget = lines.sumOf { it.length.toLong() } - blob.dataBase64.length
-        val staged = BackupStager(json, maxStagedTextChars = budget, maxStagedMediaBytes = 3)
+        val staged = BackupStager(json) { BackupMeter(maxStagedTextChars = budget, maxStagedMediaBytes = 3) }
             .stage(reader(lines))
         staged.media shouldBe listOf(blob)
         val error = shouldThrow<StagingException> {
-            BackupStager(json, maxStagedTextChars = budget - 1, maxStagedMediaBytes = 3).stage(reader(lines))
+            BackupStager(json) { BackupMeter(maxStagedTextChars = budget - 1, maxStagedMediaBytes = 3) }.stage(reader(lines))
         }
         error.reason shouldBe BackupResult.Reason.TOO_LARGE
         error.message shouldBe "text"
@@ -94,7 +94,7 @@ class BackupStagingBoundsTest : FunSpec({
                 return '\r'.code
             }
         }
-        val error = shouldThrow<StagingException> { BackupStager(json, maxLineChars = 8).stage(input) }
+        val error = shouldThrow<StagingException> { BackupStager(json) { BackupMeter(maxLineChars = 8) }.stage(input) }
         error.reason shouldBe BackupResult.Reason.BAD_HEADER
         error.message shouldBe "record line ending"
         reads shouldBe 2
@@ -106,7 +106,7 @@ class BackupStagingBoundsTest : FunSpec({
         val maxChars = lines.maxOf { it.length }
         for (separator in listOf("\n", "\r\n")) {
             val text = lines.joinToString(separator, postfix = separator)
-            BackupStager(json, maxLineChars = maxChars).stage(text.reader().buffered()).sources.size shouldBe 1
+            BackupStager(json) { BackupMeter(maxLineChars = maxChars) }.stage(text.reader().buffered()).sources.size shouldBe 1
         }
     }
 

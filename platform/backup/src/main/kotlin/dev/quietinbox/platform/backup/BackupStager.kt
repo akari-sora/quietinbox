@@ -23,18 +23,19 @@ internal class Staged(
  * record and every count agree. Nothing here touches the vault: a rejected stream leaves the
  * existing data untouched by construction.
  *
- * The limits are constructor parameters only so unit tests can hit them without allocating the
- * production bounds (16 MB lines, 2 M records, 256 MB of media); production always uses the
- * [BackupLimits] defaults.
+ * What it can hold is counted by [BackupMeter], as the export counts it. [newMeter] is a
+ * parameter only so unit tests can use small limits.
  */
-internal class BackupStager(
-    private val json: Json,
-    internal val maxLineChars: Int = BackupLimits.MAX_LINE_CHARS,
-    internal val maxRecords: Int = BackupLimits.MAX_RECORDS,
-    internal val maxStagedMediaBytes: Long = BackupLimits.MAX_STAGED_MEDIA_BYTES,
-    internal val maxStagedTextChars: Long = BackupLimits.MAX_STAGED_TEXT_CHARS,
-) {
-    fun stage(reader: BufferedReader): Staged {
+internal class BackupStager(private val json: Json, internal val newMeter: () -> BackupMeter = { BackupMeter() }) {
+    /** A phone with a small heap runs out before the limits do; that is the same answer, not a crash. */
+    fun stage(reader: BufferedReader): Staged = try {
+        hold(reader)
+    } catch (_: OutOfMemoryError) {
+        throw StagingException(BackupResult.Reason.TOO_LARGE, "memory")
+    }
+
+    private fun hold(reader: BufferedReader): Staged {
+        val meter = newMeter()
         var manifest: BackupRecord.Manifest? = null
         val sources = ArrayList<BackupRecord.Source>()
         val conversations = ArrayList<BackupRecord.Conversation>()
@@ -42,20 +43,12 @@ internal class BackupStager(
         val revisions = ArrayList<BackupRecord.Revision>()
         val media = ArrayList<BackupRecord.Media>()
         var end: BackupRecord.End? = null
-        var records = 0
-        var stagedMediaBytes = 0L
-        var stagedTextChars = 0L
         while (true) {
-            val line = readBoundedLine(reader, maxLineChars) ?: break
+            val line = readBoundedLine(reader, meter.maxLineChars) ?: break
             if (end != null) throw StagingException(BackupResult.Reason.COUNT_MISMATCH, "data after end")
-            if (++records > maxRecords) throw StagingException(BackupResult.Reason.TOO_LARGE, "records")
             val r = json.decodeFromString(BackupRecord.serializer(), line)
-            // Only the base64 payload belongs to the separate media budget. Media metadata,
-            // including its JSON envelope, must share the text budget with every other record:
-            // otherwise empty payloads with large mimeType values bypass both aggregate bounds.
-            val payloadChars = (r as? BackupRecord.Media)?.dataBase64?.length ?: 0
-            stagedTextChars += line.length.toLong() - payloadChars
-            if (stagedTextChars > maxStagedTextChars) throw StagingException(BackupResult.Reason.TOO_LARGE, "text")
+            meter.add(r, line.length)
+            meter.exceeded?.let { throw StagingException(BackupResult.Reason.TOO_LARGE, it) }
             when (r) {
                 is BackupRecord.Manifest -> {
                     if (manifest != null) throw StagingException(BackupResult.Reason.BAD_HEADER, "duplicate manifest")
@@ -68,11 +61,7 @@ internal class BackupStager(
                 is BackupRecord.Conversation -> conversations += r
                 is BackupRecord.Message -> messages += r
                 is BackupRecord.Revision -> revisions += r
-                is BackupRecord.Media -> {
-                    stagedMediaBytes += r.dataBase64.length * 3L / 4
-                    if (stagedMediaBytes > maxStagedMediaBytes) throw StagingException(BackupResult.Reason.TOO_LARGE, "media")
-                    media += r
-                }
+                is BackupRecord.Media -> media += r
                 is BackupRecord.End -> end = r
             }
             if (manifest == null) throw StagingException(BackupResult.Reason.BAD_HEADER, "manifest must come first")

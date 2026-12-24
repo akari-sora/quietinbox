@@ -21,6 +21,8 @@ import dev.quietinbox.platform.storage.repo.DemoDataRepository
 import dev.quietinbox.platform.storage.repo.IngestRepository
 import dev.quietinbox.platform.storage.repo.VaultRepository
 import dev.quietinbox.platform.storage.retention.MediaDirectory
+import dev.quietinbox.platform.storage.retention.RetentionService
+import dev.quietinbox.platform.storage.settings.ScreenLock
 import dev.quietinbox.platform.storage.settings.SettingsRepository
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
@@ -42,7 +44,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * Stop after a durable restore must surface Ok through the shipped Settings abort path
- * (abort then cancel the waiting job), not a probe that only throws.
+ * (abort, which also cancels the job that waits), not a probe that only throws.
  */
 @RunWith(AndroidJUnit4::class)
 class SettingsBackupAbortTest {
@@ -80,6 +82,8 @@ class SettingsBackupAbortTest {
             VaultRepository(holder, keys, mediaDir, settings, maintenance),
             object : ReminderScheduling { override fun reschedule() {} },
             DemoDataRepository(holder, context),
+            ScreenLock(context),
+            RetentionService(holder, settings, mediaDir, maintenance),
             BuildInfo(debug = true, flavor = "test"),
         )
         ready()
@@ -126,9 +130,9 @@ class SettingsBackupAbortTest {
         delay(50)
         vm.import(Uri.fromFile(backup), recoveryKey)
         withTimeout(20_000) {
-            while (vm.state.value.backupInProgress || vm.state.value.lastBackup == null) delay(10)
+            while (service.state.value.running != null || service.state.value.result == null) delay(10)
         }
-        val last = vm.state.value.lastBackup
+        val last = service.state.value.result
         last.shouldBeInstanceOf<BackupResult.Ok>()
         holder.db().messageDao().exportPage(0L, 10, System.currentTimeMillis()).size shouldBe 1
         collector.cancel()
@@ -147,9 +151,9 @@ class SettingsBackupAbortTest {
         delay(50)
         vm.import(Uri.fromFile(backup), recoveryKey)
         withTimeout(20_000) {
-            while (vm.state.value.backupInProgress || vm.state.value.lastBackup == null) delay(10)
+            while (service.state.value.running != null || service.state.value.result == null) delay(10)
         }
-        val last = vm.state.value.lastBackup
+        val last = service.state.value.result
         last.shouldBeInstanceOf<BackupResult.Failed>().reason shouldBe BackupResult.Reason.ABORTED
         holder.db().messageDao().exportPage(0L, 10, System.currentTimeMillis()) shouldBe emptyList()
         collector.cancel()
@@ -178,13 +182,13 @@ class SettingsBackupAbortTest {
         try {
             withTimeout(20_000) { while (entered.count > 0) delay(10) }
             vm.abortBackup()
-            val mid = vm.state.value.lastBackup
+            val mid = service.state.value.result
             (mid == null || mid is BackupResult.Ok) shouldBe true
             pause.countDown()
             withTimeout(20_000) {
-                while (vm.state.value.backupInProgress || vm.state.value.lastBackup == null) delay(10)
+                while (service.state.value.running != null || service.state.value.result == null) delay(10)
             }
-            vm.state.value.lastBackup.shouldBeInstanceOf<BackupResult.Ok>()
+            service.state.value.result.shouldBeInstanceOf<BackupResult.Ok>()
             holder.db().messageDao().exportPage(0L, 10, System.currentTimeMillis()).size shouldBe 1
         } finally {
             pause.countDown()
@@ -214,9 +218,9 @@ class SettingsBackupAbortTest {
             (context.cacheDir.listFiles()?.filter { it.name.startsWith("backup-") && it.name.endsWith(".qibk") }.orEmpty().toSet() - before).size shouldBe 1
             vm.abortBackup()
             withTimeout(20_000) {
-                while (vm.state.value.backupInProgress || vm.state.value.lastBackup == null) delay(10)
+                while (service.state.value.running != null || service.state.value.result == null) delay(10)
             }
-            vm.state.value.lastBackup.shouldBeInstanceOf<BackupResult.Failed>().reason shouldBe BackupResult.Reason.EXPORT_ABORTED
+            service.state.value.result.shouldBeInstanceOf<BackupResult.Failed>().reason shouldBe BackupResult.Reason.EXPORT_ABORTED
             delay(200)
             (context.cacheDir.listFiles()?.filter { it.name.startsWith("backup-") && it.name.endsWith(".qibk") }.orEmpty().toSet() - before) shouldBe emptySet()
             dest.exists() shouldBe false

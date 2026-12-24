@@ -159,7 +159,7 @@ class BackupStagerTest : FunSpec({
     test("more records than the limit is rejected") {
         // maxRecords 2: the manifest and the source fit, the conversation is the third line.
         val e = shouldThrow<StagingException> {
-            BackupStager(json, maxRecords = 2).stage(
+            BackupStager(json) { BackupMeter(maxRecords = 2) }.stage(
                 reader(encode(manifest(Counts())), encode(source()), encode(conversation())),
             )
         }
@@ -172,7 +172,7 @@ class BackupStagerTest : FunSpec({
         val longLine = encode(source(displayName = "n".repeat(manifestLine.length)))
         // The limit is exactly the manifest's length, so the manifest passes at the boundary.
         val e = shouldThrow<StagingException> {
-            BackupStager(json, maxLineChars = manifestLine.length).stage(reader(manifestLine, longLine))
+            BackupStager(json) { BackupMeter(maxLineChars = manifestLine.length) }.stage(reader(manifestLine, longLine))
         }
         e.reason shouldBe BackupResult.Reason.TOO_LARGE
         e.message shouldBe "line"
@@ -181,7 +181,7 @@ class BackupStagerTest : FunSpec({
     test("more staged text than the limit is rejected") {
         val manifestLine = encode(manifest(Counts()))
         val e = shouldThrow<StagingException> {
-            BackupStager(json, maxStagedTextChars = manifestLine.length + 1L)
+            BackupStager(json) { BackupMeter(maxStagedTextChars = manifestLine.length + 1L) }
                 .stage(reader(manifestLine, encode(source())))
         }
         e.reason shouldBe BackupResult.Reason.TOO_LARGE
@@ -196,7 +196,7 @@ class BackupStagerTest : FunSpec({
         val mediaLine = encode(mediaRecord)
         val textBudget = manifestLine.length + endLine.length.toLong() + mediaLine.length - mediaRecord.dataBase64.length
         check(mediaLine.length > textBudget) { "the media line must be the thing that would blow the budget" }
-        val staged = BackupStager(json, maxStagedTextChars = textBudget).stage(
+        val staged = BackupStager(json) { BackupMeter(maxStagedTextChars = textBudget) }.stage(
             reader(manifestLine, mediaLine, endLine),
         )
         staged.media.map { it.id } shouldBe listOf(1L)
@@ -205,7 +205,7 @@ class BackupStagerTest : FunSpec({
     test("more staged media bytes than the limit is rejected") {
         // 16 base64 characters decode to 12 bytes, over a 10-byte budget.
         val e = shouldThrow<StagingException> {
-            BackupStager(json, maxStagedMediaBytes = 10L).stage(
+            BackupStager(json) { BackupMeter(maxStagedMediaBytes = 10L) }.stage(
                 reader(encode(manifest(Counts(media = 1))), encode(media(1L, ByteArray(12) { it.toByte() }))),
             )
         }
@@ -284,7 +284,7 @@ class BackupStagerTest : FunSpec({
     test("the production defaults are the BackupLimits constants") {
         // The limits are only injectable for tests; a wrong default would silently relax the
         // bounds that keep a hostile backup from exhausting the heap.
-        val stager = BackupStager(json)
+        val stager = BackupStager(json).newMeter()
         stager.maxLineChars shouldBe BackupLimits.MAX_LINE_CHARS
         stager.maxRecords shouldBe BackupLimits.MAX_RECORDS
         stager.maxStagedMediaBytes shouldBe BackupLimits.MAX_STAGED_MEDIA_BYTES

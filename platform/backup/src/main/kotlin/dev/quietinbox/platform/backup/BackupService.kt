@@ -2,6 +2,8 @@ package dev.quietinbox.platform.backup
 
 import android.content.Context
 import android.net.Uri
+import android.provider.DocumentsContract
+import android.provider.OpenableColumns
 import android.util.Base64
 import androidx.room.withTransaction
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -26,13 +28,19 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.getAndUpdate
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 import java.io.BufferedReader
-import java.io.BufferedWriter
 import java.io.Closeable
 import java.io.File
 import java.io.FileInputStream
@@ -59,12 +67,25 @@ sealed interface BackupResult {
      * a failed encryption). The two are counted separately so one message is never both. Those
      * rows carry `FAILED`, and either count is what the "Done" line qualifies itself with
      * (audit-2 ATOM-3).
+     *
+     * [restorable] is false for an export that is complete but larger than a restore can hold.
      */
-    data class Ok(val counts: Counts, val skippedMedia: Int = 0, val mediaNotRestored: Int = 0) : BackupResult
-    data class Failed(val reason: Reason, val detail: String? = null) : BackupResult
+    data class Ok(val counts: Counts, val skippedMedia: Int = 0, val mediaNotRestored: Int = 0, val restorable: Boolean = true) : BackupResult
+
+    /** [fileLeft]: after an export, whether an incomplete file may be in the place the user chose. */
+    data class Failed(val reason: Reason, val detail: String? = null, val fileLeft: Boolean = true) : BackupResult
 
     enum class Reason { NO_RECOVERY_KEY, KEY_UNAVAILABLE, IO, BAD_HEADER, WRONG_KEY_OR_TAMPERED, CORRUPT, TRUNCATED, COUNT_MISMATCH, TOO_LARGE, UNSUPPORTED_VERSION, VAULT_UNAVAILABLE, MAINTENANCE, LOW_SPACE, ABORTED, EXPORT_ABORTED }
 }
+
+enum class BackupOperation { EXPORT, IMPORT }
+
+/** The one backup or restore that may run, for every screen that shows it. */
+data class BackupState(
+    val running: BackupOperation? = null,
+    /** How the last one ended, until it was shown. */
+    val result: BackupResult? = null,
+)
 
 /**
  * Encrypted export / import through SAF (plan section 11). Export is a logically consistent
@@ -80,6 +101,9 @@ sealed interface BackupResult {
  * exclusive run so capture, media copies, retention and a reset cannot interleave with the write.
  * Each operation owns its own stream; [abort] invalidates in-flight apply/copy without closing
  * another operation's stream.
+ *
+ * What [startExport] and [startImport] start belongs to the process and not to the page it was
+ * started from: leaving that page, or the app lock, used to cut the file short unseen.
  */
 @Singleton
 class BackupService @Inject constructor(
@@ -118,10 +142,26 @@ class BackupService @Inject constructor(
     private val liveExports = ConcurrentHashMap<Long, BackupOp>()
     private val importIo = Any()
     private val exportIo = Any()
-    private val lastImportOp = AtomicReference<BackupOp?>(null)
-    private val lastExportOp = AtomicReference<BackupOp?>(null)
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val _state = MutableStateFlow(BackupState())
+    val state: StateFlow<BackupState> = _state.asStateFlow()
+
+    @Volatile
+    private var running: Job? = null
+
+    /** What an export had staged when its process was killed. An export waits until it is gone. */
+    private val leftovers = scope.launch { deleteStaged() }
 
     private class BackupOp(val token: Long, val gen: Long) {
+        /** Copies to the user's document; it may outlive the caller by as long as closing that takes. */
+        @Volatile
+        var writer: Job? = null
+
+        /** From here on the user's document is no longer what it was. */
+        @Volatile
+        var touched = false
+
         val settled = AtomicReference<BackupResult?>(null)
         /** This waiter's Job.cancel; [abort] still only bumps gen so a sibling is not stopped. */
         val cancelled = AtomicBoolean(false)
@@ -158,13 +198,64 @@ class BackupService @Inject constructor(
         const val MAX_LIVE_IMPORT_READS = 2
         /** Abandoned uncooperative backup writes; a third export is refused until one finishes. */
         const val MAX_LIVE_EXPORT_WRITES = 2
+        const val STAGED_PREFIX = "backup-"
+        const val STAGED_SUFFIX = ".qibk"
+        /** How long a stopped export waits for its document to close before it answers. */
+        const val CLOSE_WAIT_MS = 5_000L
     }
 
     private class BackupAborted : RuntimeException()
 
+    /** Starts writing a backup to [target]. Does nothing while a backup or a restore runs. */
+    fun startExport(target: Uri, appVersion: String) = start(BackupOperation.EXPORT, BackupResult.Reason.EXPORT_ABORTED) { exportOrTidyUp(target, appVersion) }
+
+    /** Starts restoring from [source]. Does nothing while a backup or a restore runs. */
+    fun startImport(source: Uri, recoveryKeyText: String) = start(BackupOperation.IMPORT, BackupResult.Reason.ABORTED) { import(source, recoveryKeyText) }
+
+    private fun start(operation: BackupOperation, stopped: BackupResult.Reason, run: suspend () -> BackupResult) {
+        if (_state.getAndUpdate { if (it.running != null) it else BackupState(running = operation) }.running != null) return
+        // Stopped before it began, the body never runs; the state must not stay "running" then.
+        var result: BackupResult = BackupResult.Failed(stopped)
+        running = scope.launch { result = run() }.also { job -> job.invokeOnCompletion { _state.value = BackupState(result = result) } }
+    }
+
+    /** The user has seen how it ended. */
+    fun resultShown() = _state.update { it.copy(result = null) }
+
     /**
-     * Invalidates in-flight import apply and export dest-copy, and closes this service's streams
-     * without waiting. Does not close another operation's stream: each token owns its own.
+     * An incomplete file looks like a backup. It is deleted again when the document was empty
+     * before, which is what the system picker creates; about any other the user is told.
+     */
+    private suspend fun exportOrTidyUp(target: Uri, appVersion: String): BackupResult {
+        val wasEmpty = isEmpty(target)
+        val op = newExport()
+        val result = export(op, target, appVersion)
+        if (result !is BackupResult.Failed) return result
+        return withContext(NonCancellable) {
+            val closed = withTimeoutOrNull(CLOSE_WAIT_MS) { op.writer?.join(); true } ?: false
+            result.copy(fileLeft = if (wasEmpty && closed) !deleteDocument(target) else op.touched)
+        }
+    }
+
+    /**
+     * For "Delete all data": stops what runs, waits for its end and removes what it had staged.
+     * True when no staged file is left.
+     */
+    suspend fun stopAndForget(): Boolean {
+        abort()
+        running?.join()
+        return withContext(Dispatchers.IO) { deleteStaged() }
+    }
+
+    private fun deleteStaged(): Boolean {
+        val staged = context.cacheDir.listFiles { file -> file.name.startsWith(STAGED_PREFIX) && file.name.endsWith(STAGED_SUFFIX) }.orEmpty()
+        return staged.count { !it.delete() } == 0
+    }
+
+    /**
+     * Stops what [startExport] or [startImport] started. Invalidates in-flight import apply and
+     * export dest-copy, and closes this service's streams without waiting. Does not close another
+     * operation's stream: each token owns its own.
      */
     fun abort() {
         val inputs: List<OnceClose>
@@ -184,10 +275,8 @@ class BackupService @Inject constructor(
         for (s in inputs) abandonClose(s)
         for (s in outputs) abandonCloseOutput(s)
         for (f in staging) f.delete()
+        running?.cancel()
     }
-
-    fun settledImport(): BackupResult? = lastImportOp.get()?.settled?.get()
-    fun settledExport(): BackupResult? = lastExportOp.get()?.settled?.get()
 
     /** The recovery key as text the user must save; created on first call. */
     fun recoveryKeyText(): KeyResult<String> = when (val r = keyMaterial.recovery.getOrCreate()) {
@@ -195,13 +284,13 @@ class BackupService @Inject constructor(
         is KeyResult.Ok -> KeyResult.Ok(RecoveryKeyCodec.encode(r.value)).also { r.value.fill(0) }
     }
 
-    suspend fun export(target: Uri, appVersion: String): BackupResult {
-        val op: BackupOp
-        synchronized(exportIo) {
-            op = BackupOp(exportSeq.incrementAndGet(), exportGen.get())
-            lastExportOp.set(op)
-            liveExports[op.token] = op
-        }
+    internal suspend fun export(target: Uri, appVersion: String): BackupResult = export(newExport(), target, appVersion)
+
+    private fun newExport(): BackupOp = synchronized(exportIo) {
+        BackupOp(exportSeq.incrementAndGet(), exportGen.get()).also { liveExports[it.token] = it }
+    }
+
+    private suspend fun export(op: BackupOp, target: Uri, appVersion: String): BackupResult {
         try {
             val staged = maintenance.work { writeStagingFile(op, appVersion) }
                 ?: return BackupResult.Failed(BackupResult.Reason.MAINTENANCE)
@@ -225,7 +314,7 @@ class BackupService @Inject constructor(
     }
 
     private sealed class StagingWrite {
-        class Ok(val file: File, val counts: Counts, val skippedMedia: Int) : StagingWrite()
+        class Ok(val file: File, val written: Written) : StagingWrite()
         class Fail(val result: BackupResult.Failed) : StagingWrite()
     }
 
@@ -235,6 +324,7 @@ class BackupService @Inject constructor(
      * must not stay registered as a worker that exclusive maintenance has to join.
      */
     private suspend fun writeStagingFile(op: BackupOp, appVersion: String): StagingWrite {
+        leftovers.join()
         val written = withContext(Dispatchers.IO) {
             val key = when (val r = keyMaterial.recovery.getOrCreate()) {
                 is KeyResult.Failed -> return@withContext StagingWrite.Fail(BackupResult.Failed(BackupResult.Reason.KEY_UNAVAILABLE))
@@ -246,7 +336,7 @@ class BackupService @Inject constructor(
                 if (e is CancellationException) throw e
                 return@withContext StagingWrite.Fail(BackupResult.Failed(BackupResult.Reason.VAULT_UNAVAILABLE))
             }
-            val staging = File(context.cacheDir, "backup-" + UUID.randomUUID().toString().replace("-", "") + ".qibk")
+            val staging = File(context.cacheDir, STAGED_PREFIX + UUID.randomUUID().toString().replace("-", "") + STAGED_SUFFIX)
             try {
                 val salt = ByteArray(BackupCrypto.SALT_BYTES).also { SecureRandom().nextBytes(it) }
                 val header = BackupCrypto.header(salt)
@@ -254,11 +344,11 @@ class BackupService @Inject constructor(
                 val written = FileOutputStream(staging).use { raw ->
                     raw.write(header)
                     saead.newEncryptingStream(raw, header).use { enc ->
-                        writeRecords(db, enc.bufferedWriter(Charsets.UTF_8), appVersion)
+                        writeRecords(db, BackupWriter(json, enc.bufferedWriter(Charsets.UTF_8), newMeter()), appVersion)
                     }
                 }
                 op.stagingFile.set(staging)
-                StagingWrite.Ok(staging, written.counts, written.skippedMedia)
+                StagingWrite.Ok(staging, written)
             } catch (e: Exception) {
                 op.stagingFile.compareAndSet(staging, null)
                 staging.delete()
@@ -274,7 +364,7 @@ class BackupService @Inject constructor(
 
     private suspend fun copyStagingToTarget(op: BackupOp, staged: StagingWrite.Ok, target: Uri): BackupResult {
         val result = CompletableDeferred<BackupResult>()
-        exportWrites.launch {
+        op.writer = exportWrites.launch {
             val file = synchronized(exportIo) {
                 if (op.cancelled.get() || op.gen != exportGen.get()) {
                     takeStaging(op)?.delete()
@@ -300,6 +390,7 @@ class BackupService @Inject constructor(
                     result.complete(BackupResult.Failed(BackupResult.Reason.EXPORT_ABORTED))
                     return@launch
                 }
+                op.touched = true
                 val opened = openOutput(target) ?: throw java.io.IOException("open")
                 val owned = OnceClose(opened)
                 val claimed: Boolean
@@ -326,7 +417,7 @@ class BackupService @Inject constructor(
                 if (!exportOpActive(op)) {
                     result.complete(BackupResult.Failed(BackupResult.Reason.EXPORT_ABORTED))
                 } else {
-                    val ok = BackupResult.Ok(staged.counts, staged.skippedMedia)
+                    val ok = BackupResult.Ok(staged.written.counts, staged.written.skippedMedia, restorable = staged.written.restorable)
                     op.settled.set(ok)
                     result.complete(ok)
                 }
@@ -403,7 +494,7 @@ class BackupService @Inject constructor(
         }
     }
 
-    private class Written(val counts: Counts, val skippedMedia: Int)
+    private class Written(val counts: Counts, val skippedMedia: Int, val restorable: Boolean)
 
     /**
      * Streams the row tables (sources, conversations, messages, revisions) in keyset pages inside
@@ -422,11 +513,8 @@ class BackupService @Inject constructor(
      * serialisation only — seconds on a very large vault, never the media decryption (round-11 /
      * round-12 findings).
      */
-    private suspend fun writeRecords(db: QuietInboxDatabase, w: BufferedWriter, appVersion: String): Written {
-        fun line(r: BackupRecord) {
-            w.write(json.encodeToString(BackupRecord.serializer(), r))
-            w.write("\n")
-        }
+    private suspend fun writeRecords(db: QuietInboxDatabase, w: BackupWriter, appVersion: String): Written {
+        fun line(r: BackupRecord) = w.write(r)
         val now = System.currentTimeMillis()
         val (expected, mediaMaxId) = db.withTransaction {
             val sources = db.sourceDao().all()
@@ -504,7 +592,7 @@ class BackupService @Inject constructor(
         val actual = expected.copy(media = mediaWritten)
         line(BackupRecord.End(actual, skipped))
         w.flush()
-        return Written(actual, skipped)
+        return Written(actual, skipped, w.restorable)
     }
 
     /**
@@ -512,12 +600,8 @@ class BackupService @Inject constructor(
      * section. Holding the exclusive lock across `InputStream.read` used to pin "Delete everything"
      * for as long as an uncooperative provider stayed silent.
      */
-    suspend fun import(source: Uri, recoveryKeyText: String): BackupResult {
-        val op: BackupOp
-        synchronized(importIo) {
-            op = BackupOp(importSeq.incrementAndGet(), importGen.get())
-            lastImportOp.set(op)
-        }
+    internal suspend fun import(source: Uri, recoveryKeyText: String): BackupResult {
+        val op = synchronized(importIo) { BackupOp(importSeq.incrementAndGet(), importGen.get()) }
         val gen = op.gen
         val epoch = keyMaterial.epoch
         val staged = try {
@@ -591,6 +675,9 @@ class BackupService @Inject constructor(
         } catch (e: CancellationException) {
             // Apply already launched: do not revoke the op, waiters above use NonCancellable.
             return op.settled.get() ?: BackupResult.Failed(BackupResult.Reason.ABORTED)
+        } catch (e: OutOfMemoryError) {
+            // The transaction was rolled back, or it was committed and says so.
+            return op.settled.get() ?: BackupResult.Failed(BackupResult.Reason.TOO_LARGE, "memory")
         }
     }
 
@@ -599,6 +686,19 @@ class BackupService @Inject constructor(
 
     /** Test seam: production opens the user's chosen destination. */
     internal var openOutput: (Uri) -> OutputStream? = { context.contentResolver.openOutputStream(it, "wt") }
+
+    /** Test seam: whether the user's document holds nothing yet. "Unknown" is not empty. */
+    internal var isEmpty: (Uri) -> Boolean = { uri ->
+        runCatching {
+            context.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { it.moveToFirst() && !it.isNull(0) && it.getLong(0) == 0L }
+        }.getOrNull() ?: false
+    }
+
+    /** Test seam: production asks the provider of the document. False when it is still there. */
+    internal var deleteDocument: (Uri) -> Boolean = { uri -> runCatching { DocumentsContract.deleteDocument(context.contentResolver, uri) }.getOrDefault(false) }
+
+    /** Test seam: production counts against the [BackupLimits]. */
+    internal var newMeter: () -> BackupMeter = { BackupMeter() }
 
     /** Test seam: production encrypts a restored blob to a vault file. */
     internal var writeMedia: (ByteArray, File) -> Boolean = { bytes, file ->
