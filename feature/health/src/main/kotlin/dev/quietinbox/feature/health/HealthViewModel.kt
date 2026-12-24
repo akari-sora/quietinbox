@@ -57,6 +57,8 @@ data class HealthUiState(
     val capture: CaptureStatus = CaptureStatus(),
     val listenerGranted: Boolean = false,
     val vaultFailure: KeyFailure? = null,
+    /** Room left on the phone, read while the vault is closed. */
+    val freeBytes: Long = 0,
     val sources: ImmutableList<SourceConfiguration> = persistentListOf(),
     val gaps: ImmutableList<GapInterval> = persistentListOf(),
     val pendingJournal: Int = 0,
@@ -98,6 +100,7 @@ class HealthViewModel @Inject constructor(
             capture = capture,
             listenerGranted = listenerAccess.isGranted(),
             vaultFailure = (vaultState as? VaultState.Locked)?.failure,
+            freeBytes = if (vaultState is VaultState.Locked) vault.freeBytes() else 0,
             sources = sources.toImmutableList(),
             gaps = gaps.toImmutableList(),
             pendingJournal = pending,
@@ -188,7 +191,7 @@ class HealthViewModel @Inject constructor(
         val s = state.value
         return buildString {
             appendLine("QuietInbox diagnostics (no message content)")
-            appendLine("listener=${s.capture.listenerState} granted=${s.listenerGranted} vaultLocked=${s.vaultFailure != null}")
+            appendLine("listener=${s.capture.listenerState} granted=${s.listenerGranted} vaultFailure=${s.vaultFailure ?: "none"}")
             appendLine("queue=${s.capture.queueDepth} admitted=${s.capture.acceptedCount} overflow=${s.capture.overflowCount} droppedAfterRevoke=${s.capture.droppedAfterRevoke} pendingJournal=${s.pendingJournal}")
             // Without these two a report cannot distinguish "connected and idle" from "connected
             // and receiving nothing", which is what a work-profile or DPC block looks like.

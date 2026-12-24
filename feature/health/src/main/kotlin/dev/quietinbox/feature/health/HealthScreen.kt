@@ -9,6 +9,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.text.format.Formatter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -88,6 +89,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.quietinbox.core.designsystem.R
 import dev.quietinbox.core.designsystem.components.BackgroundCard
+import dev.quietinbox.core.designsystem.components.DeleteVaultDialog
 import dev.quietinbox.core.designsystem.components.DialogBody
 import dev.quietinbox.core.designsystem.components.QualityTag
 import dev.quietinbox.core.designsystem.components.SectionHeader
@@ -109,7 +111,8 @@ import dev.quietinbox.core.designsystem.theme.QualityColors
 import dev.quietinbox.core.model.ListenerState
 import dev.quietinbox.core.model.SourceConfiguration
 import dev.quietinbox.core.model.SourceVerificationTier
-import dev.quietinbox.platform.crypto.KeyFailure
+import dev.quietinbox.platform.storage.db.VaultProblem
+import dev.quietinbox.platform.storage.db.problem
 import kotlinx.coroutines.launch
 
 @Composable
@@ -175,25 +178,9 @@ fun HealthScreen(
                     )
                 }
             }
-            if (state.vaultFailure != null) {
+            state.vaultFailure?.let { failure ->
                 item(key = "vault") {
-                    Card(
-                        modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer),
-                        shape = MaterialTheme.shapes.large,
-                    ) {
-                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Icon(Icons.Outlined.Lock, null)
-                                Text(stringResource(R.string.vault_locked_title), style = MaterialTheme.typography.titleMedium)
-                            }
-                            Text(stringResource(R.string.vault_locked_body, failureText(state.vaultFailure)))
-                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                FilledTonalButton(onClick = viewModel::retryVault) { Text(stringResource(R.string.vault_locked_retry)) }
-                                TextButton(onClick = { resetDialog = true }) { Text(stringResource(R.string.vault_locked_reset)) }
-                            }
-                        }
-                    }
+                    VaultLockedCard(failure.problem, state.freeBytes, onRetry = viewModel::retryVault, onStartOver = { resetDialog = true }, Modifier.padding(horizontal = 16.dp))
                 }
             }
             if (!state.listenerGranted && Build.VERSION.SDK_INT >= 33) {
@@ -363,28 +350,47 @@ fun HealthScreen(
     }
     state.policyFailure?.let { PolicyFailureDialog(it, onDismiss = viewModel::dismissPolicyFailure) }
     if (resetDialog) {
-        AlertDialog(
-            onDismissRequest = { resetDialog = false },
-            title = { Text(stringResource(R.string.vault_reset_confirm_title)) },
-            text = {
-                DialogBody {
-                    Text(stringResource(R.string.vault_reset_confirm_body))
-                    // The recovery key and the settings go too, and a backup opens only with its key.
-                    Text(stringResource(R.string.delete_everything_desc))
-                }
+        DeleteVaultDialog(
+            title = stringResource(R.string.vault_reset_confirm_title),
+            // The recovery key and the settings go too, and a backup opens only with its key.
+            body = stringResource(R.string.vault_reset_confirm_body) + "\n\n" + stringResource(R.string.delete_everything_desc),
+            onDismiss = { resetDialog = false },
+            onDelete = {
+                resetDialog = false
+                viewModel.resetVault()
             },
-            confirmButton = { TextButton(onClick = { resetDialog = false; viewModel.resetVault() }) { Text(stringResource(R.string.action_delete), color = MaterialTheme.colorScheme.error) } },
-            dismissButton = { TextButton(onClick = { resetDialog = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }
 
+/** Says what is known about why the vault is closed. Only a fault of the key is called one. */
 @Composable
-private fun failureText(f: KeyFailure?): String = when (f) {
-    KeyFailure.Invalidated -> stringResource(R.string.vault_failure_invalidated)
-    KeyFailure.Tampered -> stringResource(R.string.vault_failure_tampered)
-    is KeyFailure.Unavailable -> stringResource(R.string.vault_failure_unavailable, f.cause)
-    null -> ""
+internal fun VaultLockedCard(problem: VaultProblem, freeBytes: Long, onRetry: () -> Unit, onStartOver: () -> Unit, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val texts = when (problem) {
+        VaultProblem.KEY_INVALID -> listOf(stringResource(R.string.vault_locked_body, stringResource(R.string.vault_failure_invalidated)))
+        VaultProblem.KEY_UNREADABLE -> listOf(stringResource(R.string.vault_locked_body, stringResource(R.string.vault_failure_tampered)))
+        VaultProblem.KEY_STORE_UNAVAILABLE -> listOf(stringResource(R.string.vault_locked_body, stringResource(R.string.vault_failure_unavailable)))
+        VaultProblem.NOT_OPENED -> listOf(stringResource(R.string.vault_not_opened), stringResource(R.string.vault_free_space, Formatter.formatShortFileSize(context, freeBytes)))
+        VaultProblem.NOT_A_DATABASE -> listOf(stringResource(R.string.vault_not_a_database))
+    }
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer),
+        shape = MaterialTheme.shapes.large,
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(Icons.Outlined.Lock, null)
+                Text(stringResource(R.string.vault_locked_title), style = MaterialTheme.typography.titleMedium)
+            }
+            for (text in texts) Text(text)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilledTonalButton(onClick = onRetry) { Text(stringResource(R.string.vault_locked_retry)) }
+                TextButton(onClick = onStartOver) { Text(stringResource(R.string.vault_locked_reset)) }
+            }
+        }
+    }
 }
 
 @Composable
