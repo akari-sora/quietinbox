@@ -136,7 +136,7 @@ All notable changes to this project are documented here. The format follows Keep
 - No new library and no new permission; the tables of the database did not change since 0.1.4.
 - The privacy policy, its web page and the release notes of the stores are written from one source
   (`tools/release-texts.py`), and `tools/check-strings.py` fails when a copy differs.
-- 449 tests run without a phone (`./gradlew test`, counted from its reports on 2026-12-24). What each group proves,
+- 451 tests run without a phone (`./gradlew test`, counted from its reports on 2026-12-24). What each group proves,
   and what only runs on an emulator, is in `docs/TEST_MATRIX.md`. The tests of `:app` run in the real application.
 - `docs/BUILDING.md` starts from an empty computer and was followed word by word on one. The README is short. Issue
   and merge request templates are where GitLab reads them (`.gitlab/`). `NOTICE` names every library in the app.
