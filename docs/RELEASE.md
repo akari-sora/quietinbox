@@ -84,13 +84,15 @@ GitLab shared runners are disabled). Jobs: `host-gate` (`python3 tools/check-str
 
 ### The files of 0.2.0 (versionCode 10)
 
-Built on 2026-12-24 from `b603106b8b4ea8dbc4b8c953044ffdc7392afae1` (recorded in both files; the commits after it change documents only,
-so keep it in the history: no squash). Signed with the upload key above.
+Built on 2026-12-24 from `f03c99a3cb56c82d0ba01c23957ac4eb7a2bc591` (recorded in both files; the commits after it change documents only,
+so keep it in the history: no squash). Built without a key on another machine and signed with the upload key above
+on the maintainer's Mac (`apksigner` for the APK, `jarsigner` for the bundle); `tools/check-permissions.sh` ran on the signed APK.
+The bundle also holds its own mapping (`BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map`).
 
 | File | SHA-256 |
 | --- | --- |
-| `quietinbox-0.2.0-10.aab` | `631853a253b4e7bad504db0bac2c410e2e48c13d8e361ab6fceabb80dc226ce1` |
-| `quietinbox-0.2.0-10.apk` | `4293a063c64788eab7f5d3a79c61e2d8096cd5748e63f0cd4fb08164742d1ca9` |
+| `quietinbox-0.2.0-10.aab` | `f639d544f931956885fbcafa6047dd43542dd9139724706d9f637b8e447aa8d9` |
+| `quietinbox-0.2.0-10.apk` | `5568b3f5a8f4580640bb423894b1b10da033c137ac841e3be28f60d51f2ba341` |
 
 `bundletool` 1.18.3 on this bundle, for a phone set to English only on Android 8, 11 and 12L: one base APK
 with all 15 languages, no language split.

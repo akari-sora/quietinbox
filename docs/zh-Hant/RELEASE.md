@@ -78,13 +78,15 @@ CI 是 `.gitlab-ci.yml`，跑在專案自己的 runner（標籤 `grok-box`、`on
 
 ### 0.2.0（versionCode 10）的檔案
 
-2026-12-24 由 `b603106b8b4ea8dbc4b8c953044ffdc7392afae1` 建置（兩個檔案裡都有記錄；之後的 commit 只改文件，
-所以歷史要保留這個 commit，不要 squash）。以上述 upload key 簽章。
+2026-12-24 由 `f03c99a3cb56c82d0ba01c23957ac4eb7a2bc591` 建置（兩個檔案裡都有記錄；之後的 commit 只改文件，
+所以歷史要保留這個 commit，不要 squash）。在另一台機器上以沒有金鑰的方式建置，再在維護者的 Mac 上用上述 upload key 簽章
+（APK 用 `apksigner`，bundle 用 `jarsigner`）；`tools/check-permissions.sh` 檢查的是簽章後的 APK。
+Bundle 裡也有自己的對照表（`BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map`）。
 
 | 檔案 | SHA-256 |
 | --- | --- |
-| `quietinbox-0.2.0-10.aab` | `631853a253b4e7bad504db0bac2c410e2e48c13d8e361ab6fceabb80dc226ce1` |
-| `quietinbox-0.2.0-10.apk` | `4293a063c64788eab7f5d3a79c61e2d8096cd5748e63f0cd4fb08164742d1ca9` |
+| `quietinbox-0.2.0-10.aab` | `f639d544f931956885fbcafa6047dd43542dd9139724706d9f637b8e447aa8d9` |
+| `quietinbox-0.2.0-10.apk` | `5568b3f5a8f4580640bb423894b1b10da033c137ac841e3be28f60d51f2ba341` |
 
 用 `bundletool` 1.18.3 對這個 bundle 模擬只設定英文的手機（Android 8、11、12L）：拿到的是一個含全部 15 種語言的
 base APK，沒有按語言拆分。
