@@ -75,6 +75,19 @@ GitLab shared runners are disabled). Jobs: `host-gate` (`python3 tools/check-str
    The AAB uploaded here is the one from that maintainer-machine build. A later rebuild is signed with
    the same key but may differ in bytes (no reproducible-build comparison yet).
 
+### The files of 0.2.0 (versionCode 10)
+
+Built on 2026-12-24 from `b603106b8b4ea8dbc4b8c953044ffdc7392afae1` (recorded in both files; the commits after it change documents only,
+so keep it in the history: no squash). Signed with the upload key above.
+
+| File | SHA-256 |
+| --- | --- |
+| `quietinbox-0.2.0-10.aab` | `631853a253b4e7bad504db0bac2c410e2e48c13d8e361ab6fceabb80dc226ce1` |
+| `quietinbox-0.2.0-10.apk` | `4293a063c64788eab7f5d3a79c61e2d8096cd5748e63f0cd4fb08164742d1ca9` |
+
+`bundletool` 1.18.3 on this bundle, for a phone set to English only on Android 8, 11 and 12L: one base APK
+with all 15 languages, no language split.
+
 ## Screenshots
 
 `tools/demo-screenshots.sh <serial> <locale> <out-dir>` seeds the debug build with fully synthetic

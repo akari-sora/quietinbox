@@ -47,6 +47,10 @@ CI 是 `.gitlab-ci.yml`，跑在專案自己的 runner（標籤 `grok-box`、`on
    `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`（≤ 500 字元）與 `fastlane/whatsnew/whatsnew-<locale>`。
 2. 本機跑閘門：`./gradlew test :app:assembleRelease && tools/check-permissions.sh app/build/outputs/apk/release/app-release.apk`，
    把 release APK 裝到裝置上，走過 changelog 裡每一條使用者可見的流程。
+   每次安裝都必須包含全部 15 種語言，因為 Android 13 以前，App 內的語言選擇沒辦法再下載語言
+   （`bundle { language { enableSplit = false } }`，`tools/check-strings.py` 會檢查）。要看手機實際拿到什麼：
+   用 `bundletool build-apks --bundle … --device-spec …` 模擬只設定一種語言的裝置，再對每個 APK 跑
+   `aapt2 dump configurations`。
 3. 獨立審查（名單見 `docs/reviews/README.md`）；修正；再審。
 4. GitLab release 由維護者手動建立。沒有 release job，所以 `v*` tag 不會發布 release，也不會碰 Play。
    用 upload key 在本機建簽章 APK，上傳到 generic package registry，再建 release 並掛上該資產連結。
@@ -65,6 +69,19 @@ CI 是 `.gitlab-ci.yml`，跑在專案自己的 runner（標籤 `grok-box`、`on
    → `edits validate` → `edits commit`。平板截圖有換時，`--type tenInchScreenshots` 也要一起刪。
    這裡上傳的 AAB 就是那次維護者機器上的建置。之後再重建會用同一把金鑰簽章，但位元組可能不同
    （尚無可重現建置比對）。
+
+### 0.2.0（versionCode 10）的檔案
+
+2026-12-24 由 `b603106b8b4ea8dbc4b8c953044ffdc7392afae1` 建置（兩個檔案裡都有記錄；之後的 commit 只改文件，
+所以歷史要保留這個 commit，不要 squash）。以上述 upload key 簽章。
+
+| 檔案 | SHA-256 |
+| --- | --- |
+| `quietinbox-0.2.0-10.aab` | `631853a253b4e7bad504db0bac2c410e2e48c13d8e361ab6fceabb80dc226ce1` |
+| `quietinbox-0.2.0-10.apk` | `4293a063c64788eab7f5d3a79c61e2d8096cd5748e63f0cd4fb08164742d1ca9` |
+
+用 `bundletool` 1.18.3 對這個 bundle 模擬只設定英文的手機（Android 8、11、12L）：拿到的是一個含全部 15 種語言的
+base APK，沒有按語言拆分。
 
 ## 截圖
 

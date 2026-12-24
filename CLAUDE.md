@@ -29,9 +29,10 @@ ANDROID_SERIAL=<emulator> ./gradlew \
           :platform:crypto:connectedDebugAndroidTest \
           :platform:backup:connectedDebugAndroidTest \
           :platform:media:connectedDebugAndroidTest \
-          :feature:conversation:connectedDebugAndroidTest \
-          :feature:health:connectedDebugAndroidTest          # SQLCipher, migration, key fsync, backup, a copy racing a delete, merged semantics, the refused-change dialog
+          :core:designsystem:connectedDebugAndroidTest \
+          :feature:{analytics,inbox,conversation,health,onboarding,settings}:connectedDebugAndroidTest   # SQLCipher, migration, key fsync, backup, a copy racing a delete, merged semantics, the refused-change dialog
 # Bind ANDROID_SERIAL: connectedDebugAndroidTest otherwise runs on every attached device.
+# All of them in one call run out of the 4 GB Gradle heap: then one module per call, with --no-parallel.
 ./gradlew :app:assembleRelease                                # R8; no keystore in repo
 tools/check-permissions.sh                                    # merged-manifest permission gate
 ```
