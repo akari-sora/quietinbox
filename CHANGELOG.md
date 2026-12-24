@@ -24,6 +24,8 @@ All notable changes to this project are documented here. The format follows Keep
 - **How to keep the phone from stopping QuietInbox**, with the steps of the phone's maker, on the
   Capture page and at first start, and whether Android restricts it now.
 - Pin and archive from the open conversation.
+- **The privacy policy inside the app**, under About, without a connection. The web page, `PRIVACY.md` and the
+  app have one source (`tools/release-texts.py`), and the policy names the readable export, which is not encrypted.
 
 ### Changed
 - **Plainer words in all five existing languages.** "Durable commits", "observations" and "projection"
@@ -43,6 +45,30 @@ All notable changes to this project are documented here. The format follows Keep
 - One chat has one avatar colour on every page. The badge of the app no longer covers the second letter.
 
 ### Fixed
+- **"Lock the app" did nothing on Android 9 and 10**, not even with a PIN set: the kind of question QuietInbox
+  asked for does not exist there, and every "cannot ask" opened the app. It opens without asking only when the
+  phone has no screen lock; then the switch cannot be turned on, and a warning stands under it when the screen
+  lock is removed later. Setting the phone's clock back no longer skips the lock, and a long time on the PIN
+  page is not answered with a second question. Found by an audit; affects every version up to 0.1.5.
+- **The app lock and a tap on another tab cut off a running backup or restore**, unseen, and left an incomplete
+  file. More than 15 seconds in the file picker was enough. Both go on now, every page shows how they ended, and
+  after unlocking the open conversation, the search and the chosen file are still there.
+- **"Keep copies for N days" did not apply to copies already saved.** From 30 to 365 days they were still deleted
+  after 30; from 365 to 7 they stayed for up to a year, which the privacy policy denied. A longer period applies at
+  once; a shorter one says how many copies it deletes and asks first. After this update, copies kept too long
+  are counted in Settings with "Delete now"; nothing is deleted unasked.
+- **The inbox said that saved messages had not been saved.** The extra notification Android wants for a group was
+  counted as a loss each time. Only a summary that no saved message explains counts now, and what 0.1.4 stored of
+  them counts for nothing.
+- **A single restart showed as several gaps**, one more at every reconnection, and hid the real one.
+- **A backup too large to be restored was reported as "Done"** (from about 23,000 messages). The file is still
+  written, and the result says that this version cannot restore it. A restore that runs out of memory says so too.
+- **"12%", "13%" and a running call were stored as messages from a person** when their app has no adapter of its own;
+  and with one of the five adapters a sentence such as "Backup the photos please" was dropped, because it begins
+  like a notice. Structure decides now, and wording only adds a mark.
+- **One failed opening of the vault stopped saving until somebody tapped Retry.** What may pass is tried again by
+  itself. The page no longer blames the key for a full disk, and "Start over" asks for the typed word there too.
+- "Delete all data" could be cut off by leaving Settings while it ran.
 - **"Pause capture" ended by itself** when the app was updated or the phone restarted: it was kept in memory
   only. It is stored now. A pause left behind by 0.1.5 leaves an open gap in the vault and is taken over.
 - **A vault that cannot be opened left the inbox and the Capture page loading for ever**, without a way to

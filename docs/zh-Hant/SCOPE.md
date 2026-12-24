@@ -24,11 +24,11 @@
 | 搜尋與對話頁面的鎖定／開啟中金庫 | 完成 | `SearchViewModelTest`（16，其中 2 項是鎖定與開啟中的金庫）、`ConversationViewModelTest`（3）；這兩頁未在裝置上演練。收件匣與擷取頁已在 API 30 模擬器上以損壞的金鑰檔看過：提示、重試與重新開始（`HealthViewModelTest`、真機測試 `InboxListTest` 3 個） |
 | 活動洞察（僅觀測：概觀、熱區圖、排行、活躍時段、好聊度、安靜率、emoji、口頭禪） | 完成 | `core:analytics` 34 個 JVM 測試加 `AnalyticsViewModelTest` 8 個（狀態規則、非主執行緒計算、鎖定／開啟中金庫）；實機 UI；每個期間最多載入 50,000 則（超過時每個分頁都顯示提示） |
 | 擷取健康頁（缺口與診斷） | 完成 | 實機 UI。擷取頁與 onboarding 顯示驗證分級；五個 adapter 都是 `SYNTHETIC_ONLY`（「僅合成測試」），不是「有版本化 adapter」。擷取頁的分級標籤在來源列下方、占滿寬度 |
-| 保留期限 TTL worker | 完成（未做 soak 測試） | `RetentionWorker`，12 小時週期。到期訊息的 id 在刪除交易內選出（`RetentionExpiredBatchTest`，5） |
+| 保留期限 TTL worker，以及把改過的期限套用到已保存的副本 | 完成（未做 soak 測試） | `RetentionPeriodTest`（6，真機測試）。`RetentionWorker`，12 小時週期。到期訊息的 id 在刪除交易內選出（`RetentionExpiredBatchTest`，5） |
 | 媒體複製（content:// + 通知 bitmap，加密） | 已實作，**未經裝置驗證** | `MediaCopier`；`MediaReadTest`（10 個 JVM 測試：失敗對應——沒有串流、超過上限、授權被撤銷、檔案不存在、讀到一半斷掉、空內容——再加上「provider 永不回應時必須放棄而不是把呼叫端卡住」與「被取消的呼叫端必須維持取消」）。尚無測試碰過真實 `content://` URI：那仍然需要真機與來源 App |
 | 帶復原金鑰的加密備份匯出／匯入（在維護閘門內、分頁匯出、部分媒體回報） | 完成（模擬器） | `BackupService` + HKDF RFC 向量；`BackupStagerTest`（21 個 JVM 測試）與 `BackupStagingBoundsTest`（10 個：媒體中繼資料計入文字預算；裸 CR 會被拒絕）；API 36 AVD 上的真機 `BackupRoundTripTest`（匯出 → 清空 → 匯入、排除到期副本、回報略過的媒體、媒體以現行金鑰解密）、`BackupCancellationTest`（提交後被切斷的還原保留已連結的檔；位元組解不出來的 blob 計為未還原）與 `BackupRejectionTest`（錯金鑰、竄改、截斷、標頭被切、非備份檔、空間不足：金庫逐位元組維持原樣）；尚未在裝置上走 SAF 選檔流程 |
 | 自己的提醒（預設關閉、DST 安全的本地時間、只在有未查看時） | 已實作，**未經裝置驗證** | `ReminderSchedulerTest`（5 個 JVM 測試：`delayUntilNext`、`ReminderPolicy`）；worker 本身尚無裝置測試 |
-| UI 鎖（BiometricPrompt）、截圖保護 | 已實作，**部分驗證** | 在加入 debug 專用豁免前，已驗證 FLAG_SECURE 會擋掉 `screencap`；生物辨識流程未演練 |
+| UI 鎖（BiometricPrompt）、截圖保護 | 以 PIN 驗證完成（模擬器，@LOCKAPIS@）；**指紋與臉部未演練** | `LockStateTest`（JVM）、以真實 PIN 和真正的檔案選擇器執行的 `AppLockTest`（6）與 `PagesUnderLockTest`（2）；在加入 debug 專用豁免前，已驗證 FLAG_SECURE 會擋掉 `screencap` |
 | 示範模式（僅 debug 版） | 完成 | `DemoDataRepository` 位於 `platform:storage` 的 `debug` source set，藏在 `DemoData` 介面後；release 綁定 no-op，其 dex 不含任何示範類別或文字（以 `strings` 檢查 `classes.dex`）；真機 `DemoDataTest` |
 | 沒有 INTERNET 權限 | 完成 | debug APK 的 `aapt2 dump permissions`；CI 的 `tools/check-permissions.sh` |
 | 在地化：15 種語言（UI 字串、每個 Android 版本都能選語言、通知、可閱讀的匯出、商店文案） | 完成；0.2.0 新增的十種語言尚無外部母語者審過 | `docs/LANGUAGES.md`；`core/designsystem/res/values*`、`AppLanguage`、`app/res/xml/locales_config.xml`、`fastlane/metadata/android/*`；CI 的 `tools/check-strings.py` 檢查名稱、佔位符、複數形、長度、四處語言清單與商店字數；示範金庫也有每種語言（`DemoLocalisation`、`DemoWords`，debug source set）；每種語言的主要畫面都在 API 36 模擬器看過 |
@@ -73,7 +73,7 @@
 - material3 1.5.0-alpha27 的 `ShortNavigationBar` / `WideNavigationRail` 只渲染一個項目；改用 `NavigationBar` / `NavigationRail`（見 ADR-0002）。
 - 擷取頁的管線計數是每個程序各自的（重啟即歸零）；持久化的 journal 計數另外顯示。
 - Android 11+ 的套件可見性需要 `<queries>`；未列在其中且沒有 launcher activity 的來源可以用精確的套件名稱新增。
-- 還原會在原子合併前把整個備份暫存在記憶體。上限（2,000,000 筆記錄、16M 字元的暫存文字——含媒體中繼資料與 JSON 信封、不含 base64 payload——以及 256 MB 的媒體 payload）只是名目值：刻意做大的檔案可能在觸發上限前就耗盡 heap，而真的超過這些上限的金庫也無法還原。記錄串流裡的裸 CR 會被拒絕；LF 與 CRLF 才是一筆記錄的結尾。把暫存串流到暫存檔是 v1.0 的項目。在計數核對通過之前金庫本身絕不會被碰。
+- 還原會在原子合併前把整個備份暫存在記憶體。0.2.0 起，匯出用同一組上限計數，檔案太大而無法還原時會說明；`docs/zh-Hant/PLAN-0.3.0.md` 會去除原因。上限（2,000,000 筆記錄、16M 字元的暫存文字——含媒體中繼資料與 JSON 信封、不含 base64 payload——以及 256 MB 的媒體 payload）只是名目值：刻意做大的檔案可能在觸發上限前就耗盡 heap，而真的超過這些上限的金庫也無法還原。記錄串流裡的裸 CR 會被拒絕；LF 與 CRLF 才是一筆記錄的結尾。把暫存串流到暫存檔是 v1.0 的項目。在計數核對通過之前金庫本身絕不會被碰。
 - 冷啟動期間、第一份來源清單載入前，第三方通知只以框架物件保留（不從中讀取任何東西；最多 256 則，最舊的先淘汰）；一次淘汰、15 秒內沒開的金庫、跨越斷線／暫停／維護仍被保留的可擷取來源通知（除非重連的 resync 再次提供了同一個 post）、或當時鎖定金庫記不下來的遺失，都會在金庫可寫時寫成一筆有界的 `COLD_START` 缺口，而且只有寫入成功後才會忘掉（審計 #13）。
 - `closeWindow` / `closeAllWindows` 在管線 mutex 之外執行，所以一次關閉可能與進行中 commit 的 checkpoint upsert 競爭（同 post 時間規則把影響限制在可能多一個 `AMBIGUOUS_REPEAT` 標籤）。
 - commit 重試額度用盡的列會被放棄，並把整個事件的損失記錄在標記它的同一個 transaction 內（issue #28，已關閉）。那筆紀錄寫不進去時，該列會像被拒絕的結清一樣停放，下一輪 pass 恢復時再嘗試一次；它與延後結清共有的殘餘是：裝置等待一次成功的缺口寫入或生命週期觸發，payload 完整；另外多一條進入的路徑：恢復剛好落在 pass 最後一輪時，那批列被放回卻沒有被嘗試，之後只能等生命週期觸發而不是等證據。第 38 輪審查接受這比計時器好，在此寫明以免兩種成因混淆。

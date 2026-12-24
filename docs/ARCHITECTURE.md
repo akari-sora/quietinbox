@@ -121,6 +121,16 @@ recomputes counts, preview, last sender and last activity from the surviving row
 deletion, expiry sweep and restore. Reads (conversation, search, statistics, counts) filter
 `expiresAtEpochMs > now` themselves; `now` is fixed when a Flow is collected.
 
+Retention: the expiry is written on the row when it is saved, so a changed setting has to go over the
+rows (`RetentionService.changePeriod`). A longer period moves every expiry back at once; a shorter one
+deletes, so it is asked first with the number of copies. The first start after an update lengthens once
+and never shortens unasked; copies that outlive the setting are counted in Settings.
+
+Summaries: Android asks every app that groups its notifications to post one more for the group.
+`summary_observation.eventId` says what a row means (`SummaryMark`): only a summary that no message
+explains, and only when its number grew, counts as something that was not saved. Rows of 0.1.4 have no
+mark and count for nothing.
+
 Search: `search_token(token, messageId)` holds CJK bigrams, Latin words and 3-grams produced by
 `SearchNormalizer.tokens`; a query is the same tokens joined by `GROUP BY … HAVING COUNT(DISTINCT
 token) = n`, then every candidate is re-verified as a normalised substring in Kotlin. Candidates
@@ -130,7 +140,9 @@ returns the cursor (QI-SEARCH-011).
 
 Backup (QI-BACKUP-016): export is cancellable vault work, import an exclusive maintenance run;
 export streams each table in keyset pages inside one read transaction and never includes an
-expired copy; media it cannot read is counted as skipped and reported.
+expired copy; media it cannot read is counted as skipped and reported. `BackupService` runs both in its
+own scope and keeps their state and result for whichever page is on the screen; writer and reader count
+with the same `BackupMeter`, so a file this version could not restore is not called done (ADR-0005).
 
 ## Keys (plan §9)
 
@@ -139,12 +151,17 @@ expired copy; media it cannot read is counted as skipped and reported.
   of the KEK is serialised process-wide (three secrets created at once on a fresh install must
   share one key).
 - `KeyMaterial`: three 32-byte random secrets (`db.key`, `media.key`, `recovery.key`) stored only
-  Keystore-wrapped under `files/keys/`. Failure ⇒ `VaultState.Locked`, never a silent wipe.
+  Keystore-wrapped under `files/keys/`. Failure ⇒ `VaultState.Locked`, never a silent wipe. What may
+  pass is tried again by itself (`VaultProblem`, ADR-0003).
 - `BlobCipher`: Tink AES-256-GCM with the file name as associated data.
 - `BackupCrypto`: HKDF-SHA256(recovery key, random salt) → Tink AES-256-GCM-HKDF streaming AEAD;
   header (magic, version, salt) bound as associated data.
 
 ## UI
+
+`BehindLock` composes a page only while the app is open. `Pages` (back stack, saved state, view models) is
+remembered above it, so the lock takes the pages off the screen and not the place the user was at
+(ADR-0003).
 
 Material 3 Expressive (`MaterialExpressiveTheme`, expressive motion scheme, large shapes) with a
 brand palette by default and optional dynamic colour. Navigation 3 back stack; from medium width

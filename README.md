@@ -31,8 +31,8 @@
 
 | 管道 | 價格 | 說明 |
 | --- | --- | --- |
-| [Google Play](https://play.google.com/store/apps/details?id=dev.quietinbox.app) | 付費（一次性） | 自動更新、支持開發；功能與開源版完全相同。0.1.4 已於 2026-09-08 上傳 production（workflow_dispatch）；0.1.3 於 2026-09-07 上架，172 個國家／地區 |
-| [GitLab Releases](https://gitlab.com/aa22396584/quietinbox/-/releases/permalink/latest) | 免費（GPL-3.0-or-later） | 目前是 [v0.1.4](https://gitlab.com/aa22396584/quietinbox/-/releases/v0.1.4)（2026-09-08）。簽章 APK：[quietinbox-0.1.4-release.apk](https://gitlab.com/aa22396584/quietinbox/-/releases/v0.1.4/downloads/quietinbox-0.1.4-release.apk)（sha256 `c8185f20d21fb8cd816786b4896f77d008a96fb0d80559c40af3ffd54fb8e503`，QuietInbox Upload）。也可自行建置，或用 Google Play |
+| [Google Play](https://play.google.com/store/apps/details?id=dev.quietinbox.app) | 付費（一次性） | 自動更新、支持開發；功能與開源版完全相同 |
+| [GitLab Releases](https://gitlab.com/aa22396584/quietinbox/-/releases/permalink/latest) | 免費（GPL-3.0-or-later） | 簽章 APK，版本與校驗碼寫在各版本的頁面。App 沒有網路，所以**有新版時不會通知你**，請自己回來看。也可以自行建置 |
 
 兩邊套件名相同但簽章不同（Play 由 Google Play App Signing 重新簽章），因此無法互相覆蓋安裝，請擇一使用。沒有訂閱、沒有內購、沒有廣告、沒有功能鎖，理由見 [ADR-0006](docs/adr/0006-distribution-and-monetisation.md)。
 
@@ -109,6 +109,7 @@ adb shell cmd notification post -S messaging -t "Alice" tag "hello from shell"
 ### 文件
 
 - [docs/SCOPE.md](docs/SCOPE.md)（[中文](docs/zh-Hant/SCOPE.md)） — 完成了什麼、沒完成什麼
+- [docs/PLAN-0.3.0.md](docs/PLAN-0.3.0.md)（[中文](docs/zh-Hant/PLAN-0.3.0.md)） — 接下來打算做什麼
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)（[中文](docs/zh-Hant/ARCHITECTURE.md)） — 模組與資料流
 - [docs/adr/](docs/adr/)（[中文](docs/zh-Hant/adr/)） — 架構決策紀錄
 - [docs/LANGUAGES.md](docs/LANGUAGES.md)（[中文](docs/zh-Hant/LANGUAGES.md)） — 15 種語言、用語、如何修正或新增
@@ -139,8 +140,8 @@ adb shell cmd notification post -S messaging -t "Alice" tag "hello from shell"
 
 | Channel | Price | Notes |
 | --- | --- | --- |
-| [Google Play](https://play.google.com/store/apps/details?id=dev.quietinbox.app) | paid, one-time | auto-updates and supports development; identical features. 0.1.4 was uploaded to production on 2026-09-08 (workflow_dispatch); 0.1.3 was published on 2026-09-07 in 172 countries |
-| [GitLab Releases](https://gitlab.com/aa22396584/quietinbox/-/releases/permalink/latest) | free (GPL-3.0-or-later) | current is [v0.1.4](https://gitlab.com/aa22396584/quietinbox/-/releases/v0.1.4) (2026-09-08). Signed APK: [quietinbox-0.1.4-release.apk](https://gitlab.com/aa22396584/quietinbox/-/releases/v0.1.4/downloads/quietinbox-0.1.4-release.apk) (sha256 `c8185f20d21fb8cd816786b4896f77d008a96fb0d80559c40af3ffd54fb8e503`, QuietInbox Upload). Build from source, or use Google Play |
+| [Google Play](https://play.google.com/store/apps/details?id=dev.quietinbox.app) | paid, one-time | auto-updates and supports development; identical features |
+| [GitLab Releases](https://gitlab.com/aa22396584/quietinbox/-/releases/permalink/latest) | free (GPL-3.0-or-later) | signed APK; its version and checksum are on the page of each release. The app has no network, so it **cannot tell you about a new version**: come back and look. Or build from source |
 
 Both use the same package name but different signatures (Play re-signs with Google Play App Signing), so one cannot update over the other: pick one. No subscription, no in-app purchases, no ads, no locked features; the reasoning is in [ADR-0006](docs/adr/0006-distribution-and-monetisation.md).
 
@@ -205,7 +206,7 @@ Manual capture check without a second app: grant the listener with `adb shell cm
 
 ### Documentation
 
-[docs/SCOPE.md](docs/SCOPE.md) (what is done and what is not) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/adr/](docs/adr/) · [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) · [docs/LANGUAGES.md](docs/LANGUAGES.md) · [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md) · [docs/RELEASE.md](docs/RELEASE.md) · [docs/reviews/](docs/reviews/) (verbatim independent review reports) · [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md). Traditional Chinese versions live under [docs/zh-Hant/](docs/zh-Hant/).
+[docs/SCOPE.md](docs/SCOPE.md) (what is done and what is not) · [docs/PLAN-0.3.0.md](docs/PLAN-0.3.0.md) (what comes next) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/adr/](docs/adr/) · [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) · [docs/LANGUAGES.md](docs/LANGUAGES.md) · [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md) · [docs/RELEASE.md](docs/RELEASE.md) · [docs/reviews/](docs/reviews/) (verbatim independent review reports) · [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md). Traditional Chinese versions live under [docs/zh-Hant/](docs/zh-Hant/).
 
 ### Licence
 

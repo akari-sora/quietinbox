@@ -98,25 +98,38 @@ pass 把它放回去。replay 是在把其他所有列都排空之後才放回�
 在每次刪除、到期清理與還原後，從殘留的列重算筆數、預覽、最後發送者與最後活動時間。讀取端（對話、搜尋、統計、計數）自行過濾
 `expiresAtEpochMs > now`；Flow 的 `now` 在收集時固定。
 
+保留期限：到期時間在保存時就寫在列上，所以改設定之後必須處理既有的列（`RetentionService.changePeriod`）。
+期限變長時，所有到期時間立刻往後移；變短會刪除副本，因此先附上數量詢問。更新後第一次啟動只會延長一次，絕不會
+不問就縮短；超過設定期限的副本數量會顯示在設定頁。
+
+摘要：Android 要求會把通知分組的 App 再發一則群組摘要。`summary_observation.eventId` 說明一列的意義
+（`SummaryMark`）：只有沒有任何訊息能解釋、而且數字變大的摘要，才算有東西沒存到。0.1.4 留下的列沒有標記，
+不計入任何數字。
+
 搜尋：`search_token(token, messageId)` 保存由 `SearchNormalizer.tokens` 產生的 CJK bigram、拉丁字詞與
 3-gram；查詢是把同一組 token 以 `GROUP BY … HAVING COUNT(DISTINCT
 token) = n` 串接，接著每個候選項目都會在 Kotlin 中以正規化子字串重新驗證一次。
 候選以 `(sortKey, id)` keyset 分頁讀取，迴圈持續到已驗證命中的頁面填滿或索引耗盡為止，因此假陽性永遠藏不住後面的真命中；`searchPage` 會回傳游標（QI-SEARCH-011）。
 
 備份（QI-BACKUP-016）：匯出是可取消的金庫工作、匯入是 exclusive 的維護執行；匯出在單一讀取交易內逐表 keyset 分頁串流，
-絕不包含已到期的副本；讀不到的媒體會被計數並回報為略過。
+絕不包含已到期的副本；讀不到的媒體會被計數並回報為略過。`BackupService` 用自己的 scope 執行兩者，並保留狀態與結果給
+當時畫面上的頁面；寫入端和讀取端用同一個 `BackupMeter` 計數，所以這個版本無法還原的檔案不會被說成完成（ADR-0005）。
 
 ## 金鑰（計畫 §9）
 
 - `KeystoreWrapper`：AndroidKeyStore 中的 AES-256-GCM 金鑰，`setUserAuthenticationRequired(false)`（KEK 的建立在整個 process 內序列化：全新安裝時同時建立的三把 secret 必須共用同一把金鑰），
   因此監聽器可以在螢幕鎖定時寫入。介面鎖是另一道獨立的閘門。
 - `KeyMaterial`：三個 32 位元組的隨機密鑰（`db.key`、`media.key`、`recovery.key`），只以 Keystore 包裝後
-  存放在 `files/keys/` 底下。失敗 ⇒ `VaultState.Locked`，絕不靜默清除。
+  存放在 `files/keys/` 底下。失敗 ⇒ `VaultState.Locked`，絕不靜默清除。可能會過去的失敗會自動再試
+  （`VaultProblem`，ADR-0003）。
 - `BlobCipher`：Tink AES-256-GCM，以檔名作為關聯資料（associated data）。
 - `BackupCrypto`：HKDF-SHA256（復原金鑰、隨機 salt）→ Tink AES-256-GCM-HKDF streaming AEAD；
   標頭（magic、version、salt）綁定為關聯資料。
 
 ## 介面
+
+`BehindLock` 只有在 App 開著時才會組出頁面。`Pages`（返回堆疊、已存狀態、view model）記在它之上，所以鎖定只會把
+頁面從畫面上拿走，不會丟掉使用者所在的位置（ADR-0003）。
 
 Material 3 Expressive（`MaterialExpressiveTheme`、expressive motion scheme、大型形狀），預設使用品牌
 色盤，並可選用動態色彩。Navigation 3 返回堆疊；從 medium 寬度（600dp）起底部導覽列換成
