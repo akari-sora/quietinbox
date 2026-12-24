@@ -86,15 +86,15 @@ no pipeline). Jobs: `host-gate` (`python3 tools/check-strings.py`, then
 
 ### The files of 0.2.0 (versionCode 10)
 
-Built on 2026-12-24 from `113c3d9f94de58dbb8a708165619de15c3ff33a1` (recorded in both files; the commits after it change documents and one test only,
+Built on 2026-12-24 from `e733b12e2d4930792d00d215557324e607526190` (recorded in both files; the commit after it changes documents only,
 so keep it in the history: no squash). Built without a key on another machine and signed with the upload key above
 on the maintainer's Mac (`apksigner` for the APK, `jarsigner` for the bundle); `tools/check-permissions.sh` ran on the signed APK.
 The bundle also holds its own mapping (`BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map`).
 
 | File | SHA-256 |
 | --- | --- |
-| `quietinbox-0.2.0-10.aab` | `0ff60d172b7623516e8183d50871976312c0c3882e5d2bc380445f7e496f8838` |
-| `quietinbox-0.2.0-release.apk` | `30d28211f3d86a0f5701082d4ed6f9ed5d118c829ea28bf38fb472fd959ee4b0` |
+| `quietinbox-0.2.0-10.aab` | `9b41d885fdac96ee62ce3f4333125ee94d0b5032ad749949270c57b46f3a9167` |
+| `quietinbox-0.2.0-release.apk` | `203b3120ed0f7c91fb026679de1a12f0e685ea2f82c84da12847b8db27fe524f` |
 
 `bundletool` 1.18.1 on this bundle, for a phone set to English only on Android 8, 11 and 12L: one base APK
 with all 15 languages, no language split.
