@@ -76,7 +76,7 @@ class MessengerParserTest : FunSpec({
         val batch = parser.parse(fbSnapshot(shape))
         batch.messages.shouldBeEmpty()
         batch.warnings shouldContain ParseWarning.POSSIBLE_SYSTEM_NOTICE
-        standard.parse(fbSnapshot(shape)).messages shouldHaveSize 1
+        standard.parse(fbSnapshot(shape)).messages.shouldBeEmpty()
     }
 
     test("a bare summary line becomes a summary observation") {

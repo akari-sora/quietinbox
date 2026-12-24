@@ -59,10 +59,16 @@ abstract class AppParser : StandardParser() {
 
         val structured = hasItems(shape)
 
-        if (isOngoingOrCall(shape) || isOwnNotice(shape)) {
+        val body = pickBody(shape)?.let(::foldForMatch).orEmpty()
+        val title = shape.title?.value?.let(::foldForMatch).orEmpty()
+        val beginsLikeOne = noticePrefixes.any { body.startsWith(it) }
+        // What merely begins like a notice is one only when nobody is named: "Backup the photos please"
+        // under a person's name is a message, and so is every one in a group called "Backup team".
+        val ownNotice = body in noticePhrases || title in noticePhrases || beginsLikeOne && (title.isEmpty() || title in ownNames)
+        if (isOngoingOrCall(shape) || ownNotice || beginsLikeOne) {
             // Structured items are never discarded: only a notice *without* items yields zero
             // messages; otherwise the batch is parsed normally and merely flagged.
-            if (!structured) return noticeBatch(snapshot)
+            if (!structured && (isOngoingOrCall(shape) || ownNotice)) return noticeBatch(snapshot)
             val base = super.parse(snapshot)
             return base.copy(warnings = base.warnings + ParseWarning.POSSIBLE_SYSTEM_NOTICE)
         }
@@ -76,18 +82,6 @@ abstract class AppParser : StandardParser() {
         }
 
         return super.parse(snapshot)
-    }
-
-    /**
-     * The app's own status wording. What merely begins like it is a notice only when nobody is named:
-     * "Backup the photos please" under a person's name is a message, and so is every one in a group
-     * called "Backup team". Wording shared by all apps is flagged by the standard parser, never dropped.
-     */
-    private fun isOwnNotice(shape: NotificationShape): Boolean {
-        val body = pickBody(shape)?.let(::foldForMatch).orEmpty()
-        val title = shape.title?.value?.let(::foldForMatch).orEmpty()
-        if (body in noticePhrases || title in noticePhrases) return true
-        return (title.isEmpty() || title in ownNames) && noticePrefixes.any { body.startsWith(it) }
     }
 
     /**

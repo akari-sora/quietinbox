@@ -55,8 +55,12 @@ class TelegramParserTest : FunSpec({
         standard.parse(tgSnapshot(shape)).messages shouldHaveSize 1
     }
 
-    test("upload progress yields zero messages") {
-        parser.parse(tgSnapshot(Fixtures.base("Ann", "Uploading photo 30%"))).messages.shouldBeEmpty()
+    test("upload progress yields zero messages, and the same words from a person are kept and flagged") {
+        parser.parse(tgSnapshot(Fixtures.base("Ann", "Uploading photo 30%", isOngoing = true))).messages.shouldBeEmpty()
+        parser.parse(tgSnapshot(Fixtures.base("Telegram", "Uploading photo 30%"))).messages.shouldBeEmpty()
+        val typed = parser.parse(tgSnapshot(Fixtures.base("Ann", "Uploading photos of the weekend now")))
+        typed.messages.map { it.body } shouldBe listOf("Uploading photos of the weekend now")
+        typed.warnings shouldContain ParseWarning.POSSIBLE_SYSTEM_NOTICE
     }
 
     test("Telegram specific hidden preview wording is flagged") {
