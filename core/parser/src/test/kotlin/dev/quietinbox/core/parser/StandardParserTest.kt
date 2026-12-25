@@ -168,6 +168,22 @@ class StandardParserTest : FunSpec({
         batch.messages[0].media?.uri shouldBe "content://x/1"
     }
 
+    test("a picture without a caption still carries the bitmap or URI for the media copier") {
+        val shape = Fixtures.base("Alice", null).copy(template = NotificationTemplate.BIG_PICTURE, hasPicture = true)
+        val bitmap = parser.parse(Fixtures.snapshot(shape)).messages.single()
+        bitmap.kind shouldBe MessageKind.MEDIA
+        bitmap.body shouldBe ""
+        bitmap.sender?.displayName shouldBe "Alice"
+        bitmap.media.shouldNotBeNull().fromNotificationBitmap shouldBe true
+        bitmap.textTruncated shouldBe false
+
+        val uri = "content://photo/1"
+        val picture = parser.parse(Fixtures.snapshot(shape.copy(pictureUri = uri))).messages.single()
+        picture.media.shouldNotBeNull().uri shouldBe uri
+        picture.media?.fromNotificationBitmap shouldBe false
+        parser.parse(Fixtures.snapshot(shape.copy(hasPicture = false))).messages.shouldBeEmpty()
+    }
+
     test("historic messages are included and flagged") {
         val shape = Fixtures.messaging(conversationTitle = "Alice") {
             historic("Alice", "old", 500)

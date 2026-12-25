@@ -262,8 +262,10 @@ open class StandardParser : NotificationParser {
 
     protected open fun singleCandidate(snapshot: NotificationSnapshot, warnings: MutableSet<ParseWarning>): List<MessageCandidate> {
         val shape = snapshot.shape
-        val bounded = pickBodyBounded(shape) ?: return emptyList()
-        val body = bounded.value
+        val hasPicture = shape.hasPicture || shape.pictureUri != null
+        val bounded = pickBodyBounded(shape)
+        if (bounded == null && !hasPicture) return emptyList()
+        val body = bounded.orEmpty()
         if (TextHeuristics.looksLikeSystemNotice(body) || TextHeuristics.looksLikeSystemNotice(shape.title?.value)) {
             warnings += ParseWarning.POSSIBLE_SYSTEM_NOTICE
         }
@@ -275,7 +277,6 @@ open class StandardParser : NotificationParser {
         val sender = split?.let { SenderCandidate(displayName = it.first) }
             ?: shape.title?.let { SenderCandidate(displayName = it.value) }
         if (sender == null) warnings += ParseWarning.NO_SENDER
-        val hasPicture = shape.hasPicture || shape.pictureUri != null
         return listOf(
             MessageCandidate(
                 ordinal = 0,
@@ -285,7 +286,7 @@ open class StandardParser : NotificationParser {
                 timestampQuality = quality,
                 kind = if (hasPicture) MessageKind.MEDIA else MessageKind.TEXT,
                 media = if (hasPicture) MediaReferenceCandidate(uri = shape.pictureUri, fromNotificationBitmap = shape.pictureUri == null) else null,
-                textTruncated = bounded.truncated,
+                textTruncated = bounded?.truncated == true,
                 contentStatus = if (placeholder) ContentStatus.PREVIEW_RESTRICTED_SUSPECTED else ContentStatus.NOTIFICATION_TEXT,
             ),
         )
