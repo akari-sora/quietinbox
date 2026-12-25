@@ -859,7 +859,6 @@ class BackupService @Inject constructor(
         // lock is never held during Tink work and file I/O (live capture would otherwise stall).
         class Prepared(val fileName: String, val byteCount: Long)
         val prepared = HashMap<Long, Prepared?>() // old message id -> encrypted file, or null when it failed
-        val now = System.currentTimeMillis()
         val defaultDays = settings.current().retentionDays
         return try {
             // Inside the try so a failure or cancellation while encrypting still removes every file.
@@ -883,6 +882,7 @@ class BackupService @Inject constructor(
             }
             val counts = db.withTransaction {
                 checkToken()
+                val now = System.currentTimeMillis()
                 for (src in s.sources) {
                     if (db.sourceDao().get(src.packageName) == null) {
                         // Restoring never silently starts capturing: sources come back disabled and are re-enabled in Capture.
@@ -913,7 +913,7 @@ class BackupService @Inject constructor(
                 val preExisting = HashMap<Long, HashMap<String, ArrayDeque<MessageEntity>>>()
                 for (cid in convMap.values.distinct()) {
                     val rows = HashMap<String, ArrayDeque<MessageEntity>>()
-                    for (row in db.messageDao().forConversation(cid)) rows.getOrPut("${row.fingerprint}|${row.sortKey}|${row.observedAtEpochMs}") { ArrayDeque() }.addLast(row)
+                    for (row in db.messageDao().visibleForMerge(cid, now)) rows.getOrPut("${row.fingerprint}|${row.sortKey}|${row.observedAtEpochMs}") { ArrayDeque() }.addLast(row)
                     preExisting[cid] = rows
                 }
                 var inserted = 0

@@ -143,6 +143,35 @@ class BackupRoundTripTest {
         Unit
     }
 
+    @Test
+    fun anExpiredCopyAwaitingTheSweepDoesNotConsumeTheRestoredCopy(): Unit = runBlocking {
+        ready()
+        val dao = holder.db().messageDao()
+        val now = System.currentTimeMillis()
+        val day = 86_400_000L
+        val live = commit(Fixtures.snapshot(Fixtures.bigText("Alice", "restore me"), observedAt = now), retentionMs = day)
+        val original = dao.get(live.newMessageIds.single())!!
+        val target = File(context.cacheDir, "before-sweep.qibk")
+        try {
+            val uri = Uri.fromFile(target)
+            service.export(uri, "test").shouldBeInstanceOf<BackupResult.Ok>().counts.messages shouldBe 1
+            val key = service.recoveryKeyText().shouldBeInstanceOf<KeyResult.Ok<String>>().value
+            dao.update(original.copy(expiresAtEpochMs = now - 60_000))
+            dao.observeForConversation(original.conversationId, now).first().size shouldBe 0
+            val period = SettingsRepository(context).current().retentionDays * day
+            val start = System.currentTimeMillis()
+            service.import(uri, key).shouldBeInstanceOf<BackupResult.Ok>().counts.messages shouldBe 1
+            val end = System.currentTimeMillis()
+            val restored = dao.observeForConversation(original.conversationId, end).first().single()
+            restored.body shouldBe original.body
+            (restored.expiresAtEpochMs!! in (start + period)..(end + period)) shouldBe true
+            // A second restore still sees the fresh row, even before the old row is swept.
+            service.import(uri, key).shouldBeInstanceOf<BackupResult.Ok>().counts.messages shouldBe 0
+        } finally {
+            target.delete()
+        }
+    }
+
     /** The gate is real: an export during a reset is refused, never half-written. */
     @Test
     fun exportIsRefusedWhileAnExclusiveMaintenanceRunIsActive() = runBlocking {
