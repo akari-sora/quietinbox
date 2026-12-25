@@ -13,11 +13,14 @@ import dev.quietinbox.parsers.apps.AppParsers
 import dev.quietinbox.platform.capture.BackgroundAccess
 import dev.quietinbox.platform.capture.CaptureCoordinator
 import dev.quietinbox.platform.capture.ListenerAccess
+import dev.quietinbox.platform.capture.PolicyChangeException
 import dev.quietinbox.platform.capture.SyntheticNotifications
+import dev.quietinbox.platform.storage.db.VaultUnavailableException
 import dev.quietinbox.platform.storage.repo.InboxRepository
 import dev.quietinbox.platform.storage.repo.SourceRepository
 import dev.quietinbox.platform.storage.settings.SettingsRepository
 import dev.quietinbox.core.model.ListenerState
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -55,6 +58,8 @@ data class OnboardingUiState(
     val choices: List<SourceChoice> = emptyList(),
     val selected: Set<String> = emptySet(),
     val granted: Boolean = false,
+    val saving: Boolean = false,
+    val saveFailure: Int? = null,
     val testSent: Boolean = false,
     /** Only messages captured *since the test was sent*, from QuietInbox's own package. */
     val capturedMessages: Int = 0,
@@ -148,7 +153,7 @@ class OnboardingViewModel @Inject constructor(
     /** False when no settings screen exists on this device; the screen then shows the manual path. */
     fun openListenerSettings(from: Context): Boolean = listenerAccess.openSettings(from)
 
-    fun sendTest() {
+    fun sendTest() = withSavedSources {
         val now = System.currentTimeMillis()
         synthetic.postConversation(count = TEST_MESSAGES, iconRes = R.drawable.ic_stat_quiet)
         local.update { it.copy(testSent = true, testSentAtEpochMs = now, testTimedOut = false) }
@@ -164,20 +169,54 @@ class OnboardingViewModel @Inject constructor(
 
     private var testTimeout: kotlinx.coroutines.Job? = null
 
-    /** Persists the chosen sources first so a test/real notification is accepted immediately. */
-    fun persistSources() = viewModelScope.launch {
+    fun dismissFailure() = local.update { it.copy(saveFailure = null) }
+
+    private suspend fun saveSources(state: OnboardingUiState) {
+        // The test or a partial save may have enabled an app before the user went back and
+        // unticked it. Read the saved list so this also works after a process restart.
+        val configured = sources.sources().associateBy { it.packageName }
+        for (choice in state.choices) {
+            val pkg = choice.packageName
+            if (pkg !in state.selected && pkg in configured) coordinator.setSourceEnabled(pkg, false)
+        }
         val now = System.currentTimeMillis()
-        for (choice in local.value.choices) {
-            if (choice.packageName in local.value.selected) {
-                runCatching { coordinator.addSource(choice.packageName, choice.label, registry.adapterFor(choice.packageName)?.id, now) }
+        for (choice in state.choices) {
+            val pkg = choice.packageName
+            if (pkg !in state.selected) continue
+            if (pkg in configured) {
+                // Even if the write already committed, a failed policy reload needs another try.
+                coordinator.setSourceEnabled(pkg, true)
+            } else {
+                coordinator.addSource(pkg, choice.label, registry.adapterFor(pkg)?.id, now)
             }
         }
     }
 
-    fun finish(onDone: () -> Unit) = viewModelScope.launch {
-        persistSources().join()
-        finished = true
+    private fun withSavedSources(skipLocked: Boolean = false, then: suspend () -> Unit) = viewModelScope.launch {
+        val state = local.value
+        if (state.saving || finished) return@launch
+        local.update { it.copy(saving = true, saveFailure = null) }
+        try {
+            // Only an explicit Skip after a locked-vault error leads to the inbox recovery controls.
+            if (!skipLocked || state.saveFailure != R.string.health_vault_locked) saveSources(state)
+            then()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            val message = when (e) {
+                is VaultUnavailableException -> R.string.health_vault_locked
+                is PolicyChangeException.CommittedNotReloaded -> R.string.health_policy_failed_body_reload
+                else -> R.string.health_policy_failed_body_unknown
+            }
+            local.update { it.copy(saveFailure = message) }
+        } finally {
+            local.update { it.copy(saving = false) }
+        }
+    }
+
+    fun finish(skipLocked: Boolean = false, onDone: () -> Unit) = withSavedSources(skipLocked) {
         settings.setOnboardingCompleted(true)
+        finished = true
         onDone()
     }
 

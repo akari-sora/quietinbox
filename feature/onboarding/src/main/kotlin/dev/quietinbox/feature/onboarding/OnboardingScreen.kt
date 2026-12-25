@@ -39,6 +39,7 @@ import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.WifiOff
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilledTonalButton
@@ -72,6 +73,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.quietinbox.core.designsystem.R
 import dev.quietinbox.core.designsystem.components.BackgroundCard
+import dev.quietinbox.core.designsystem.components.DialogBody
 import dev.quietinbox.core.designsystem.components.QualityTag
 import dev.quietinbox.core.designsystem.components.SourceVerificationTag
 import dev.quietinbox.core.designsystem.components.listenerStateLabel
@@ -93,11 +95,28 @@ fun OnboardingScreen(
         onPauseOrDispose { }
     }
     DisposableEffect(Unit) { onDispose { viewModel.left() } }
-    BackHandler(enabled = state.step > 0) { viewModel.back() }
+    BackHandler(enabled = state.step > 0) { if (!state.saving) viewModel.back() }
+
+    state.saveFailure?.let { message ->
+        AlertDialog(
+            onDismissRequest = viewModel::dismissFailure,
+            title = { Text(stringResource(R.string.ob_sources_title)) },
+            text = { DialogBody { Text(stringResource(message)) } },
+            dismissButton = {
+                if (message == R.string.health_vault_locked && state.step == state.stepCount - 1) {
+                    TextButton(onClick = { viewModel.finish(skipLocked = true, onDone = onFinished) }) {
+                        Text(stringResource(R.string.ob_skip))
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = viewModel::dismissFailure) { Text(stringResource(R.string.action_ok)) }
+            },
+        )
+    }
 
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) viewModel.sendTest() }
     val sendTest: () -> Unit = {
-        viewModel.persistSources()
         if (Build.VERSION.SDK_INT >= 33 && !state.canPostNotifications) permission.launch(Manifest.permission.POST_NOTIFICATIONS) else viewModel.sendTest()
     }
 
@@ -149,7 +168,7 @@ fun OnboardingScreen(
             StepButtons(
                 state = state,
                 onBack = viewModel::back,
-                onNext = { if (state.step == state.stepCount - 1) viewModel.finish(onFinished) else viewModel.next() },
+                onNext = { if (state.step == state.stepCount - 1) viewModel.finish(onDone = onFinished) else viewModel.next() },
                 onSkip = viewModel::next,
             )
         }
@@ -167,15 +186,15 @@ internal fun StepButtons(state: OnboardingUiState, onBack: () -> Unit, onNext: (
     ) {
         Box(Modifier.weight(1f)) {
             // The line is broken by the smallest width of a weighted item, which for Chinese is one character.
-            if (state.step > 0) TextButton(onClick = onBack, modifier = Modifier.width(IntrinsicSize.Max)) { Text(stringResource(R.string.ob_back)) }
+            if (state.step > 0) TextButton(onClick = onBack, enabled = !state.saving, modifier = Modifier.width(IntrinsicSize.Max)) { Text(stringResource(R.string.ob_back)) }
         }
         // Offered before the test, and again once the wait has run out — with a label that says what
         // continuing means. Next is deliberately never gated on a successful capture: a device
         // policy that blocks the listener would otherwise trap the user in onboarding for ever.
         if (state.step == 3 && (!state.testSent || state.testFailed)) {
-            TextButton(onClick = onSkip) { Text(stringResource(if (state.testFailed) R.string.ob_skip_unverified else R.string.ob_skip)) }
+            TextButton(onClick = onSkip, enabled = !state.saving) { Text(stringResource(if (state.testFailed) R.string.ob_skip_unverified else R.string.ob_skip)) }
         }
-        Button(onClick = onNext, enabled = state.step != 2 || state.granted) {
+        Button(onClick = onNext, enabled = !state.saving && (state.step != 2 || state.granted)) {
             Text(stringResource(if (state.step == state.stepCount - 1) R.string.ob_finish else R.string.ob_next))
         }
     }
@@ -265,7 +284,7 @@ private fun TestStep(state: OnboardingUiState, onSend: () -> Unit) {
     StepTitle(stringResource(R.string.ob_test_title), stringResource(R.string.ob_test_body))
     // The failure branch has its own retry, so two identical buttons would sit on the same screen.
     if (!state.testFailed) {
-        FilledTonalButton(onClick = onSend, enabled = state.granted) { Text(stringResource(R.string.ob_test_button)) }
+        FilledTonalButton(onClick = onSend, enabled = state.granted && !state.saving) { Text(stringResource(R.string.ob_test_button)) }
     }
     if (!state.canPostNotifications && Build.VERSION.SDK_INT >= 33) {
         Text(stringResource(R.string.ob_notification_permission), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -285,7 +304,7 @@ private fun TestStep(state: OnboardingUiState, onSend: () -> Unit) {
                 Text(stringResource(R.string.ob_test_failed_title), style = MaterialTheme.typography.titleSmall)
                 Text(stringResource(R.string.ob_test_failed_body), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(listenerStateLabel(state.listenerState), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                FilledTonalButton(onClick = onSend, enabled = state.granted) { Text(stringResource(R.string.ob_test_retry)) }
+                FilledTonalButton(onClick = onSend, enabled = state.granted && !state.saving) { Text(stringResource(R.string.ob_test_retry)) }
             }
             else -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 LoadingIndicator(modifier = Modifier.size(32.dp))
