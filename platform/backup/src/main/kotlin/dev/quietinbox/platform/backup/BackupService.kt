@@ -19,6 +19,7 @@ import dev.quietinbox.platform.storage.db.MessageEntity
 import dev.quietinbox.platform.storage.db.MessageRevisionEntity
 import dev.quietinbox.platform.storage.db.QuietInboxDatabase
 import dev.quietinbox.platform.storage.db.VaultMaintenance
+import dev.quietinbox.platform.storage.repo.SourceRepository
 import dev.quietinbox.platform.storage.settings.SettingsRepository
 import dev.quietinbox.platform.storage.db.SearchTokenEntity
 import dev.quietinbox.platform.storage.db.SourceConfigurationEntity
@@ -59,6 +60,10 @@ import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
 import javax.inject.Singleton
+
+/** A timed copy gets a fresh period here. Its former deadline can be years away or already past. */
+internal fun BackupRecord.Message.restoredExpiry(now: Long, defaultDays: Int, sourceDays: Int?): Long? =
+    expiresAtEpochMs?.let { now + (sourceDays ?: defaultDays) * SourceRepository.DAY_MS }
 
 sealed interface BackupResult {
     /**
@@ -855,7 +860,7 @@ class BackupService @Inject constructor(
         class Prepared(val fileName: String, val byteCount: Long)
         val prepared = HashMap<Long, Prepared?>() // old message id -> encrypted file, or null when it failed
         val now = System.currentTimeMillis()
-        val retentionMs = settings.current().retentionDays * 24L * 60L * 60L * 1000L
+        val defaultDays = settings.current().retentionDays
         return try {
             // Inside the try so a failure or cancellation while encrypting still removes every file.
             for (media in s.media) {
@@ -884,8 +889,12 @@ class BackupService @Inject constructor(
                         db.sourceDao().upsert(SourceConfigurationEntity(src.packageName, src.displayName, false, src.paused, src.retentionDays, src.mediaEnabled, src.addedAtEpochMs, src.adapterId))
                     }
                 }
+                // As in live capture, an existing source's own period wins over the default.
+                val sourceDays = db.sourceDao().all().associate { it.packageName to it.retentionDays }
+                val overrides = HashMap<Long, Int>()
                 val convMap = HashMap<Long, Long>()
                 for (c in s.conversations) {
+                    sourceDays[c.packageName]?.let { overrides[c.id] = it }
                     val existing = db.conversationDao().find(c.packageName, c.profileKey, c.accountKey, c.identityKey)
                     convMap[c.id] = existing?.id ?: db.conversationDao().insert(
                         ConversationEntity(
@@ -976,9 +985,7 @@ class BackupService @Inject constructor(
                             dedupState = m.dedupState, revisionCount = m.revisionCount, observationCount = m.observationCount, mediaState = mediaState,
                             mediaBlobId = null, mediaUri = null, mediaMimeType = m.mediaMimeType, fingerprint = m.fingerprint, eventId = "restore:${s.manifest.createdAtEpochMs}",
                             sortKey = m.sortKey, truncationFlags = m.truncationFlags,
-                            // A backup older than the retention window must not be swept on the next
-                            // retention run; expiry is re-based on the current setting.
-                            expiresAtEpochMs = m.expiresAtEpochMs?.let { maxOf(it, now + retentionMs) },
+                            expiresAtEpochMs = m.restoredExpiry(now, defaultDays, overrides[m.conversationId]),
                         ),
                     )
                     if (blob != null) {
