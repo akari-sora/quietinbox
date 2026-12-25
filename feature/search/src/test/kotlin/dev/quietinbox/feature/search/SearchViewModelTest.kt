@@ -358,7 +358,7 @@ class SearchViewModelTest : FunSpec({
         collector.cancel()
     }
 
-    test("a load-more throw keeps already-shown hits and the cursor") {
+    test("a load-more failure is visible and retry appends to the same results") {
         val h = Harness()
         val cursor = SearchCursor(sortKey = 5, id = 5)
         coEvery { h.search.searchPage(any(), any(), any(), any(), any(), isNull(), any(), any()) } returns
@@ -374,6 +374,13 @@ class SearchViewModelTest : FunSpec({
         vm.state.value.results.size shouldBe 100
         vm.state.value.next shouldBe cursor
         vm.state.value.failed shouldBe false
+        vm.state.value.loadMoreFailed shouldBe true
+        coEvery { h.search.searchPage(any(), any(), any(), any(), any(), eq(cursor), any(), any()) } returns
+            SearchPage(listOf(hit(101)), null)
+        vm.loadMore()
+        awaitUntil { vm.state.value.results.size shouldBe 101 }
+        vm.state.value.loadMoreFailed shouldBe false
+        vm.state.value.next shouldBe null
         collector.cancel()
     }
 

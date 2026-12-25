@@ -49,6 +49,8 @@ data class SearchUiState(
      */
     val next: SearchCursor? = null,
     val loadingMore: Boolean = false,
+    /** The existing results and cursor are still valid. Only the next page needs retrying. */
+    val loadMoreFailed: Boolean = false,
     /**
      * Identity of the current search (query, sources, frozen time range, cursor, results).
      * Bumped when those conditions change; a page from an older session is discarded and must
@@ -97,7 +99,7 @@ class SearchViewModel @Inject constructor(
                 .collect { (s, v) ->
                     if (v is VaultState.Ready) run(s)
                     else if (v is VaultState.Locked) {
-                        local.update { it.copy(results = persistentListOf(), next = null, searching = false, searched = false, failed = false, loadingMore = false) }
+                        local.update { it.copy(results = persistentListOf(), next = null, searching = false, searched = false, failed = false, loadingMore = false, loadMoreFailed = false) }
                     }
                 }
         }
@@ -137,7 +139,7 @@ class SearchViewModel @Inject constructor(
         if (s.loadingMore || s.searching || s.failed) return
         val sessionId = s.sessionId
         val requestId = ++requestSeq
-        local.update { it.copy(loadingMore = true, pageRequestId = requestId) }
+        local.update { it.copy(loadingMore = true, loadMoreFailed = false, pageRequestId = requestId) }
         viewModelScope.launch {
             val page = try {
                 search.searchPage(s.query, s.packages, s.frozenFromMs, s.frozenToMs, limit = PAGE, cursor = cursor, conversationId = s.conversationId)
@@ -146,7 +148,7 @@ class SearchViewModel @Inject constructor(
             } catch (_: Exception) {
                 local.update { cur ->
                     if (cur.sessionId != sessionId || cur.pageRequestId != requestId) cur
-                    else cur.copy(loadingMore = false)
+                    else cur.copy(loadingMore = false, loadMoreFailed = true)
                 }
                 return@launch
             }
@@ -179,6 +181,7 @@ class SearchViewModel @Inject constructor(
             pageRequestId = 0,
             next = null,
             loadingMore = false,
+            loadMoreFailed = false,
             searching = base.query.isNotBlank(),
             searched = false,
             failed = false,
@@ -212,7 +215,7 @@ class SearchViewModel @Inject constructor(
         val requestId = ++requestSeq
         local.update { cur ->
             if (cur.sessionId != sessionId) cur
-            else cur.copy(pageRequestId = requestId, searching = true, failed = false)
+            else cur.copy(pageRequestId = requestId, searching = true, failed = false, loadMoreFailed = false)
         }
         val page = try {
             search.searchPage(s.query, s.packages, s.frozenFromMs, s.frozenToMs, limit = PAGE, cursor = null, conversationId = s.conversationId)

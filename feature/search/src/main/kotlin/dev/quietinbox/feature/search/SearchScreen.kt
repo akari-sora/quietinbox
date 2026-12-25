@@ -230,6 +230,11 @@ fun SearchScreen(
                             Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
                                 if (state.loadingMore) {
                                     LoadingIndicator()
+                                } else if (state.loadMoreFailed) {
+                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                        Text(stringResource(R.string.search_failed_title), color = MaterialTheme.colorScheme.error)
+                                        TextButton(onClick = viewModel::loadMore) { Text(stringResource(R.string.action_retry)) }
+                                    }
                                 } else {
                                     FilledTonalButton(onClick = viewModel::loadMore) { Text(stringResource(R.string.search_load_more)) }
                                 }
