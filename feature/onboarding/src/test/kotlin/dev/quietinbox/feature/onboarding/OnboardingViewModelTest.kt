@@ -157,6 +157,46 @@ class OnboardingViewModelTest : FunSpec({
 
     fun configured(pkg: String) = SourceConfiguration(pkg, "Chat", true, false, null, true, 1L, null)
 
+    test("unticking a tested app stops it before another test or Finish") {
+        val vm = viewModel()
+        val job = launch { vm.state.collect {} }
+        yield()
+        vm.toggle(KnownSources.LINE)
+        vm.sendTest().join()
+        vm.state.value.testSent shouldBe true
+        val gate = CompletableDeferred<Unit>()
+        coEvery { coordinator.setSourceEnabled(KnownSources.LINE, false) } coAnswers { gate.await() }
+        vm.toggle(KnownSources.WHATSAPP)
+        vm.toggle(KnownSources.LINE)
+        vm.left()
+        coVerify(exactly = 1) { coordinator.setSourceEnabled(KnownSources.LINE, false) }
+        vm.state.value.saving shouldBe true
+        vm.state.value.selected.contains(KnownSources.LINE) shouldBe true
+        gate.complete(Unit)
+        vm.state.value.saving shouldBe false
+        coVerify(exactly = 0) { coordinator.addSource(KnownSources.WHATSAPP, any(), any(), any()) }
+        coVerify(exactly = 0) { settings.setOnboardingCompleted(any()) }
+        vm.state.value.selected.contains(KnownSources.LINE) shouldBe false
+        job.cancel()
+    }
+
+    test("a refused switch off keeps the tested app checked and lets the user retry") {
+        val vm = viewModel()
+        val job = launch { vm.state.collect {} }
+        yield()
+        vm.toggle(KnownSources.LINE)
+        vm.sendTest().join()
+        coEvery { coordinator.setSourceEnabled(KnownSources.LINE, false) } throws PolicyChangeException.Refused(Exception())
+        vm.toggle(KnownSources.LINE)
+        vm.state.value.saveFailure shouldNotBe null
+        vm.state.value.selected.contains(KnownSources.LINE) shouldBe true
+        coEvery { coordinator.setSourceEnabled(KnownSources.LINE, false) } returns Unit
+        vm.toggle(KnownSources.LINE)
+        vm.state.value.saveFailure shouldBe null
+        vm.state.value.selected.contains(KnownSources.LINE) shouldBe false
+        job.cancel()
+    }
+
     test("an app unticked after a partial save is switched off on retry") {
         val vm = viewModel()
         vm.toggle(KnownSources.LINE)

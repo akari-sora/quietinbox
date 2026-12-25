@@ -245,16 +245,17 @@ internal fun SourcesStep(state: OnboardingUiState, onToggle: (String) -> Unit) {
     Column {
         for (c in state.choices) {
             val chosen = c.packageName in state.selected
+            val enabled = c.installed && !state.saving
             ListItem(
                 // The whole row is the control: a larger target, and a screen reader says the name with the state.
-                modifier = Modifier.toggleable(value = chosen, enabled = c.installed, role = Role.Checkbox, onValueChange = { onToggle(c.packageName) }),
+                modifier = Modifier.toggleable(value = chosen, enabled = enabled, role = Role.Checkbox, onValueChange = { onToggle(c.packageName) }),
                 leadingContent = { SourceBadge(c.packageName, size = 40.dp, label = c.label, named = true) },
                 headlineContent = { Text(c.label) },
                 supportingContent = {
                     if (!c.installed) Text(stringResource(R.string.ob_sources_not_installed), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     else SourceVerificationTag(c.tier)
                 },
-                trailingContent = { Checkbox(checked = chosen, onCheckedChange = null, enabled = c.installed) },
+                trailingContent = { Checkbox(checked = chosen, onCheckedChange = null, enabled = enabled) },
                 colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
             )
         }

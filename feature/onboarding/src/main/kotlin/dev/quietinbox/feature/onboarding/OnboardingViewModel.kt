@@ -143,7 +143,20 @@ class OnboardingViewModel @Inject constructor(
     fun next() = local.update { it.copy(step = (it.step + 1).coerceAtMost(it.stepCount - 1)) }
     fun back() = local.update { it.copy(step = (it.step - 1).coerceAtLeast(0)) }
 
-    fun toggle(pkg: String) = local.update { s -> s.copy(selected = if (pkg in s.selected) s.selected - pkg else s.selected + pkg) }
+    fun toggle(pkg: String) {
+        val current = local.value
+        if (current.saving || finished) return
+        if (current.testSent && pkg in current.selected) {
+            // Capture is already live after the test. Leave the box checked until the
+            // coordinator has switched this app off, even if setup goes into the background.
+            withSave {
+                coordinator.setSourceEnabled(pkg, false)
+                local.update { it.copy(selected = it.selected - pkg) }
+            }
+        } else {
+            local.update { it.copy(selected = if (pkg in it.selected) it.selected - pkg else it.selected + pkg) }
+        }
+    }
 
     fun refreshPermission() {
         coordinator.refreshPermissionState()
@@ -153,7 +166,8 @@ class OnboardingViewModel @Inject constructor(
     /** False when no settings screen exists on this device; the screen then shows the manual path. */
     fun openListenerSettings(from: Context): Boolean = listenerAccess.openSettings(from)
 
-    fun sendTest() = withSavedSources {
+    fun sendTest() = withSave {
+        saveSources(it)
         val now = System.currentTimeMillis()
         synthetic.postConversation(count = TEST_MESSAGES, iconRes = R.drawable.ic_stat_quiet)
         local.update { it.copy(testSent = true, testSentAtEpochMs = now, testTimedOut = false) }
@@ -192,15 +206,13 @@ class OnboardingViewModel @Inject constructor(
         }
     }
 
-    private fun withSavedSources(skipLocked: Boolean = false, then: suspend () -> Unit) = viewModelScope.launch {
+    private fun withSave(save: suspend (OnboardingUiState) -> Unit) = viewModelScope.launch {
         val state = local.value
         if (state.saving || finished) return@launch
         leftDuringSave = false
         local.update { it.copy(saving = true, saveFailure = null) }
         try {
-            // Only an explicit Skip after a locked-vault error leads to the inbox recovery controls.
-            if (!skipLocked || state.saveFailure != R.string.health_vault_locked) saveSources(state)
-            then()
+            save(state)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -215,7 +227,9 @@ class OnboardingViewModel @Inject constructor(
         }
     }
 
-    fun finish(skipLocked: Boolean = false, onDone: () -> Unit) = withSavedSources(skipLocked) {
+    fun finish(skipLocked: Boolean = false, onDone: () -> Unit) = withSave { state ->
+        // Only an explicit Skip after a locked-vault error leads to the inbox recovery controls.
+        if (!skipLocked || state.saveFailure != R.string.health_vault_locked) saveSources(state)
         settings.setOnboardingCompleted(true)
         finished = true
         // The settings collector can remove this screen before the write resumes here.
