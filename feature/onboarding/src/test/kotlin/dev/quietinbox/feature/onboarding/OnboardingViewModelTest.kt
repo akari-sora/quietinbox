@@ -208,6 +208,12 @@ class OnboardingViewModelTest : FunSpec({
         vm.state.value.step shouldBe 0
         vm.state.value.testSent shouldBe false
 
+        // The settings flow can remove the screen before the suspended write returns.
+        repeat(4) { vm.next() }
+        coEvery { settings.setOnboardingCompleted(true) } coAnswers { vm.left() }
+        vm.finish(onDone = {}).join()
+        vm.state.value.step shouldBe 0
+
         job.cancel()
     }
 

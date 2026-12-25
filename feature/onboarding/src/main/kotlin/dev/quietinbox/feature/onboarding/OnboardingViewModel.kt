@@ -195,6 +195,7 @@ class OnboardingViewModel @Inject constructor(
     private fun withSavedSources(skipLocked: Boolean = false, then: suspend () -> Unit) = viewModelScope.launch {
         val state = local.value
         if (state.saving || finished) return@launch
+        leftDuringSave = false
         local.update { it.copy(saving = true, saveFailure = null) }
         try {
             // Only an explicit Skip after a locked-vault error leads to the inbox recovery controls.
@@ -217,10 +218,13 @@ class OnboardingViewModel @Inject constructor(
     fun finish(skipLocked: Boolean = false, onDone: () -> Unit) = withSavedSources(skipLocked) {
         settings.setOnboardingCompleted(true)
         finished = true
+        // The settings collector can remove this screen before the write resumes here.
+        if (leftDuringSave) left()
         onDone()
     }
 
     private var finished = false
+    private var leftDuringSave = false
 
     /**
      * The screen is gone. This ViewModel is not: it lives as long as the activity, so after "delete
@@ -228,7 +232,10 @@ class OnboardingViewModel @Inject constructor(
      * also takes the screen away, and then nothing is finished and the step stays.
      */
     fun left() {
-        if (!finished) return
+        if (!finished) {
+            leftDuringSave = local.value.saving
+            return
+        }
         finished = false
         testTimeout?.cancel()
         local.value = firstStep()
