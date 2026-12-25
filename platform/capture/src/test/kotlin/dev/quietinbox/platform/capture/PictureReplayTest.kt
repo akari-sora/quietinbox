@@ -47,4 +47,16 @@ class PictureReplayTest : FunSpec({
         next.first().shouldBeInstanceOf<Decision.Known>().kind shouldBe KnownKind.REPOST
         next.last().shouldBeInstanceOf<Decision.New>().candidate.body shouldBe "B"
     }
+
+    test("two bitmap posts a minute apart can both be copied even when the app reuses its notification time") {
+        val stream = Stream()
+        val bitmap = picture.copy(whenEpochMs = 100)
+        stream.post(bitmap, 100).single().shouldBeInstanceOf<Decision.New>()
+        stream.post(bitmap, 60_100).single().shouldBeInstanceOf<Decision.New>()
+        stream.post(bitmap, 60_100).single().shouldBeInstanceOf<Decision.Known>().kind shouldBe KnownKind.REPOST
+        val uri = picture.copy(pictureUri = "content://photo/1")
+        stream.post(uri, 70_100).single().shouldBeInstanceOf<Decision.New>()
+        stream.post(uri, 80_100).single().shouldBeInstanceOf<Decision.Known>()
+        stream.post(uri.copy(pictureUri = "content://photo/2"), 90_100).single().shouldBeInstanceOf<Decision.New>()
+    }
 })

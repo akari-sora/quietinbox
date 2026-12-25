@@ -9,9 +9,15 @@ import java.security.MessageDigest
  * width and emoji differences; only search uses normalisation.
  */
 object Fingerprint {
-    fun of(c: MessageCandidate): String {
+    fun of(c: MessageCandidate, postedAtEpochMs: Long? = null): String {
         val sender = c.sender?.senderKey ?: c.sender?.displayName ?: ""
-        val ts = c.sourceTimestampEpochMs?.takeIf { c.timestampQuality == TimestampQuality.SOURCE_MESSAGE }
+        // A captionless bitmap has neither text nor a URI to distinguish two pictures.
+        // Android keeps the post time on resync, even when the app reuses its own "when".
+        val ts = when {
+            c.timestampQuality == TimestampQuality.SOURCE_MESSAGE -> c.sourceTimestampEpochMs
+            c.body.isEmpty() && c.media?.fromNotificationBitmap == true -> postedAtEpochMs ?: c.sourceTimestampEpochMs
+            else -> null
+        }
         val material = buildString {
             append(sender).append(SEP)
             append(c.body).append(SEP)
