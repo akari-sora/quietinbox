@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.quietinbox.platform.storage.db.VaultState
+import dev.quietinbox.platform.storage.db.orWhenLocked
 import dev.quietinbox.platform.storage.repo.InboxRepository
 import dev.quietinbox.platform.storage.repo.SearchCursor
 import dev.quietinbox.platform.storage.repo.SearchHit
@@ -80,7 +81,11 @@ class SearchViewModel @Inject constructor(
     private var sessionSeq = 0L
     private var requestSeq = 0L
 
-    val state: StateFlow<SearchUiState> = combine(local, inbox.observePackagesWithData().catch { emit(emptyList()) }, vault.state) { s, p, v ->
+    private val availablePackages = inbox.observePackagesWithData()
+        .catch { emit(emptyList()) }
+        .orWhenLocked(vault.state, emptyList())
+
+    val state: StateFlow<SearchUiState> = combine(local, availablePackages, vault.state) { s, p, v ->
         s.copy(availablePackages = p.toImmutableList(), vaultLocked = v is VaultState.Locked, vaultOpening = v is VaultState.Opening)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SearchUiState())
 

@@ -22,7 +22,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -105,16 +107,26 @@ class SearchViewModelTest : FunSpec({
 
     test("a locked vault is reported as locked and the query is not run") {
         val h = Harness()
+        // DatabaseHolder.flowWithDb cannot supply even an empty package list before the first open.
+        every { h.inbox.observePackagesWithData() } returns
+            h.vaultState.filterIsInstance<VaultState.Ready>().map { listOf("chat") }
         val vm = h.viewModel()
         val collector = launch { vm.state.collect {} }
         h.vaultState.value = VaultState.Locked(KeyFailure.Unavailable("test"))
         vm.setQuery("hello")
 
         awaitUntil { vm.state.value.vaultLocked shouldBe true }
+        vm.state.value.vaultOpening shouldBe false
         delay(400)
         coVerify(exactly = 0) { h.search.searchPage(any(), any(), any(), any(), any(), any(), any(), any()) }
         vm.state.value.searched shouldBe false
         vm.state.value.results.size shouldBe 0
+        h.vaultState.value = VaultState.Ready(mockk(relaxed = true))
+        awaitUntil {
+            vm.state.value.vaultLocked shouldBe false
+            vm.state.value.availablePackages.toList() shouldBe listOf("chat")
+            vm.state.value.results.size shouldBe 1
+        }
         collector.cancel()
     }
 
