@@ -108,9 +108,6 @@ class InboxViewModelTest : FunSpec({
         previewLine("Rani", "Rani", "sampai jumpa") shouldBe "\u2068sampai jumpa\u2069"
         // Each part is isolated, or the full stop of an English message ends up in front of it in Arabic.
         previewLine("العائلة", "Rani", "See you.") shouldBe "\u2068Rani\u2069: \u2068See you.\u2069"
-        // No caption is different from no visible message. Do not claim the file was copied.
-        previewLine("Alice", "Alice", "") shouldBe "\u2068📎\u2069"
-        previewLine("Group", "Alice", "") shouldBe "\u2068Alice\u2069: \u2068📎\u2069"
         previewLine(null, null, null) shouldBe ""
     }
 })

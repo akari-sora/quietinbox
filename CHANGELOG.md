@@ -10,7 +10,6 @@ All notable changes to this project are documented here. The format follows Keep
   failed save and lets you try again. Unchecking an app after the test turns capture for it off.
 - Search shows when the vault is locked, even on first opening. If loading more results fails,
   you can retry from the same place without losing the results already shown.
-- A picture posted without a caption can now be saved when media copying is enabled.
 - Restored copies with an expiry get a fresh period under the current retention setting, even
   when the old backup used a longer one.
 

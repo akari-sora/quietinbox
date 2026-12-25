@@ -597,8 +597,7 @@ private const val PRIMARY_PROFILE = "user:0"
  * has its full stop at the wrong end.
  */
 internal fun previewLine(title: String?, sender: String?, body: String?): String {
-    // A null preview has no visible message. An empty body is an attachment without a caption.
-    val message = isolated(if (body == "") "📎" else body.orEmpty())
+    val message = isolated(body.orEmpty())
     return if (sender == null || sender == title) message else "${isolated(sender)}: $message"
 }
 

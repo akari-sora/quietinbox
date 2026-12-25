@@ -127,7 +127,7 @@ class Reconciler(
             notes += ReconcileNote.WINDOW_TRUNCATED
             working = working.takeLast(maxWindow)
         }
-        val fps = working.map { Fingerprint.of(it, postedAtEpochMs) }
+        val fps = working.map { Fingerprint.of(it) }
         val prevItems = previous?.items.orEmpty()
         val match = { i: Int, j: Int -> aligns(prevItems[i], fps[j], working[j].sourceMessageId) }
 
