@@ -6,6 +6,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import androidx.room.Upsert
+import dev.quietinbox.core.identity.PICTURE_STREAM_SUFFIX
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -234,7 +235,7 @@ interface CheckpointDao {
     @Upsert
     suspend fun upsert(entity: CheckpointEntity)
 
-    @Query("UPDATE notification_checkpoint SET closed = 1, updatedAtEpochMs = :now WHERE streamKey = :streamKey")
+    @Query("UPDATE notification_checkpoint SET closed = 1, updatedAtEpochMs = :now WHERE streamKey IN (:streamKey, :streamKey || '$PICTURE_STREAM_SUFFIX')")
     suspend fun close(streamKey: String, now: Long)
 
     @Query("UPDATE notification_checkpoint SET closed = 1, updatedAtEpochMs = :now WHERE closed = 0")

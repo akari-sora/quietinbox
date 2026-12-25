@@ -1,12 +1,16 @@
 package dev.quietinbox.core.identity
 
 import dev.quietinbox.core.model.Confidence
+import dev.quietinbox.core.model.ContentStatus
 import dev.quietinbox.core.model.ConversationKey
 import dev.quietinbox.core.model.IdentityConfidence
 import dev.quietinbox.core.model.IdentityEvidenceKind
 import dev.quietinbox.core.model.NotificationSnapshot
 import dev.quietinbox.core.model.ParsedBatch
 import dev.quietinbox.core.model.SourceScope
+
+/** A base stream always ends in its numeric notification id. Removal closes both checkpoints. */
+const val PICTURE_STREAM_SUFFIX = "/picture"
 
 /**
  * The resolved identity of the conversation a snapshot belongs to, always inside one
@@ -36,7 +40,12 @@ class IdentityResolver {
     fun resolve(snapshot: NotificationSnapshot, batch: ParsedBatch): ConversationIdentity {
         val shape = snapshot.shape
         val scope = snapshot.source
-        val streamKey = streamKey(snapshot)
+        // A standalone picture is an update alongside the chat history. Keep its repost
+        // checkpoint separate so the next MessagingStyle window still aligns with the last one.
+        val baseStream = streamKey(snapshot)
+        val only = batch.messages.singleOrNull()
+        val pictureOnly = only?.contentStatus == ContentStatus.NOTIFICATION_TEXT && only.body.isEmpty() && only.media != null
+        val streamKey = if (pictureOnly) baseStream + PICTURE_STREAM_SUFFIX else baseStream
         val title = batch.conversation?.displayTitle ?: shape.conversationTitle?.value ?: shape.title?.value
 
         val chatId = batch.identityEvidence.firstOrNull {
@@ -62,7 +71,7 @@ class IdentityResolver {
             return ConversationIdentity(scope, "stream:${shape.id}|$title", IdentityConfidence.INFERRED_FROM_STREAM, streamKey, title)
         }
 
-        val key = title?.takeIf { it.isNotBlank() }?.let { "title:$it" } ?: "unknown:$streamKey"
+        val key = title?.takeIf { it.isNotBlank() }?.let { "title:$it" } ?: "unknown:$baseStream"
         return ConversationIdentity(scope, key, IdentityConfidence.UNRESOLVED, streamKey, title)
     }
 
