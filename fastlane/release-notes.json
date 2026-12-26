@@ -1,62 +1,62 @@
 [
   {
     "language": "ar",
-    "text": "• عند الإعداد يُحفظ اختيارك للتطبيقات قبل الاختبار وفي النهاية. إذا تعذّر ذلك يخبرك التطبيق ويمكنك المحاولة مجددًا.\n• التطبيق الذي تلغي تحديده بعد الاختبار يُوقف فورًا.\n• البحث: إذا تعذّر تحميل مزيد من النتائج، يتابع «إعادة المحاولة» من الموضع نفسه.\n• تُحفظ النسخ المستعادة للمدة التي ضبطتها الآن."
+    "text": "• عند الإعداد يُحفظ اختيارك للتطبيقات قبل الاختبار وفي النهاية. إذا تعذّر ذلك يخبرك التطبيق ويمكنك المحاولة مجددًا.\n• التطبيق الذي تلغي تحديده بعد الاختبار يُوقف فورًا.\n• البحث: إذا تعذّر تحميل مزيد من النتائج، يتابع «إعادة المحاولة» من الموضع نفسه.\n• استعادة نسخة احتياطية تعيد أيضًا النسخة التي انتهت مدتها للتو."
   },
   {
     "language": "de-DE",
-    "text": "• Die Einrichtung speichert deine App-Auswahl vor dem Test und am Ende. Klappt das nicht, sagt sie es, und du kannst es noch einmal versuchen.\n• Eine App, die du nach dem Test abwählst, wird sofort ausgeschaltet.\n• Suche: Lassen sich weitere Treffer nicht laden, geht es mit „Erneut versuchen“ an derselben Stelle weiter.\n• Wiederhergestellte Kopien bleiben so lange, wie du es jetzt eingestellt hast."
+    "text": "• Die Einrichtung speichert deine App-Auswahl vor dem Test und am Ende. Klappt das nicht, sagt sie es, und du kannst es noch einmal versuchen.\n• Eine App, die du nach dem Test abwählst, wird sofort ausgeschaltet.\n• Suche: Lassen sich weitere Treffer nicht laden, geht es mit „Erneut versuchen“ an derselben Stelle weiter.\n• Beim Wiederherstellen kommt auch eine gerade abgelaufene Kopie zurück."
   },
   {
     "language": "en-US",
-    "text": "• Setup saves your choice of apps before the test and at the end. If that fails, it says so and you can try again.\n• An app you uncheck after the test is switched off right away.\n• Search: if more results cannot be loaded, “Retry” goes on from the same place.\n• Restored copies are kept for the period you have set now, not the one from the old backup."
+    "text": "• Setup saves your choice of apps before the test and at the end. If that fails, it says so and you can try again.\n• An app you uncheck after the test is switched off right away.\n• Search: if more results cannot be loaded, “Retry” goes on from the same place.\n• Restoring a backup also brings back a copy that had just expired."
   },
   {
     "language": "es-ES",
-    "text": "• La configuración guarda tu selección de apps antes de la prueba y al final. Si falla, lo dice y puedes volver a intentarlo.\n• Una app que desmarcas después de la prueba se desactiva al momento.\n• Búsqueda: si no se pueden cargar más resultados, «Reintentar» sigue desde el mismo punto.\n• Las copias restauradas se guardan durante el plazo que tienes ahora."
+    "text": "• La configuración guarda tu selección de apps antes de la prueba y al final. Si falla, lo dice y puedes volver a intentarlo.\n• Una app que desmarcas después de la prueba se desactiva al momento.\n• Búsqueda: si no se pueden cargar más resultados, «Reintentar» sigue desde el mismo punto.\n• Al restaurar una copia de seguridad también vuelve lo que acababa de caducar."
   },
   {
     "language": "fr-FR",
-    "text": "• La configuration enregistre votre choix d’applis avant le test et à la fin. En cas d’échec, elle le dit et vous pouvez réessayer.\n• Une appli décochée après le test est désactivée aussitôt.\n• Recherche : si la suite ne se charge pas, « Réessayer » reprend au même endroit.\n• Les copies restaurées sont gardées pendant la durée réglée actuellement."
+    "text": "• La configuration enregistre votre choix d’applis avant le test et à la fin. En cas d’échec, elle le dit et vous pouvez réessayer.\n• Une appli décochée après le test est désactivée aussitôt.\n• Recherche : si la suite ne se charge pas, « Réessayer » reprend au même endroit.\n• Restaurer une sauvegarde ramène aussi une copie qui venait d’expirer."
   },
   {
     "language": "hi-IN",
-    "text": "• सेटअप में चुने गए ऐप जाँच से पहले और अंत में सेव होते हैं। सेव न हो तो बताया जाता है और आप फिर से कोशिश कर सकते हैं।\n• जाँच के बाद जिस ऐप का निशान हटाते हैं, वह तुरंत बंद हो जाता है।\n• खोज: और नतीजे लोड न हों तो “फिर से कोशिश करें” वहीं से आगे बढ़ता है।\n• वापस लाई गई कॉपियाँ अभी तय की गई अवधि तक रहती हैं।"
+    "text": "• सेटअप में चुने गए ऐप जाँच से पहले और अंत में सेव होते हैं। सेव न हो तो बताया जाता है और आप फिर से कोशिश कर सकते हैं।\n• जाँच के बाद जिस ऐप का निशान हटाते हैं, वह तुरंत बंद हो जाता है।\n• खोज: और नतीजे लोड न हों तो “फिर से कोशिश करें” वहीं से आगे बढ़ता है।\n• बैकअप वापस लाने पर वह कॉपी भी लौटती है जिसकी अवधि अभी-अभी खत्म हुई थी।"
   },
   {
     "language": "id",
-    "text": "• Penyiapan menyimpan pilihan aplikasi sebelum pengujian dan di akhir. Jika gagal, aplikasi memberi tahu dan Anda bisa mencoba lagi.\n• Aplikasi yang tidak lagi dicentang setelah pengujian langsung dinonaktifkan.\n• Pencarian: jika hasil berikutnya gagal dimuat, “Coba lagi” melanjutkan dari tempat yang sama.\n• Salinan yang dipulihkan disimpan selama jangka waktu yang Anda atur sekarang."
+    "text": "• Penyiapan menyimpan pilihan aplikasi sebelum pengujian dan di akhir. Jika gagal, aplikasi memberi tahu dan Anda bisa mencoba lagi.\n• Aplikasi yang tidak lagi dicentang setelah pengujian langsung dinonaktifkan.\n• Pencarian: jika hasil berikutnya gagal dimuat, “Coba lagi” melanjutkan dari tempat yang sama.\n• Memulihkan cadangan juga mengembalikan salinan yang baru saja kedaluwarsa."
   },
   {
     "language": "ja-JP",
-    "text": "• 初期設定では、選んだアプリを保存してからテストや完了に進みます。保存できないときは表示され、やり直せます。\n• テストのあとでチェックを外したアプリは、すぐに保存の対象から外れます。\n• 検索の続きを読み込めないとき、「再試行」で同じ場所から続けられます。\n• 復元したコピーは、古いバックアップの期限ではなく、今の設定の日数だけ残ります。"
+    "text": "• 初期設定では、選んだアプリを保存してからテストや完了に進みます。保存できないときは表示され、やり直せます。\n• テストのあとでチェックを外したアプリは、すぐに保存の対象から外れます。\n• 検索の続きを読み込めないとき、「再試行」で同じ場所から続けられます。\n• バックアップの復元で、期限が切れたばかりのコピーも戻るようになりました。"
   },
   {
     "language": "ko-KR",
-    "text": "• 처음 설정할 때 고른 앱을 먼저 저장한 뒤 테스트하거나 마칩니다. 저장하지 못하면 알려 주며 다시 시도할 수 있습니다.\n• 테스트 뒤에 선택을 해제한 앱은 바로 꺼집니다.\n• 검색 결과를 더 불러오지 못하면 ‘다시 시도’로 같은 곳에서 이어집니다.\n• 복원한 사본은 예전 백업의 기한이 아니라 지금 설정한 기간만큼 보관됩니다."
+    "text": "• 처음 설정할 때 고른 앱을 먼저 저장한 뒤 테스트하거나 마칩니다. 저장하지 못하면 알려 주며 다시 시도할 수 있습니다.\n• 테스트 뒤에 선택을 해제한 앱은 바로 꺼집니다.\n• 검색 결과를 더 불러오지 못하면 ‘다시 시도’로 같은 곳에서 이어집니다.\n• 백업을 복원하면 방금 기한이 지난 사본도 함께 돌아옵니다."
   },
   {
     "language": "pt-BR",
-    "text": "• A configuração salva sua escolha de apps antes do teste e no fim. Se falhar, o app avisa e você pode tentar de novo.\n• Um app desmarcado depois do teste é desativado na hora.\n• Busca: se não der para carregar mais resultados, “Tentar de novo” continua do mesmo ponto.\n• As cópias restauradas ficam pelo prazo que você definiu agora."
+    "text": "• A configuração salva sua escolha de apps antes do teste e no fim. Se falhar, o app avisa e você pode tentar de novo.\n• Um app desmarcado depois do teste é desativado na hora.\n• Busca: se não der para carregar mais resultados, “Tentar de novo” continua do mesmo ponto.\n• Restaurar um backup também traz de volta a cópia que tinha acabado de expirar."
   },
   {
     "language": "ru-RU",
-    "text": "• При настройке выбор приложений сохраняется до проверки и в конце. Если не удалось, вы увидите сообщение и сможете повторить.\n• Приложение, с которого вы сняли отметку после проверки, сразу отключается.\n• Поиск: если не удалось загрузить продолжение, «Повторить» продолжит с того же места.\n• Восстановленные копии хранятся столько, сколько задано сейчас."
+    "text": "• При настройке выбор приложений сохраняется до проверки и в конце. Если не удалось, вы увидите сообщение и сможете повторить.\n• Приложение, с которого вы сняли отметку после проверки, сразу отключается.\n• Поиск: если не удалось загрузить продолжение, «Повторить» продолжит с того же места.\n• При восстановлении возвращается и копия, срок которой только что истёк."
   },
   {
     "language": "th",
-    "text": "• ตอนตั้งค่า แอปที่เลือกจะถูกบันทึกก่อนทดสอบและก่อนเสร็จสิ้น หากบันทึกไม่ได้จะแจ้งและให้ลองใหม่\n• แอปที่เลิกเลือกหลังทดสอบจะถูกปิดทันที\n• การค้นหา: หากโหลดผลลัพธ์เพิ่มไม่ได้ “ลองอีกครั้ง” จะทำต่อจากจุดเดิม\n• สำเนาที่กู้คืนจะเก็บไว้ตามระยะเวลาที่คุณตั้งไว้ตอนนี้"
+    "text": "• ตอนตั้งค่า แอปที่เลือกจะถูกบันทึกก่อนทดสอบและก่อนเสร็จสิ้น หากบันทึกไม่ได้จะแจ้งและให้ลองใหม่\n• แอปที่เลิกเลือกหลังทดสอบจะถูกปิดทันที\n• การค้นหา: หากโหลดผลลัพธ์เพิ่มไม่ได้ “ลองอีกครั้ง” จะทำต่อจากจุดเดิม\n• การกู้คืนข้อมูลสำรองจะนำสำเนาที่เพิ่งหมดอายุกลับมาด้วย"
   },
   {
     "language": "vi",
-    "text": "• Khi thiết lập, lựa chọn ứng dụng được lưu trước khi thử và khi kết thúc. Nếu không lưu được, ứng dụng sẽ báo và bạn có thể thử lại.\n• Ứng dụng bạn bỏ chọn sau khi thử sẽ được tắt ngay.\n• Tìm kiếm: nếu không tải thêm được kết quả, “Thử lại” sẽ tiếp tục từ chỗ cũ.\n• Bản sao đã khôi phục được giữ theo thời hạn bạn đặt hiện nay."
+    "text": "• Khi thiết lập, lựa chọn ứng dụng được lưu trước khi thử và khi kết thúc. Nếu không lưu được, ứng dụng sẽ báo và bạn có thể thử lại.\n• Ứng dụng bạn bỏ chọn sau khi thử sẽ được tắt ngay.\n• Tìm kiếm: nếu không tải thêm được kết quả, “Thử lại” sẽ tiếp tục từ chỗ cũ.\n• Khôi phục bản sao lưu cũng đưa lại bản sao vừa hết hạn."
   },
   {
     "language": "zh-CN",
-    "text": "• 首次设置时，会先保存你选的应用，再测试或完成；保存失败会说明，可以再试一次。\n• 测试之后取消勾选的应用，会马上停止保存。\n• 搜索加载更多结果失败时，点“重试”会从原来的位置继续。\n• 恢复的副本会按你现在设置的天数保留，不再沿用旧备份的期限。"
+    "text": "• 首次设置时，会先保存你选的应用，再测试或完成；保存失败会说明，可以再试一次。\n• 测试之后取消勾选的应用，会马上停止保存。\n• 搜索加载更多结果失败时，点“重试”会从原来的位置继续。\n• 恢复备份时，刚过期的副本也会一起回来。"
   },
   {
     "language": "zh-TW",
-    "text": "• 第一次設定時，會先存好你選的 App 才測試或完成；存不成會說明，可以再試一次。\n• 測試之後取消勾選的 App，會馬上停止保存。\n• 搜尋載入更多結果失敗時，按「重試」會從原來的地方繼續。\n• 還原的副本會照你現在設定的天數保留，不再沿用舊備份的期限。"
+    "text": "• 第一次設定時，會先存好你選的 App 才測試或完成；存不成會說明，可以再試一次。\n• 測試之後取消勾選的 App，會馬上停止保存。\n• 搜尋載入更多結果失敗時，按「重試」會從原來的地方繼續。\n• 還原備份時，剛過期的副本也會一起回來。"
   }
 ]
