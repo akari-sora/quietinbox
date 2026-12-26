@@ -21,6 +21,7 @@ import dev.quietinbox.platform.storage.db.VaultState
 import dev.quietinbox.platform.storage.repo.CommitOutcome
 import dev.quietinbox.platform.storage.repo.IngestRepository
 import dev.quietinbox.platform.storage.retention.MediaDirectory
+import dev.quietinbox.platform.storage.retention.RetentionService
 import dev.quietinbox.platform.storage.settings.SettingsRepository
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
@@ -68,8 +69,11 @@ class BackupRoundTripTest {
     @After
     fun tearDown() = runBlocking {
         holder.closeAndDeleteFiles()
+        commonPeriod()
         wipe()
     }
+
+    private suspend fun commonPeriod() = SettingsRepository(context).clearAll()
 
     private fun wipe() {
         File(context.filesDir, "keys").deleteRecursively()
@@ -167,6 +171,14 @@ class BackupRoundTripTest {
             (restored.expiresAtEpochMs!! in (start + period)..(end + period)) shouldBe true
             // It is the old row again, so a longer period set later cannot make a second one visible.
             dao.forConversation(original.conversationId).map { it.id } shouldBe listOf(original.id)
+            // And a shorter one counts its days from now, as for a restored copy whose old row was swept.
+            val retention = RetentionService(holder, SettingsRepository(context), mediaDir, maintenance)
+            val shown = dao.get(original.id)!!.copy(observedAtEpochMs = now - 31 * day)
+            dao.update(shown.copy(eventId = original.eventId))
+            retention.wouldDelete(7, end) shouldBe 1
+            dao.update(shown)
+            retention.wouldDelete(7, end) shouldBe 0
+            dao.update(shown.copy(observedAtEpochMs = original.observedAtEpochMs))
             service.import(uri, key).shouldBeInstanceOf<BackupResult.Ok>().counts.messages shouldBe 0
         } finally {
             target.delete()
@@ -187,7 +199,7 @@ class BackupRoundTripTest {
             val uri = Uri.fromFile(target)
             service.export(uri, "test").shouldBeInstanceOf<BackupResult.Ok>().counts.messages shouldBe 1
             val key = service.recoveryKeyText().shouldBeInstanceOf<KeyResult.Ok<String>>().value
-            (SettingsRepository(context).current().retentionDays < 365) shouldBe true
+            SettingsRepository(context).setRetentionDays(30)
             dao.delete(listOf(original.id))
             service.import(uri, key).shouldBeInstanceOf<BackupResult.Ok>().counts.messages shouldBe 1
             dao.forConversation(original.conversationId).single().expiresAtEpochMs shouldBe original.expiresAtEpochMs

@@ -907,6 +907,7 @@ class BackupService @Inject constructor(
                     for (row in db.messageDao().forConversation(cid)) rows.getOrPut("${row.fingerprint}|${row.sortKey}|${row.observedAtEpochMs}") { ArrayDeque() }.addLast(row)
                     preExisting[cid] = rows
                 }
+                val restoredBy = "restore:${s.manifest.createdAtEpochMs}"
                 var inserted = 0
                 var mediaNotRestored = 0
                 var mediaAbsent = 0
@@ -924,9 +925,11 @@ class BackupService @Inject constructor(
                     val expiry = m.expiresAtEpochMs?.let { maxOf(it, now + retentionMs) }
                     if (existing != null) {
                         // Expired and hidden, but not swept yet: the same row shows again. A second one beside
-                        // it would show twice as soon as a longer period reaches the old one.
-                        if (existing.expiresAtEpochMs.let { it != null && it <= now }) {
-                            db.messageDao().update(existing.copy(expiresAtEpochMs = expiry))
+                        // it would show twice as soon as a longer period reaches the old one. It is marked as
+                        // restored like a new row, so a shorter period counts its days from then as well.
+                        val shownAgain = existing.expiresAtEpochMs.let { it != null && it <= now }
+                        if (shownAgain) {
+                            db.messageDao().update(existing.copy(expiresAtEpochMs = expiry, eventId = restoredBy))
                             inserted++
                         }
                         // The row is already here, but the copy may know something it does not:
@@ -944,6 +947,7 @@ class BackupService @Inject constructor(
                         val leaveAttach = existing.mediaState == MediaState.DISABLED_BY_USER.name ||
                             (existing.mediaState == MediaState.LOCAL_COPY.name && existing.mediaBlobId != null)
                         if (leaveAttach) continue
+                        if (shownAgain && media == null && m.mediaState == MediaState.LOCAL_COPY.name) mediaAbsent++
                         if (media != null && blob == null) {
                             mediaNotRestored++
                             continue
@@ -983,7 +987,7 @@ class BackupService @Inject constructor(
                             body = m.body, kind = m.kind, sourceTimestampEpochMs = m.sourceTimestampEpochMs, timestampQuality = m.timestampQuality,
                             observedAtEpochMs = m.observedAtEpochMs, postedAtEpochMs = m.postedAtEpochMs, origin = m.origin, contentStatus = m.contentStatus,
                             dedupState = m.dedupState, revisionCount = m.revisionCount, observationCount = m.observationCount, mediaState = mediaState,
-                            mediaBlobId = null, mediaUri = null, mediaMimeType = m.mediaMimeType, fingerprint = m.fingerprint, eventId = "restore:${s.manifest.createdAtEpochMs}",
+                            mediaBlobId = null, mediaUri = null, mediaMimeType = m.mediaMimeType, fingerprint = m.fingerprint, eventId = restoredBy,
                             sortKey = m.sortKey, truncationFlags = m.truncationFlags,
                             expiresAtEpochMs = expiry,
                         ),
