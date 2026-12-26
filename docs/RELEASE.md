@@ -84,6 +84,15 @@ no pipeline). Jobs: `host-gate` (`python3 tools/check-strings.py`, then
    The AAB uploaded here is the one from that maintainer-machine build. A later rebuild is signed with
    the same key but may differ in bytes (no reproducible-build comparison yet).
 
+### The files of 0.2.1 (versionCode 11)
+
+Built on 2026-12-26 from `988c8851555dbac6f063482c2c0d7bef9663ab7a`, in the same way as those of 0.2.0 below.
+
+| File | SHA-256 |
+| --- | --- |
+| `quietinbox-0.2.1-11.aab` | `dcf98e7ad5af41b4c5a1e0d61c9fc222b19559858832fec2364d500da11c0c7b` |
+| `quietinbox-0.2.1-release.apk` | `349717d799112fdea520b5442f70480ef9231cedcbe05cd01ee8a36c53da5613` |
+
 ### The files of 0.2.0 (versionCode 10)
 
 Built on 2026-12-24 from `e733b12e2d4930792d00d215557324e607526190` (recorded in both files; the commit after it changes documents only,
