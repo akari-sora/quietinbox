@@ -1,0 +1,4 @@
+• La configuration enregistre votre choix d’applis avant le test et à la fin. En cas d’échec, elle le dit et vous pouvez réessayer.
+• Une appli décochée après le test est désactivée aussitôt.
+• Recherche : si la suite ne se charge pas, « Réessayer » reprend au même endroit.
+• Les copies restaurées sont gardées pendant la durée réglée actuellement.

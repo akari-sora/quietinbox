@@ -84,22 +84,6 @@ class BackupStagerTest : FunSpec({
         staged.end.actual shouldBe minimalCounts
     }
 
-    test("a restored copy gets the current period even if the backup was made with a longer one") {
-        val day = 86_400_000L
-        val now = 1_700_000_500_000L
-        val staged = BackupStager(json).stage(reader(
-            encode(manifest(minimalCounts)),
-            encode(source().copy(retentionDays = null)),
-            encode(conversation()),
-            encode(message(1L).copy(expiresAtEpochMs = now + 364 * day)),
-            encode(message(2L).copy(expiresAtEpochMs = now - day)),
-            encode(BackupRecord.End(minimalCounts)),
-        ))
-        staged.messages.map { it.restoredExpiry(now, 7, null) } shouldBe listOf(now + 7 * day, now + 7 * day)
-        staged.messages.first().restoredExpiry(now, 7, 3) shouldBe now + 3 * day
-        message(3L).restoredExpiry(now, 7, null) shouldBe null
-    }
-
     test("CRLF record separators are accepted") {
         val staged = BackupStager(json).stage(minimalStream().joinToString("\r\n", postfix = "\r\n").reader().buffered())
         staged.messages.map { it.id } shouldBe listOf(1L, 2L)

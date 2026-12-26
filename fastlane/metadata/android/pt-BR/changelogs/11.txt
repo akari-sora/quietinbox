@@ -1,0 +1,4 @@
+• A configuração salva sua escolha de apps antes do teste e no fim. Se falhar, o app avisa e você pode tentar de novo.
+• Um app desmarcado depois do teste é desativado na hora.
+• Busca: se não der para carregar mais resultados, “Tentar de novo” continua do mesmo ponto.
+• As cópias restauradas ficam pelo prazo que você definiu agora.

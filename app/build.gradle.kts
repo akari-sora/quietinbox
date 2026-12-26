@@ -47,8 +47,8 @@ android {
         minSdk = 26
         // Baseline target per plan §4; an API 37 compatibility lane is tracked in docs/COMPATIBILITY.md.
         targetSdk = 36
-        versionCode = 10
-        versionName = "0.2.0"
+        versionCode = 11
+        versionName = "0.2.1"
         // The real application, not Hilt's test one: these tests are about what it sets up.
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

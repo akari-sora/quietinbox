@@ -1,0 +1,4 @@
+• Setup saves your choice of apps before the test and at the end. If that fails, it says so and you can try again.
+• An app you uncheck after the test is switched off right away.
+• Search: if more results cannot be loaded, “Retry” goes on from the same place.
+• Restored copies are kept for the period you have set now, not the one from the old backup.

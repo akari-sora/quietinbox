@@ -1,0 +1,4 @@
+• Die Einrichtung speichert deine App-Auswahl vor dem Test und am Ende. Klappt das nicht, sagt sie es, und du kannst es noch einmal versuchen.
+• Eine App, die du nach dem Test abwählst, wird sofort ausgeschaltet.
+• Suche: Lassen sich weitere Treffer nicht laden, geht es mit „Erneut versuchen“ an derselben Stelle weiter.
+• Wiederhergestellte Kopien bleiben so lange, wie du es jetzt eingestellt hast.

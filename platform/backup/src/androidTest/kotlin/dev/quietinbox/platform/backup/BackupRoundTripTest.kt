@@ -165,8 +165,32 @@ class BackupRoundTripTest {
             val restored = dao.observeForConversation(original.conversationId, end).first().single()
             restored.body shouldBe original.body
             (restored.expiresAtEpochMs!! in (start + period)..(end + period)) shouldBe true
-            // A second restore still sees the fresh row, even before the old row is swept.
+            // It is the old row again, so a longer period set later cannot make a second one visible.
+            dao.forConversation(original.conversationId).map { it.id } shouldBe listOf(original.id)
             service.import(uri, key).shouldBeInstanceOf<BackupResult.Ok>().counts.messages shouldBe 0
+        } finally {
+            target.delete()
+        }
+    }
+
+    /** A copy kept for a year on the old phone does not end after the 30 days a new phone starts with. */
+    @Test
+    fun aRestoreNeverShortensHowLongACopyStays(): Unit = runBlocking {
+        ready()
+        val dao = holder.db().messageDao()
+        val now = System.currentTimeMillis()
+        val day = 86_400_000L
+        val live = commit(Fixtures.snapshot(Fixtures.bigText("Alice", "keep me for a year"), observedAt = now), retentionMs = 365 * day)
+        val original = dao.get(live.newMessageIds.single())!!
+        val target = File(context.cacheDir, "long-kept.qibk")
+        try {
+            val uri = Uri.fromFile(target)
+            service.export(uri, "test").shouldBeInstanceOf<BackupResult.Ok>().counts.messages shouldBe 1
+            val key = service.recoveryKeyText().shouldBeInstanceOf<KeyResult.Ok<String>>().value
+            (SettingsRepository(context).current().retentionDays < 365) shouldBe true
+            dao.delete(listOf(original.id))
+            service.import(uri, key).shouldBeInstanceOf<BackupResult.Ok>().counts.messages shouldBe 1
+            dao.forConversation(original.conversationId).single().expiresAtEpochMs shouldBe original.expiresAtEpochMs
         } finally {
             target.delete()
         }

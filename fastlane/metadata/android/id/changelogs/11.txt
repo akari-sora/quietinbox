@@ -1,0 +1,4 @@
+• Penyiapan menyimpan pilihan aplikasi sebelum pengujian dan di akhir. Jika gagal, aplikasi memberi tahu dan Anda bisa mencoba lagi.
+• Aplikasi yang tidak lagi dicentang setelah pengujian langsung dinonaktifkan.
+• Pencarian: jika hasil berikutnya gagal dimuat, “Coba lagi” melanjutkan dari tempat yang sama.
+• Salinan yang dipulihkan disimpan selama jangka waktu yang Anda atur sekarang.

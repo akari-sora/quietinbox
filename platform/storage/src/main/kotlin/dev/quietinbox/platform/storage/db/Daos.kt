@@ -535,10 +535,6 @@ interface MessageDao {
     @Query("SELECT * FROM message WHERE conversationId = :conversationId")
     suspend fun forConversation(conversationId: Long): List<MessageEntity>
 
-    /** A copy hidden by expiry cannot consume a restored copy while it waits for the sweep. */
-    @Query("SELECT * FROM message WHERE conversationId = :conversationId AND (expiresAtEpochMs IS NULL OR expiresAtEpochMs > :now)")
-    suspend fun visibleForMerge(conversationId: Long, now: Long): List<MessageEntity>
-
     @Query("UPDATE message SET dedupState = :state WHERE id = :id")
     suspend fun setDedupState(id: Long, state: String)
 

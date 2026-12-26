@@ -19,7 +19,6 @@ import dev.quietinbox.platform.storage.db.MessageEntity
 import dev.quietinbox.platform.storage.db.MessageRevisionEntity
 import dev.quietinbox.platform.storage.db.QuietInboxDatabase
 import dev.quietinbox.platform.storage.db.VaultMaintenance
-import dev.quietinbox.platform.storage.repo.SourceRepository
 import dev.quietinbox.platform.storage.settings.SettingsRepository
 import dev.quietinbox.platform.storage.db.SearchTokenEntity
 import dev.quietinbox.platform.storage.db.SourceConfigurationEntity
@@ -60,10 +59,6 @@ import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
 import javax.inject.Singleton
-
-/** A timed copy gets a fresh period here. Its former deadline can be years away or already past. */
-internal fun BackupRecord.Message.restoredExpiry(now: Long, defaultDays: Int, sourceDays: Int?): Long? =
-    expiresAtEpochMs?.let { now + (sourceDays ?: defaultDays) * SourceRepository.DAY_MS }
 
 sealed interface BackupResult {
     /**
@@ -859,7 +854,7 @@ class BackupService @Inject constructor(
         // lock is never held during Tink work and file I/O (live capture would otherwise stall).
         class Prepared(val fileName: String, val byteCount: Long)
         val prepared = HashMap<Long, Prepared?>() // old message id -> encrypted file, or null when it failed
-        val defaultDays = settings.current().retentionDays
+        val retentionMs = settings.current().retentionDays * 24L * 60L * 60L * 1000L
         return try {
             // Inside the try so a failure or cancellation while encrypting still removes every file.
             for (media in s.media) {
@@ -889,12 +884,8 @@ class BackupService @Inject constructor(
                         db.sourceDao().upsert(SourceConfigurationEntity(src.packageName, src.displayName, false, src.paused, src.retentionDays, src.mediaEnabled, src.addedAtEpochMs, src.adapterId))
                     }
                 }
-                // As in live capture, an existing source's own period wins over the default.
-                val sourceDays = db.sourceDao().all().associate { it.packageName to it.retentionDays }
-                val overrides = HashMap<Long, Int>()
                 val convMap = HashMap<Long, Long>()
                 for (c in s.conversations) {
-                    sourceDays[c.packageName]?.let { overrides[c.id] = it }
                     val existing = db.conversationDao().find(c.packageName, c.profileKey, c.accountKey, c.identityKey)
                     convMap[c.id] = existing?.id ?: db.conversationDao().insert(
                         ConversationEntity(
@@ -913,7 +904,7 @@ class BackupService @Inject constructor(
                 val preExisting = HashMap<Long, HashMap<String, ArrayDeque<MessageEntity>>>()
                 for (cid in convMap.values.distinct()) {
                     val rows = HashMap<String, ArrayDeque<MessageEntity>>()
-                    for (row in db.messageDao().visibleForMerge(cid, now)) rows.getOrPut("${row.fingerprint}|${row.sortKey}|${row.observedAtEpochMs}") { ArrayDeque() }.addLast(row)
+                    for (row in db.messageDao().forConversation(cid)) rows.getOrPut("${row.fingerprint}|${row.sortKey}|${row.observedAtEpochMs}") { ArrayDeque() }.addLast(row)
                     preExisting[cid] = rows
                 }
                 var inserted = 0
@@ -928,7 +919,16 @@ class BackupService @Inject constructor(
                     }
                     val dupKey = "${m.fingerprint}|${m.sortKey}|${m.observedAtEpochMs}"
                     val existing = preExisting.getValue(cid)[dupKey]?.removeFirstOrNull()
+                    // A backup older than the retention window must not be swept on the next retention run.
+                    // A copy that was to stay longer keeps its day: a restore never shortens.
+                    val expiry = m.expiresAtEpochMs?.let { maxOf(it, now + retentionMs) }
                     if (existing != null) {
+                        // Expired and hidden, but not swept yet: the same row shows again. A second one beside
+                        // it would show twice as soon as a longer period reaches the old one.
+                        if (existing.expiresAtEpochMs.let { it != null && it <= now }) {
+                            db.messageDao().update(existing.copy(expiresAtEpochMs = expiry))
+                            inserted++
+                        }
                         // The row is already here, but the copy may know something it does not:
                         // the truncation flag is set on a row *after* insert when a later repost of
                         // the same bounded body arrives shortened, and that update changes none of
@@ -985,7 +985,7 @@ class BackupService @Inject constructor(
                             dedupState = m.dedupState, revisionCount = m.revisionCount, observationCount = m.observationCount, mediaState = mediaState,
                             mediaBlobId = null, mediaUri = null, mediaMimeType = m.mediaMimeType, fingerprint = m.fingerprint, eventId = "restore:${s.manifest.createdAtEpochMs}",
                             sortKey = m.sortKey, truncationFlags = m.truncationFlags,
-                            expiresAtEpochMs = m.restoredExpiry(now, defaultDays, overrides[m.conversationId]),
+                            expiresAtEpochMs = expiry,
                         ),
                     )
                     if (blob != null) {

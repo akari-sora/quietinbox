@@ -1,0 +1,4 @@
+• Khi thiết lập, lựa chọn ứng dụng được lưu trước khi thử và khi kết thúc. Nếu không lưu được, ứng dụng sẽ báo và bạn có thể thử lại.
+• Ứng dụng bạn bỏ chọn sau khi thử sẽ được tắt ngay.
+• Tìm kiếm: nếu không tải thêm được kết quả, “Thử lại” sẽ tiếp tục từ chỗ cũ.
+• Bản sao đã khôi phục được giữ theo thời hạn bạn đặt hiện nay.

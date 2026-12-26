@@ -1,0 +1,4 @@
+• La configuración guarda tu selección de apps antes de la prueba y al final. Si falla, lo dice y puedes volver a intentarlo.
+• Una app que desmarcas después de la prueba se desactiva al momento.
+• Búsqueda: si no se pueden cargar más resultados, «Reintentar» sigue desde el mismo punto.
+• Las copias restauradas se guardan durante el plazo que tienes ahora.

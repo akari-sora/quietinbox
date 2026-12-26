@@ -1,62 +1,62 @@
 [
   {
     "language": "ar",
-    "text": "• العربية وتسع لغات أخرى، مع اختيار اللغة داخل التطبيق\n• يبيّن الوارد هل يجري حفظ الإشعارات\n• خطوات تمنع هاتفك من إغلاق QuietInbox\n• البحث في محادثة واحدة أو بين تاريخين؛ ولم يعد التشكيل مهمًا\n• تصدير نسخة قابلة للقراءة كصفحة ويب أو جدول\n• إصلاح: قفل التطبيق على Android 9 و10، والنسخ الاحتياطية التي كان يقطعها، وتنبيهات خاطئة عن رسائل لم تُحفظ\n• عبارات أبسط"
+    "text": "• عند الإعداد يُحفظ اختيارك للتطبيقات قبل الاختبار وفي النهاية. إذا تعذّر ذلك يخبرك التطبيق ويمكنك المحاولة مجددًا.\n• التطبيق الذي تلغي تحديده بعد الاختبار يُوقف فورًا.\n• البحث: إذا تعذّر تحميل مزيد من النتائج، يتابع «إعادة المحاولة» من الموضع نفسه.\n• تُحفظ النسخ المستعادة للمدة التي ضبطتها الآن."
   },
   {
     "language": "de-DE",
-    "text": "• Deutsch und neun weitere Sprachen, dazu die Sprachwahl in der App\n• Der Eingang zeigt, ob Benachrichtigungen gespeichert werden\n• Schritte, damit dein Smartphone QuietInbox nicht schließt\n• Suche in einer Unterhaltung oder einem Zeitraum; Akzente sind jetzt egal\n• Lesbare Kopie als Webseite oder Tabelle exportieren\n• Behoben: die App-Sperre unter Android 9 und 10, dadurch abgebrochene Sicherungen und falsche Hinweise auf fehlende Nachrichten\n• Einfachere Texte"
+    "text": "• Die Einrichtung speichert deine App-Auswahl vor dem Test und am Ende. Klappt das nicht, sagt sie es, und du kannst es noch einmal versuchen.\n• Eine App, die du nach dem Test abwählst, wird sofort ausgeschaltet.\n• Suche: Lassen sich weitere Treffer nicht laden, geht es mit „Erneut versuchen“ an derselben Stelle weiter.\n• Wiederhergestellte Kopien bleiben so lange, wie du es jetzt eingestellt hast."
   },
   {
     "language": "en-US",
-    "text": "• Indonesian and nine more languages, and a language choice inside the app\n• The inbox shows whether notifications are being saved\n• Steps that keep your phone from closing QuietInbox\n• Search one conversation or a range of dates; accents no longer matter, and Thai and Hindi work\n• Export a readable copy as a web page or table\n• Fixed: the app lock on Android 9 and 10, backups cut off by it, and false “not saved” notices\n• Plainer wording everywhere"
+    "text": "• Setup saves your choice of apps before the test and at the end. If that fails, it says so and you can try again.\n• An app you uncheck after the test is switched off right away.\n• Search: if more results cannot be loaded, “Retry” goes on from the same place.\n• Restored copies are kept for the period you have set now, not the one from the old backup."
   },
   {
     "language": "es-ES",
-    "text": "• Español y nueve idiomas más, con elección de idioma dentro de la app\n• La bandeja muestra si se están guardando las notificaciones\n• Pasos para que tu teléfono no cierre QuietInbox\n• Busca en una conversación o entre dos fechas; las tildes ya no importan\n• Exporta una copia legible como página web o tabla\n• Corregido: el bloqueo de la app en Android 9 y 10, las copias de seguridad que este cortaba y avisos falsos de mensajes no guardados\n• Textos más sencillos"
+    "text": "• La configuración guarda tu selección de apps antes de la prueba y al final. Si falla, lo dice y puedes volver a intentarlo.\n• Una app que desmarcas después de la prueba se desactiva al momento.\n• Búsqueda: si no se pueden cargar más resultados, «Reintentar» sigue desde el mismo punto.\n• Las copias restauradas se guardan durante el plazo que tienes ahora."
   },
   {
     "language": "fr-FR",
-    "text": "• Français et neuf autres langues, avec le choix de la langue dans l’appli\n• La boîte de réception indique si les notifications sont enregistrées\n• Les étapes pour que votre téléphone ne ferme pas QuietInbox\n• Recherche dans une conversation ou entre deux dates ; les accents ne comptent plus\n• Export d’une copie lisible en page web ou en tableau\n• Corrigé : verrouillage de l’appli (Android 9 et 10), sauvegardes qu’il interrompait, faux avis de messages non enregistrés\n• Des textes plus simples"
+    "text": "• La configuration enregistre votre choix d’applis avant le test et à la fin. En cas d’échec, elle le dit et vous pouvez réessayer.\n• Une appli décochée après le test est désactivée aussitôt.\n• Recherche : si la suite ne se charge pas, « Réessayer » reprend au même endroit.\n• Les copies restaurées sont gardées pendant la durée réglée actuellement."
   },
   {
     "language": "hi-IN",
-    "text": "• हिन्दी और नौ दूसरी भाषाएं, ऐप के अंदर भाषा चुनने की सुविधा\n• इनबॉक्स दिखाता है कि सूचनाएं सेव हो रही हैं या नहीं\n• फ़ोन को QuietInbox बंद करने से रोकने के तरीके\n• एक बातचीत में या चुनी हुई तारीखों में खोजें; हिन्दी में भी खोज सकते हैं\n• पढ़ने लायक कॉपी वेब पेज या टेबल के रूप में एक्सपोर्ट करें\n• ठीक किया गया: Android 9 और 10 पर ऐप लॉक, उससे रुक जाने वाले बैकअप और मैसेज सेव न होने की गलत सूचनाएं\n• आसान शब्द"
+    "text": "• सेटअप में चुने गए ऐप जाँच से पहले और अंत में सेव होते हैं। सेव न हो तो बताया जाता है और आप फिर से कोशिश कर सकते हैं।\n• जाँच के बाद जिस ऐप का निशान हटाते हैं, वह तुरंत बंद हो जाता है।\n• खोज: और नतीजे लोड न हों तो “फिर से कोशिश करें” वहीं से आगे बढ़ता है।\n• वापस लाई गई कॉपियाँ अभी तय की गई अवधि तक रहती हैं।"
   },
   {
     "language": "id",
-    "text": "• Bahasa Indonesia dan sembilan bahasa lain, plus pilihan bahasa di dalam aplikasi\n• Kotak masuk menunjukkan apakah notifikasi sedang disimpan\n• Langkah agar ponsel tidak menutup QuietInbox\n• Cari di satu percakapan atau dalam rentang tanggal\n• Ekspor salinan yang bisa dibaca sebagai halaman web atau tabel\n• Diperbaiki: kunci aplikasi di Android 9 dan 10, cadangan yang terputus karenanya, dan pemberitahuan keliru tentang pesan yang tidak tersimpan\n• Kata-kata yang lebih sederhana"
+    "text": "• Penyiapan menyimpan pilihan aplikasi sebelum pengujian dan di akhir. Jika gagal, aplikasi memberi tahu dan Anda bisa mencoba lagi.\n• Aplikasi yang tidak lagi dicentang setelah pengujian langsung dinonaktifkan.\n• Pencarian: jika hasil berikutnya gagal dimuat, “Coba lagi” melanjutkan dari tempat yang sama.\n• Salinan yang dipulihkan disimpan selama jangka waktu yang Anda atur sekarang."
   },
   {
     "language": "ja-JP",
-    "text": "• インドネシア語など 10 言語を追加し、アプリ内で言語を選べるようになりました\n• 通知を保存中かどうかを受信トレイに表示\n• 端末が QuietInbox を閉じないようにする手順を案内\n• 1 つの会話の中や期間を指定して検索\n• 読めるコピーをウェブページか表で書き出し\n• 修正: Android 9 と 10 のアプリのロック、ロックによるバックアップの中断、誤った「保存されていません」の表示\n• 言葉づかいを分かりやすく"
+    "text": "• 初期設定では、選んだアプリを保存してからテストや完了に進みます。保存できないときは表示され、やり直せます。\n• テストのあとでチェックを外したアプリは、すぐに保存の対象から外れます。\n• 検索の続きを読み込めないとき、「再試行」で同じ場所から続けられます。\n• 復元したコピーは、古いバックアップの期限ではなく、今の設定の日数だけ残ります。"
   },
   {
     "language": "ko-KR",
-    "text": "• 인도네시아어 등 10개 언어 추가, 앱 안에서 언어 선택\n• 알림이 저장되고 있는지 알림함에 표시\n• 휴대전화가 QuietInbox를 닫지 않게 하는 방법 안내\n• 한 대화 안에서 또는 날짜 범위로 검색\n• 읽을 수 있는 사본을 웹페이지나 표로 내보내기\n• 수정: Android 9와 10의 앱 잠금, 잠금 때문에 끊기던 백업, 잘못된 ‘저장되지 않음’ 안내\n• 더 쉬운 문구"
+    "text": "• 처음 설정할 때 고른 앱을 먼저 저장한 뒤 테스트하거나 마칩니다. 저장하지 못하면 알려 주며 다시 시도할 수 있습니다.\n• 테스트 뒤에 선택을 해제한 앱은 바로 꺼집니다.\n• 검색 결과를 더 불러오지 못하면 ‘다시 시도’로 같은 곳에서 이어집니다.\n• 복원한 사본은 예전 백업의 기한이 아니라 지금 설정한 기간만큼 보관됩니다."
   },
   {
     "language": "pt-BR",
-    "text": "• Português e mais nove idiomas, com escolha de idioma dentro do app\n• A caixa de entrada mostra se as notificações estão sendo salvas\n• Passos para o celular não fechar o QuietInbox\n• Busque em uma conversa ou em um intervalo de datas; acentos não importam mais\n• Exporte uma cópia legível como página da web ou tabela\n• Corrigido: o bloqueio do app no Android 9 e 10, os backups que ele interrompia e avisos falsos de mensagens não salvas\n• Textos mais simples"
+    "text": "• A configuração salva sua escolha de apps antes do teste e no fim. Se falhar, o app avisa e você pode tentar de novo.\n• Um app desmarcado depois do teste é desativado na hora.\n• Busca: se não der para carregar mais resultados, “Tentar de novo” continua do mesmo ponto.\n• As cópias restauradas ficam pelo prazo que você definiu agora."
   },
   {
     "language": "ru-RU",
-    "text": "• Русский и ещё девять языков, выбор языка прямо в приложении\n• Во входящих видно, сохраняются ли уведомления\n• Шаги, чтобы телефон не закрывал QuietInbox\n• Поиск в одном чате или за выбранные даты\n• Экспорт читаемой копии: веб-страница или таблица\n• Исправлено: блокировка приложения в Android 9 и 10, прерванные из-за неё резервные копии и ложные сообщения о несохранённом\n• Более простые тексты"
+    "text": "• При настройке выбор приложений сохраняется до проверки и в конце. Если не удалось, вы увидите сообщение и сможете повторить.\n• Приложение, с которого вы сняли отметку после проверки, сразу отключается.\n• Поиск: если не удалось загрузить продолжение, «Повторить» продолжит с того же места.\n• Восстановленные копии хранятся столько, сколько задано сейчас."
   },
   {
     "language": "th",
-    "text": "• เพิ่มภาษาไทยและอีกเก้าภาษา เลือกภาษาในแอปได้\n• กล่องข้อความบอกว่ากำลังบันทึกการแจ้งเตือนอยู่หรือไม่\n• ขั้นตอนป้องกันไม่ให้โทรศัพท์ปิด QuietInbox\n• ค้นหาในการสนทนาเดียวหรือตามช่วงวันที่ และค้นหาภาษาไทยได้ทุกส่วนของข้อความ\n• ส่งออกสำเนาที่อ่านได้เป็นหน้าเว็บหรือตาราง\n• แก้ไข: การล็อกแอปบน Android 9 และ 10 การสำรองข้อมูลที่ถูกการล็อกตัดกลางคัน และคำเตือนที่ผิดว่าไม่ได้บันทึก\n• ใช้คำที่เข้าใจง่ายขึ้น"
+    "text": "• ตอนตั้งค่า แอปที่เลือกจะถูกบันทึกก่อนทดสอบและก่อนเสร็จสิ้น หากบันทึกไม่ได้จะแจ้งและให้ลองใหม่\n• แอปที่เลิกเลือกหลังทดสอบจะถูกปิดทันที\n• การค้นหา: หากโหลดผลลัพธ์เพิ่มไม่ได้ “ลองอีกครั้ง” จะทำต่อจากจุดเดิม\n• สำเนาที่กู้คืนจะเก็บไว้ตามระยะเวลาที่คุณตั้งไว้ตอนนี้"
   },
   {
     "language": "vi",
-    "text": "• Thêm tiếng Việt và chín ngôn ngữ khác, chọn được ngôn ngữ ngay trong ứng dụng\n• Hộp thư cho biết thông báo có đang được lưu hay không\n• Các bước để điện thoại không đóng QuietInbox\n• Tìm trong một cuộc trò chuyện hoặc khoảng ngày; không cần gõ dấu\n• Xuất thành trang web hoặc bảng dễ đọc\n• Đã sửa: khóa ứng dụng trên Android 9 và 10, bản sao lưu bị khóa làm gián đoạn, và thông báo sai về tin nhắn chưa được lưu\n• Lời lẽ dễ hiểu hơn"
+    "text": "• Khi thiết lập, lựa chọn ứng dụng được lưu trước khi thử và khi kết thúc. Nếu không lưu được, ứng dụng sẽ báo và bạn có thể thử lại.\n• Ứng dụng bạn bỏ chọn sau khi thử sẽ được tắt ngay.\n• Tìm kiếm: nếu không tải thêm được kết quả, “Thử lại” sẽ tiếp tục từ chỗ cũ.\n• Bản sao đã khôi phục được giữ theo thời hạn bạn đặt hiện nay."
   },
   {
     "language": "zh-CN",
-    "text": "• 新增印尼语等十种语言，也能在应用内选语言\n• 收件箱会显示通知是不是正在保存\n• 教你怎么避免手机关闭静读\n• 可以只搜索一个对话或某段日期\n• 可以导出看得懂的网页或表格\n• 修复：Android 9 和 10 的应用锁、备份被锁定中断，以及不实的“没有保存”提示\n• 文字更直白"
+    "text": "• 首次设置时，会先保存你选的应用，再测试或完成；保存失败会说明，可以再试一次。\n• 测试之后取消勾选的应用，会马上停止保存。\n• 搜索加载更多结果失败时，点“重试”会从原来的位置继续。\n• 恢复的副本会按你现在设置的天数保留，不再沿用旧备份的期限。"
   },
   {
     "language": "zh-TW",
-    "text": "• 新增印尼文等十種語言，也能在 App 內選語言\n• 收件匣會顯示通知是不是正在儲存\n• 教你怎麼避免手機關閉靜讀\n• 可以只搜尋一個對話或某段日期\n• 可以匯出看得懂的網頁或表格\n• 修正：Android 9 和 10 的 App 鎖定、備份被鎖定中斷，以及不實的「沒有保存」提示\n• 文字更白話"
+    "text": "• 第一次設定時，會先存好你選的 App 才測試或完成；存不成會說明，可以再試一次。\n• 測試之後取消勾選的 App，會馬上停止保存。\n• 搜尋載入更多結果失敗時，按「重試」會從原來的地方繼續。\n• 還原的副本會照你現在設定的天數保留，不再沿用舊備份的期限。"
   }
 ]

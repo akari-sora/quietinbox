@@ -4,14 +4,18 @@ All notable changes to this project are documented here. The format follows Keep
 
 ## [Unreleased]
 
+## [0.2.1] — 2026-12-26
+
+Repairs only. Install it over 0.2.0; copies, settings and keys stay (schema 4, as before).
+
 ### Fixed
 
 - Setup waits for your app choices to be saved before sending a test or finishing. It explains a
   failed save and lets you try again. Unchecking an app after the test turns capture for it off.
 - Search shows when the vault is locked, even on first opening. If loading more results fails,
   you can retry from the same place without losing the results already shown.
-- Restored copies with an expiry get a fresh period under the current retention setting, even
-  when the old backup used a longer one.
+- Restoring a backup brings back a copy that had just expired. Before, it was skipped until the
+  clean-up had run.
 
 ## [0.2.0] — 2026-12-24
 
